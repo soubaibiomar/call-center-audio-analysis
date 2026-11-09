@@ -137,6 +137,16 @@ def test_legitimate_repeated_word_after_timed_gap_is_preserved():
     assert engine.apply(second, [Word(0, 0.4, " No."), Word(0.5, 1, " no!")]).text == "No. no!"
 
 
+def test_quick_repetition_at_overlapping_window_boundary_is_preserved():
+    engine = Reconciler()
+    first = window(final=True, start=0, end=8, own_end=7)
+    assert engine.apply(first, [Word(6.7, 6.99, " Non.")]).text == "Non."
+    second = window(
+        final=True, start=6, end=10, own_start=7, identifier="00000000-0000-4000-8000-000000000002"
+    )
+    assert engine.apply(second, [Word(1.01, 1.2, " non!")]).text == "non!"
+
+
 def test_failure_recovers_with_a_new_revision():
     engine = Reconciler()
     current = window()

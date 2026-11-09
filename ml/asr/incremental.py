@@ -172,6 +172,8 @@ class Reconciler:
             return None
         start = window.owned_start / SAMPLE_RATE
         end = window.owned_end / SAMPLE_RATE
+        offset = window.start_sample / SAMPLE_RATE
+        audio_end = window.end_sample / SAMPLE_RATE
         shifted = []
         for word in words[:500]:
             if (
@@ -181,22 +183,21 @@ class Reconciler:
             ):
                 continue
             absolute = Word(
-                word.start + window.start_sample / SAMPLE_RATE,
-                word.end + window.start_sample / SAMPLE_RATE,
+                word.start + offset,
+                min(word.end + offset, audio_end),
                 word.text,
             )
-            midpoint = (absolute.start + absolute.end) / 2
-            if start <= midpoint < end and word.text.strip():
-                shifted.append(Word(max(start, absolute.start), min(end, absolute.end), word.text))
-        # Deduplicate only the repeated timed boundary context, never an arbitrary repeated phrase.
+            midpoint = (word.start + word.end) / 2 + offset
+            if start <= midpoint < end and absolute.start < absolute.end and word.text.strip():
+                shifted.append(absolute)
+        # Preserve timing across the ownership cut so nearby repeats with disjoint spans survive.
         for count in range(min(12, len(self.final_tail), len(shifted)), 0, -1):
             old, new = self.final_tail[-count:], shifted[:count]
-            if (
-                all(
-                    normalize_token(a.text) == normalize_token(b.text)
-                    for a, b in zip(old, new, strict=True)
-                )
-                and new[0].start <= old[-1].end + 0.2
+            if all(
+                (token := normalize_token(a.text)) != ""
+                and token == normalize_token(b.text)
+                and max(a.start, b.start) < min(a.end, b.end)
+                for a, b in zip(old, new, strict=True)
             ):
                 shifted = shifted[count:]
                 break

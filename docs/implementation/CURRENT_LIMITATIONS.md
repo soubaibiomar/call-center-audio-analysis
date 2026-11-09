@@ -171,3 +171,14 @@ instead of allocating a larger waveform. This is a buffer limit for that path.
 Native codec allocations, model memory, browser decoding and end-to-end process
 isolation remain open. The focused audio and pipeline suite passed 76 tests,
 including upload rejection and stereo budget boundary cases.
+
+## Live boundary repetition update — 2026-11-09
+
+A live transcript could drop a deliberately repeated word when the second word
+began within 200 ms of the first, even with disjoint word timestamps. Boundary
+deduplication now requires matching words with overlapping timestamps. The new
+repetition regression failed before the fix and passed afterward. All 39
+streaming tests passed against isolated PostgreSQL, and the cached Whisper
+replay matched its synthetic English reference in four final rows. Timestamp
+errors can still misassign words or leave duplicates, and representative live
+multilingual accuracy remains unverified.

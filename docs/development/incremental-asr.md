@@ -19,8 +19,9 @@ An active utterance offers a provisional decode every two seconds. Windows never
 exceed eight seconds. A long-speech split owns text only through one second before
 the window ends; the next window retains prior context and that unfinished tail.
 The first forced chunk owns seven seconds and later full chunks normally own six
-seconds because they also include prior context. Time ownership and matching timed
-boundary tokens prevent the same context from becoming two final transcript rows.
+seconds because they also include prior context. Boundary deduplication requires
+matching words whose timestamps overlap. Distinct timed repeats are retained.
+Incorrect model timestamps can still affect ownership and deduplication.
 
 Whisper supplies native word timestamps. Injected older segment-only adapters
 remain supported through explicitly labeled interpolated word timing. Only emitted
