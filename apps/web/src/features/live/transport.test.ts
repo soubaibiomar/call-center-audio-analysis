@@ -98,3 +98,106 @@ it("provides live-specific conflict and admission errors", () => {
     expect(liveError(new ApiError(403))).toContain("not authorized");
     expect(liveError(new ApiError(429))).toContain("Analysis has stopped");
 });
+
+it.each([false, true])(
+    "orders finalize after upload, revoked=%s",
+    async (revoke) => {
+        const port = { onmessage: (_event: { data: ArrayBuffer }) => {} };
+        const node = { connect: vi.fn(), disconnect: vi.fn() };
+        node.connect.mockReturnValue(node);
+        vi.stubGlobal(
+            "AudioContext",
+            class {
+                sampleRate = 16000;
+                audioWorklet = { addModule: vi.fn() };
+                createMediaStreamSource = () => node;
+                createGain = () => ({ ...node, gain: { value: 1 } });
+                resume = vi.fn();
+                close = vi.fn(async () => {});
+            },
+        );
+        vi.stubGlobal(
+            "AudioWorkletNode",
+            class {
+                port = port;
+                connect = node.connect;
+                disconnect = node.disconnect;
+            },
+        );
+
+        let finishUpload: (response: Response) => void = () => {};
+        const upload = new Promise<Response>((resolve) => {
+            finishUpload = resolve;
+        });
+        let finishFinalize: (response: Response) => void = () => {};
+        const flush = new Promise<Response>((resolve) => {
+            finishFinalize = resolve;
+        });
+        let audioRequests = 0;
+        const fetch = vi.fn((path: string) => {
+            if (path.endsWith("/audio")) {
+                if (audioRequests++ === 0) return upload;
+                return Promise.resolve(
+                    Response.json({
+                        sequence: 1,
+                        accepted_samples: 32000,
+                        buffered_samples: 16000,
+                        consent_revision: 0,
+                    }),
+                );
+            }
+            if (path.endsWith("/finalize")) return flush;
+            return Promise.resolve(new Response(null, { status: 204 }));
+        });
+        vi.stubGlobal("fetch", fetch);
+
+        const update = vi.fn();
+        const call = new BrowserCall(
+            "test-token",
+            room.initiator_user_id,
+            document.createElement("audio"),
+            update,
+        );
+        call["session"] = { ...room, capture_allowed: true };
+        call["stream"] = {} as MediaStream;
+        await call["startCapture"](room.consent_revision);
+        port.onmessage({ data: new ArrayBuffer(32000) });
+        await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
+
+        const finalizing = call.finalize();
+        expect(
+            fetch.mock.calls.map(([path]) => path.split("/").at(-1)),
+        ).toEqual(["audio"]);
+        if (revoke) await call.setAnalysis(false);
+        finishUpload(
+            Response.json({
+                sequence: 0,
+                accepted_samples: 16000,
+                buffered_samples: 16000,
+                consent_revision: 0,
+            }),
+        );
+
+        if (revoke) {
+            await expect(finalizing).rejects.toMatchObject({ status: 403 });
+            expect(
+                fetch.mock.calls.some(([path]) => path.endsWith("/finalize")),
+            ).toBe(false);
+        } else {
+            await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(2));
+            port.onmessage({ data: new ArrayBuffer(32000) });
+            await Promise.resolve();
+            expect(fetch).toHaveBeenCalledTimes(2);
+            finishFinalize(Response.json({ scheduled_windows: 1 }));
+            await finalizing;
+            await vi.waitFor(() =>
+                expect(update).toHaveBeenLastCalledWith({
+                    receivedSamples: 32000,
+                }),
+            );
+            expect(
+                fetch.mock.calls.map(([path]) => path.split("/").at(-1)),
+            ).toEqual(["audio", "finalize", "audio"]);
+        }
+    },
+);

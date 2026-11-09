@@ -182,3 +182,12 @@ streaming tests passed against isolated PostgreSQL, and the cached Whisper
 replay matched its synthetic English reference in four final rows. Timestamp
 errors can still misassign words or leave duplicates, and representative live
 multilingual accuracy remains unverified.
+
+## Live manual finalization ordering update — 2026-11-09
+
+The browser now waits for its outstanding full audio upload before finalizing and
+checks that capture is still authorized. A new frame waits behind finalization
+within the existing single-frame buffer limit. Regression tests cover request
+ordering and consent revocation during the wait. All 45 frontend tests passed,
+along with type checks, lint, API contract checks and both builds. Subsecond audio
+still being assembled in the worklet remains outside the manual finalize boundary.

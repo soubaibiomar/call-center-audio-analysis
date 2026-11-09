@@ -52,9 +52,10 @@ updates must consume the revision contract rather than append every event.
 Silence finalizes an utterance automatically. **Finalize my current speech** calls
 `POST /api/v1/live/sessions/{id}/finalize` with the current consent revision. It
 flushes only that authenticated participant's pending utterance while the call is
-still authorized. Repeating it without more speech schedules nothing. A new audio
-frame may begin a new turn. Manual cuts can still occur mid-word; do not treat
-finalization as human verification.
+still authorized. The browser waits for the outstanding full audio frame before
+requesting finalization. Subsequent frames wait for the finalize response. A frame
+still being assembled by the browser is outside this boundary. Repeating the
+request without more speech schedules nothing. Manual cuts can still occur mid-word.
 
 End/disconnect/revocation intentionally discards unfinalized material and queued
 results. Use explicit finalization before ending if a pending tail matters. An

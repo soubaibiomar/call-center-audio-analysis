@@ -52,6 +52,8 @@ export class BrowserCall {
     private processor: AudioWorkletNode | null = null;
     private captureAbort: AbortController | null = null;
     private captureRevision: number | null = null;
+    private pendingUpload: Promise<void> | null = null;
+    private finalizing: Promise<void> | null = null;
     private session: LiveSessionView | null = null;
     private pendingICE: RTCIceCandidateInit[] = [];
     private offering = false;
@@ -315,13 +317,31 @@ export class BrowserCall {
     }
 
     async finalize() {
-        if (!this.session?.capture_allowed) throw new ApiError(403);
-        await sendResource(
-            `/api/v1/live/sessions/${this.session.id}/finalize`,
-            this.token,
-            "POST",
-            { consent_revision: this.session.consent_revision },
-        );
+        const room = this.session;
+        const capture = this.captureAbort;
+        if (!room?.capture_allowed || !capture) throw new ApiError(403);
+        if (this.finalizing) return this.finalizing;
+        const finalizing = (async () => {
+            await this.pendingUpload;
+            if (
+                capture.signal.aborted ||
+                !this.session?.capture_allowed ||
+                this.session.consent_revision !== room.consent_revision
+            )
+                throw new ApiError(403);
+            await sendResource(
+                `/api/v1/live/sessions/${room.id}/finalize`,
+                this.token,
+                "POST",
+                { consent_revision: room.consent_revision },
+            );
+        })();
+        this.finalizing = finalizing;
+        try {
+            await finalizing;
+        } finally {
+            if (this.finalizing === finalizing) this.finalizing = null;
+        }
     }
 
     async setAnalysis(analysis: boolean) {
@@ -341,6 +361,8 @@ export class BrowserCall {
 
     private stopCapture() {
         this.captureRevision = null;
+        this.pendingUpload = null;
+        this.finalizing = null;
         this.captureAbort?.abort();
         this.captureAbort = null;
         if (this.processor) {
@@ -389,8 +411,7 @@ export class BrowserCall {
                 .connect(silent)
                 .connect(context.destination);
             await context.resume();
-            let sequence = 0,
-                busy = false;
+            let sequence = 0;
             processor.port.onmessage = (event) => {
                 if (
                     this.closed ||
@@ -398,18 +419,30 @@ export class BrowserCall {
                     !(event.data instanceof ArrayBuffer)
                 )
                     return;
-                if (busy) {
+                if (this.pendingUpload) {
                     this.update({
                         notice: "Audio upload cannot keep up. Analysis stopped to avoid unbounded buffering.",
                     });
                     void this.setAnalysis(false);
                     return;
                 }
-                busy = true;
                 const current = sequence++;
-                void this.upload(event.data, current, revision, abort.signal)
+                const frame = event.data;
+                const pending = Promise.resolve(this.finalizing)
+                    .catch(() => {
+                        /* Keep capturing after a failed finalization. */
+                    })
+                    .then(() => {
+                        abort.signal.throwIfAborted();
+                        return this.upload(
+                            frame,
+                            current,
+                            revision,
+                            abort.signal,
+                        );
+                    })
                     .then((receipt) => {
-                        if (this.captureRevision === revision)
+                        if (!abort.signal.aborted)
                             this.update({
                                 receivedSamples: receipt.accepted_samples,
                             });
@@ -421,8 +454,10 @@ export class BrowserCall {
                         }
                     })
                     .finally(() => {
-                        busy = false;
+                        if (this.pendingUpload === pending)
+                            this.pendingUpload = null;
                     });
+                this.pendingUpload = pending;
             };
         } catch (e) {
             if (this.captureRevision === revision) {
