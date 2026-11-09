@@ -1,4 +1,4 @@
-from src.security.pii_redactor import redact_pii
+from src.security.pii_redactor import redact_pii, redact_pii_rows
 
 
 class TestRedactPII:
@@ -40,3 +40,8 @@ class TestRedactPII:
         assert "[REDACTED_EMAIL]" in result.redacted_text
         assert "[REDACTED_SSN]" in result.redacted_text
         assert len(result.detections) == 3
+
+    def test_cross_row_match_cannot_hide_an_independent_match(self) -> None:
+        full_text, rows = redact_pii_rows(["06 00 00 00", "05 00 00 00 00"])
+        assert full_text == "[REDACTED_PHONE]"
+        assert rows == ["[REDACTED_PHONE]", "[REDACTED_PHONE]"]

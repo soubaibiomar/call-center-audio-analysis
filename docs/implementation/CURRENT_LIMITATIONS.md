@@ -212,3 +212,13 @@ The live WebSocket test verifies both revision and legacy transcript fields.
 All 119 focused security, streaming and review tests passed. Written-out or
 incomplete numbers, identifiers split across transcript rows, and other forms
 of personal data can still escape pattern matching.
+
+## Batch transcript privacy update — 2026-11-09
+
+Batch redaction checks adjacent rows together and masks each affected row while
+preserving timestamps and speaker metadata. It also retains matches found within
+individual rows. Correction submissions reject recognizable personal data split
+across rows, and training export rechecks approved corrections saved before this
+change. All 86 focused security, review and batch pipeline tests passed. This
+change does not rescan stored reports or already downloaded exports. Live events
+still apply redaction one revision at a time.

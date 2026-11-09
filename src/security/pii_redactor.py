@@ -38,7 +38,7 @@ PII_PATTERNS: list[tuple[str, str, str]] = [
 ]
 
 
-def redact_pii(text: str) -> PIIRedactionResult:
+def _matches(text: str) -> list[tuple[int, int, str, str]]:
     # One character per digit keeps offsets aligned with the original text.
     searchable = (
         text
@@ -50,7 +50,10 @@ def redact_pii(text: str) -> PIIRedactionResult:
     for pattern, pii_type, replacement in PII_PATTERNS:
         for match in re.finditer(pattern, searchable):
             all_matches.append((match.start(), match.end(), pii_type, replacement))
+    return all_matches
 
+
+def _redact_matches(text: str, all_matches: list[tuple[int, int, str, str]]) -> PIIRedactionResult:
     if not all_matches:
         return PIIRedactionResult(redacted_text=text, pii_found=False)
 
@@ -65,20 +68,54 @@ def redact_pii(text: str) -> PIIRedactionResult:
             filtered.append((start, end, pii_type, replacement))
 
     detections: list[PIIDetection] = []
-    redacted = text
-
-    # Apply replacements from end to start to preserve positions
-    for start, end, pii_type, replacement in reversed(filtered):
+    parts: list[str] = []
+    cursor = 0
+    for start, end, pii_type, replacement in filtered:
         detections.append(
             PIIDetection(pii_type=pii_type, original=text[start:end], start=start, end=end)
         )
-        redacted = redacted[:start] + replacement + redacted[end:]
-
-    # Reverse detections so they're in order of appearance
-    detections.reverse()
+        parts.extend((text[cursor:start], replacement))
+        cursor = end
+    parts.append(text[cursor:])
 
     return PIIRedactionResult(
-        redacted_text=redacted,
+        redacted_text="".join(parts),
         pii_found=True,
         detections=detections,
     )
+
+
+def redact_pii(text: str) -> PIIRedactionResult:
+    return _redact_matches(text, _matches(text))
+
+
+def redact_pii_rows(rows: list[str]) -> tuple[str, list[str]]:
+    """Redact the joined transcript and preserve the original row boundaries."""
+    joined = " ".join(rows)
+    spans = _matches(joined)
+    offset = 0
+    for row in rows:
+        # A cross-row match can consume the start of an independent row match.
+        spans.extend((a + offset, b + offset, kind, mask) for a, b, kind, mask in _matches(row))
+        offset += len(row) + 1
+    result = _redact_matches(joined, spans)
+    matches = iter(result.detections)
+    match = next(matches, None)
+    if match is None:
+        return joined, rows
+    offset = 0
+    redacted = []
+    for row in rows:
+        end = offset + len(row)
+        cursor = offset
+        parts = []
+        while match is not None and cursor < end and match.start < end:
+            parts.append(row[cursor - offset : max(cursor, match.start) - offset])
+            parts.append(f"[REDACTED_{match.pii_type}]")
+            cursor = min(end, match.end)
+            if match.end <= end:
+                match = next(matches, None)
+        parts.append(row[cursor - offset :])
+        redacted.append("".join(parts))
+        offset = end + 1
+    return result.redacted_text, redacted

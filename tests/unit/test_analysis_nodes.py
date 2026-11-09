@@ -57,6 +57,26 @@ def test_pii_is_redacted_before_analysis_provider_calls(monkeypatch):
     assert len(observed) == 2 and all(secret not in value for value in observed)
 
 
+def test_split_phone_is_redacted_in_each_timestamped_row():
+    from src.graph.workflow import pii_redaction_node
+
+    transcript = make_transcription()
+    transcript.segments[0].text = "Appelez +212 6 00"
+    transcript.segments[1].text = "00 00 00 ou écrivez à person@example.com."
+    transcript.full_text = " ".join(row.text for row in transcript.segments)
+
+    clean = pii_redaction_node({"transcription": transcript})["transcription"]
+
+    assert clean.full_text == "Appelez [REDACTED_PHONE] ou écrivez à [REDACTED_EMAIL]."
+    assert clean.segments == [
+        transcript.segments[0].model_copy(update={"text": "Appelez [REDACTED_PHONE]"}),
+        transcript.segments[1].model_copy(
+            update={"text": "[REDACTED_PHONE] ou écrivez à [REDACTED_EMAIL]."}
+        ),
+    ]
+    assert transcript.segments[0].text == "Appelez +212 6 00"
+
+
 def test_application_graph_disables_remote_tracing():
     from langsmith.run_helpers import get_tracing_context
 

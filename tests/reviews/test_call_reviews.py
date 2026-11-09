@@ -347,10 +347,12 @@ def test_database_source_and_audit_immutable(api, statement):
 
 def test_duplicate_indices_and_pii_rejected(api):
     item = enroll(api)
+    first, second = item["payload"]["segments"]
     for segments in [
         item["payload"]["segments"][:1],
         [item["payload"]["segments"][0]] * 2,
         [s | {"text": "Call person@example.com"} for s in item["payload"]["segments"]],
+        [second | {"text": "00 00 00"}, first | {"text": "Call +212 6 00"}],
     ]:
         response = api[0].patch(
             f"/api/v1/call-reviews/{item['id']}",
@@ -358,3 +360,16 @@ def test_duplicate_indices_and_pii_rejected(api):
             json=dict(segments=segments, expected_revision=1),
         )
         assert response.status_code == 422
+
+
+def test_legacy_approved_correction_with_split_phone_is_not_exported(api):
+    item = approved(api)
+    assert exported(api)["approved_segments"] == 2
+    first, second = item["payload"]["segments"]
+    with Session(api[8]) as session, session.begin():
+        row = session.get(CallAnnotation, item["id"])
+        assert row is not None
+        row.payload = item["payload"] | {
+            "segments": [first | {"text": "Call +212 6 00"}, second | {"text": "00 00 00"}]
+        }
+    assert exported(api)["items"] == []

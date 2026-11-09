@@ -72,6 +72,8 @@ def eligible(row: CallAnnotation) -> bool:
         and row.partition == "train"
         and row.consent_to_train
         and all(not s.uncertain and s.speaker_role != "Unknown" for s in payload.segments)
+        and not any(redact_pii(s.text).pii_found for s in payload.segments)
+        and not redact_pii(" ".join(s.text for s in payload.segments)).pii_found
     )
 
 
@@ -253,11 +255,13 @@ def edit(
         raise HTTPException(422)
     if data.qa_override is not None and data.qa_override.audio_end > original.duration_seconds:
         raise HTTPException(422)
-    if any(redact_pii(s.text).pii_found for s in data.segments):
+    segments = sorted(data.segments, key=lambda s: s.segment_index)
+    if (
+        any(redact_pii(s.text).pii_found for s in segments)
+        or redact_pii(" ".join(s.text for s in segments)).pii_found
+    ):
         raise HTTPException(422)
-    payload = CorrectionPayload(
-        segments=sorted(data.segments, key=lambda s: s.segment_index), qa_override=data.qa_override
-    )
+    payload = CorrectionPayload(segments=segments, qa_override=data.qa_override)
     if payload.qa_override is not None:
         payload.qa_override.rationale = redact_pii(payload.qa_override.rationale).redacted_text[
             :2000

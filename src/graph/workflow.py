@@ -39,7 +39,7 @@ from src.graph.state import (
     TranscriptionResult,
 )
 from src.security.injection_detector import detect_injection
-from src.security.pii_redactor import redact_pii
+from src.security.pii_redactor import redact_pii, redact_pii_rows
 from src.services.model_runs import ModelRun, capture_model_runs
 from src.utils.config import Config
 
@@ -103,18 +103,18 @@ def pii_redaction_node(state: PipelineState) -> PipelineState:
     """Redact PII from transcript text before sending to LLM."""
     transcription = state["transcription"]
 
-    # Redact full text
-    full_result = redact_pii(transcription.full_text)
-    redacted_full = full_result.redacted_text
-
-    # Redact each segment
-    redacted_segments = []
-    for seg in transcription.segments:
-        seg_result = redact_pii(seg.text)
-        redacted_segments.append(seg.model_copy(update={"text": seg_result.redacted_text}))
-
+    rows = [segment.text for segment in transcription.segments]
+    full_text, row_text = redact_pii_rows(rows)
+    if transcription.full_text != " ".join(rows):
+        full_text = redact_pii(transcription.full_text).redacted_text
     redacted_transcription = transcription.model_copy(
-        update={"full_text": redacted_full, "segments": redacted_segments}
+        update={
+            "full_text": full_text,
+            "segments": [
+                segment.model_copy(update={"text": text})
+                for segment, text in zip(transcription.segments, row_text, strict=True)
+            ],
+        }
     )
     return {"transcription": redacted_transcription}
 
