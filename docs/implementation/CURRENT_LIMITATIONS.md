@@ -159,3 +159,15 @@ execution evidence for scoped retrieval, version replacement and abstention afte
 deletion. The CI workflow now provisions an isolated knowledge database and
 includes these tests. The updated workflow still needs its first GitHub Actions
 run. Production knowledge authorization and retrieval quality remain open.
+
+## Audio memory bounds update — 2026-11-09
+
+The shared analysis entry point reads at most 50 MiB plus one byte before
+rejecting an oversized file. Microphone recordings that would exceed the limit
+in PCM16 are rejected before WAV encoding, with the resulting file size also
+checked. Optional per-channel diarization now limits its stereo float32 decode
+to 128 MiB plus one guard frame. A recording beyond that budget fails explicitly
+instead of allocating a larger waveform. This is a buffer limit for that path.
+Native codec allocations, model memory, browser decoding and end-to-end process
+isolation remain open. The focused audio and pipeline suite passed 76 tests,
+including upload rejection and stereo budget boundary cases.

@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 Role = Literal["Agent", "Customer", "Unknown"]
+MAX_STEREO_PCM_BYTES = 128 * 1024 * 1024
 
 
 @dataclass(frozen=True)
@@ -107,10 +108,18 @@ class CommunityDiarizer:
         Labels are scoped to a channel; they do not identify a real person.
         """
         soundfile = importlib.import_module("soundfile")
+        # Two float32 samples per frame. Limit the read even if metadata is inaccurate.
+        max_frames = MAX_STEREO_PCM_BYTES // 8
+        with soundfile.SoundFile(audio_path) as recording:
+            if recording.channels != 2:
+                raise ValueError("Channel role attribution requires exactly two audio channels")
+            if recording.frames > max_frames:
+                raise ValueError("Stereo audio exceeds the diarization decode limit")
+            sample_rate = recording.samplerate
+            samples = recording.read(frames=max_frames + 1, dtype="float32", always_2d=True)
+        if len(samples) > max_frames:
+            raise ValueError("Stereo audio exceeds the diarization decode limit")
         torch = importlib.import_module("torch")
-        samples, sample_rate = soundfile.read(audio_path, dtype="float32", always_2d=True)
-        if samples.shape[1] != 2:
-            raise ValueError("Channel role attribution requires exactly two audio channels")
         turns = []
         for channel in range(2):
             waveform = torch.from_numpy(samples[:, channel].copy()).unsqueeze(0)

@@ -1,11 +1,12 @@
 """Speaker alignment and opt-in pipeline boundaries using synthetic turns."""
 
+import wave
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
 import pytest
 
-from src.agents import transcription
+from src.agents import diarization, transcription
 from src.agents.diarization import CommunityDiarizer, SpeakerTurn, align_turn, load_community
 from tests.conftest import make_intake_result
 
@@ -47,9 +48,33 @@ def test_pipeline_adapter_extracts_neural_turns() -> None:
     assert adapter.turns("recording.wav") == [SpeakerTurn(0, 1, "SPEAKER_00")]
 
 
-def test_loader_uses_local_directory_and_optional_runtime(tmp_path, monkeypatch) -> None:
-    import src.agents.diarization as diarization
+@pytest.mark.parametrize("frames", [8, 9])
+def test_channel_decode_enforces_pcm_budget(tmp_path, monkeypatch, frames) -> None:
+    import soundfile
 
+    source = tmp_path / "stereo.wav"
+    with wave.open(str(source), "wb") as recording:
+        recording.setparams((2, 2, 16000, 0, "NONE", "not compressed"))
+        recording.writeframes(bytes(frames * 4))
+    torch = MagicMock()
+    modules = {"soundfile": soundfile, "torch": torch}
+    monkeypatch.setattr(diarization.importlib, "import_module", modules.__getitem__)
+    monkeypatch.setattr(diarization, "MAX_STEREO_PCM_BYTES", 8 * 8)
+    pipeline = MagicMock()
+    pipeline.return_value.speaker_diarization.itertracks.return_value = []
+    adapter = CommunityDiarizer(pipeline)
+
+    if frames == 8:
+        assert adapter.channel_turns(str(source)) == []
+        assert pipeline.call_count == 2
+        assert all(call.args[0].shape == (8,) for call in torch.from_numpy.call_args_list)
+    else:
+        with pytest.raises(ValueError, match="diarization decode limit"):
+            adapter.channel_turns(str(source))
+        pipeline.assert_not_called()
+
+
+def test_loader_uses_local_directory_and_optional_runtime(tmp_path, monkeypatch) -> None:
     load_community.cache_clear()
     pipeline = MagicMock()
     module = SimpleNamespace(Pipeline=SimpleNamespace(from_pretrained=lambda path: pipeline))

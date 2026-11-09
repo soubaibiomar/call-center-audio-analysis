@@ -6,8 +6,9 @@ import subprocess
 import sys
 import uuid
 from pathlib import Path
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, mock_open
 
+import numpy as np
 import pytest
 
 from services.api.analysis import analyze_call
@@ -95,6 +96,30 @@ def test_missing_input_does_not_invoke_workflow(db_engine) -> None:
     assert result.error == "No file uploaded."
     assert result.report is None
     workflow.invoke.assert_not_called()
+
+
+@pytest.mark.parametrize("microphone", [False, True])
+def test_oversized_audio_is_rejected_before_workflow(tmp_path, monkeypatch, microphone) -> None:
+    monkeypatch.setattr(pipeline, "MAX_FILE_SIZE_BYTES", 8)
+    source = tmp_path / "input.wav"
+    source.write_bytes(b"oversized")
+    open_audio = mock_open(read_data=b"oversized")
+    monkeypatch.setattr(pipeline, "open", open_audio, raising=False)
+    workflow = MagicMock()
+    temp_file = MagicMock(side_effect=AssertionError("Oversized recording was re-encoded"))
+    monkeypatch.setattr(pipeline.tempfile, "NamedTemporaryFile", temp_file)
+    audio = (16000, np.zeros(5, dtype=np.float32)) if microphone else source
+
+    result = pipeline.process_call(audio, None, None, workflow, MagicMock(), MagicMock())
+
+    assert not result.success
+    assert result.error == "Audio file exceeds the upload size limit."
+    workflow.invoke.assert_not_called()
+    temp_file.assert_not_called()
+    if microphone:
+        open_audio.assert_not_called()
+    else:
+        open_audio.return_value.read.assert_called_once_with(9)
 
 
 def test_unexpected_legacy_result_is_rejected(monkeypatch, db_engine) -> None:

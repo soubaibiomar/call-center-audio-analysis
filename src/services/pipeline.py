@@ -20,6 +20,7 @@ from src.agents.report import generate_report_json, generate_report_pdf, persist
 from src.database.scope import current_identity
 from src.graph.state import AudioInput, CallReport
 from src.services.contracts import AuditPort, PipelineResult, WorkflowPort
+from src.utils.audio import MAX_FILE_SIZE_BYTES
 from src.utils.formatters import format_qa, format_summary
 
 logger = logging.getLogger(__name__)
@@ -72,8 +73,10 @@ def process_call(
         if arr is None or (isinstance(arr, np.ndarray) and arr.size == 0):
             logger.info("process_call: empty microphone recording")
             return PipelineResult(success=False, error="Empty audio recording.")
+        if arr.size * 2 > MAX_FILE_SIZE_BYTES:
+            return PipelineResult(success=False, error="Audio file exceeds the upload size limit.")
         tmp = tempfile.NamedTemporaryFile(delete=False, suffix=".wav")
-        sf.write(tmp.name, arr, sr)
+        sf.write(tmp.name, arr, sr, subtype="PCM_16")
         _temp_files.append(tmp.name)
         audio_file = tmp.name
         logger.info(
@@ -86,7 +89,9 @@ def process_call(
         return PipelineResult(success=False, error=f"File not found: {audio_file}")
 
     with open(audio_path, "rb") as f:
-        audio_data = f.read()
+        audio_data = f.read(MAX_FILE_SIZE_BYTES + 1)
+    if len(audio_data) > MAX_FILE_SIZE_BYTES:
+        return PipelineResult(success=False, error="Audio file exceeds the upload size limit.")
 
     logger.info(
         f"process_call: invoking workflow with {audio_path.name} "
