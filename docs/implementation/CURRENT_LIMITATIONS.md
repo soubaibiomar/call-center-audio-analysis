@@ -201,3 +201,14 @@ the click. Missing frames time out after two seconds and consent revocation canc
 the wait. All 45 frontend tests and both builds passed. Seven local Chrome call
 scenarios passed, including an observed post-click upload, receipt, then finalize.
 End-call and consent revocation still discard unfinished audio.
+
+## Transcript privacy update — 2026-11-09
+
+The shared text redactor now covers French and Moroccan phone formats with
+domestic prefixes, `+33`, `+212` and their `00` equivalents. Unicode decimal
+digits are matched without changing source offsets. Overlapping matches are
+merged so a phone match inside an email cannot expose the rest of the address.
+The live WebSocket test verifies both revision and legacy transcript fields.
+All 119 focused security, streaming and review tests passed. Written-out or
+incomplete numbers, identifiers split across transcript rows, and other forms
+of personal data can still escape pattern matching.

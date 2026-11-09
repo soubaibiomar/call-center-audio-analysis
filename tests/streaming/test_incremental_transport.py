@@ -2,6 +2,7 @@
 
 import pytest
 
+from services.streaming.contracts import LiveTranscriptSpan
 from tests.streaming.test_transport import (
     ORIGIN,
     authorize,
@@ -13,7 +14,18 @@ from tests.streaming.test_transport import (
 )
 
 
-def test_explicit_finalize_is_scoped_versioned_and_idempotent(live):
+def test_explicit_finalize_is_scoped_versioned_and_idempotent(live, monkeypatch):
+    monkeypatch.setattr(
+        live[3],
+        "transcribe",
+        lambda pcm: [
+            LiveTranscriptSpan(
+                start_seconds=0,
+                end_seconds=1,
+                text="Appelez +212 6 00 00 00 00 ou +33 (0)6 00 00 00 00.",
+            )
+        ],
+    )
     room = create(live)
     url = f"/api/v1/live/sessions/{room['id']}"
     assert (
@@ -59,6 +71,9 @@ def test_explicit_finalize_is_scoped_versioned_and_idempotent(live):
                 break
         assert event["transcript"]["reason"] == "manual"
         assert event["transcript"]["timing"] == "interpolated"
+        expected = "Appelez [REDACTED_PHONE] ou [REDACTED_PHONE]."
+        assert event["transcript"]["text"] == expected
+        assert [segment["text"] for segment in event["segments"]] == [expected]
 
 
 @pytest.mark.parametrize("permanent", [False, True])

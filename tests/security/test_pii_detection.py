@@ -20,6 +20,34 @@ class TestPIIDetectionComprehensive:
         assert phone not in result.redacted_text, f"Failed to redact phone: {phone}"
 
     @pytest.mark.parametrize(
+        "phone",
+        [
+            "06 00 00 00 00",
+            "05.00.00.00.00",
+            "+33 (0)6 00 00 00 00",
+            "0033 1 00 00 00 00",
+            "+212\u202f6\u202f00\u202f00\u202f00\u202f00",
+            "00212-5-00-00-00-00",
+            "+٢١٢ ٦ ٠٠ ٠٠ ٠٠ ٠٠",
+        ],
+    )
+    def test_redacts_complete_french_and_moroccan_phone_formats(self, phone: str) -> None:
+        result = redact_pii(f"رقم الهاتف: {phone}.")
+        assert result.redacted_text == "رقم الهاتف: [REDACTED_PHONE]."
+        (detection,) = result.detections
+        assert detection.original == phone
+        assert detection.start == len("رقم الهاتف: ")
+        assert detection.end == detection.start + len(phone)
+
+    def test_overlapping_phone_match_does_not_expose_email_fragments(self) -> None:
+        result = redact_pii("Contact user-555-123-4567@example.com.")
+        assert result.redacted_text == "Contact [REDACTED_EMAIL]."
+
+    def test_short_numbers_and_dates_are_preserved(self) -> None:
+        text = "Référence 01234. Date 2026-11-09. Total 2 500,00 MAD."
+        assert redact_pii(text).redacted_text == text
+
+    @pytest.mark.parametrize(
         "email",
         [
             "user@example.com",
