@@ -150,3 +150,12 @@ Validation: 522 backend tests passed, two unrelated pgvector tests skipped;
 passed. Source, raw execution logs, actual screenshots and precise metric scopes
 are linked from [STEP_26 report](STEP_26_implement_stabilized_incremental_asr_with_partial_revis_REPORT.md).
 STEP_27 is eligible for prerequisite review and has not started.
+
+## pgvector test coverage update — 2026-11-09
+
+All 12 knowledge tests passed locally against a fresh, disposable PostgreSQL 17
+database with pgvector 0.8.7. The two cases skipped in the STEP_26 run now have
+execution evidence for scoped retrieval, version replacement and abstention after
+deletion. The CI workflow now provisions an isolated knowledge database and
+includes these tests. The updated workflow still needs its first GitHub Actions
+run. Production knowledge authorization and retrieval quality remain open.

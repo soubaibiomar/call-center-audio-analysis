@@ -47,9 +47,20 @@ jobs:
         options: >-
           --health-cmd "pg_isready -U postgres -d project28_ci"
           --health-interval 5s --health-timeout 5s --health-retries 10
+      knowledge-postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_DB: knowledge_test
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 127.0.0.1:5547:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d knowledge_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       PROJECT28_TEST_ADMIN_URL_FILE: .local/ci-admin-url
       PROJECT28_TEST_APP_URL_FILE: .local/ci-app-url
+      PROJECT28_KNOWLEDGE_TEST_URL_FILE: .local/ci-knowledge-url
     strategy:
       fail-fast: false
       matrix:
@@ -88,10 +99,11 @@ jobs:
       - name: Compile-check
         run: python -m compileall -q app.py src/ services/
 
-      - name: Run unit and security tests
+      - name: Run backend tests
         run: |
           python scripts/prepare_ci_database.py
-          pytest tests/unit/ tests/security/ tests/api/ tests/reviews/ tests/streaming/ tests/integration/test_postgresql_persistence.py -v --tb=short
+          printf '%s\n' 'postgresql://postgres@127.0.0.1:5547/knowledge_test' > "$PROJECT28_KNOWLEDGE_TEST_URL_FILE"
+          pytest tests/unit/ tests/security/ tests/api/ tests/reviews/ tests/streaming/ tests/rag/ tests/integration/test_postgresql_persistence.py -v --tb=short
 
   security-audit:
     name: Dependency security audit
