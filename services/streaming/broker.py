@@ -26,7 +26,7 @@ from services.streaming.contracts import (
     TranscriptRevision,
 )
 from services.streaming.settings import LiveSettings
-from src.security.pii_redactor import redact_pii
+from src.security.pii_redactor import redact_live_transcript
 
 
 @dataclass
@@ -364,7 +364,7 @@ class LiveBroker:
         revision = p.reconciler.apply(job.window, words, failed=failed)
         if revision is None:
             return
-        text = redact_pii(revision.text).redacted_text[:4000]
+        text = redact_live_transcript(revision.text)[:4000]
         anchor = p.anchor or 0.0
         update = TranscriptRevision(
             utterance_id=UUID(revision.utterance_id),

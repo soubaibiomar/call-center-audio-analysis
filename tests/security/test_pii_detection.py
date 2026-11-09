@@ -1,6 +1,6 @@
 import pytest
 
-from src.security.pii_redactor import redact_pii
+from src.security.pii_redactor import redact_live_transcript, redact_pii
 
 
 @pytest.mark.security
@@ -45,6 +45,13 @@ class TestPIIDetectionComprehensive:
 
     def test_short_numbers_and_dates_are_preserved(self) -> None:
         text = "Référence 01234. Date 2026-11-09. Total 2 500,00 MAD."
+        assert redact_pii(text).redacted_text == text
+
+    def test_live_masks_numeric_edges_and_preserves_internal_quantities(self) -> None:
+        text = "٠٠ ٠٠، il reste 2 dossiers. Appelez +212 6 00."
+        assert redact_live_transcript(text) == (
+            "[REDACTED_PHONE]، il reste 2 dossiers. Appelez [REDACTED_PHONE]."
+        )
         assert redact_pii(text).redacted_text == text
 
     @pytest.mark.parametrize(

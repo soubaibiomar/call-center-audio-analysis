@@ -37,6 +37,9 @@ PII_PATTERNS: list[tuple[str, str, str]] = [
     ),
 ]
 
+_LIVE_NUMBER_RUN = re.compile(r"(?<![\w+])(?:\+\s*)?\(?\d(?:[\d\s.,،()-]*\d)?\)?(?!\w)")
+_LIVE_EDGE_SPACE = " \t\r\n\u00a0\u2009\u202f"
+
 
 def _matches(text: str) -> list[tuple[int, int, str, str]]:
     # One character per digit keeps offsets aligned with the original text.
@@ -87,6 +90,17 @@ def _redact_matches(text: str, all_matches: list[tuple[int, int, str, str]]) -> 
 
 def redact_pii(text: str) -> PIIRedactionResult:
     return _redact_matches(text, _matches(text))
+
+
+def redact_live_transcript(text: str) -> str:
+    """Mask boundary digits before later revisions can reveal what they belong to."""
+    spans = _matches(text)
+    first = len(text) - len(text.lstrip(_LIVE_EDGE_SPACE + "'\"«“"))
+    last = len(text.rstrip(_LIVE_EDGE_SPACE + ".!?,:;…،؛؟\"'”»)]-"))
+    for match in _LIVE_NUMBER_RUN.finditer(text):
+        if match.start() == first or match.end() >= last:
+            spans.append((match.start(), match.end(), "PHONE", "[REDACTED_PHONE]"))
+    return _redact_matches(text, spans).redacted_text
 
 
 def redact_pii_rows(rows: list[str]) -> tuple[str, list[str]]:

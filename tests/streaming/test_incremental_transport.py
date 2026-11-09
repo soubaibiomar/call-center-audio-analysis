@@ -22,7 +22,7 @@ def test_explicit_finalize_is_scoped_versioned_and_idempotent(live, monkeypatch)
             LiveTranscriptSpan(
                 start_seconds=0,
                 end_seconds=1,
-                text="Appelez +212 6 00 00 00 00 ou +33 (0)6 00 00 00 00.",
+                text="00 00 00, appelez +212 6 00 00 00 00 ou +33 6 00.",
             )
         ],
     )
@@ -51,6 +51,13 @@ def test_explicit_finalize_is_scoped_versioned_and_idempotent(live, monkeypatch)
         rev = state["consent_revision"]
         for seq in range(2):
             assert upload(live, room, rev, seq).status_code == 200
+        expected = "[REDACTED_PHONE], appelez [REDACTED_PHONE] ou [REDACTED_PHONE]."
+        for _ in range(24):
+            event = a.receive_json()
+            if event["type"] == "transcript":
+                break
+        assert event["transcript"]["state"] == "provisional"
+        assert event["transcript"]["text"] == expected
         response = live[0].post(
             url + "/finalize", headers=headers(live), json={"consent_revision": rev - 1}
         )
@@ -71,7 +78,6 @@ def test_explicit_finalize_is_scoped_versioned_and_idempotent(live, monkeypatch)
                 break
         assert event["transcript"]["reason"] == "manual"
         assert event["transcript"]["timing"] == "interpolated"
-        expected = "Appelez [REDACTED_PHONE] ou [REDACTED_PHONE]."
         assert event["transcript"]["text"] == expected
         assert [segment["text"] for segment in event["segments"]] == [expected]
 

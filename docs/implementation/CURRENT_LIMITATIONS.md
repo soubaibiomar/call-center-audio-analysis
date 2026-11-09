@@ -222,3 +222,12 @@ across rows, and training export rechecks approved corrections saved before this
 change. All 86 focused security, review and batch pipeline tests passed. This
 change does not rescan stored reports or already downloaded exports. Live events
 still apply redaction one revision at a time.
+
+## Live transcript privacy update — 2026-11-09
+
+Live revisions now mask digit sequences at the start and end of a transcript row
+before broadcasting it. This covers split phone fragments at those boundaries
+without waiting for a later revision. The policy also masks ordinary numbers
+at row edges. All 90 focused tests passed, including a WebSocket case that checks
+provisional text, final text and legacy final segments. Written-out identifiers
+and incomplete numbers in the middle of a row can still escape detection.

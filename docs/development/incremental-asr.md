@@ -24,8 +24,10 @@ matching words whose timestamps overlap. Distinct timed repeats are retained.
 Incorrect model timestamps can still affect ownership and deduplication.
 
 Whisper supplies native word timestamps. Injected older segment-only adapters
-remain supported through explicitly labeled interpolated word timing. Only emitted
-complete text is PII-redacted; raw transient word hypotheses are not public events.
+remain supported through explicitly labeled interpolated word timing. Before
+publication, provisional and final rows mask recognized personal data and digit
+sequences at row boundaries. This can hide ordinary numbers at the edges of a
+row. Raw transient word hypotheses are kept server-side.
 
 ## Event contract and UI
 
