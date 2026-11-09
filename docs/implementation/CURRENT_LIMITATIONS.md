@@ -191,3 +191,13 @@ within the existing single-frame buffer limit. Regression tests cover request
 ordering and consent revocation during the wait. All 45 frontend tests passed,
 along with type checks, lint, API contract checks and both builds. Subsecond audio
 still being assembled in the worklet remains outside the manual finalize boundary.
+
+## Live manual finalization capture update — 2026-11-09
+
+Manual finalization now includes the frame being assembled at click time. It waits
+for that frame to complete and be accepted before requesting the final revision.
+The cut follows the next one-second frame boundary and can include speech after
+the click. Missing frames time out after two seconds and consent revocation cancels
+the wait. All 45 frontend tests and both builds passed. Seven local Chrome call
+scenarios passed, including an observed post-click upload, receipt, then finalize.
+End-call and consent revocation still discard unfinished audio.

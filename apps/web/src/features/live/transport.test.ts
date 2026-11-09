@@ -100,7 +100,7 @@ it("provides live-specific conflict and admission errors", () => {
 });
 
 it.each([false, true])(
-    "orders finalize after upload, revoked=%s",
+    "finalizes after the current capture frame, revoked=%s",
     async (revoke) => {
         const port = { onmessage: (_event: { data: ArrayBuffer }) => {} };
         const node = { connect: vi.fn(), disconnect: vi.fn() };
@@ -126,9 +126,13 @@ it.each([false, true])(
         );
 
         let finishUpload: (response: Response) => void = () => {};
-        const upload = new Promise<Response>((resolve) => {
-            finishUpload = resolve;
-        });
+        const receipt = (sequence: number) =>
+            Response.json({
+                sequence,
+                accepted_samples: (sequence + 1) * 16000,
+                buffered_samples: 16000,
+                consent_revision: 0,
+            });
         let finishFinalize: (response: Response) => void = () => {};
         const flush = new Promise<Response>((resolve) => {
             finishFinalize = resolve;
@@ -136,15 +140,11 @@ it.each([false, true])(
         let audioRequests = 0;
         const fetch = vi.fn((path: string) => {
             if (path.endsWith("/audio")) {
-                if (audioRequests++ === 0) return upload;
-                return Promise.resolve(
-                    Response.json({
-                        sequence: 1,
-                        accepted_samples: 32000,
-                        buffered_samples: 16000,
-                        consent_revision: 0,
-                    }),
-                );
+                if (audioRequests++ < 2)
+                    return new Promise<Response>((resolve) => {
+                        finishUpload = resolve;
+                    });
+                return Promise.resolve(receipt(2));
             }
             if (path.endsWith("/finalize")) return flush;
             return Promise.resolve(new Response(null, { status: 204 }));
@@ -168,36 +168,42 @@ it.each([false, true])(
         expect(
             fetch.mock.calls.map(([path]) => path.split("/").at(-1)),
         ).toEqual(["audio"]);
-        if (revoke) await call.setAnalysis(false);
-        finishUpload(
-            Response.json({
-                sequence: 0,
-                accepted_samples: 16000,
-                buffered_samples: 16000,
-                consent_revision: 0,
-            }),
-        );
-
         if (revoke) {
-            await expect(finalizing).rejects.toMatchObject({ status: 403 });
+            const cancelled = expect(finalizing).rejects.toMatchObject({
+                status: 403,
+            });
+            await call.setAnalysis(false);
+            finishUpload(receipt(0));
+            await cancelled;
             expect(
                 fetch.mock.calls.some(([path]) => path.endsWith("/finalize")),
             ).toBe(false);
         } else {
+            finishUpload(receipt(0));
+            await vi.waitFor(() =>
+                expect(update).toHaveBeenLastCalledWith({
+                    receivedSamples: 16000,
+                }),
+            );
+            expect(fetch).toHaveBeenCalledTimes(1);
+            port.onmessage({ data: new ArrayBuffer(32000) });
             await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(2));
+            expect(fetch.mock.calls[1]?.[0]).toMatch(/\/audio$/);
+            finishUpload(receipt(1));
+            await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(3));
             port.onmessage({ data: new ArrayBuffer(32000) });
             await Promise.resolve();
-            expect(fetch).toHaveBeenCalledTimes(2);
+            expect(fetch).toHaveBeenCalledTimes(3);
             finishFinalize(Response.json({ scheduled_windows: 1 }));
             await finalizing;
             await vi.waitFor(() =>
                 expect(update).toHaveBeenLastCalledWith({
-                    receivedSamples: 32000,
+                    receivedSamples: 48000,
                 }),
             );
             expect(
                 fetch.mock.calls.map(([path]) => path.split("/").at(-1)),
-            ).toEqual(["audio", "finalize", "audio"]);
+            ).toEqual(["audio", "audio", "finalize", "audio"]);
         }
     },
 );

@@ -465,9 +465,11 @@ function BrowserCalling({ config }: { config: LiveConfig }) {
                     Finalize my current speech
                 </button>
                 <p className="field-hint">
-                    Silence normally finalizes speech automatically. Finalize
-                    before ending if you need a pending tail; End call and
-                    consent revocation discard unfinished audio.
+                    Silence normally finalizes speech automatically. Manual
+                    finalization includes the current audio frame, which can
+                    take up to one second to finish capturing. Wait for the
+                    Final row before ending. Ending the call or revoking consent
+                    discards unfinished audio.
                 </p>
                 {!transcript.length ? (
                     <p>No authorized transcript event has arrived.</p>

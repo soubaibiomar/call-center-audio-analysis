@@ -54,6 +54,7 @@ export class BrowserCall {
     private captureRevision: number | null = null;
     private pendingUpload: Promise<void> | null = null;
     private finalizing: Promise<void> | null = null;
+    private finishFrame: ((upload: Promise<void>) => void) | null = null;
     private session: LiveSessionView | null = null;
     private pendingICE: RTCIceCandidateInit[] = [];
     private offering = false;
@@ -321,8 +322,30 @@ export class BrowserCall {
         const capture = this.captureAbort;
         if (!room?.capture_allowed || !capture) throw new ApiError(403);
         if (this.finalizing) return this.finalizing;
+        if (!this.processor)
+            throw new Error("Audio capture is still starting.");
         const finalizing = (async () => {
-            await this.pendingUpload;
+            await new Promise<void>((resolve, reject) => {
+                const wait = AbortSignal.any([
+                    capture.signal,
+                    AbortSignal.timeout(2000),
+                ]);
+                const cancel = () => {
+                    this.finishFrame = null;
+                    reject(
+                        capture.signal.aborted
+                            ? new ApiError(403)
+                            : new Error(
+                                  "No audio frame arrived. Check the microphone and try again.",
+                              ),
+                    );
+                };
+                this.finishFrame = (upload) => {
+                    wait.removeEventListener("abort", cancel);
+                    resolve(upload);
+                };
+                wait.addEventListener("abort", cancel, { once: true });
+            });
             if (
                 capture.signal.aborted ||
                 !this.session?.capture_allowed ||
@@ -428,7 +451,11 @@ export class BrowserCall {
                 }
                 const current = sequence++;
                 const frame = event.data;
-                const pending = Promise.resolve(this.finalizing)
+                const finishFrame = this.finishFrame;
+                this.finishFrame = null;
+                const pending = Promise.resolve(
+                    finishFrame ? null : this.finalizing,
+                )
                     .catch(() => {
                         /* Keep capturing after a failed finalization. */
                     })
@@ -458,6 +485,7 @@ export class BrowserCall {
                             this.pendingUpload = null;
                     });
                 this.pendingUpload = pending;
+                finishFrame?.(pending);
             };
         } catch (e) {
             if (this.captureRevision === revision) {
