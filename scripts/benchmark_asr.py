@@ -8,10 +8,60 @@ import json
 import os
 from datetime import date
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-from src.datasets.asr_benchmark import QwenAdapter, Transcriber, WhisperAdapter, observe, summarize
+from src.datasets.asr_benchmark import (
+    QwenAdapter,
+    Transcriber,
+    Transcript,
+    WhisperAdapter,
+    observe,
+    summarize,
+)
 from src.datasets.manifest import Manifest
 from src.datasets.split import load_lock_verified, plan_splits
+
+if TYPE_CHECKING:
+    from services.streaming.asr import LocalWhisper
+
+
+class LiveWhisperReplay:
+    """Replay one participant channel through the live recognizer, without pacing or networking."""
+
+    def __init__(self, model: "LocalWhisper") -> None:
+        self.model = model
+
+    def transcribe(self, audio: Path) -> Transcript:
+        import numpy as np
+
+        from ml.asr.incremental import SAMPLE_RATE, Reconciler, SpeechWindows, Window
+        from services.streaming.settings import LiveSettings
+        from src.utils.audio import MAX_FILE_SIZE_BYTES
+        from src.utils.audio_preprocessing import iter_resampled_windows
+
+        with audio.open("rb") as stream:
+            data = stream.read(MAX_FILE_SIZE_BYTES + 1)
+        track, reconciler = SpeechWindows(), Reconciler()
+        rows = []
+
+        def finish(window: Window) -> None:
+            revision = reconciler.apply(window, self.model.transcribe_words(window.pcm))
+            if revision:
+                rows.append(revision.text)
+
+        for offset, prepared in iter_resampled_windows(data, audio.name, window_seconds=1):
+            if prepared.original_channels != 1:
+                raise ValueError("Live replay requires one mono participant channel")
+            samples = prepared.samples[0]
+            if offset + len(samples) > LiveSettings.ttl_seconds * SAMPLE_RATE:
+                raise ValueError("Live replay exceeds the room duration limit")
+            pcm = (np.clip(samples, -1.0, 32767 / 32768) * 32768).astype("<i2").tobytes()
+            for window in track.push(pcm.ljust(SAMPLE_RATE * 2, b"\0"), offset):
+                if window.final:
+                    finish(window)
+        if tail := track.flush():
+            finish(tail)
+        return Transcript(text=" ".join(rows))
 
 
 def model_fingerprint(directory: Path) -> str:
@@ -42,10 +92,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", type=Path, required=True)
     parser.add_argument("--lock-sha256", required=True)
-    parser.add_argument("--backend", choices=("whisper", "qwen"), required=True)
+    parser.add_argument("--backend", choices=("whisper", "qwen", "live-whisper"), required=True)
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--model-dir", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if args.device == "cuda" and args.backend != "live-whisper":
+        parser.error("CUDA requires the live-whisper backend")
     root = args.dataset.resolve()
     if not root.is_relative_to((Path.cwd() / "data" / "datasets").resolve()):
         parser.error("dataset must reside under data/datasets")
@@ -84,6 +137,13 @@ def main() -> None:
             module = importlib.import_module("faster_whisper")
             model = module.WhisperModel(str(model_dir), device="cpu", compute_type="int8")
             adapter = WhisperAdapter(model)
+        elif args.backend == "live-whisper":
+            from ml.asr.incremental import SAMPLE_RATE
+            from services.streaming.asr import LocalWhisper
+
+            local_model = LocalWhisper(str(model_dir), device=args.device)
+            local_model.transcribe_words(bytes(SAMPLE_RATE * 2))
+            adapter = LiveWhisperReplay(local_model)
         else:
             module = importlib.import_module("qwen_asr")
             torch = importlib.import_module("torch")
@@ -113,7 +173,7 @@ def main() -> None:
             "model_dir_name": model_dir.name,
             "model_content_sha256": model_hash,
             "backend_version": importlib.metadata.version(
-                "faster-whisper" if args.backend == "whisper" else "qwen-asr"
+                "qwen-asr" if args.backend == "qwen" else "faster-whisper"
             ),
             "dataset_manifest_sha256": hashlib.sha256(raw).hexdigest(),
             "split_lock_sha256": args.lock_sha256,
@@ -125,7 +185,7 @@ def main() -> None:
             ],
             "normalization": "unicode-nfc-casefold-whitespace-v1-punctuation-retained",
             "percentile_method": "nearest-rank",
-            "device": "cpu",
+            "device": args.device,
             "load_time_included": False,
             "result": summarize(observations, len(inputs)),
         }

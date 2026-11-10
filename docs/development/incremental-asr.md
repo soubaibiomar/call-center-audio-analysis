@@ -23,6 +23,13 @@ default remains in place because the local comparison showed mixed recognition
 results. To replay with Silero, pass `--silero-vad` to
 `scripts.benchmark_incremental_asr`.
 
+For cached Whisper models, `LIVE_ASR_DEVICE=cuda` selects FP16 inference in a
+CUDA-capable API container. CPU uses INT8 by default. The API still requires a
+local CTranslate2 model path and retains the single inference worker. A missing
+CUDA runtime follows the existing analysis failure path. Windows native CUDA
+was blocked by a missing cuBLAS DLL on the validation laptop, so the GPU checks
+ran in Docker. See the [live model comparison](../benchmarks/LIVE_ASR_MODEL_COMPARISON_20261110.md).
+
 An active utterance offers a provisional decode every two seconds. Windows never
 exceed eight seconds. A long-speech split owns text only through one second before
 the window ends; the next window retains prior context and that unfinished tail.

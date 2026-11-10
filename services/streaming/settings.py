@@ -14,6 +14,7 @@ class LiveSettings:
     max_sessions: int = 8
     pending_windows: int = 4
     silero_vad: bool = False
+    asr_device: str = "cpu"
 
     def __post_init__(self) -> None:
         if self.enabled and os.getenv("WEB_CONCURRENCY", "1") != "1":
@@ -49,4 +50,5 @@ class LiveSettings:
             ),
             model_path=os.getenv("LIVE_ASR_MODEL_PATH", ""),
             silero_vad=os.getenv("LIVE_SILERO_VAD", "false").lower() == "true",
+            asr_device=os.getenv("LIVE_ASR_DEVICE", "cpu").strip().lower(),
         )

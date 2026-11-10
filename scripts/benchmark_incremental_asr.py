@@ -125,13 +125,14 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--seconds", type=int, default=12, choices=range(4, 21))
     parser.add_argument("--silero-vad", action="store_true")
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     args = parser.parse_args()
     with wave.open(str(args.audio), "rb") as source:
         if (source.getnchannels(), source.getsampwidth(), source.getframerate()) != (1, 2, 16000):
             raise ValueError("Expected mono 16 kHz PCM16 WAV")
         pcm = source.readframes(args.seconds * 16000)
     pcm = pcm.ljust(args.seconds * 32000, b"\0")
-    adapter = LocalWhisper(args.model_file.read_text(encoding="utf-8").strip())
+    adapter = LocalWhisper(args.model_file.read_text(encoding="utf-8").strip(), device=args.device)
     adapter.transcribe_words(pcm[:64000])  # warm-up is excluded from the following timings.
     baseline = []
     for start in range(0, len(pcm), 128000):
@@ -189,7 +190,8 @@ def main() -> None:
         source_sha256=hashlib.sha256(args.audio.read_bytes()).hexdigest(),
         model_revision=adapter.path.name,
         cpu_threads=4,
-        compute_type="int8",
+        device=adapter.device,
+        compute_type=adapter.compute_type,
         speech_detector="silero" if args.silero_vad else "rms",
         seconds=args.seconds,
         warmup_excluded=True,

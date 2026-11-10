@@ -1,4 +1,4 @@
-"""Bounded offline CPU inference adapter; no downloads, cache writes or hosted providers."""
+"""Bounded offline inference adapter for cached local Whisper models."""
 
 import importlib
 import re
@@ -41,10 +41,14 @@ def recognize_words(asr: ASRPort, pcm: bytes) -> tuple[list[Word], Literal["word
 
 
 class LocalWhisper:
-    def __init__(self, path: str) -> None:
+    def __init__(self, path: str, *, device: str = "cpu") -> None:
         self.path = Path(path).resolve()
         if not self.path.is_dir() or not (self.path / "model.bin").is_file():
             raise ValueError("LIVE_ASR_MODEL_PATH must point to an existing local CT2 model")
+        if device not in {"cpu", "cuda"}:
+            raise ValueError("LIVE_ASR_DEVICE must be cpu or cuda")
+        self.device = device
+        self.compute_type = "float16" if device == "cuda" else "int8"
         self.model: WhisperModel | None = None
 
     @staticmethod
@@ -64,20 +68,23 @@ class LocalWhisper:
             frames[start:end] = True
         return frames
 
-    def transcribe(self, pcm: bytes) -> list[LiveTranscriptSpan]:
-        if not pcm or len(pcm) > 256000 or len(pcm) % 2:
-            raise ValueError("Expected up to eight seconds of 16 kHz mono PCM16LE")
+    def _loaded_model(self) -> WhisperModel:
         if self.model is None:
             self.model = WhisperModel(
                 str(self.path),
-                device="cpu",
-                compute_type="int8",
+                device=self.device,
+                compute_type=self.compute_type,
                 cpu_threads=4,
                 num_workers=1,
                 local_files_only=True,
             )
+        return self.model
+
+    def transcribe(self, pcm: bytes) -> list[LiveTranscriptSpan]:
+        if not pcm or len(pcm) > 256000 or len(pcm) % 2:
+            raise ValueError("Expected up to eight seconds of 16 kHz mono PCM16LE")
         audio = np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768.0
-        spans, _ = self.model.transcribe(audio, beam_size=1, vad_filter=False)
+        spans, _ = self._loaded_model().transcribe(audio, beam_size=1, vad_filter=False)
         duration = len(audio) / 16000
         result: list[LiveTranscriptSpan] = []
         for span in spans:
@@ -95,17 +102,8 @@ class LocalWhisper:
     def transcribe_words(self, pcm: bytes) -> list[Word]:
         if not pcm or len(pcm) > 256000 or len(pcm) % 2:
             raise ValueError("Expected up to eight seconds of PCM16LE")
-        if self.model is None:
-            self.model = WhisperModel(
-                str(self.path),
-                device="cpu",
-                compute_type="int8",
-                cpu_threads=4,
-                num_workers=1,
-                local_files_only=True,
-            )
         audio = np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768.0
-        spans, _ = self.model.transcribe(
+        spans, _ = self._loaded_model().transcribe(
             audio,
             beam_size=1,
             vad_filter=False,

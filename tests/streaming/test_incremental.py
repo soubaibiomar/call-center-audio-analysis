@@ -1,6 +1,7 @@
 """Deterministic ownership/revision/VAD gates; fake decoder results are not quality metrics."""
 
 from dataclasses import replace
+from unittest.mock import Mock
 
 import numpy as np
 import pytest
@@ -77,6 +78,31 @@ def test_bundled_detector_rejects_noise_above_the_energy_threshold():
     silero.push(noise.tobytes(), 0)
     assert rms.flush() is not None
     assert silero.flush() is None
+
+
+@pytest.mark.parametrize("device,precision", [("cpu", "int8"), ("cuda", "float16")])
+def test_local_whisper_uses_configured_device_without_reloading(
+    tmp_path, monkeypatch, device, precision
+):
+    from services.streaming import asr
+    from services.streaming.settings import LiveSettings
+
+    monkeypatch.setenv("LIVE_ASR_DEVICE", device)
+    (tmp_path / "model.bin").touch()
+    loader = Mock()
+    loader.return_value.transcribe.return_value = ([], None)
+    monkeypatch.setattr(asr, "WhisperModel", loader)
+    model = asr.LocalWhisper(str(tmp_path), device=LiveSettings.from_env().asr_device)
+    assert model.transcribe_words(SILENCE) == []
+    assert model.transcribe(SILENCE) == []
+    loader.assert_called_once_with(
+        str(tmp_path),
+        device=device,
+        compute_type=precision,
+        cpu_threads=4,
+        num_workers=1,
+        local_files_only=True,
+    )
 
 
 def test_long_speech_windows_overlap_but_final_ownership_does_not():

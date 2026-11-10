@@ -267,3 +267,13 @@ The first row stays final. All 44 streaming tests passed. Both RMS and Silero
 replays matched the synthetic Whisper reference across four non-overlapping
 final rows. Missing or conflicting hypotheses still need better alignment or
 model evidence, and the replay does not establish multilingual call accuracy.
+
+## Live model and replay update — 2026-11-10
+
+Local live Whisper can use a GPU with `LIVE_ASR_DEVICE=cuda`. In a short Docker
+replay on the RTX 4060 laptop, Whisper Small accepted all frames from four paced
+sources. Matched French and standard Arabic samples improved over Tiny CPU, but
+Darija word error stayed around 100%. An offline live replay mode now scores
+approved validation recordings through the actual windowing and reconciliation.
+Representative, human-reviewed customer calls and acceptable Darija recognition
+remain open. See the [model comparison](../benchmarks/LIVE_ASR_MODEL_COMPARISON_20261110.md).

@@ -209,7 +209,7 @@ def create_app(
     gate = BoundedSemaphore(1)
     live_settings = live_settings or LiveSettings.from_env()
     if live_asr is None and live_settings.enabled and live_settings.model_path:
-        live_asr = LocalWhisper(live_settings.model_path)
+        live_asr = LocalWhisper(live_settings.model_path, device=live_settings.asr_device)
     live = LiveBroker(live_settings, live_asr)
 
     @asynccontextmanager

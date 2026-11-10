@@ -1,9 +1,12 @@
+import wave
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import Mock
 
 import pytest
 
-from scripts.benchmark_asr import model_fingerprint
+from ml.asr.incremental import Word
+from scripts.benchmark_asr import LiveWhisperReplay, model_fingerprint
 from src.datasets.asr_benchmark import (
     Observation,
     QwenAdapter,
@@ -78,3 +81,15 @@ def test_model_fingerprint_tracks_weights_not_download_cache(tmp_path: Path) -> 
     assert model_fingerprint(tmp_path) == before
     weights.write_bytes(b"two")
     assert model_fingerprint(tmp_path) != before
+
+
+def test_live_replay_decodes_final_once_with_the_contiguous_short_tail(tmp_path: Path) -> None:
+    source = tmp_path / "voice.wav"
+    with wave.open(str(source), "wb") as recording:
+        recording.setparams((1, 2, 16000, 0, "NONE", "not compressed"))
+        recording.writeframes(b"\xb8\x0b" * 40000)
+    model = Mock()
+    model.transcribe_words.return_value = [Word(0.1, 0.5, " bonjour")]
+
+    assert LiveWhisperReplay(model).transcribe(source) == Transcript(text="bonjour")
+    model.transcribe_words.assert_called_once_with(b"\xb8\x0b" * 40000 + bytes(16000))

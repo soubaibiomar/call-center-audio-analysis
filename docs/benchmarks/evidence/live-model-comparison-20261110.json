@@ -1,0 +1,241 @@
+{
+  "date": "2026-11-10",
+  "manifest_sha256": "81588750c596e034fc7fc66a25797df5af7ce4dd801122f0b79d2cd08bbbbe0b",
+  "clips_per_language": 4,
+  "conditions": [
+    "clean",
+    "quiet_noise"
+  ],
+  "sampling": "first four by sample ID per language",
+  "seed": 341,
+  "quiet_rms": 0.009,
+  "noise_rms": 0.005,
+  "device": "cpu",
+  "compute_type": "int8",
+  "cpu_threads": 4,
+  "beam_size": 1,
+  "vad": "rms",
+  "language": "automatic",
+  "model_results": {
+    "tiny": {
+      "revision": "d90ca5fe260221311c53c58e660288d3deb8d356",
+      "groups": {
+        "fr/clean": {
+          "clips": 4,
+          "reference_words": 30,
+          "word_errors": 6,
+          "no_windows": 0,
+          "wer": 0.2
+        },
+        "fr/quiet_noise": {
+          "clips": 4,
+          "reference_words": 30,
+          "word_errors": 35,
+          "no_windows": 0,
+          "wer": 1.1666666666666667
+        },
+        "ar/clean": {
+          "clips": 4,
+          "reference_words": 65,
+          "word_errors": 55,
+          "no_windows": 0,
+          "wer": 0.8461538461538461
+        },
+        "ar/quiet_noise": {
+          "clips": 4,
+          "reference_words": 65,
+          "word_errors": 64,
+          "no_windows": 0,
+          "wer": 0.9846153846153847
+        },
+        "ary/clean": {
+          "clips": 4,
+          "reference_words": 56,
+          "word_errors": 60,
+          "no_windows": 0,
+          "wer": 1.0714285714285714
+        },
+        "ary/quiet_noise": {
+          "clips": 4,
+          "reference_words": 56,
+          "word_errors": 56,
+          "no_windows": 0,
+          "wer": 1.0
+        }
+      },
+      "final_window_ms": {
+        "n": 40,
+        "p50": 927.039650000097,
+        "p95": 2594.4147000000157
+      }
+    },
+    "small": {
+      "revision": "536b0662742c02347bc0e980a01041f333bce120",
+      "groups": {
+        "fr/clean": {
+          "clips": 4,
+          "reference_words": 30,
+          "word_errors": 2,
+          "no_windows": 0,
+          "wer": 0.06666666666666667
+        },
+        "fr/quiet_noise": {
+          "clips": 4,
+          "reference_words": 30,
+          "word_errors": 6,
+          "no_windows": 0,
+          "wer": 0.2
+        },
+        "ar/clean": {
+          "clips": 4,
+          "reference_words": 65,
+          "word_errors": 36,
+          "no_windows": 0,
+          "wer": 0.5538461538461539
+        },
+        "ar/quiet_noise": {
+          "clips": 4,
+          "reference_words": 65,
+          "word_errors": 52,
+          "no_windows": 0,
+          "wer": 0.8
+        },
+        "ary/clean": {
+          "clips": 4,
+          "reference_words": 56,
+          "word_errors": 54,
+          "no_windows": 0,
+          "wer": 0.9642857142857143
+        },
+        "ary/quiet_noise": {
+          "clips": 4,
+          "reference_words": 56,
+          "word_errors": 56,
+          "no_windows": 0,
+          "wer": 1.0
+        }
+      },
+      "final_window_ms": {
+        "n": 40,
+        "p50": 2184.7364499999458,
+        "p95": 5225.262599999951
+      }
+    },
+    "small_cuda": {
+      "revision": "536b0662742c02347bc0e980a01041f333bce120",
+      "device": "cuda",
+      "compute_type": "float16",
+      "groups": {
+        "fr/clean": {
+          "clips": 4,
+          "reference_words": 30,
+          "word_errors": 2,
+          "no_windows": 0,
+          "wer": 0.06666666666666667
+        },
+        "fr/quiet_noise": {
+          "clips": 4,
+          "reference_words": 30,
+          "word_errors": 6,
+          "no_windows": 0,
+          "wer": 0.2
+        },
+        "ar/clean": {
+          "clips": 4,
+          "reference_words": 65,
+          "word_errors": 37,
+          "no_windows": 0,
+          "wer": 0.5692307692307692
+        },
+        "ar/quiet_noise": {
+          "clips": 4,
+          "reference_words": 65,
+          "word_errors": 51,
+          "no_windows": 0,
+          "wer": 0.7846153846153846
+        },
+        "ary/clean": {
+          "clips": 4,
+          "reference_words": 56,
+          "word_errors": 57,
+          "no_windows": 0,
+          "wer": 1.0178571428571428
+        },
+        "ary/quiet_noise": {
+          "clips": 4,
+          "reference_words": 56,
+          "word_errors": 56,
+          "no_windows": 0,
+          "wer": 1.0
+        }
+      },
+      "final_window_ms": {
+        "n": 40,
+        "p50": 224.17086149994248,
+        "p95": 1228.9724820000174
+      }
+    }
+  },
+  "synthetic_broker_load": {
+    "source_sha256": "3a3d607e309dee49a702362ca52ef47257c6e36620de12c868587c62241c779b",
+    "model_revision": "536b0662742c02347bc0e980a01041f333bce120",
+    "cases": [
+      {
+        "streams": 1,
+        "seconds": 12,
+        "accepted_frames": 12,
+        "rejected_or_backpressured": 0,
+        "paused_rooms": 0,
+        "peak_pending": 1,
+        "all_rooms_cleared": true,
+        "final_ready_to_event_ms": {
+          "n": 4,
+          "p50": 221.29948299993885,
+          "p95": 314.43524899987096
+        }
+      },
+      {
+        "streams": 2,
+        "seconds": 12,
+        "accepted_frames": 24,
+        "rejected_or_backpressured": 0,
+        "paused_rooms": 0,
+        "peak_pending": 1,
+        "all_rooms_cleared": true,
+        "final_ready_to_event_ms": {
+          "n": 8,
+          "p50": 356.3179755000192,
+          "p95": 547.905597999943
+        }
+      },
+      {
+        "streams": 4,
+        "seconds": 12,
+        "accepted_frames": 48,
+        "rejected_or_backpressured": 0,
+        "paused_rooms": 0,
+        "peak_pending": 3,
+        "all_rooms_cleared": true,
+        "final_ready_to_event_ms": {
+          "n": 16,
+          "p50": 507.88018650007416,
+          "p95": 805.294725000067
+        }
+      }
+    ]
+  },
+  "gpu_runtime": {
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "docker_image_sha256": "487e090c0ae4e1b7f3690191528f1b42ff9a6703d67c3692461b7045ad6c3619",
+    "network": "none",
+    "native_windows_smoke": "missing cublas64_12.dll"
+  },
+  "cpu_platform": "native Windows",
+  "validation_cli": {
+    "backend": "live-whisper",
+    "device": "cpu",
+    "language": "fr",
+    "completed": 2,
+    "attempted": 2
+  }
+}
