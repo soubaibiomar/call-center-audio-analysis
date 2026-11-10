@@ -29,6 +29,8 @@ the window ends; the next window retains prior context and that unfinished tail.
 The first forced chunk owns seven seconds and later full chunks normally own six
 seconds because they also include prior context. Boundary deduplication requires
 matching words whose timestamps overlap. Distinct timed repeats are retained.
+At a forced split, a word spanning the cut can be recovered in the next row
+when both decodes agree on the word but place its midpoint on opposite sides.
 Incorrect model timestamps can still affect ownership and deduplication.
 
 Whisper supplies native word timestamps. Injected older segment-only adapters

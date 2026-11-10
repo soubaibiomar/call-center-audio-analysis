@@ -149,6 +149,15 @@ def normalize_token(text: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFKC", text).casefold() if c.isalnum())
 
 
+def _same_timed_word(a: Word, b: Word) -> bool:
+    token = normalize_token(a.text)
+    return (
+        bool(token)
+        and token == normalize_token(b.text)
+        and max(a.start, b.start) < min(a.end, b.end)
+    )
+
+
 def render_words(words: list[Word]) -> str:
     # Whisper tokens include leading whitespace, including language-specific punctuation.
     return "".join(word.text for word in words).strip()
@@ -180,6 +189,7 @@ class Reconciler:
     def __init__(self) -> None:
         self.states: dict[str, HypothesisState] = {}
         self.final_tail: list[Word] = []
+        self.deferred: tuple[int, list[Word]] | None = None
 
     def apply(self, window: Window, words: list[Word], *, failed: bool = False) -> Revision | None:
         state = self.states.setdefault(window.utterance_id, HypothesisState())
@@ -190,6 +200,12 @@ class Reconciler:
         offset = window.start_sample / SAMPLE_RATE
         audio_end = window.end_sample / SAMPLE_RATE
         shifted = []
+        deferred = []
+        previous = (
+            self.deferred[1].copy()
+            if self.deferred is not None and self.deferred[0] == window.owned_start
+            else []
+        )
         for word in words[:500]:
             if (
                 not math.isfinite(word.start)
@@ -203,17 +219,22 @@ class Reconciler:
                 word.text,
             )
             midpoint = (word.start + word.end) / 2 + offset
-            if start <= midpoint < end and absolute.start < absolute.end and word.text.strip():
+            if absolute.start >= absolute.end or not word.text.strip():
+                continue
+            if start <= midpoint < end:
                 shifted.append(absolute)
+            elif midpoint < start < absolute.end:
+                for index, candidate in enumerate(previous):
+                    if _same_timed_word(candidate, absolute):
+                        shifted.append(absolute)
+                        previous.pop(index)
+                        break
+            elif window.reason == "window_limit" and absolute.start < end < absolute.end:
+                deferred.append(absolute)
         # Preserve timing across the ownership cut so nearby repeats with disjoint spans survive.
         for count in range(min(12, len(self.final_tail), len(shifted)), 0, -1):
             old, new = self.final_tail[-count:], shifted[:count]
-            if all(
-                (token := normalize_token(a.text)) != ""
-                and token == normalize_token(b.text)
-                and max(a.start, b.start) < min(a.end, b.end)
-                for a, b in zip(old, new, strict=True)
-            ):
+            if all(_same_timed_word(a, b) for a, b in zip(old, new, strict=True)):
                 shifted = shifted[count:]
                 break
         agreed = 0
@@ -236,6 +257,7 @@ class Reconciler:
         state.final = window.final and not failed
         if state.final:
             self.final_tail = shifted[-12:] or self.final_tail
+            self.deferred = (window.owned_end, deferred[:12]) if deferred else None
         result = Revision(
             window.utterance_id,
             state.revision,

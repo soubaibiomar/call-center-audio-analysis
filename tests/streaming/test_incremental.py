@@ -175,6 +175,22 @@ def test_quick_repetition_at_overlapping_window_boundary_is_preserved():
     assert engine.apply(second, [Word(1.01, 1.2, " non!")]).text == "non!"
 
 
+@pytest.mark.parametrize(
+    "boundary_word, expected", [(" Bonjour!", "Bonjour! à tous."), (" bonsoir", "à tous.")]
+)
+def test_word_straddling_cut_needs_agreement_from_both_windows(boundary_word, expected):
+    engine = Reconciler()
+    first = replace(window(final=True, start=0, end=8, own_end=7), reason="window_limit")
+    assert (
+        engine.apply(first, [Word(6.3, 6.7, " Dites"), Word(6.9, 7.25, " bonjour")]).text == "Dites"
+    )
+    second = window(start=6, end=10, own_start=7, identifier="00000000-0000-4000-8000-000000000002")
+    words = [Word(0.8, 1.1, boundary_word), Word(1.3, 2, " à tous.")]
+    assert engine.apply(second, words).text == expected
+    final = engine.apply(replace(second, final=True, reason="manual"), words)
+    assert final.text == expected and final.start == 7 and final.state == "final"
+
+
 def test_failure_recovers_with_a_new_revision():
     engine = Reconciler()
     current = window()

@@ -257,3 +257,13 @@ sources, respectively, without rejection or analysis pauses. Read speech and
 broadcast clips do not establish customer-call accuracy. Quiet or noisy speech
 can still be missed, and timestamp ownership errors remain possible. See the
 [aggregate evidence](../benchmarks/evidence/live-vad-comparison-20261110.json).
+
+## Live word ownership update — 2026-11-10
+
+A word crossing a forced split could disappear when the first decode placed its
+midpoint after the cut and the next decode placed it before the cut. The next row
+now recovers it when both hypotheses agree and their word timestamps overlap.
+The first row stays final. All 44 streaming tests passed. Both RMS and Silero
+replays matched the synthetic Whisper reference across four non-overlapping
+final rows. Missing or conflicting hypotheses still need better alignment or
+model evidence, and the replay does not establish multilingual call accuracy.
