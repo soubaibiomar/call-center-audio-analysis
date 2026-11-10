@@ -281,7 +281,7 @@ export class BrowserCall {
                         ? "Analysis paused because its bounded buffer filled. You may continue talking."
                         : event.code === "analysis_retrying"
                           ? "Recognition interrupted. Retrying once; interim text is not final."
-                          : "Local recognition failed twice. Analysis stopped. Both participants must re-enable analysis to try again.",
+                          : "Local speech analysis failed. Both participants must re-enable analysis to try again.",
             });
     }
 

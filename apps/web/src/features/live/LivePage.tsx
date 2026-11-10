@@ -448,7 +448,7 @@ function BrowserCalling({ config }: { config: LiveConfig }) {
                 <h2>Authorized audio transcript</h2>
                 <p className="field-hint">
                     Provisional text is replaced as recognition improves. Final
-                    rows stay fixed. Energy-based speech boundaries and
+                    rows stay fixed. Speech boundaries and
                     overlapping windows approximate streaming; cross-participant
                     timing remains receipt-anchored. Showing up to 100 recent
                     rows.

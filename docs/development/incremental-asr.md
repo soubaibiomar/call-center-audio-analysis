@@ -15,6 +15,14 @@ scale, with 60 ms onset, 200 ms pre-roll and 600 ms silence hangover. This is an
 energy heuristic: noise/music can trigger it and quiet speech can be missed. It
 is not a trained or calibrated speech classifier.
 
+Set `LIVE_SILERO_VAD=true` on the API process to try the Silero detector bundled
+with faster-whisper when using the local Whisper adapter. It uses at most 200 ms
+of existing pre-roll plus the current one-second frame. A detector failure
+pauses analysis and clears the capture state while the call continues. The RMS
+default remains in place because the local comparison showed mixed recognition
+results. To replay with Silero, pass `--silero-vad` to
+`scripts.benchmark_incremental_asr`.
+
 An active utterance offers a provisional decode every two seconds. Windows never
 exceed eight seconds. A long-speech split owns text only through one second before
 the window ends; the next window retains prior context and that unfinished tail.

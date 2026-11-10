@@ -1,0 +1,172 @@
+{
+  "clips_per_language": 8,
+  "manifest_sha256": "81588750c596e034fc7fc66a25797df5af7ce4dd801122f0b79d2cd08bbbbe0b",
+  "model_revision": "d90ca5fe260221311c53c58e660288d3deb8d356",
+  "noise_windows": {
+    "rms": 2,
+    "silero": 0
+  },
+  "groups": {
+    "fr/clean/rms": {
+      "clips": 8,
+      "no_windows": 0,
+      "reference_words": 64,
+      "word_errors": 23,
+      "windows": 8,
+      "vad_seconds": 0.00306779999993978,
+      "wer": 0.359375
+    },
+    "fr/clean/silero": {
+      "clips": 8,
+      "no_windows": 0,
+      "reference_words": 64,
+      "word_errors": 30,
+      "windows": 9,
+      "vad_seconds": 0.07778890000008687,
+      "wer": 0.46875
+    },
+    "fr/quiet_noise/rms": {
+      "clips": 8,
+      "no_windows": 0,
+      "reference_words": 64,
+      "word_errors": 71,
+      "windows": 9,
+      "vad_seconds": 0.0035620000001017615,
+      "wer": 1.109375
+    },
+    "fr/quiet_noise/silero": {
+      "clips": 8,
+      "no_windows": 0,
+      "reference_words": 64,
+      "word_errors": 62,
+      "windows": 8,
+      "vad_seconds": 0.07971429999997781,
+      "wer": 0.96875
+    },
+    "ar/clean/rms": {
+      "clips": 8,
+      "no_windows": 0,
+      "reference_words": 134,
+      "word_errors": 106,
+      "windows": 16,
+      "vad_seconds": 0.007304199999907723,
+      "wer": 0.7910447761194029
+    },
+    "ar/clean/silero": {
+      "clips": 8,
+      "no_windows": 0,
+      "reference_words": 134,
+      "word_errors": 85,
+      "windows": 14,
+      "vad_seconds": 0.14915270000005876,
+      "wer": 0.6343283582089553
+    },
+    "ar/quiet_noise/rms": {
+      "clips": 8,
+      "no_windows": 0,
+      "reference_words": 134,
+      "word_errors": 137,
+      "windows": 22,
+      "vad_seconds": 0.006762600000115526,
+      "wer": 1.0223880597014925
+    },
+    "ar/quiet_noise/silero": {
+      "clips": 8,
+      "no_windows": 0,
+      "reference_words": 134,
+      "word_errors": 138,
+      "windows": 14,
+      "vad_seconds": 0.15315830000020014,
+      "wer": 1.0298507462686568
+    },
+    "ary/clean/rms": {
+      "clips": 8,
+      "no_windows": 0,
+      "reference_words": 121,
+      "word_errors": 123,
+      "windows": 12,
+      "vad_seconds": 0.004342100000144455,
+      "wer": 1.0165289256198347
+    },
+    "ary/clean/silero": {
+      "clips": 8,
+      "no_windows": 0,
+      "reference_words": 121,
+      "word_errors": 119,
+      "windows": 11,
+      "vad_seconds": 0.0893641000000116,
+      "wer": 0.9834710743801653
+    },
+    "ary/quiet_noise/rms": {
+      "clips": 8,
+      "no_windows": 1,
+      "reference_words": 121,
+      "word_errors": 121,
+      "windows": 12,
+      "vad_seconds": 0.003955099999984668,
+      "wer": 1.0
+    },
+    "ary/quiet_noise/silero": {
+      "clips": 8,
+      "no_windows": 0,
+      "reference_words": 121,
+      "word_errors": 121,
+      "windows": 13,
+      "vad_seconds": 0.08775489999982256,
+      "wer": 1.0
+    }
+  },
+  "date": "2026-11-10",
+  "selection": "First eight records by sample ID per language from the frozen local manifest",
+  "runtime": {
+    "faster_whisper": "1.2.1",
+    "onnxruntime": "1.31.0",
+    "whisper_device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4
+  },
+  "protocol": {
+    "sample_rate": 16000,
+    "prefix_silence_ms": 200,
+    "suffix_silence_ms": 1000,
+    "quiet_rms": 0.009,
+    "white_noise_rms": 0.005,
+    "noise_only_rms": 0.025,
+    "seed": 341,
+    "noise_only_seconds": 8,
+    "hypothesis": "Final windows only. Greedy decode with language autodetection and original timestamp reconciliation."
+  },
+  "synthetic_broker_load": {
+    "source_sha256": "3a3d607e309dee49a702362ca52ef47257c6e36620de12c868587c62241c779b",
+    "speech_detector": "silero",
+    "cases": [
+      {
+        "streams": 1,
+        "seconds": 12,
+        "accepted_frames": 12,
+        "rejected_or_backpressured": 0,
+        "paused_rooms": 0,
+        "peak_pending": 1,
+        "all_rooms_cleared": true
+      },
+      {
+        "streams": 2,
+        "seconds": 12,
+        "accepted_frames": 24,
+        "rejected_or_backpressured": 0,
+        "paused_rooms": 0,
+        "peak_pending": 1,
+        "all_rooms_cleared": true
+      },
+      {
+        "streams": 4,
+        "seconds": 12,
+        "accepted_frames": 48,
+        "rejected_or_backpressured": 0,
+        "paused_rooms": 0,
+        "peak_pending": 4,
+        "all_rooms_cleared": true
+      }
+    ]
+  }
+}

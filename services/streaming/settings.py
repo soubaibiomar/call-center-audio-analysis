@@ -13,6 +13,7 @@ class LiveSettings:
     ttl_seconds: int = 600
     max_sessions: int = 8
     pending_windows: int = 4
+    silero_vad: bool = False
 
     def __post_init__(self) -> None:
         if self.enabled and os.getenv("WEB_CONCURRENCY", "1") != "1":
@@ -47,4 +48,5 @@ class LiveSettings:
                 x.strip() for x in os.getenv("LIVE_ALLOWED_ORIGINS", "").split(",") if x.strip()
             ),
             model_path=os.getenv("LIVE_ASR_MODEL_PATH", ""),
+            silero_vad=os.getenv("LIVE_SILERO_VAD", "false").lower() == "true",
         )

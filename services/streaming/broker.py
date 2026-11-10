@@ -11,7 +11,7 @@ from fastapi import HTTPException
 
 from ml.asr.incremental import Reconciler, SpeechWindows, Window, Word
 from services.api.auth import Principal
-from services.streaming.asr import ASRPort, WordASRPort, recognize_words
+from services.streaming.asr import ASRPort, LocalWhisper, WordASRPort, recognize_words
 from services.streaming.contracts import (
     AudioReceipt,
     LiveConsent,
@@ -163,8 +163,13 @@ class LiveBroker:
     def reset_capture(self, room: Room) -> None:
         room.revision += 1
         room.capture_started = time.monotonic() if self.allowed(room) else None
+        classify = (
+            self.asr.speech_frames
+            if self.settings.silero_vad and isinstance(self.asr, LocalWhisper)
+            else None
+        )
         for p in room.participants.values():
-            p.track = SpeechWindows()
+            p.track = SpeechWindows(classify=classify)
             p.reconciler = Reconciler()
             p.samples, p.sequence, p.anchor = 0, 0, None
         self.purge_work(room)
@@ -285,7 +290,11 @@ class LiveBroker:
             raise HTTPException(429)
         if p.anchor is None:
             p.anchor = max(0, time.monotonic() - (room.capture_started or time.monotonic()) - 1)
-        windows = p.track.push(pcm, start_sample)
+        try:
+            windows = p.track.push(pcm, start_sample)
+        except Exception:
+            self.pause_analysis(room, "analysis_failed")
+            raise HTTPException(503) from None
         p.samples += 16000
         p.sequence += 1
         for window in windows:

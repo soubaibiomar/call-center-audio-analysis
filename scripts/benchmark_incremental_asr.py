@@ -29,8 +29,11 @@ def percentiles(values: list[float]) -> dict[str, float | int | None]:
     }
 
 
-async def load(adapter: LocalWhisper, pcm: bytes, streams: int, seconds: int) -> dict[str, object]:
-    broker = LiveBroker(LiveSettings(enabled=True, origins=("http://127.0.0.1:8790",)), adapter)
+async def load(
+    adapter: LocalWhisper, pcm: bytes, streams: int, seconds: int, *, silero_vad: bool = False
+) -> dict[str, object]:
+    settings = LiveSettings(enabled=True, origins=("http://127.0.0.1:8790",), silero_vad=silero_vad)
+    broker = LiveBroker(settings, adapter)
     identities = []
     rooms = []
     observed = []
@@ -121,6 +124,7 @@ def main() -> None:
     parser.add_argument("--model-file", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--seconds", type=int, default=12, choices=range(4, 21))
+    parser.add_argument("--silero-vad", action="store_true")
     args = parser.parse_args()
     with wave.open(str(args.audio), "rb") as source:
         if (source.getnchannels(), source.getsampwidth(), source.getframerate()) != (1, 2, 16000):
@@ -144,7 +148,7 @@ def main() -> None:
                 text=" ".join(s.text for s in spans),
             )
         )
-    track = SpeechWindows()
+    track = SpeechWindows(classify=adapter.speech_frames if args.silero_vad else None)
     reconcile = Reconciler()
     calls = []
     revisions = []
@@ -186,6 +190,7 @@ def main() -> None:
         model_revision=adapter.path.name,
         cpu_threads=4,
         compute_type="int8",
+        speech_detector="silero" if args.silero_vad else "rms",
         seconds=args.seconds,
         warmup_excluded=True,
         baseline_4s=baseline,
@@ -197,7 +202,10 @@ def main() -> None:
             "frames through the actual broker; no WebRTC/network timing in these load cases."
         ),
     )
-    result["load"] = [asyncio.run(load(adapter, pcm, n, args.seconds)) for n in [1, 2, 4]]
+    result["load"] = [
+        asyncio.run(load(adapter, pcm, n, args.seconds, silero_vad=args.silero_vad))
+        for n in [1, 2, 4]
+    ]
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2), encoding="utf-8")
     print("Measured baseline, incremental decoding and paced 1/2/4-source load; evidence saved.")

@@ -1,7 +1,10 @@
 """HTTP/WS execution of finalize, revision updates and explicit decoder recovery."""
 
+from dataclasses import replace
+
 import pytest
 
+from services.streaming.asr import LocalWhisper
 from services.streaming.contracts import LiveTranscriptSpan
 from tests.streaming.test_transport import (
     ORIGIN,
@@ -12,6 +15,38 @@ from tests.streaming.test_transport import (
     receive_session,
     upload,
 )
+
+
+def test_local_silero_failure_pauses_analysis_without_ending_call(live, tmp_path, monkeypatch):
+    (tmp_path / "model.bin").touch()
+    broker = live[2]
+    broker.asr = LocalWhisper(str(tmp_path))
+    broker.settings = replace(broker.settings, silero_vad=True)
+
+    def fail(_pcm):
+        raise RuntimeError("private detector failure")
+
+    monkeypatch.setattr(LocalWhisper, "speech_frames", staticmethod(fail))
+    room = create(live)
+    akey, bkey = issue(live, room), issue(live, room, "peer")
+    url = f"/api/v1/live/socket/{room['id']}"
+    with (
+        live[0].websocket_connect(url, headers={"Origin": ORIGIN}) as a,
+        live[0].websocket_connect(url, headers={"Origin": ORIGIN}) as b,
+    ):
+        a.send_json({"ticket": akey})
+        receive_session(a)
+        b.send_json({"ticket": bkey})
+        receive_session(b)
+        revision = authorize(live, room, a, b)["consent_revision"]
+        response = upload(live, room, revision)
+        assert response.status_code == 503
+        assert "private detector failure" not in response.text
+        owned = broker.rooms[room["id"]]
+        assert not broker.allowed(owned) and broker.work.empty()
+        assert all(
+            not p.buffer and p.media_state == "connected" for p in owned.participants.values()
+        )
 
 
 def test_explicit_finalize_is_scoped_versioned_and_idempotent(live, monkeypatch):

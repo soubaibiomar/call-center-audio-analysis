@@ -2,6 +2,7 @@
 
 from dataclasses import replace
 
+import numpy as np
 import pytest
 
 from ml.asr.incremental import Reconciler, SpeechWindows, Window, Word, normalize_token
@@ -49,6 +50,33 @@ def test_two_second_partials_and_vad_endpoint_preserve_original_sample_clock():
     assert len(final) == 1 and final[0].final and final[0].reason == "silence"
     assert final[0].end_sample == 41600
     assert final[0].utterance_id == interim[0].utterance_id
+
+
+def test_detector_context_is_bounded_without_advancing_capture_clock():
+    input_sizes = []
+
+    def classify(pcm):
+        input_sizes.append(len(pcm))
+        return np.ones(len(pcm) // 640, dtype=bool)
+
+    track = SpeechWindows(classify=classify)
+    assert track.push(SILENCE, 0) == []
+    (partial,) = track.push(SILENCE, 16000)
+    assert input_sizes == [32000, 38400]
+    assert (partial.start_sample, partial.end_sample) == (0, 32000)
+    assert len(partial.pcm) == 64000
+
+
+def test_bundled_detector_rejects_noise_above_the_energy_threshold():
+    from services.streaming.asr import LocalWhisper
+
+    noise = (np.random.default_rng(341).normal(0, 0.025, 16000) * 32768).astype("<i2")
+    rms = SpeechWindows()
+    silero = SpeechWindows(classify=LocalWhisper.speech_frames)
+    rms.push(noise.tobytes(), 0)
+    silero.push(noise.tobytes(), 0)
+    assert rms.flush() is not None
+    assert silero.flush() is None
 
 
 def test_long_speech_windows_overlap_but_final_ownership_does_not():

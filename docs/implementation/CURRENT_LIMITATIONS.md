@@ -231,3 +231,29 @@ without waiting for a later revision. The policy also masks ordinary numbers
 at row edges. All 90 focused tests passed, including a WebSocket case that checks
 provisional text, final text and legacy final segments. Written-out identifiers
 and incomplete numbers in the middle of a row can still escape detection.
+
+## Live speech detection update — 2026-11-10
+
+`LIVE_SILERO_VAD=true` enables the bundled Silero detector for local Whisper.
+It uses the same sample clock and bounded windows. A detector failure pauses
+analysis and clears capture while the call continues. On eight seconds of
+generated white noise, RMS scheduled two windows and Silero scheduled none.
+
+Matched local Whisper Tiny CPU results, measured on eight clips per language
+from the previously reviewed evaluation-only corpus. The quiet condition uses
+speech scaled to RMS 0.009 with generated white noise at RMS 0.005. WER is word
+error rate and can exceed 100% when total edits outnumber reference words.
+
+| Language | Clean WER, RMS → Silero | Quiet + noise WER, RMS → Silero |
+|---|---:|---:|
+| French | 35.9% → 46.9% | 110.9% → 96.9% |
+| Standard Arabic | 79.1% → 63.4% | 102.2% → 103.0% |
+| Darija | 101.7% → 98.3% | 100.0% → 100.0% |
+
+RMS remains the default because Silero regressed clean French on this sample.
+All 42 streaming and 45 frontend tests passed, with both frontend builds.
+The local Silero load replay accepted 12, 24 and 48 frames for one, two and four
+sources, respectively, without rejection or analysis pauses. Read speech and
+broadcast clips do not establish customer-call accuracy. Quiet or noisy speech
+can still be missed, and timestamp ownership errors remain possible. See the
+[aggregate evidence](../benchmarks/evidence/live-vad-comparison-20261110.json).

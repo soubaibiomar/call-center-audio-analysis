@@ -2,11 +2,13 @@
 
 import math
 import unicodedata
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Literal
 from uuid import uuid4
 
 import numpy as np
+from numpy.typing import NDArray
 
 SAMPLE_RATE = 16000
 FRAME_SAMPLES = 320
@@ -37,16 +39,22 @@ class Window:
 
 
 class SpeechWindows:
-    """20 ms RMS VAD, 60 ms onset, 600 ms hangover; bounded overlapping turns.
+    """20 ms speech decisions, 60 ms onset, 600 ms hangover and bounded turns.
 
-    This is an explicit energy heuristic, not a trained speech/noise classifier.
+    Without a classifier, use the fixed RMS threshold.
     Each forced final owns only the first seven seconds, retaining context/tail.
     """
 
-    def __init__(self, threshold: float = 0.015) -> None:
+    def __init__(
+        self,
+        threshold: float = 0.015,
+        *,
+        classify: Callable[[bytes], NDArray[np.bool_]] | None = None,
+    ) -> None:
         if not 0 < threshold < 1:
             raise ValueError("VAD threshold must be a normalized RMS energy")
         self.threshold = threshold
+        self.classify = classify
         self.position = 0
         self.buffer = bytearray()
         self.buffer_start = 0
@@ -76,13 +84,20 @@ class SpeechWindows:
         if len(pcm) != SAMPLE_RATE * 2 or start_sample != self.position:
             raise ValueError("Expected one contiguous second of mono PCM16LE")
         windows: list[Window] = []
-        samples = np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768.0
-        energies = np.sqrt(np.mean(samples.reshape(-1, FRAME_SAMPLES) ** 2, axis=1))
-        for i, rms in enumerate(energies):
+        frames = SAMPLE_RATE // FRAME_SAMPLES
+        if self.classify is None:
+            samples = np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768.0
+            energies = np.sqrt(np.mean(samples.reshape(-1, FRAME_SAMPLES) ** 2, axis=1))
+            voiced_frames = energies >= self.threshold
+        else:
+            # Reuse existing pre-roll to give the classifier context across uploads.
+            voiced_frames = self.classify(bytes(self.buffer[-6400:]) + pcm)[-frames:]
+            if voiced_frames.shape != (frames,):
+                raise ValueError("Expected one speech decision per audio frame")
+        for i, voiced in enumerate(voiced_frames):
             frame = pcm[i * FRAME_SAMPLES * 2 : (i + 1) * FRAME_SAMPLES * 2]
             self.buffer.extend(frame)
             self.position += FRAME_SAMPLES
-            voiced = float(rms) >= self.threshold
             self.voice_frames = self.voice_frames + 1 if voiced else 0
             if self.utterance_id is None:
                 # Keep 200 ms of pre-roll, including the onset detection frames.

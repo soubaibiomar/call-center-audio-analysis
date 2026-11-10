@@ -1,13 +1,15 @@
 """Bounded offline CPU inference adapter; no downloads, cache writes or hosted providers."""
 
+import importlib
 import re
 from pathlib import Path
 from typing import Literal, Protocol, runtime_checkable
 
 import numpy as np
 from faster_whisper import WhisperModel
+from numpy.typing import NDArray
 
-from ml.asr.incremental import Word
+from ml.asr.incremental import FRAME_SAMPLES, SAMPLE_RATE, Word
 from services.streaming.contracts import LiveTranscriptSpan
 from src.security.pii_redactor import redact_pii
 
@@ -44,6 +46,23 @@ class LocalWhisper:
         if not self.path.is_dir() or not (self.path / "model.bin").is_file():
             raise ValueError("LIVE_ASR_MODEL_PATH must point to an existing local CT2 model")
         self.model: WhisperModel | None = None
+
+    @staticmethod
+    def speech_frames(pcm: bytes) -> NDArray[np.bool_]:
+        """Map the bundled local Silero detector onto the existing 20 ms clock."""
+        vad = importlib.import_module("faster_whisper.vad")
+        samples = np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768.0
+        spans = vad.get_speech_timestamps(
+            samples,
+            vad.VadOptions(min_silence_duration_ms=96, speech_pad_ms=64),
+            sampling_rate=SAMPLE_RATE,
+        )
+        frames = np.zeros(len(samples) // FRAME_SAMPLES, dtype=np.bool_)
+        for span in spans:
+            start = span["start"] // FRAME_SAMPLES
+            end = (span["end"] + FRAME_SAMPLES - 1) // FRAME_SAMPLES
+            frames[start:end] = True
+        return frames
 
     def transcribe(self, pcm: bytes) -> list[LiveTranscriptSpan]:
         if not pcm or len(pcm) > 256000 or len(pcm) % 2:
