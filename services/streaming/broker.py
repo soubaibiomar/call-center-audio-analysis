@@ -12,6 +12,7 @@ from fastapi import HTTPException
 from ml.asr.incremental import Reconciler, SpeechWindows, Window, Word
 from services.api.auth import Principal
 from services.streaming.asr import ASRPort, LocalWhisper, WordASRPort, recognize_words
+from services.streaming.assistant import AssistFactory, LiveAssistant
 from services.streaming.contracts import (
     AudioReceipt,
     LiveConsent,
@@ -79,13 +80,21 @@ class Work:
 class LiveBroker:
     """All room methods run synchronously on one application event loop, never a DB thread."""
 
-    def __init__(self, settings: LiveSettings, asr: ASRPort | None) -> None:
+    def __init__(
+        self, settings: LiveSettings, asr: ASRPort | None, assist: AssistFactory | None = None
+    ) -> None:
         self.settings, self.asr = settings, asr
         self.rooms: dict[str, Room] = {}
         self.tickets: dict[str, Ticket] = {}
         self.work: asyncio.Queue[Work] = asyncio.Queue(maxsize=settings.pending_windows)
         self.worker: asyncio.Task[None] | None = None
         self.coalesced = 0
+        # Opt-in grounded suggestions; absent unless explicitly configured and enabled.
+        self.assistant = (
+            LiveAssistant(self, assist, settings)
+            if settings.assist_enabled and assist is not None
+            else None
+        )
 
     def enabled(self) -> None:
         if not self.settings.enabled:
@@ -173,6 +182,8 @@ class LiveBroker:
             p.reconciler = Reconciler()
             p.samples, p.sequence, p.anchor = 0, 0, None
         self.purge_work(room)
+        if self.assistant is not None:
+            self.assistant.reset(room)
 
     def purge_work(self, room: Room) -> None:
         for _ in range(self.work.qsize()):
@@ -189,6 +200,16 @@ class LiveBroker:
                 except asyncio.QueueFull:
                     self.end(room, "backpressure")
                     return
+
+    def deliver(self, room: Room, user_id: str, event: LiveEvent) -> None:
+        """Private event to one participant's own socket (never broadcast)."""
+        participant = room.participants.get(user_id)
+        if participant is None or participant.queue is None:
+            return
+        try:
+            participant.queue.put_nowait(event)
+        except asyncio.QueueFull:
+            self.end(room, "backpressure")
 
     def notify(self, room: Room) -> None:
         self.broadcast(room, LiveEvent(type="session", session=self.view(room)))
@@ -408,6 +429,9 @@ class LiveBroker:
                 transcript=update,
             ),
         )
+        if self.assistant is not None and self.rooms.get(job.room.id) is job.room:
+            # Only stable, redacted final rows can trigger assistance.
+            self.assistant.observe(job.room, job.user_id, update, job.revision)
 
     async def process(self) -> None:
         while not self.work.empty():
@@ -444,6 +468,8 @@ class LiveBroker:
             return
         self.tickets = {key: t for key, t in self.tickets.items() if t.room_id != room.id}
         self.reset_capture(room)
+        if self.assistant is not None:
+            self.assistant.drop(room)
         for p in room.participants.values():
             p.microphone, p.analysis, p.media_state = False, False, "closed"
             if p.queue is not None:
@@ -455,5 +481,7 @@ class LiveBroker:
     async def close(self) -> None:
         for room in list(self.rooms.values()):
             self.end(room, "ended")
+        if self.assistant is not None:
+            await self.assistant.close()
         if self.worker is not None:
             await self.worker

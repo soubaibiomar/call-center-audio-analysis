@@ -15,6 +15,8 @@ class LiveConfig(Strict):
     transport: Literal["webrtc-direct"] = "webrtc-direct"
     sample_rate: Literal[16000] = 16000
     session_limit_seconds: int = 600
+    assist_available: bool = False
+    assist_min_interval_seconds: float = 0
 
 
 class LivePeer(Strict):
@@ -140,14 +142,98 @@ class FlushReceipt(Strict):
     scheduled_windows: int = Field(ge=0, le=1)
 
 
+class AssistCitation(Strict):
+    source_id: str = Field(max_length=200)
+    passage: str = Field(max_length=4000)
+    section: str | None = Field(default=None, max_length=200)
+    source: str | None = Field(default=None, max_length=500)
+    effective_date: str | None = Field(default=None, max_length=40)
+    relevance: float | None = Field(default=None, ge=-1, le=1, allow_inf_nan=False)
+
+
+class AssistSuggestion(Strict):
+    """Private, optional agent-facing suggestion. Never sent to the other participant."""
+
+    suggestion_id: UUID
+    state: Literal["pending", "ready", "abstained", "cancelled", "rate_limited", "failed"]
+    text: str | None = Field(default=None, max_length=320)
+    citation: AssistCitation | None = None
+    risk: Literal["standard", "approval_required"] = "standard"
+    reason: str | None = Field(default=None, max_length=200)
+    generator: Literal["extractive", "qwen", "extractive_fallback"] | None = None
+    trigger_utterance_id: UUID | None = None
+    retry_after_seconds: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+    retrieval_ms: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+    generation_ms: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+    total_ms: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+    prompt_chars: int = Field(default=0, ge=0)
+    prompt_token_estimate: int = Field(default=0, ge=0)
+    context_chars: int = Field(default=0, ge=0)
+    delivery: Literal["agent_only"] = "agent_only"
+    human_control: Literal["agent_decides"] = "agent_decides"
+    auto_send: Literal[False] = False
+
+
+class AssistToggle(Strict):
+    enabled: bool
+    consent_revision: int = Field(ge=0)
+
+
+class AssistStatus(Strict):
+    enabled: bool
+    available: bool
+    min_interval_seconds: float
+
+
+class AssistCancelReceipt(Strict):
+    cancelled: int = Field(ge=0, le=1)
+
+
+class AssistFeedback(Strict):
+    suggestion_id: UUID
+    action: Literal["copied", "used", "dismissed", "rated"]
+    helpful: bool | None = None
+
+    @model_validator(mode="after")
+    def rating_has_value(self) -> "AssistFeedback":
+        if self.action == "rated" and self.helpful is None:
+            raise ValueError("A rating needs a helpful value")
+        return self
+
+
+class AssistFeedbackReceipt(Strict):
+    recorded: bool
+
+
+class AssistMetrics(Strict):
+    """Tenant-scoped, in-memory counters since API start; no transcript text is retained."""
+
+    requested: int
+    ready: int
+    abstained: int
+    rate_limited: int
+    cancelled: int
+    failed: int
+    copied: int
+    used: int
+    dismissed: int
+    helpful: int
+    not_helpful: int
+    latency_samples: int
+    latency_p50_ms: float | None
+    latency_p95_ms: float | None
+    prompt_token_estimate_max: int
+
+
 class LiveEvent(Strict):
-    type: Literal["session", "signal", "transcript", "notice", "pong", "terminated"]
+    type: Literal["session", "signal", "transcript", "notice", "pong", "terminated", "assist"]
     session: LiveSessionView | None = None
     sender_user_id: UUID | None = None
     signal: LiveSignal | None = None
     segments: list[LiveTranscriptSpan] = Field(default_factory=list, max_length=100)
     consent_revision: int | None = None
     transcript: TranscriptRevision | None = None
+    assist: AssistSuggestion | None = None
     code: (
         Literal[
             "analysis_failed",

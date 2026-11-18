@@ -15,6 +15,10 @@ class LiveSettings:
     pending_windows: int = 4
     silero_vad: bool = False
     asr_device: str = "cpu"
+    # STEP_27 grounded assistance: opt-in, per-subscriber rate limit and generation bound.
+    assist_enabled: bool = False
+    assist_min_interval_seconds: float = 8.0
+    assist_timeout_seconds: float = 20.0
 
     def __post_init__(self) -> None:
         if self.enabled and os.getenv("WEB_CONCURRENCY", "1") != "1":
@@ -23,6 +27,10 @@ class LiveSettings:
             raise ValueError("Live session limits exceed the local demo budget")
         if not 1 <= self.pending_windows <= 4:
             raise ValueError("Pending ASR windows must remain bounded to at most four")
+        if not 2 <= self.assist_min_interval_seconds <= 120:
+            raise ValueError("Assistance interval must stay between 2 and 120 seconds")
+        if not 1 <= self.assist_timeout_seconds <= 60:
+            raise ValueError("Assistance timeout must stay between 1 and 60 seconds")
         if self.enabled and not self.origins:
             raise ValueError("Enabled live transport needs explicit allowed origins")
         for origin in self.origins:
@@ -51,4 +59,7 @@ class LiveSettings:
             model_path=os.getenv("LIVE_ASR_MODEL_PATH", ""),
             silero_vad=os.getenv("LIVE_SILERO_VAD", "false").lower() == "true",
             asr_device=os.getenv("LIVE_ASR_DEVICE", "cpu").strip().lower(),
+            assist_enabled=os.getenv("LIVE_ASSIST_ENABLED", "false").lower() == "true",
+            assist_min_interval_seconds=float(os.getenv("LIVE_ASSIST_MIN_INTERVAL_SECONDS", "8")),
+            assist_timeout_seconds=float(os.getenv("LIVE_ASSIST_TIMEOUT_SECONDS", "20")),
         )

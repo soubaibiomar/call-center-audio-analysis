@@ -1,0 +1,206 @@
+{
+  "fixture": "Two isolated signed identities; real Chrome WebRTC with generated tone audio; scripted preview ASR (not Whisper); synthetic policies with lexical test-double retrieval",
+  "assertions": [
+    "assistance is visible but disabled before a consented call",
+    "two-party analysis consent enables private opt-in",
+    "a final customer sentence yields a cited, unsent suggestion for the agent only",
+    "copy/use/rate controls only change the agent's own draft and feedback",
+    "rate limit is surfaced while the call continues",
+    "revoking analysis clears suggestions and disables opt-in",
+    "ending the call clears the private draft"
+  ],
+  "screenshots": [
+    {
+      "name": "assist-setup-1440",
+      "width": 1440,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "assist-setup-1280",
+      "width": 1280,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "assist-setup-1024",
+      "width": 1024,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "assist-setup-390",
+      "width": 390,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "assist-suggestion-1440",
+      "width": 1440,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "assist-suggestion-1280",
+      "width": 1280,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "assist-suggestion-1024",
+      "width": 1024,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "assist-suggestion-390",
+      "width": 390,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "assist-other-participant-sees-nothing",
+      "width": 1440,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "assist-used-and-rated",
+      "width": 1440,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "assist-rate-limited",
+      "width": 1440,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "assist-cleared-after-revocation",
+      "width": 1440,
+      "horizontalOverflow": false
+    }
+  ],
+  "axe": [
+    {
+      "name": "assist-setup-1440",
+      "violations": []
+    },
+    {
+      "name": "assist-setup-1280",
+      "violations": []
+    },
+    {
+      "name": "assist-setup-1024",
+      "violations": []
+    },
+    {
+      "name": "assist-setup-390",
+      "violations": []
+    },
+    {
+      "name": "assist-suggestion-1440",
+      "violations": []
+    },
+    {
+      "name": "assist-suggestion-1280",
+      "violations": []
+    },
+    {
+      "name": "assist-suggestion-1024",
+      "violations": []
+    },
+    {
+      "name": "assist-suggestion-390",
+      "violations": []
+    },
+    {
+      "name": "assist-other-participant-sees-nothing",
+      "violations": []
+    },
+    {
+      "name": "assist-used-and-rated",
+      "violations": []
+    },
+    {
+      "name": "assist-rate-limited",
+      "violations": []
+    },
+    {
+      "name": "assist-cleared-after-revocation",
+      "violations": []
+    }
+  ],
+  "pageErrors": [],
+  "assistFrames": [
+    {
+      "participant": 0,
+      "state": "pending",
+      "total_ms": null,
+      "generator": null,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "ready",
+      "total_ms": 43.33,
+      "generator": "extractive",
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "rate_limited",
+      "total_ms": null,
+      "generator": null,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "pending",
+      "total_ms": null,
+      "generator": null,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "ready",
+      "total_ms": 4.288,
+      "generator": "extractive",
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "pending",
+      "total_ms": null,
+      "generator": null,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "ready",
+      "total_ms": 6.081,
+      "generator": "extractive",
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "rate_limited",
+      "total_ms": null,
+      "generator": null,
+      "auto_send": false
+    }
+  ],
+  "latencies": [
+    43.33,
+    4.288,
+    6.081
+  ],
+  "metrics": {
+    "requested": 2,
+    "ready": 2,
+    "abstained": 0,
+    "rate_limited": 1,
+    "cancelled": 0,
+    "failed": 0,
+    "copied": 0,
+    "used": 1,
+    "dismissed": 0,
+    "helpful": 1,
+    "not_helpful": 0,
+    "latency_samples": 2,
+    "latency_p50_ms": 23.809,
+    "latency_p95_ms": 43.33,
+    "prompt_token_estimate_max": 292
+  },
+  "outcome": "passed"
+}

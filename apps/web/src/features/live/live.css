@@ -83,3 +83,162 @@
     border-left: 3px solid #a46b17;
     padding-left: 12px;
 }
+
+/* STEP_27 private agent-assist side panel: suggestions must never look like sent messages. */
+.live-workbench {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+.assist-panel {
+    padding: 24px;
+    display: grid;
+    gap: 14px;
+    position: sticky;
+    top: 16px;
+}
+.assist-panel .section-title {
+    margin-bottom: 0;
+}
+.assist-panel .field-hint,
+.assist-panel .assist-intro {
+    margin-top: 0;
+}
+.assist-panel .check-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+.assist-panel input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #1d5b49;
+    flex-shrink: 0;
+}
+.assist-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 1.5em;
+    font-size: 0.8rem;
+    color: #56645d;
+}
+.assist-cards {
+    display: grid;
+    gap: 12px;
+}
+.assist-card {
+    border: 1px dashed #b9c8bc;
+    border-radius: 18px;
+    padding: 16px;
+    background: #fafbf8;
+    display: grid;
+    gap: 10px;
+}
+.assist-card.approval {
+    border-color: #d9a85a;
+    background: #fffaf0;
+}
+.assist-card.abstained {
+    border-style: solid;
+    border-color: #ecd7ae;
+    background: #fffdf7;
+}
+.assist-card p {
+    margin: 0;
+}
+.assist-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.assist-text {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: #182820;
+    overflow-wrap: anywhere;
+}
+.assist-citation {
+    border-left: 3px solid #1d5b49;
+    padding-left: 12px;
+    font-size: 0.78rem;
+    color: #34463c;
+    display: grid;
+    gap: 6px;
+}
+.assist-citation summary {
+    cursor: pointer;
+    color: #1d5b49;
+    font-weight: 600;
+}
+.assist-citation blockquote {
+    margin: 8px 0;
+    color: #34463c;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.assist-source-id {
+    overflow-wrap: anywhere;
+}
+.assist-actions,
+.assist-rating {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.assist-panel .compact {
+    min-height: 36px;
+    padding: 6px 14px;
+}
+.assist-rating [aria-pressed="true"] {
+    background: #e7f4dc;
+    border-color: #1d5b49;
+    color: #1d5b49;
+}
+.assist-meta {
+    font-size: 0.7rem;
+}
+.assist-draft {
+    display: grid;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.82rem;
+}
+.assist-draft textarea {
+    font: inherit;
+    font-weight: 400;
+    padding: 12px;
+    border: 1px solid #c8d1ca;
+    border-radius: 14px;
+    background: #fff;
+    color: #182820;
+    resize: vertical;
+}
+.assist-draft textarea:focus-visible {
+    outline: 3px solid #1d5b49;
+    outline-offset: 2px;
+}
+@media (max-width: 1100px) {
+    .live-workbench {
+        grid-template-columns: 1fr;
+    }
+    .assist-panel {
+        position: static;
+    }
+}
+fieldset.assist-rating {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+}
+fieldset.assist-rating legend {
+    float: left;
+    margin: 0 8px 0 0;
+    padding: 9px 0 0;
+}

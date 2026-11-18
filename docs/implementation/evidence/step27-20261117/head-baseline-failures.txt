@@ -1,0 +1,38 @@
+C:\Users\TIJINI\OneDrive\Documents\Call center audio Analysis\Call center audio Analysis\.local\venv311\Lib\site-packages\pytest_asyncio\plugin.py:207: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+FFFFFFFFFFFFsssssssssssssss                                              [100%]
+================================== FAILURES ===================================
+<frozen importlib._bootstrap>:1140: ModuleNotFoundError: No module named 'sklearn'
+<frozen importlib._bootstrap>:1140: ModuleNotFoundError: No module named 'sklearn'
+<frozen importlib._bootstrap>:1140: ModuleNotFoundError: No module named 'sklearn'
+<frozen importlib._bootstrap>:1140: ModuleNotFoundError: No module named 'sklearn'
+C:\Users\TIJINI\AppData\Local\Temp\claude\cf0250b1b39f7fe0\e147b617-d61e-4bb9-9db3-a3a6e408f2ce\scratchpad\head-wt\tests\integration\test_postgresql_persistence.py:438: AssertionError: assert False
+C:\Users\TIJINI\AppData\Local\Temp\claude\cf0250b1b39f7fe0\e147b617-d61e-4bb9-9db3-a3a6e408f2ce\scratchpad\head-wt\src\agents\summarization.py:83: src.agents.summarization.SummarizationError: Failed after 3 attempts. Last error: provider_error
+C:\Users\TIJINI\AppData\Local\Temp\claude\cf0250b1b39f7fe0\e147b617-d61e-4bb9-9db3-a3a6e408f2ce\scratchpad\head-wt\tests\llm\test_local_provider.py:162: AssertionError: assert [] == ['127.0.0.1']
+C:\Users\TIJINI\AppData\Local\Temp\claude\cf0250b1b39f7fe0\e147b617-d61e-4bb9-9db3-a3a6e408f2ce\scratchpad\head-wt\tests\llm\test_local_provider.py:162: AssertionError: assert [] == ['127.0.0.1']
+C:\Users\TIJINI\AppData\Local\Temp\claude\cf0250b1b39f7fe0\e147b617-d61e-4bb9-9db3-a3a6e408f2ce\scratchpad\head-wt\tests\llm\test_local_provider.py:162: AssertionError: assert [] == ['127.0.0.1']
+C:\Users\TIJINI\AppData\Local\Temp\claude\cf0250b1b39f7fe0\e147b617-d61e-4bb9-9db3-a3a6e408f2ce\scratchpad\head-wt\tests\llm\test_local_provider.py:162: AssertionError: assert [] == ['127.0.0.1']
+C:\Users\TIJINI\OneDrive\Documents\Call center audio Analysis\Call center audio Analysis\.local\venv311\Lib\site-packages\jiter\__init__.py:1: ImportError: DLL load failed while importing jiter: Une stratégie de contrôle d’application a bloqué ce fichier.
+C:\Users\TIJINI\OneDrive\Documents\Call center audio Analysis\Call center audio Analysis\.local\venv311\Lib\site-packages\jiter\__init__.py:1: ImportError: DLL load failed while importing jiter: Une stratégie de contrôle d’application a bloqué ce fichier.
+============================== warnings summary ===============================
+..\..\..\..\..\..\..\..\OneDrive\Documents\Call center audio Analysis\Call center audio Analysis\.local\venv311\Lib\site-packages\starlette\testclient.py:45
+  C:\Users\TIJINI\OneDrive\Documents\Call center audio Analysis\Call center audio Analysis\.local\venv311\Lib\site-packages\starlette\testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/emotion/test_evaluation.py::test_domain_separation_and_missing_slices_are_not_zero_gap
+FAILED tests/emotion/test_evaluation.py::test_majority_classifier_imbalance_and_abstention
+FAILED tests/emotion/test_evaluation.py::test_noise_gap_and_confidence_one_final_bin
+FAILED tests/emotion/test_evaluation.py::test_perfect_classifier_and_known_calibration_error
+FAILED tests/integration/test_postgresql_persistence.py::test_runtime_provisioning_rejects_role_memberships
+FAILED tests/llm/test_local_provider.py::test_local_json_schema_over_real_sdk
+FAILED tests/llm/test_local_provider.py::test_transport_failures_do_not_call_hosted_service[timeout-timeout]
+FAILED tests/llm/test_local_provider.py::test_transport_failures_do_not_call_hosted_service[connection-unavailable]
+FAILED tests/llm/test_local_provider.py::test_transport_failures_do_not_call_hosted_service[missing_model-provider_http_error]
+FAILED tests/llm/test_local_provider.py::test_transport_failures_do_not_call_hosted_service[redirect-provider_http_error]
+FAILED tests/llm/test_step11_corrections.py::test_agent_releases_owned_sync_http_client[True]
+FAILED tests/llm/test_step11_corrections.py::test_agent_releases_owned_sync_http_client[False]
+12 failed, 15 skipped, 1 warning in 25.78s

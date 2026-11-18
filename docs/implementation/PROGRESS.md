@@ -807,3 +807,19 @@ Existing workspace regression: 13 scenarios, nine views, 17 screenshots and
 real-world capacity or multilingual accuracy. See the STEP_26 report and
 evidence/step26-20261031. STEP_27 is next eligible for prerequisite review only.
 Commit scheduling remains pending exact agreed dates; no timestamps were adjusted.
+
+## STEP_27 execution — 2026-11-17
+
+DONE — PASS WITH LIMITATIONS. Added opt-in, agent-private grounded suggestions during
+consented live calls: final rows of the other participant only, LangGraph screen →
+relevance-gated RAG → extractive (or optional local Qwen) draft → safety guard →
+abstain. No send path exists; rate limit, single flight and cancellation are enforced.
+Executed on a new machine (Python 3.11 venv and portable Node under `.local/`, isolated
+pgvector container). STEP_27 suite: 30 passed; focused live/streaming/RAG/API/security:
+194 passed; full backend 541 passed, 27 environmental failures (15 Redis/MinIO absent,
+12 also failing on unmodified HEAD), 12 skips; strict mypy and Ruff pass; frontend 50
+passed, lint/types/contract/builds pass. Chrome: 7 scenarios, 12 screenshots, 12 axe
+scans with 0 violations. Synthetic benchmark (lexical test-double embeddings, extractive
+drafter, real pgvector): citation correctness 10/10, abstention 8/8, unsafe drafts
+blocked 8/8, broker p95 17.95 ms (n=100). Helpfulness, Qwen latency and BGE-M3 quality
+not measured. See the STEP_27 report. STEP_28 next eligible, not started.

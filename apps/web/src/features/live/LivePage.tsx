@@ -12,6 +12,15 @@ import { Heading, Pending, QueryProblem, timeLabel } from "../workspace/shared";
 import { BatchMonitor } from "./BatchMonitor";
 import { BrowserCall, liveError, type CallUpdate } from "./transport";
 import { applyTranscript, type TranscriptRow } from "./transcript";
+import {
+    applyAssist,
+    dismissCard,
+    emptyAssist,
+    forEpoch,
+    type AssistCard,
+    type AssistView,
+} from "./assist";
+import { AssistPanel, type AssistAction } from "./AssistPanel";
 import "./live.css";
 
 export function LivePage() {
@@ -65,6 +74,10 @@ function BrowserCalling({ config }: { config: LiveConfig }) {
         receivedSamples: 0,
     });
     const [transcript, setTranscript] = useState<TranscriptRow[]>([]);
+    const [assist, setAssist] = useState<AssistView>(emptyAssist);
+    const [assistEnabled, setAssistEnabled] = useState(false);
+    const [assistBusy, setAssistBusy] = useState(false);
+    const [draft, setDraft] = useState("");
     const epoch = useRef<number | null>(null);
     const controller = useRef<BrowserCall | null>(null);
     const remote = useRef<HTMLAudioElement>(null);
@@ -102,6 +115,9 @@ function BrowserCalling({ config }: { config: LiveConfig }) {
         setBusy(true);
         setError("");
         setTranscript([]);
+        setAssist(emptyAssist);
+        setAssistEnabled(false);
+        setDraft("");
         const call = new BrowserCall(
             accessToken,
             identity.data.user_id,
@@ -117,6 +133,7 @@ function BrowserCalling({ config }: { config: LiveConfig }) {
                             (row) => row.consent_revision === epoch.current,
                         ),
                     );
+                    setAssist((previous) => forEpoch(previous, epoch.current));
                     const own = patch.session.participants.find(
                         (p) => p.user_id === identity.data?.user_id,
                     );
@@ -125,15 +142,26 @@ function BrowserCalling({ config }: { config: LiveConfig }) {
                 if (
                     (patch.session && !patch.session.capture_allowed) ||
                     patch.session === null
-                )
+                ) {
                     setTranscript([]);
-                if (patch.event)
-                    setTranscript((prev) =>
-                        applyTranscript(prev, patch.event!, epoch.current),
-                    );
+                    setAssist(emptyAssist);
+                }
+                if (patch.event) {
+                    const event = patch.event;
+                    if (event.type === "assist")
+                        setAssist((prev) =>
+                            applyAssist(prev, event, epoch.current),
+                        );
+                    else
+                        setTranscript((prev) =>
+                            applyTranscript(prev, event, epoch.current),
+                        );
+                }
                 if (patch.session === null) {
                     setMicConsent(false);
                     setAnalysis(false);
+                    setAssistEnabled(false);
+                    setDraft("");
                     void invitations.refetch();
                 }
             },
@@ -147,6 +175,49 @@ function BrowserCalling({ config }: { config: LiveConfig }) {
         } finally {
             setBusy(false);
         }
+    }
+    async function toggleAssist(value: boolean) {
+        const session = view.session;
+        if (!session) return;
+        // Optimistic: the checkbox reflects the choice at once and reverts if refused.
+        setAssistEnabled(value);
+        if (!value) setAssist(emptyAssist);
+        setAssistBusy(true);
+        setError("");
+        try {
+            await sendResource(
+                `/api/v1/live/sessions/${session.id}/assist`,
+                accessToken,
+                "PUT",
+                { enabled: value, consent_revision: session.consent_revision },
+            );
+        } catch (e) {
+            setAssistEnabled(!value);
+            setError(liveError(e));
+        } finally {
+            setAssistBusy(false);
+        }
+    }
+    function assistFeedback(
+        card: AssistCard,
+        action: AssistAction,
+        helpful?: boolean,
+    ) {
+        if (action === "dismissed")
+            setAssist((prev) => dismissCard(prev, card.suggestion_id));
+        const session = view.session;
+        if (!session) return;
+        // Records the agent's own choice only; nothing reaches the other participant.
+        void sendResource(
+            `/api/v1/live/sessions/${session.id}/assist/feedback`,
+            accessToken,
+            "POST",
+            {
+                suggestion_id: card.suggestion_id,
+                action,
+                helpful: helpful ?? null,
+            },
+        ).catch(() => undefined);
     }
     async function changeAnalysis(value: boolean) {
         setAnalysis(value);
@@ -443,86 +514,110 @@ function BrowserCalling({ config }: { config: LiveConfig }) {
                         : "Analysis is off or waiting for both participants' permission and connection."}
                 </p>
             </section>
-            <section className="panel transcript-panel">
-                <p className="eyebrow">LOCAL ASR EVENTS · EXPERIMENTAL</p>
-                <h2>Authorized audio transcript</h2>
-                <p className="field-hint">
-                    Provisional text is replaced as recognition improves. Final
-                    rows stay fixed. Speech boundaries and
-                    overlapping windows approximate streaming; cross-participant
-                    timing remains receipt-anchored. Showing up to 100 recent
-                    rows.
-                </p>
-                <button
-                    className="secondary-button"
-                    disabled={!view.session?.capture_allowed}
-                    onClick={() => {
-                        void controller.current
-                            ?.finalize()
-                            .catch((e) => setError(liveError(e)));
+            <div className="live-workbench">
+                <section className="panel transcript-panel">
+                    <p className="eyebrow">LOCAL ASR EVENTS · EXPERIMENTAL</p>
+                    <h2>Authorized audio transcript</h2>
+                    <p className="field-hint">
+                        Provisional text is replaced as recognition improves.
+                        Final rows stay fixed. Speech boundaries and overlapping
+                        windows approximate streaming; cross-participant timing
+                        remains receipt-anchored. Showing up to 100 recent rows.
+                    </p>
+                    <button
+                        className="secondary-button"
+                        disabled={!view.session?.capture_allowed}
+                        onClick={() => {
+                            void controller.current
+                                ?.finalize()
+                                .catch((e) => setError(liveError(e)));
+                        }}
+                    >
+                        Finalize my current speech
+                    </button>
+                    <p className="field-hint">
+                        Silence normally finalizes speech automatically. Manual
+                        finalization includes the current audio frame, which can
+                        take up to one second to finish capturing. Wait for the
+                        Final row before ending. Ending the call or revoking
+                        consent discards unfinished audio.
+                    </p>
+                    {!transcript.length ? (
+                        <p>No authorized transcript event has arrived.</p>
+                    ) : (
+                        <ol>
+                            {transcript.map((row) => (
+                                <li
+                                    className={`incremental-row ${row.state}`}
+                                    key={`${row.sender_user_id}:${row.utterance_id}`}
+                                    data-utterance={row.utterance_id}
+                                    data-revision={row.revision}
+                                    data-state={row.state}
+                                >
+                                    <div className="section-title">
+                                        <strong>
+                                            {row.sender_user_id.slice(0, 8)}
+                                        </strong>
+                                        <span
+                                            className={`pill ${row.state === "final" ? "positive" : "caution"}`}
+                                        >
+                                            {row.state === "final"
+                                                ? "Final"
+                                                : row.state === "failed"
+                                                  ? "Recognition interrupted"
+                                                  : "Provisional"}
+                                        </span>
+                                    </div>
+                                    <p className="field-hint">
+                                        {timeLabel(row.start_seconds)}–
+                                        {timeLabel(row.end_seconds)} · revision{" "}
+                                        {row.revision} ·{" "}
+                                        {row.timing === "word"
+                                            ? "Model word timing"
+                                            : "Estimated word timing"}
+                                    </p>
+                                    <p className="revision-text" dir="auto">
+                                        {row.text ||
+                                            (row.state === "failed"
+                                                ? "No usable hypothesis. Recognition is retrying."
+                                                : "No words recognized in this speech interval.")}
+                                    </p>
+                                    {row.state === "provisional" && (
+                                        <small>
+                                            {row.agreed_prefix_words} leading
+                                            words agree with the preceding
+                                            hypothesis; still provisional.
+                                        </small>
+                                    )}
+                                </li>
+                            ))}
+                        </ol>
+                    )}
+                </section>
+                <AssistPanel
+                    available={config.assist_available ?? false}
+                    callActive={active}
+                    analysisAllowed={!!view.session?.capture_allowed}
+                    enabled={assistEnabled}
+                    busy={assistBusy}
+                    view={assist}
+                    draft={draft}
+                    onDraft={setDraft}
+                    onToggle={(value) => {
+                        void toggleAssist(value);
                     }}
-                >
-                    Finalize my current speech
-                </button>
-                <p className="field-hint">
-                    Silence normally finalizes speech automatically. Manual
-                    finalization includes the current audio frame, which can
-                    take up to one second to finish capturing. Wait for the
-                    Final row before ending. Ending the call or revoking consent
-                    discards unfinished audio.
-                </p>
-                {!transcript.length ? (
-                    <p>No authorized transcript event has arrived.</p>
-                ) : (
-                    <ol>
-                        {transcript.map((row) => (
-                            <li
-                                className={`incremental-row ${row.state}`}
-                                key={`${row.sender_user_id}:${row.utterance_id}`}
-                                data-utterance={row.utterance_id}
-                                data-revision={row.revision}
-                                data-state={row.state}
-                            >
-                                <div className="section-title">
-                                    <strong>
-                                        {row.sender_user_id.slice(0, 8)}
-                                    </strong>
-                                    <span
-                                        className={`pill ${row.state === "final" ? "positive" : "caution"}`}
-                                    >
-                                        {row.state === "final"
-                                            ? "Final"
-                                            : row.state === "failed"
-                                              ? "Recognition interrupted"
-                                              : "Provisional"}
-                                    </span>
-                                </div>
-                                <p className="field-hint">
-                                    {timeLabel(row.start_seconds)}–
-                                    {timeLabel(row.end_seconds)} · revision{" "}
-                                    {row.revision} ·{" "}
-                                    {row.timing === "word"
-                                        ? "Model word timing"
-                                        : "Estimated word timing"}
-                                </p>
-                                <p className="revision-text" dir="auto">
-                                    {row.text ||
-                                        (row.state === "failed"
-                                            ? "No usable hypothesis. Recognition is retrying."
-                                            : "No words recognized in this speech interval.")}
-                                </p>
-                                {row.state === "provisional" && (
-                                    <small>
-                                        {row.agreed_prefix_words} leading words
-                                        agree with the preceding hypothesis;
-                                        still provisional.
-                                    </small>
-                                )}
-                            </li>
-                        ))}
-                    </ol>
-                )}
-            </section>
+                    onCancel={() => {
+                        const session = view.session;
+                        if (!session) return;
+                        void sendResource(
+                            `/api/v1/live/sessions/${session.id}/assist/cancel`,
+                            accessToken,
+                            "POST",
+                        ).catch((e) => setError(liveError(e)));
+                    }}
+                    onFeedback={assistFeedback}
+                />
+            </div>
         </>
     );
 }

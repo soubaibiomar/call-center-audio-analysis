@@ -70,12 +70,12 @@ export async function getResource<T>(
 export async function sendResource(
     path: string,
     token: string,
-    method: "POST" | "PATCH" | "DELETE",
+    method: "POST" | "PATCH" | "PUT" | "DELETE",
     body?: unknown,
 ): Promise<unknown> {
     if (
         !token ||
-        !/^\/api\/v1\/(?:calls\/[0-9a-f-]{36}\/reviews|call-reviews\/[0-9a-f-]{36}(?:\/(?:decisions|consent))?|live\/sessions(?:\/[0-9a-f-]{36}(?:\/(?:tickets|consent|finalize))?)?)(?:\?expected_revision=\d+)?$/i.test(
+        !/^\/api\/v1\/(?:calls\/[0-9a-f-]{36}\/reviews|call-reviews\/[0-9a-f-]{36}(?:\/(?:decisions|consent))?|live\/sessions(?:\/[0-9a-f-]{36}(?:\/(?:tickets|consent|finalize|assist(?:\/(?:cancel|feedback))?))?)?)(?:\?expected_revision=\d+)?$/i.test(
             path,
         )
     )

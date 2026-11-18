@@ -52,6 +52,7 @@ from services.api.schemas import (
 )
 from services.api.settings import ApiSettings
 from services.streaming.asr import ASRPort, LocalWhisper
+from services.streaming.assistant import AssistFactory, assist_factory_from_env
 from services.streaming.broker import LiveBroker
 from services.streaming.contracts import LiveEvent, SocketAuth, SocketMessage
 from services.streaming.routes import live_routers
@@ -197,6 +198,7 @@ def create_app(
     queue_settings: QueueSettings | None = None,
     live_settings: LiveSettings | None = None,
     live_asr: ASRPort | None = None,
+    live_assist: AssistFactory | None = None,
 ) -> FastAPI:
     settings = settings or ApiSettings.from_env()
     owned_engine = engine is None
@@ -210,7 +212,9 @@ def create_app(
     live_settings = live_settings or LiveSettings.from_env()
     if live_asr is None and live_settings.enabled and live_settings.model_path:
         live_asr = LocalWhisper(live_settings.model_path, device=live_settings.asr_device)
-    live = LiveBroker(live_settings, live_asr)
+    if live_assist is None and live_settings.enabled and live_settings.assist_enabled:
+        live_assist = assist_factory_from_env()
+    live = LiveBroker(live_settings, live_asr, live_assist)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:

@@ -274,6 +274,12 @@ export class BrowserCall {
                         ? "Recognition interrupted. Retrying once; interim text is not final."
                         : "",
             });
+        if (
+            event.type === "assist" &&
+            event.consent_revision === this.session?.consent_revision &&
+            this.session?.capture_allowed
+        )
+            this.update({ event });
         if (event.type === "notice")
             this.update({
                 notice:

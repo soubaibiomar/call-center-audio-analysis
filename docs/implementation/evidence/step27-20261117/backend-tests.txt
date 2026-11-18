@@ -1,0 +1,1480 @@
+C:\Users\TIJINI\OneDrive\Documents\Call center audio Analysis\Call center audio Analysis\.local\venv311\Lib\site-packages\pytest_asyncio\plugin.py:207: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+........................................................................ [ 12%]
+.............................................FFF....F................... [ 24%]
+.F......................................F..FFFF.....FF.................. [ 37%]
+........................................................................ [ 49%]
+........................................................................ [ 62%]
+..........................................................ssssssssssss.. [ 74%]
+........................................................................ [ 86%]
+.............................................................FFFFFFFFFFF [ 99%]
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+_____________ test_perfect_classifier_and_known_calibration_error _____________
+tests\emotion\test_evaluation.py:27: in test_perfect_classifier_and_known_calibration_error
+    result = metrics([row(i, label) for i, label in enumerate(LABELS)])
+ml\evaluation\emotion.py:41: in metrics
+    sklearn = importlib.import_module("sklearn.metrics")
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1126: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:241: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'sklearn'
+______________ test_majority_classifier_imbalance_and_abstention ______________
+tests\emotion\test_evaluation.py:39: in test_majority_classifier_imbalance_and_abstention
+    result = metrics(rows)
+ml\evaluation\emotion.py:41: in metrics
+    sklearn = importlib.import_module("sklearn.metrics")
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1126: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:241: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'sklearn'
+_________ test_domain_separation_and_missing_slices_are_not_zero_gap __________
+tests\emotion\test_evaluation.py:48: in test_domain_separation_and_missing_slices_are_not_zero_gap
+    result = evaluate([row(0, "neutral"), row(1, "sad", domain="media", language="ary")])
+ml\evaluation\emotion.py:106: in evaluate
+    slices[axis] = {
+ml\evaluation\emotion.py:107: in <dictcomp>
+    value: metrics([r for r in group if getattr(r, axis) == value])
+ml\evaluation\emotion.py:41: in metrics
+    sklearn = importlib.import_module("sklearn.metrics")
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1126: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:241: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'sklearn'
+_________________ test_noise_gap_and_confidence_one_final_bin _________________
+tests\emotion\test_evaluation.py:92: in test_noise_gap_and_confidence_one_final_bin
+    result = evaluate(good + bad)["domains"]["acted"]
+ml\evaluation\emotion.py:106: in evaluate
+    slices[axis] = {
+ml\evaluation\emotion.py:107: in <dictcomp>
+    value: metrics([r for r in group if getattr(r, axis) == value])
+ml\evaluation\emotion.py:41: in metrics
+    sklearn = importlib.import_module("sklearn.metrics")
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1126: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:241: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'sklearn'
+_____________ test_runtime_provisioning_rejects_role_memberships ______________
+tests\integration\test_postgresql_persistence.py:438: in test_runtime_provisioning_rejects_role_memberships
+    assert admin_url.database.startswith("project28_step08_check_")
+E   AssertionError: assert False
+E    +  where False = <built-in method startswith of str object at 0x000001B757DFC510>('project28_step08_check_')
+E    +    where <built-in method startswith of str object at 0x000001B757DFC510> = 'project28_step27_test_20261117_211208'.startswith
+E    +      where 'project28_step27_test_20261117_211208' = postgresql+psycopg://project28:***@127.0.0.1:5548/project28_step27_test_20261117_211208.database
+____________________ test_local_json_schema_over_real_sdk _____________________
+tests\llm\test_local_provider.py:86: in test_local_json_schema_over_real_sdk
+    result = run_summarization(transcript, provider="ollama", model="qwen-test")
+src\agents\summarization.py:83: in run_summarization
+    raise SummarizationError(str(error)) from None
+E   src.agents.summarization.SummarizationError: Failed after 3 attempts. Last error: provider_error
+_____ test_transport_failures_do_not_call_hosted_service[timeout-timeout] _____
+tests\llm\test_local_provider.py:162: in test_transport_failures_do_not_call_hosted_service
+    assert seen == ["127.0.0.1"]
+E   AssertionError: assert [] == ['127.0.0.1']
+E     
+E     Right contains one more item: '127.0.0.1'
+E     Use -v to get more diff
+_ test_transport_failures_do_not_call_hosted_service[connection-unavailable] __
+tests\llm\test_local_provider.py:162: in test_transport_failures_do_not_call_hosted_service
+    assert seen == ["127.0.0.1"]
+E   AssertionError: assert [] == ['127.0.0.1']
+E     
+E     Right contains one more item: '127.0.0.1'
+E     Use -v to get more diff
+_ test_transport_failures_do_not_call_hosted_service[missing_model-provider_http_error] _
+tests\llm\test_local_provider.py:162: in test_transport_failures_do_not_call_hosted_service
+    assert seen == ["127.0.0.1"]
+E   AssertionError: assert [] == ['127.0.0.1']
+E     
+E     Right contains one more item: '127.0.0.1'
+E     Use -v to get more diff
+_ test_transport_failures_do_not_call_hosted_service[redirect-provider_http_error] _
+tests\llm\test_local_provider.py:162: in test_transport_failures_do_not_call_hosted_service
+    assert seen == ["127.0.0.1"]
+E   AssertionError: assert [] == ['127.0.0.1']
+E     
+E     Right contains one more item: '127.0.0.1'
+E     Use -v to get more diff
+______________ test_agent_releases_owned_sync_http_client[True] _______________
+tests\llm\test_step11_corrections.py:70: in test_agent_releases_owned_sync_http_client
+    llm = ChatOpenAI(model="qwen-test", api_key="fixture", max_retries=0, http_client=client)
+.local\venv311\Lib\site-packages\langchain_core\load\serializable.py:130: in __init__
+    super().__init__(*args, **kwargs)
+.local\venv311\Lib\site-packages\langchain_openai\chat_models\base.py:623: in validate_environment
+    self.client = self.root_client.chat.completions
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\functools.py:1001: in __get__
+    val = self.func(instance)
+.local\venv311\Lib\site-packages\openai\_client.py:167: in chat
+    from .resources.chat import Chat
+.local\venv311\Lib\site-packages\openai\resources\__init__.py:3: in <module>
+    from .beta import (
+.local\venv311\Lib\site-packages\openai\resources\beta\__init__.py:3: in <module>
+    from .beta import (
+.local\venv311\Lib\site-packages\openai\resources\beta\beta.py:6: in <module>
+    from .chat.chat import Chat, AsyncChat
+.local\venv311\Lib\site-packages\openai\resources\beta\chat\__init__.py:3: in <module>
+    from .chat import Chat, AsyncChat
+.local\venv311\Lib\site-packages\openai\resources\beta\chat\chat.py:6: in <module>
+    from .completions import Completions, AsyncCompletions
+.local\venv311\Lib\site-packages\openai\resources\beta\chat\completions.py:27: in <module>
+    from ....lib.streaming.chat import ChatCompletionStreamManager, AsyncChatCompletionStreamManager
+.local\venv311\Lib\site-packages\openai\lib\streaming\chat\__init__.py:21: in <module>
+    from ._completions import (
+.local\venv311\Lib\site-packages\openai\lib\streaming\chat\_completions.py:8: in <module>
+    from jiter import from_json
+.local\venv311\Lib\site-packages\jiter\__init__.py:1: in <module>
+    from .jiter import *
+E   ImportError: DLL load failed while importing jiter: Une stratégie de contrôle d’application a bloqué ce fichier.
+______________ test_agent_releases_owned_sync_http_client[False] ______________
+tests\llm\test_step11_corrections.py:70: in test_agent_releases_owned_sync_http_client
+    llm = ChatOpenAI(model="qwen-test", api_key="fixture", max_retries=0, http_client=client)
+.local\venv311\Lib\site-packages\langchain_core\load\serializable.py:130: in __init__
+    super().__init__(*args, **kwargs)
+.local\venv311\Lib\site-packages\langchain_openai\chat_models\base.py:623: in validate_environment
+    self.client = self.root_client.chat.completions
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\functools.py:1001: in __get__
+    val = self.func(instance)
+.local\venv311\Lib\site-packages\openai\_client.py:167: in chat
+    from .resources.chat import Chat
+.local\venv311\Lib\site-packages\openai\resources\__init__.py:3: in <module>
+    from .beta import (
+.local\venv311\Lib\site-packages\openai\resources\beta\__init__.py:3: in <module>
+    from .beta import (
+.local\venv311\Lib\site-packages\openai\resources\beta\beta.py:6: in <module>
+    from .chat.chat import Chat, AsyncChat
+.local\venv311\Lib\site-packages\openai\resources\beta\chat\__init__.py:3: in <module>
+    from .chat import Chat, AsyncChat
+.local\venv311\Lib\site-packages\openai\resources\beta\chat\chat.py:6: in <module>
+    from .completions import Completions, AsyncCompletions
+.local\venv311\Lib\site-packages\openai\resources\beta\chat\completions.py:27: in <module>
+    from ....lib.streaming.chat import ChatCompletionStreamManager, AsyncChatCompletionStreamManager
+.local\venv311\Lib\site-packages\openai\lib\streaming\chat\__init__.py:21: in <module>
+    from ._completions import (
+.local\venv311\Lib\site-packages\openai\lib\streaming\chat\_completions.py:8: in <module>
+    from jiter import from_json
+.local\venv311\Lib\site-packages\jiter\__init__.py:1: in <module>
+    from .jiter import *
+E   ImportError: DLL load failed while importing jiter: Une stratégie de contrôle d’application a bloqué ce fichier.
+___________ test_duplicate_and_conflicting_submission_and_admission ___________
+.local\venv311\Lib\site-packages\urllib3\connection.py:239: in _new_conn
+    sock = connection.create_connection(
+.local\venv311\Lib\site-packages\urllib3\util\connection.py:85: in create_connection
+    raise err
+.local\venv311\Lib\site-packages\urllib3\util\connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+
+The above exception was the direct cause of the following exception:
+.local\venv311\Lib\site-packages\botocore\httpsession.py:509: in send
+    urllib_response = conn.urlopen(
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:847: in urlopen
+    retries = retries.increment(
+.local\venv311\Lib\site-packages\urllib3\util\retry.py:485: in increment
+    raise reraise(type(error), error, _stacktrace)
+.local\venv311\Lib\site-packages\urllib3\util\util.py:39: in reraise
+    raise value
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:793: in urlopen
+    response = self._make_request(
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:499: in _make_request
+    conn.request(
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:96: in request
+    rval = super().request(method, url, body, headers, *args, **kwargs)
+.local\venv311\Lib\site-packages\urllib3\connection.py:567: in request
+    self.endheaders()
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\http\client.py:1298: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:123: in _send_output
+    self.send(msg)
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:223: in send
+    return super().send(str)
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\http\client.py:996: in send
+    self.connect()
+.local\venv311\Lib\site-packages\urllib3\connection.py:398: in connect
+    self.sock = self._new_conn()
+.local\venv311\Lib\site-packages\urllib3\connection.py:254: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: AWSHTTPConnection(host='127.0.0.1', port=19100): Failed to establish a new connection: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+
+During handling of the above exception, another exception occurred:
+tests\workers\test_durable_jobs.py:60: in test_duplicate_and_conflicting_submission_and_admission
+    results = list(pool.map(lambda _: create(jobs), range(3)))
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\_base.py:619: in result_iterator
+    yield _result_or_cancel(fs.pop())
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\_base.py:317: in _result_or_cancel
+    return fut.result(timeout)
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\_base.py:456: in result
+    return self.__get_result()
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\thread.py:58: in run
+    result = self.fn(*self.args, **self.kwargs)
+tests\workers\test_durable_jobs.py:60: in <lambda>
+    results = list(pool.map(lambda _: create(jobs), range(3)))
+tests\workers\test_durable_jobs.py:54: in create
+    return submit(engine, store, settings, identity, make_wav_bytes(0.1), key, queue)
+services\workers\jobs.py:98: in submit
+    storage.put(identity.tenant_id, job_id, data)
+services\workers\storage.py:45: in put
+    self.client.put_object(
+.local\venv311\Lib\site-packages\botocore\client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+.local\venv311\Lib\site-packages\botocore\context.py:123: in wrapper
+    return func(*args, **kwargs)
+.local\venv311\Lib\site-packages\botocore\client.py:1076: in _make_api_call
+    http, parsed_response = self._make_request(
+.local\venv311\Lib\site-packages\botocore\client.py:1100: in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:119: in make_request
+    return self._send_request(request_dict, operation_model)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:202: in _send_request
+    while self._needs_retry(
+.local\venv311\Lib\site-packages\botocore\endpoint.py:362: in _needs_retry
+    responses = self._event_emitter.emit(
+.local\venv311\Lib\site-packages\botocore\hooks.py:412: in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+.local\venv311\Lib\site-packages\botocore\hooks.py:256: in emit
+    return self._emit(event_name, kwargs)
+.local\venv311\Lib\site-packages\botocore\hooks.py:239: in _emit
+    response = handler(**kwargs)
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:207: in __call__
+    if self._checker(**checker_kwargs):
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:284: in __call__
+    should_retry = self._should_retry(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:320: in _should_retry
+    return self._checker(attempt_number, response, caught_exception)
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:363: in __call__
+    checker_response = checker(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:247: in __call__
+    return self._check_caught_exception(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:416: in _check_caught_exception
+    raise caught_exception
+.local\venv311\Lib\site-packages\botocore\endpoint.py:281: in _do_get_response
+    http_response = self._send(request)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:385: in _send
+    return self.http_session.send(request)
+.local\venv311\Lib\site-packages\botocore\httpsession.py:540: in send
+    raise EndpointConnectionError(endpoint_url=request.url, error=e)
+E   botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/d50d8b13-5a6e-460a-9eb1-bb19b0590b5a/jobs/3543d8b0-83f1-4085-b971-abca568e1521/audio"
+______ test_retry_then_finish_and_duplicate_delivery_produces_one_report ______
+.local\venv311\Lib\site-packages\urllib3\connection.py:239: in _new_conn
+    sock = connection.create_connection(
+.local\venv311\Lib\site-packages\urllib3\util\connection.py:85: in create_connection
+    raise err
+.local\venv311\Lib\site-packages\urllib3\util\connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+
+The above exception was the direct cause of the following exception:
+.local\venv311\Lib\site-packages\botocore\httpsession.py:509: in send
+    urllib_response = conn.urlopen(
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:847: in urlopen
+    retries = retries.increment(
+.local\venv311\Lib\site-packages\urllib3\util\retry.py:485: in increment
+    raise reraise(type(error), error, _stacktrace)
+.local\venv311\Lib\site-packages\urllib3\util\util.py:39: in reraise
+    raise value
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:793: in urlopen
+    response = self._make_request(
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:499: in _make_request
+    conn.request(
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:96: in request
+    rval = super().request(method, url, body, headers, *args, **kwargs)
+.local\venv311\Lib\site-packages\urllib3\connection.py:567: in request
+    self.endheaders()
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\http\client.py:1298: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:123: in _send_output
+    self.send(msg)
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:223: in send
+    return super().send(str)
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\http\client.py:996: in send
+    self.connect()
+.local\venv311\Lib\site-packages\urllib3\connection.py:398: in connect
+    self.sock = self._new_conn()
+.local\venv311\Lib\site-packages\urllib3\connection.py:254: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: AWSHTTPConnection(host='127.0.0.1', port=19100): Failed to establish a new connection: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+
+During handling of the above exception, another exception occurred:
+tests\workers\test_durable_jobs.py:75: in test_retry_then_finish_and_duplicate_delivery_produces_one_report
+    item = create(jobs)
+tests\workers\test_durable_jobs.py:54: in create
+    return submit(engine, store, settings, identity, make_wav_bytes(0.1), key, queue)
+services\workers\jobs.py:98: in submit
+    storage.put(identity.tenant_id, job_id, data)
+services\workers\storage.py:45: in put
+    self.client.put_object(
+.local\venv311\Lib\site-packages\botocore\client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+.local\venv311\Lib\site-packages\botocore\context.py:123: in wrapper
+    return func(*args, **kwargs)
+.local\venv311\Lib\site-packages\botocore\client.py:1076: in _make_api_call
+    http, parsed_response = self._make_request(
+.local\venv311\Lib\site-packages\botocore\client.py:1100: in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:119: in make_request
+    return self._send_request(request_dict, operation_model)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:202: in _send_request
+    while self._needs_retry(
+.local\venv311\Lib\site-packages\botocore\endpoint.py:362: in _needs_retry
+    responses = self._event_emitter.emit(
+.local\venv311\Lib\site-packages\botocore\hooks.py:412: in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+.local\venv311\Lib\site-packages\botocore\hooks.py:256: in emit
+    return self._emit(event_name, kwargs)
+.local\venv311\Lib\site-packages\botocore\hooks.py:239: in _emit
+    response = handler(**kwargs)
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:207: in __call__
+    if self._checker(**checker_kwargs):
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:284: in __call__
+    should_retry = self._should_retry(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:320: in _should_retry
+    return self._checker(attempt_number, response, caught_exception)
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:363: in __call__
+    checker_response = checker(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:247: in __call__
+    return self._check_caught_exception(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:416: in _check_caught_exception
+    raise caught_exception
+.local\venv311\Lib\site-packages\botocore\endpoint.py:281: in _do_get_response
+    http_response = self._send(request)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:385: in _send
+    return self.http_session.send(request)
+.local\venv311\Lib\site-packages\botocore\httpsession.py:540: in send
+    raise EndpointConnectionError(endpoint_url=request.url, error=e)
+E   botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/ff0fa927-0914-464d-a911-27144ff313d1/jobs/3e410867-e630-436f-bc00-d864a1af447a/audio"
+______ test_exhausted_failure_is_terminal_and_persists_sanitized_metrics ______
+.local\venv311\Lib\site-packages\urllib3\connection.py:239: in _new_conn
+    sock = connection.create_connection(
+.local\venv311\Lib\site-packages\urllib3\util\connection.py:85: in create_connection
+    raise err
+.local\venv311\Lib\site-packages\urllib3\util\connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+
+The above exception was the direct cause of the following exception:
+.local\venv311\Lib\site-packages\botocore\httpsession.py:509: in send
+    urllib_response = conn.urlopen(
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:847: in urlopen
+    retries = retries.increment(
+.local\venv311\Lib\site-packages\urllib3\util\retry.py:485: in increment
+    raise reraise(type(error), error, _stacktrace)
+.local\venv311\Lib\site-packages\urllib3\util\util.py:39: in reraise
+    raise value
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:793: in urlopen
+    response = self._make_request(
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:499: in _make_request
+    conn.request(
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:96: in request
+    rval = super().request(method, url, body, headers, *args, **kwargs)
+.local\venv311\Lib\site-packages\urllib3\connection.py:567: in request
+    self.endheaders()
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\http\client.py:1298: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:123: in _send_output
+    self.send(msg)
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:223: in send
+    return super().send(str)
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\http\client.py:996: in send
+    self.connect()
+.local\venv311\Lib\site-packages\urllib3\connection.py:398: in connect
+    self.sock = self._new_conn()
+.local\venv311\Lib\site-packages\urllib3\connection.py:254: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: AWSHTTPConnection(host='127.0.0.1', port=19100): Failed to establish a new connection: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+
+During handling of the above exception, another exception occurred:
+tests\workers\test_durable_jobs.py:101: in test_exhausted_failure_is_terminal_and_persists_sanitized_metrics
+    item = create(jobs)
+tests\workers\test_durable_jobs.py:54: in create
+    return submit(engine, store, settings, identity, make_wav_bytes(0.1), key, queue)
+services\workers\jobs.py:98: in submit
+    storage.put(identity.tenant_id, job_id, data)
+services\workers\storage.py:45: in put
+    self.client.put_object(
+.local\venv311\Lib\site-packages\botocore\client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+.local\venv311\Lib\site-packages\botocore\context.py:123: in wrapper
+    return func(*args, **kwargs)
+.local\venv311\Lib\site-packages\botocore\client.py:1076: in _make_api_call
+    http, parsed_response = self._make_request(
+.local\venv311\Lib\site-packages\botocore\client.py:1100: in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:119: in make_request
+    return self._send_request(request_dict, operation_model)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:202: in _send_request
+    while self._needs_retry(
+.local\venv311\Lib\site-packages\botocore\endpoint.py:362: in _needs_retry
+    responses = self._event_emitter.emit(
+.local\venv311\Lib\site-packages\botocore\hooks.py:412: in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+.local\venv311\Lib\site-packages\botocore\hooks.py:256: in emit
+    return self._emit(event_name, kwargs)
+.local\venv311\Lib\site-packages\botocore\hooks.py:239: in _emit
+    response = handler(**kwargs)
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:207: in __call__
+    if self._checker(**checker_kwargs):
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:284: in __call__
+    should_retry = self._should_retry(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:320: in _should_retry
+    return self._checker(attempt_number, response, caught_exception)
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:363: in __call__
+    checker_response = checker(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:247: in __call__
+    return self._check_caught_exception(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:416: in _check_caught_exception
+    raise caught_exception
+.local\venv311\Lib\site-packages\botocore\endpoint.py:281: in _do_get_response
+    http_response = self._send(request)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:385: in _send
+    return self.http_session.send(request)
+.local\venv311\Lib\site-packages\botocore\httpsession.py:540: in send
+    raise EndpointConnectionError(endpoint_url=request.url, error=e)
+E   botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/ae57451e-abc2-45ae-ae53-cfc34569e25a/jobs/eee988db-f88f-47de-8b5b-7b7a81167b99/audio"
+______________ test_cancel_queued_and_inflight_rolls_back_report ______________
+.local\venv311\Lib\site-packages\urllib3\connection.py:239: in _new_conn
+    sock = connection.create_connection(
+.local\venv311\Lib\site-packages\urllib3\util\connection.py:85: in create_connection
+    raise err
+.local\venv311\Lib\site-packages\urllib3\util\connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+
+The above exception was the direct cause of the following exception:
+.local\venv311\Lib\site-packages\botocore\httpsession.py:509: in send
+    urllib_response = conn.urlopen(
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:847: in urlopen
+    retries = retries.increment(
+.local\venv311\Lib\site-packages\urllib3\util\retry.py:485: in increment
+    raise reraise(type(error), error, _stacktrace)
+.local\venv311\Lib\site-packages\urllib3\util\util.py:39: in reraise
+    raise value
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:793: in urlopen
+    response = self._make_request(
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:499: in _make_request
+    conn.request(
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:96: in request
+    rval = super().request(method, url, body, headers, *args, **kwargs)
+.local\venv311\Lib\site-packages\urllib3\connection.py:567: in request
+    self.endheaders()
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\http\client.py:1298: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:123: in _send_output
+    self.send(msg)
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:223: in send
+    return super().send(str)
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\http\client.py:996: in send
+    self.connect()
+.local\venv311\Lib\site-packages\urllib3\connection.py:398: in connect
+    self.sock = self._new_conn()
+.local\venv311\Lib\site-packages\urllib3\connection.py:254: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: AWSHTTPConnection(host='127.0.0.1', port=19100): Failed to establish a new connection: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+
+During handling of the above exception, another exception occurred:
+tests\workers\test_durable_jobs.py:116: in test_cancel_queued_and_inflight_rolls_back_report
+    queued = create(jobs)
+tests\workers\test_durable_jobs.py:54: in create
+    return submit(engine, store, settings, identity, make_wav_bytes(0.1), key, queue)
+services\workers\jobs.py:98: in submit
+    storage.put(identity.tenant_id, job_id, data)
+services\workers\storage.py:45: in put
+    self.client.put_object(
+.local\venv311\Lib\site-packages\botocore\client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+.local\venv311\Lib\site-packages\botocore\context.py:123: in wrapper
+    return func(*args, **kwargs)
+.local\venv311\Lib\site-packages\botocore\client.py:1076: in _make_api_call
+    http, parsed_response = self._make_request(
+.local\venv311\Lib\site-packages\botocore\client.py:1100: in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:119: in make_request
+    return self._send_request(request_dict, operation_model)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:202: in _send_request
+    while self._needs_retry(
+.local\venv311\Lib\site-packages\botocore\endpoint.py:362: in _needs_retry
+    responses = self._event_emitter.emit(
+.local\venv311\Lib\site-packages\botocore\hooks.py:412: in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+.local\venv311\Lib\site-packages\botocore\hooks.py:256: in emit
+    return self._emit(event_name, kwargs)
+.local\venv311\Lib\site-packages\botocore\hooks.py:239: in _emit
+    response = handler(**kwargs)
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:207: in __call__
+    if self._checker(**checker_kwargs):
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:284: in __call__
+    should_retry = self._should_retry(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:320: in _should_retry
+    return self._checker(attempt_number, response, caught_exception)
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:363: in __call__
+    checker_response = checker(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:247: in __call__
+    return self._check_caught_exception(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:416: in _check_caught_exception
+    raise caught_exception
+.local\venv311\Lib\site-packages\botocore\endpoint.py:281: in _do_get_response
+    http_response = self._send(request)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:385: in _send
+    return self.http_session.send(request)
+.local\venv311\Lib\site-packages\botocore\httpsession.py:540: in send
+    raise EndpointConnectionError(endpoint_url=request.url, error=e)
+E   botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/51ccc83e-2f42-4f13-b583-d2e8cf9f6784/jobs/665c0505-0296-4478-8ad4-fe4bdeac2b78/audio"
+_____ test_integrity_tampering_is_permanent_failure_and_bucket_is_private _____
+.local\venv311\Lib\site-packages\urllib3\connection.py:239: in _new_conn
+    sock = connection.create_connection(
+.local\venv311\Lib\site-packages\urllib3\util\connection.py:85: in create_connection
+    raise err
+.local\venv311\Lib\site-packages\urllib3\util\connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+
+The above exception was the direct cause of the following exception:
+.local\venv311\Lib\site-packages\botocore\httpsession.py:509: in send
+    urllib_response = conn.urlopen(
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:847: in urlopen
+    retries = retries.increment(
+.local\venv311\Lib\site-packages\urllib3\util\retry.py:485: in increment
+    raise reraise(type(error), error, _stacktrace)
+.local\venv311\Lib\site-packages\urllib3\util\util.py:39: in reraise
+    raise value
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:793: in urlopen
+    response = self._make_request(
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:499: in _make_request
+    conn.request(
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:96: in request
+    rval = super().request(method, url, body, headers, *args, **kwargs)
+.local\venv311\Lib\site-packages\urllib3\connection.py:567: in request
+    self.endheaders()
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\http\client.py:1298: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:123: in _send_output
+    self.send(msg)
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:223: in send
+    return super().send(str)
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\http\client.py:996: in send
+    self.connect()
+.local\venv311\Lib\site-packages\urllib3\connection.py:398: in connect
+    self.sock = self._new_conn()
+.local\venv311\Lib\site-packages\urllib3\connection.py:254: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: AWSHTTPConnection(host='127.0.0.1', port=19100): Failed to establish a new connection: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+
+During handling of the above exception, another exception occurred:
+tests\workers\test_durable_jobs.py:131: in test_integrity_tampering_is_permanent_failure_and_bucket_is_private
+    item = create(jobs)
+tests\workers\test_durable_jobs.py:54: in create
+    return submit(engine, store, settings, identity, make_wav_bytes(0.1), key, queue)
+services\workers\jobs.py:98: in submit
+    storage.put(identity.tenant_id, job_id, data)
+services\workers\storage.py:45: in put
+    self.client.put_object(
+.local\venv311\Lib\site-packages\botocore\client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+.local\venv311\Lib\site-packages\botocore\context.py:123: in wrapper
+    return func(*args, **kwargs)
+.local\venv311\Lib\site-packages\botocore\client.py:1076: in _make_api_call
+    http, parsed_response = self._make_request(
+.local\venv311\Lib\site-packages\botocore\client.py:1100: in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:119: in make_request
+    return self._send_request(request_dict, operation_model)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:202: in _send_request
+    while self._needs_retry(
+.local\venv311\Lib\site-packages\botocore\endpoint.py:362: in _needs_retry
+    responses = self._event_emitter.emit(
+.local\venv311\Lib\site-packages\botocore\hooks.py:412: in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+.local\venv311\Lib\site-packages\botocore\hooks.py:256: in emit
+    return self._emit(event_name, kwargs)
+.local\venv311\Lib\site-packages\botocore\hooks.py:239: in _emit
+    response = handler(**kwargs)
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:207: in __call__
+    if self._checker(**checker_kwargs):
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:284: in __call__
+    should_retry = self._should_retry(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:320: in _should_retry
+    return self._checker(attempt_number, response, caught_exception)
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:363: in __call__
+    checker_response = checker(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:247: in __call__
+    return self._check_caught_exception(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:416: in _check_caught_exception
+    raise caught_exception
+.local\venv311\Lib\site-packages\botocore\endpoint.py:281: in _do_get_response
+    http_response = self._send(request)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:385: in _send
+    return self.http_session.send(request)
+.local\venv311\Lib\site-packages\botocore\httpsession.py:540: in send
+    raise EndpointConnectionError(endpoint_url=request.url, error=e)
+E   botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/128ab2ca-d16a-4849-bcf1-84ed37318c50/jobs/af45b0c5-134a-43ff-9219-0d586b741759/audio"
+___________________________ test_cpu_gpu_separation ___________________________
+.local\venv311\Lib\site-packages\urllib3\connection.py:239: in _new_conn
+    sock = connection.create_connection(
+.local\venv311\Lib\site-packages\urllib3\util\connection.py:85: in create_connection
+    raise err
+.local\venv311\Lib\site-packages\urllib3\util\connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+
+The above exception was the direct cause of the following exception:
+.local\venv311\Lib\site-packages\botocore\httpsession.py:509: in send
+    urllib_response = conn.urlopen(
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:847: in urlopen
+    retries = retries.increment(
+.local\venv311\Lib\site-packages\urllib3\util\retry.py:485: in increment
+    raise reraise(type(error), error, _stacktrace)
+.local\venv311\Lib\site-packages\urllib3\util\util.py:39: in reraise
+    raise value
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:793: in urlopen
+    response = self._make_request(
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:499: in _make_request
+    conn.request(
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:96: in request
+    rval = super().request(method, url, body, headers, *args, **kwargs)
+.local\venv311\Lib\site-packages\urllib3\connection.py:567: in request
+    self.endheaders()
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\http\client.py:1298: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:123: in _send_output
+    self.send(msg)
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:223: in send
+    return super().send(str)
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\http\client.py:996: in send
+    self.connect()
+.local\venv311\Lib\site-packages\urllib3\connection.py:398: in connect
+    self.sock = self._new_conn()
+.local\venv311\Lib\site-packages\urllib3\connection.py:254: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: AWSHTTPConnection(host='127.0.0.1', port=19100): Failed to establish a new connection: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+
+During handling of the above exception, another exception occurred:
+tests\workers\test_durable_jobs.py:144: in test_cpu_gpu_separation
+    item = create(jobs, queue="gpu")
+tests\workers\test_durable_jobs.py:54: in create
+    return submit(engine, store, settings, identity, make_wav_bytes(0.1), key, queue)
+services\workers\jobs.py:98: in submit
+    storage.put(identity.tenant_id, job_id, data)
+services\workers\storage.py:45: in put
+    self.client.put_object(
+.local\venv311\Lib\site-packages\botocore\client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+.local\venv311\Lib\site-packages\botocore\context.py:123: in wrapper
+    return func(*args, **kwargs)
+.local\venv311\Lib\site-packages\botocore\client.py:1076: in _make_api_call
+    http, parsed_response = self._make_request(
+.local\venv311\Lib\site-packages\botocore\client.py:1100: in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:119: in make_request
+    return self._send_request(request_dict, operation_model)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:202: in _send_request
+    while self._needs_retry(
+.local\venv311\Lib\site-packages\botocore\endpoint.py:362: in _needs_retry
+    responses = self._event_emitter.emit(
+.local\venv311\Lib\site-packages\botocore\hooks.py:412: in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+.local\venv311\Lib\site-packages\botocore\hooks.py:256: in emit
+    return self._emit(event_name, kwargs)
+.local\venv311\Lib\site-packages\botocore\hooks.py:239: in _emit
+    response = handler(**kwargs)
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:207: in __call__
+    if self._checker(**checker_kwargs):
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:284: in __call__
+    should_retry = self._should_retry(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:320: in _should_retry
+    return self._checker(attempt_number, response, caught_exception)
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:363: in __call__
+    checker_response = checker(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:247: in __call__
+    return self._check_caught_exception(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:416: in _check_caught_exception
+    raise caught_exception
+.local\venv311\Lib\site-packages\botocore\endpoint.py:281: in _do_get_response
+    http_response = self._send(request)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:385: in _send
+    return self.http_session.send(request)
+.local\venv311\Lib\site-packages\botocore\httpsession.py:540: in send
+    raise EndpointConnectionError(endpoint_url=request.url, error=e)
+E   botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/761fe005-424e-4d09-8e69-53918e756bb8/jobs/d416caad-5e06-4e1b-8d0e-3fa977cf2a94/audio"
+_________ test_http_upload_returns_owned_job_id_and_cancel_is_scoped __________
+tests\workers\test_durable_jobs.py:168: in test_http_upload_returns_owned_job_id_and_cancel_is_scoped
+    assert response.status_code == 202, response.text
+E   AssertionError: {"error":{"code":"unavailable","message":"The required service is not ready","request_id":"c7a9ea89-0e21-4423-8587-7bf42b5df265","retryable":true}}
+E   assert 503 == 202
+E    +  where 503 = <Response [503 Service Unavailable]>.status_code
+__________________ test_actual_redis_dispatch_and_redelivery __________________
+.local\venv311\Lib\site-packages\urllib3\connection.py:239: in _new_conn
+    sock = connection.create_connection(
+.local\venv311\Lib\site-packages\urllib3\util\connection.py:85: in create_connection
+    raise err
+.local\venv311\Lib\site-packages\urllib3\util\connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+
+The above exception was the direct cause of the following exception:
+.local\venv311\Lib\site-packages\botocore\httpsession.py:509: in send
+    urllib_response = conn.urlopen(
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:847: in urlopen
+    retries = retries.increment(
+.local\venv311\Lib\site-packages\urllib3\util\retry.py:485: in increment
+    raise reraise(type(error), error, _stacktrace)
+.local\venv311\Lib\site-packages\urllib3\util\util.py:39: in reraise
+    raise value
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:793: in urlopen
+    response = self._make_request(
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:499: in _make_request
+    conn.request(
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:96: in request
+    rval = super().request(method, url, body, headers, *args, **kwargs)
+.local\venv311\Lib\site-packages\urllib3\connection.py:567: in request
+    self.endheaders()
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\http\client.py:1298: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:123: in _send_output
+    self.send(msg)
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:223: in send
+    return super().send(str)
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\http\client.py:996: in send
+    self.connect()
+.local\venv311\Lib\site-packages\urllib3\connection.py:398: in connect
+    self.sock = self._new_conn()
+.local\venv311\Lib\site-packages\urllib3\connection.py:254: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: AWSHTTPConnection(host='127.0.0.1', port=19100): Failed to establish a new connection: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+
+During handling of the above exception, another exception occurred:
+tests\workers\test_durable_jobs.py:181: in test_actual_redis_dispatch_and_redelivery
+    item = create(jobs)
+tests\workers\test_durable_jobs.py:54: in create
+    return submit(engine, store, settings, identity, make_wav_bytes(0.1), key, queue)
+services\workers\jobs.py:98: in submit
+    storage.put(identity.tenant_id, job_id, data)
+services\workers\storage.py:45: in put
+    self.client.put_object(
+.local\venv311\Lib\site-packages\botocore\client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+.local\venv311\Lib\site-packages\botocore\context.py:123: in wrapper
+    return func(*args, **kwargs)
+.local\venv311\Lib\site-packages\botocore\client.py:1076: in _make_api_call
+    http, parsed_response = self._make_request(
+.local\venv311\Lib\site-packages\botocore\client.py:1100: in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:119: in make_request
+    return self._send_request(request_dict, operation_model)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:202: in _send_request
+    while self._needs_retry(
+.local\venv311\Lib\site-packages\botocore\endpoint.py:362: in _needs_retry
+    responses = self._event_emitter.emit(
+.local\venv311\Lib\site-packages\botocore\hooks.py:412: in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+.local\venv311\Lib\site-packages\botocore\hooks.py:256: in emit
+    return self._emit(event_name, kwargs)
+.local\venv311\Lib\site-packages\botocore\hooks.py:239: in _emit
+    response = handler(**kwargs)
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:207: in __call__
+    if self._checker(**checker_kwargs):
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:284: in __call__
+    should_retry = self._should_retry(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:320: in _should_retry
+    return self._checker(attempt_number, response, caught_exception)
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:363: in __call__
+    checker_response = checker(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:247: in __call__
+    return self._check_caught_exception(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:416: in _check_caught_exception
+    raise caught_exception
+.local\venv311\Lib\site-packages\botocore\endpoint.py:281: in _do_get_response
+    http_response = self._send(request)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:385: in _send
+    return self.http_session.send(request)
+.local\venv311\Lib\site-packages\botocore\httpsession.py:540: in send
+    raise EndpointConnectionError(endpoint_url=request.url, error=e)
+E   botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/9e0994ae-e5da-4f33-ab8d-7b7ab8ebdb1a/jobs/8626ef8f-670b-4f9d-9400-9c8e5aac0529/audio"
+_________ test_killed_worker_restarts_and_commits_one_logical_result __________
+.local\venv311\Lib\site-packages\urllib3\connection.py:239: in _new_conn
+    sock = connection.create_connection(
+.local\venv311\Lib\site-packages\urllib3\util\connection.py:85: in create_connection
+    raise err
+.local\venv311\Lib\site-packages\urllib3\util\connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+
+The above exception was the direct cause of the following exception:
+.local\venv311\Lib\site-packages\botocore\httpsession.py:509: in send
+    urllib_response = conn.urlopen(
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:847: in urlopen
+    retries = retries.increment(
+.local\venv311\Lib\site-packages\urllib3\util\retry.py:485: in increment
+    raise reraise(type(error), error, _stacktrace)
+.local\venv311\Lib\site-packages\urllib3\util\util.py:39: in reraise
+    raise value
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:793: in urlopen
+    response = self._make_request(
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:499: in _make_request
+    conn.request(
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:96: in request
+    rval = super().request(method, url, body, headers, *args, **kwargs)
+.local\venv311\Lib\site-packages\urllib3\connection.py:567: in request
+    self.endheaders()
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\http\client.py:1298: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:123: in _send_output
+    self.send(msg)
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:223: in send
+    return super().send(str)
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\http\client.py:996: in send
+    self.connect()
+.local\venv311\Lib\site-packages\urllib3\connection.py:398: in connect
+    self.sock = self._new_conn()
+.local\venv311\Lib\site-packages\urllib3\connection.py:254: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: AWSHTTPConnection(host='127.0.0.1', port=19100): Failed to establish a new connection: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+
+During handling of the above exception, another exception occurred:
+tests\workers\test_durable_jobs.py:210: in test_killed_worker_restarts_and_commits_one_logical_result
+    item = create(jobs)
+tests\workers\test_durable_jobs.py:54: in create
+    return submit(engine, store, settings, identity, make_wav_bytes(0.1), key, queue)
+services\workers\jobs.py:98: in submit
+    storage.put(identity.tenant_id, job_id, data)
+services\workers\storage.py:45: in put
+    self.client.put_object(
+.local\venv311\Lib\site-packages\botocore\client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+.local\venv311\Lib\site-packages\botocore\context.py:123: in wrapper
+    return func(*args, **kwargs)
+.local\venv311\Lib\site-packages\botocore\client.py:1076: in _make_api_call
+    http, parsed_response = self._make_request(
+.local\venv311\Lib\site-packages\botocore\client.py:1100: in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:119: in make_request
+    return self._send_request(request_dict, operation_model)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:202: in _send_request
+    while self._needs_retry(
+.local\venv311\Lib\site-packages\botocore\endpoint.py:362: in _needs_retry
+    responses = self._event_emitter.emit(
+.local\venv311\Lib\site-packages\botocore\hooks.py:412: in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+.local\venv311\Lib\site-packages\botocore\hooks.py:256: in emit
+    return self._emit(event_name, kwargs)
+.local\venv311\Lib\site-packages\botocore\hooks.py:239: in _emit
+    response = handler(**kwargs)
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:207: in __call__
+    if self._checker(**checker_kwargs):
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:284: in __call__
+    should_retry = self._should_retry(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:320: in _should_retry
+    return self._checker(attempt_number, response, caught_exception)
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:363: in __call__
+    checker_response = checker(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:247: in __call__
+    return self._check_caught_exception(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:416: in _check_caught_exception
+    raise caught_exception
+.local\venv311\Lib\site-packages\botocore\endpoint.py:281: in _do_get_response
+    http_response = self._send(request)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:385: in _send
+    return self.http_session.send(request)
+.local\venv311\Lib\site-packages\botocore\httpsession.py:540: in send
+    raise EndpointConnectionError(endpoint_url=request.url, error=e)
+E   botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/7b963296-176c-4b00-aa98-698ddf0a706b/jobs/0d2f4abb-dd12-45ee-be1a-75dc64aeee9c/audio"
+_____________ test_failure_after_commit_does_not_repeat_analysis ______________
+.local\venv311\Lib\site-packages\urllib3\connection.py:239: in _new_conn
+    sock = connection.create_connection(
+.local\venv311\Lib\site-packages\urllib3\util\connection.py:85: in create_connection
+    raise err
+.local\venv311\Lib\site-packages\urllib3\util\connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+
+The above exception was the direct cause of the following exception:
+.local\venv311\Lib\site-packages\botocore\httpsession.py:509: in send
+    urllib_response = conn.urlopen(
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:847: in urlopen
+    retries = retries.increment(
+.local\venv311\Lib\site-packages\urllib3\util\retry.py:485: in increment
+    raise reraise(type(error), error, _stacktrace)
+.local\venv311\Lib\site-packages\urllib3\util\util.py:39: in reraise
+    raise value
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:793: in urlopen
+    response = self._make_request(
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:499: in _make_request
+    conn.request(
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:96: in request
+    rval = super().request(method, url, body, headers, *args, **kwargs)
+.local\venv311\Lib\site-packages\urllib3\connection.py:567: in request
+    self.endheaders()
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\http\client.py:1298: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:123: in _send_output
+    self.send(msg)
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:223: in send
+    return super().send(str)
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\http\client.py:996: in send
+    self.connect()
+.local\venv311\Lib\site-packages\urllib3\connection.py:398: in connect
+    self.sock = self._new_conn()
+.local\venv311\Lib\site-packages\urllib3\connection.py:254: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: AWSHTTPConnection(host='127.0.0.1', port=19100): Failed to establish a new connection: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+
+During handling of the above exception, another exception occurred:
+tests\workers\test_durable_jobs.py:263: in test_failure_after_commit_does_not_repeat_analysis
+    item = create(jobs)
+tests\workers\test_durable_jobs.py:54: in create
+    return submit(engine, store, settings, identity, make_wav_bytes(0.1), key, queue)
+services\workers\jobs.py:98: in submit
+    storage.put(identity.tenant_id, job_id, data)
+services\workers\storage.py:45: in put
+    self.client.put_object(
+.local\venv311\Lib\site-packages\botocore\client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+.local\venv311\Lib\site-packages\botocore\context.py:123: in wrapper
+    return func(*args, **kwargs)
+.local\venv311\Lib\site-packages\botocore\client.py:1076: in _make_api_call
+    http, parsed_response = self._make_request(
+.local\venv311\Lib\site-packages\botocore\client.py:1100: in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:119: in make_request
+    return self._send_request(request_dict, operation_model)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:202: in _send_request
+    while self._needs_retry(
+.local\venv311\Lib\site-packages\botocore\endpoint.py:362: in _needs_retry
+    responses = self._event_emitter.emit(
+.local\venv311\Lib\site-packages\botocore\hooks.py:412: in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+.local\venv311\Lib\site-packages\botocore\hooks.py:256: in emit
+    return self._emit(event_name, kwargs)
+.local\venv311\Lib\site-packages\botocore\hooks.py:239: in _emit
+    response = handler(**kwargs)
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:207: in __call__
+    if self._checker(**checker_kwargs):
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:284: in __call__
+    should_retry = self._should_retry(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:320: in _should_retry
+    return self._checker(attempt_number, response, caught_exception)
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:363: in __call__
+    checker_response = checker(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:247: in __call__
+    return self._check_caught_exception(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:416: in _check_caught_exception
+    raise caught_exception
+.local\venv311\Lib\site-packages\botocore\endpoint.py:281: in _do_get_response
+    http_response = self._send(request)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:385: in _send
+    return self.http_session.send(request)
+.local\venv311\Lib\site-packages\botocore\httpsession.py:540: in send
+    raise EndpointConnectionError(endpoint_url=request.url, error=e)
+E   botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/7550c90f-2688-4693-b41c-fa1e6bea5c2b/jobs/7e3a3f71-eb36-4e58-851e-f973da487db2/audio"
+_________ test_overlapping_duplicate_deliveries_do_not_execute_twice __________
+.local\venv311\Lib\site-packages\urllib3\connection.py:239: in _new_conn
+    sock = connection.create_connection(
+.local\venv311\Lib\site-packages\urllib3\util\connection.py:85: in create_connection
+    raise err
+.local\venv311\Lib\site-packages\urllib3\util\connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+
+The above exception was the direct cause of the following exception:
+.local\venv311\Lib\site-packages\botocore\httpsession.py:509: in send
+    urllib_response = conn.urlopen(
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:847: in urlopen
+    retries = retries.increment(
+.local\venv311\Lib\site-packages\urllib3\util\retry.py:485: in increment
+    raise reraise(type(error), error, _stacktrace)
+.local\venv311\Lib\site-packages\urllib3\util\util.py:39: in reraise
+    raise value
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:793: in urlopen
+    response = self._make_request(
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:499: in _make_request
+    conn.request(
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:96: in request
+    rval = super().request(method, url, body, headers, *args, **kwargs)
+.local\venv311\Lib\site-packages\urllib3\connection.py:567: in request
+    self.endheaders()
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\http\client.py:1298: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:123: in _send_output
+    self.send(msg)
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:223: in send
+    return super().send(str)
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\http\client.py:996: in send
+    self.connect()
+.local\venv311\Lib\site-packages\urllib3\connection.py:398: in connect
+    self.sock = self._new_conn()
+.local\venv311\Lib\site-packages\urllib3\connection.py:254: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: AWSHTTPConnection(host='127.0.0.1', port=19100): Failed to establish a new connection: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+
+During handling of the above exception, another exception occurred:
+tests\workers\test_durable_jobs.py:283: in test_overlapping_duplicate_deliveries_do_not_execute_twice
+    item = create(jobs)
+tests\workers\test_durable_jobs.py:54: in create
+    return submit(engine, store, settings, identity, make_wav_bytes(0.1), key, queue)
+services\workers\jobs.py:98: in submit
+    storage.put(identity.tenant_id, job_id, data)
+services\workers\storage.py:45: in put
+    self.client.put_object(
+.local\venv311\Lib\site-packages\botocore\client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+.local\venv311\Lib\site-packages\botocore\context.py:123: in wrapper
+    return func(*args, **kwargs)
+.local\venv311\Lib\site-packages\botocore\client.py:1076: in _make_api_call
+    http, parsed_response = self._make_request(
+.local\venv311\Lib\site-packages\botocore\client.py:1100: in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:119: in make_request
+    return self._send_request(request_dict, operation_model)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:202: in _send_request
+    while self._needs_retry(
+.local\venv311\Lib\site-packages\botocore\endpoint.py:362: in _needs_retry
+    responses = self._event_emitter.emit(
+.local\venv311\Lib\site-packages\botocore\hooks.py:412: in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+.local\venv311\Lib\site-packages\botocore\hooks.py:256: in emit
+    return self._emit(event_name, kwargs)
+.local\venv311\Lib\site-packages\botocore\hooks.py:239: in _emit
+    response = handler(**kwargs)
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:207: in __call__
+    if self._checker(**checker_kwargs):
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:284: in __call__
+    should_retry = self._should_retry(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:320: in _should_retry
+    return self._checker(attempt_number, response, caught_exception)
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:363: in __call__
+    checker_response = checker(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:247: in __call__
+    return self._check_caught_exception(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:416: in _check_caught_exception
+    raise caught_exception
+.local\venv311\Lib\site-packages\botocore\endpoint.py:281: in _do_get_response
+    http_response = self._send(request)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:385: in _send
+    return self.http_session.send(request)
+.local\venv311\Lib\site-packages\botocore\httpsession.py:540: in send
+    raise EndpointConnectionError(endpoint_url=request.url, error=e)
+E   botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/aeabcd43-c3e9-4297-987a-3328629e7045/jobs/885afd4d-455c-4a2d-a426-a480d9be390c/audio"
+___________ test_broker_ack_gap_redelivers_without_duplicate_result ___________
+.local\venv311\Lib\site-packages\urllib3\connection.py:239: in _new_conn
+    sock = connection.create_connection(
+.local\venv311\Lib\site-packages\urllib3\util\connection.py:85: in create_connection
+    raise err
+.local\venv311\Lib\site-packages\urllib3\util\connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+
+The above exception was the direct cause of the following exception:
+.local\venv311\Lib\site-packages\botocore\httpsession.py:509: in send
+    urllib_response = conn.urlopen(
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:847: in urlopen
+    retries = retries.increment(
+.local\venv311\Lib\site-packages\urllib3\util\retry.py:485: in increment
+    raise reraise(type(error), error, _stacktrace)
+.local\venv311\Lib\site-packages\urllib3\util\util.py:39: in reraise
+    raise value
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:793: in urlopen
+    response = self._make_request(
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:499: in _make_request
+    conn.request(
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:96: in request
+    rval = super().request(method, url, body, headers, *args, **kwargs)
+.local\venv311\Lib\site-packages\urllib3\connection.py:567: in request
+    self.endheaders()
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\http\client.py:1298: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:123: in _send_output
+    self.send(msg)
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:223: in send
+    return super().send(str)
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\http\client.py:996: in send
+    self.connect()
+.local\venv311\Lib\site-packages\urllib3\connection.py:398: in connect
+    self.sock = self._new_conn()
+.local\venv311\Lib\site-packages\urllib3\connection.py:254: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: AWSHTTPConnection(host='127.0.0.1', port=19100): Failed to establish a new connection: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+
+During handling of the above exception, another exception occurred:
+tests\workers\test_durable_jobs.py:306: in test_broker_ack_gap_redelivers_without_duplicate_result
+    item = create(jobs)
+tests\workers\test_durable_jobs.py:54: in create
+    return submit(engine, store, settings, identity, make_wav_bytes(0.1), key, queue)
+services\workers\jobs.py:98: in submit
+    storage.put(identity.tenant_id, job_id, data)
+services\workers\storage.py:45: in put
+    self.client.put_object(
+.local\venv311\Lib\site-packages\botocore\client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+.local\venv311\Lib\site-packages\botocore\context.py:123: in wrapper
+    return func(*args, **kwargs)
+.local\venv311\Lib\site-packages\botocore\client.py:1076: in _make_api_call
+    http, parsed_response = self._make_request(
+.local\venv311\Lib\site-packages\botocore\client.py:1100: in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:119: in make_request
+    return self._send_request(request_dict, operation_model)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:202: in _send_request
+    while self._needs_retry(
+.local\venv311\Lib\site-packages\botocore\endpoint.py:362: in _needs_retry
+    responses = self._event_emitter.emit(
+.local\venv311\Lib\site-packages\botocore\hooks.py:412: in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+.local\venv311\Lib\site-packages\botocore\hooks.py:256: in emit
+    return self._emit(event_name, kwargs)
+.local\venv311\Lib\site-packages\botocore\hooks.py:239: in _emit
+    response = handler(**kwargs)
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:207: in __call__
+    if self._checker(**checker_kwargs):
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:284: in __call__
+    should_retry = self._should_retry(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:320: in _should_retry
+    return self._checker(attempt_number, response, caught_exception)
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:363: in __call__
+    checker_response = checker(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:247: in __call__
+    return self._check_caught_exception(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:416: in _check_caught_exception
+    raise caught_exception
+.local\venv311\Lib\site-packages\botocore\endpoint.py:281: in _do_get_response
+    http_response = self._send(request)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:385: in _send
+    return self.http_session.send(request)
+.local\venv311\Lib\site-packages\botocore\httpsession.py:540: in send
+    raise EndpointConnectionError(endpoint_url=request.url, error=e)
+E   botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/d6b0a5f8-6094-45a4-b4e8-7d9d2259032f/jobs/937a21c6-b00b-400d-8755-36761df4481f/audio"
+___________ test_valid_compact_tenant_allowlist_does_not_strand_job ___________
+.local\venv311\Lib\site-packages\urllib3\connection.py:239: in _new_conn
+    sock = connection.create_connection(
+.local\venv311\Lib\site-packages\urllib3\util\connection.py:85: in create_connection
+    raise err
+.local\venv311\Lib\site-packages\urllib3\util\connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+
+The above exception was the direct cause of the following exception:
+.local\venv311\Lib\site-packages\botocore\httpsession.py:509: in send
+    urllib_response = conn.urlopen(
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:847: in urlopen
+    retries = retries.increment(
+.local\venv311\Lib\site-packages\urllib3\util\retry.py:485: in increment
+    raise reraise(type(error), error, _stacktrace)
+.local\venv311\Lib\site-packages\urllib3\util\util.py:39: in reraise
+    raise value
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:793: in urlopen
+    response = self._make_request(
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:499: in _make_request
+    conn.request(
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:96: in request
+    rval = super().request(method, url, body, headers, *args, **kwargs)
+.local\venv311\Lib\site-packages\urllib3\connection.py:567: in request
+    self.endheaders()
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\http\client.py:1298: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:123: in _send_output
+    self.send(msg)
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:223: in send
+    return super().send(str)
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\http\client.py:996: in send
+    self.connect()
+.local\venv311\Lib\site-packages\urllib3\connection.py:398: in connect
+    self.sock = self._new_conn()
+.local\venv311\Lib\site-packages\urllib3\connection.py:254: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: AWSHTTPConnection(host='127.0.0.1', port=19100): Failed to establish a new connection: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+
+During handling of the above exception, another exception occurred:
+tests\workers\test_queue_revalidation.py:16: in test_valid_compact_tenant_allowlist_does_not_strand_job
+    item = create(jobs)
+tests\workers\test_durable_jobs.py:54: in create
+    return submit(engine, store, settings, identity, make_wav_bytes(0.1), key, queue)
+services\workers\jobs.py:98: in submit
+    storage.put(identity.tenant_id, job_id, data)
+services\workers\storage.py:45: in put
+    self.client.put_object(
+.local\venv311\Lib\site-packages\botocore\client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+.local\venv311\Lib\site-packages\botocore\context.py:123: in wrapper
+    return func(*args, **kwargs)
+.local\venv311\Lib\site-packages\botocore\client.py:1076: in _make_api_call
+    http, parsed_response = self._make_request(
+.local\venv311\Lib\site-packages\botocore\client.py:1100: in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:119: in make_request
+    return self._send_request(request_dict, operation_model)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:202: in _send_request
+    while self._needs_retry(
+.local\venv311\Lib\site-packages\botocore\endpoint.py:362: in _needs_retry
+    responses = self._event_emitter.emit(
+.local\venv311\Lib\site-packages\botocore\hooks.py:412: in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+.local\venv311\Lib\site-packages\botocore\hooks.py:256: in emit
+    return self._emit(event_name, kwargs)
+.local\venv311\Lib\site-packages\botocore\hooks.py:239: in _emit
+    response = handler(**kwargs)
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:207: in __call__
+    if self._checker(**checker_kwargs):
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:284: in __call__
+    should_retry = self._should_retry(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:320: in _should_retry
+    return self._checker(attempt_number, response, caught_exception)
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:363: in __call__
+    checker_response = checker(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:247: in __call__
+    return self._check_caught_exception(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:416: in _check_caught_exception
+    raise caught_exception
+.local\venv311\Lib\site-packages\botocore\endpoint.py:281: in _do_get_response
+    http_response = self._send(request)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:385: in _send
+    return self.http_session.send(request)
+.local\venv311\Lib\site-packages\botocore\httpsession.py:540: in send
+    raise EndpointConnectionError(endpoint_url=request.url, error=e)
+E   botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/9d5972a4-8466-40b7-8b64-dcf3581ff7d8/jobs/08e397c1-3320-4c92-ba3c-9ebed11aba08/audio"
+_____________ test_completed_job_keeps_current_attempt_metrics[0] _____________
+.local\venv311\Lib\site-packages\urllib3\connection.py:239: in _new_conn
+    sock = connection.create_connection(
+.local\venv311\Lib\site-packages\urllib3\util\connection.py:85: in create_connection
+    raise err
+.local\venv311\Lib\site-packages\urllib3\util\connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+
+The above exception was the direct cause of the following exception:
+.local\venv311\Lib\site-packages\botocore\httpsession.py:509: in send
+    urllib_response = conn.urlopen(
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:847: in urlopen
+    retries = retries.increment(
+.local\venv311\Lib\site-packages\urllib3\util\retry.py:485: in increment
+    raise reraise(type(error), error, _stacktrace)
+.local\venv311\Lib\site-packages\urllib3\util\util.py:39: in reraise
+    raise value
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:793: in urlopen
+    response = self._make_request(
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:499: in _make_request
+    conn.request(
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:96: in request
+    rval = super().request(method, url, body, headers, *args, **kwargs)
+.local\venv311\Lib\site-packages\urllib3\connection.py:567: in request
+    self.endheaders()
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\http\client.py:1298: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:123: in _send_output
+    self.send(msg)
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:223: in send
+    return super().send(str)
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\http\client.py:996: in send
+    self.connect()
+.local\venv311\Lib\site-packages\urllib3\connection.py:398: in connect
+    self.sock = self._new_conn()
+.local\venv311\Lib\site-packages\urllib3\connection.py:254: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: AWSHTTPConnection(host='127.0.0.1', port=19100): Failed to establish a new connection: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+
+During handling of the above exception, another exception occurred:
+tests\workers\test_queue_revalidation.py:26: in test_completed_job_keeps_current_attempt_metrics
+    item = create(jobs)
+tests\workers\test_durable_jobs.py:54: in create
+    return submit(engine, store, settings, identity, make_wav_bytes(0.1), key, queue)
+services\workers\jobs.py:98: in submit
+    storage.put(identity.tenant_id, job_id, data)
+services\workers\storage.py:45: in put
+    self.client.put_object(
+.local\venv311\Lib\site-packages\botocore\client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+.local\venv311\Lib\site-packages\botocore\context.py:123: in wrapper
+    return func(*args, **kwargs)
+.local\venv311\Lib\site-packages\botocore\client.py:1076: in _make_api_call
+    http, parsed_response = self._make_request(
+.local\venv311\Lib\site-packages\botocore\client.py:1100: in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:119: in make_request
+    return self._send_request(request_dict, operation_model)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:202: in _send_request
+    while self._needs_retry(
+.local\venv311\Lib\site-packages\botocore\endpoint.py:362: in _needs_retry
+    responses = self._event_emitter.emit(
+.local\venv311\Lib\site-packages\botocore\hooks.py:412: in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+.local\venv311\Lib\site-packages\botocore\hooks.py:256: in emit
+    return self._emit(event_name, kwargs)
+.local\venv311\Lib\site-packages\botocore\hooks.py:239: in _emit
+    response = handler(**kwargs)
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:207: in __call__
+    if self._checker(**checker_kwargs):
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:284: in __call__
+    should_retry = self._should_retry(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:320: in _should_retry
+    return self._checker(attempt_number, response, caught_exception)
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:363: in __call__
+    checker_response = checker(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:247: in __call__
+    return self._check_caught_exception(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:416: in _check_caught_exception
+    raise caught_exception
+.local\venv311\Lib\site-packages\botocore\endpoint.py:281: in _do_get_response
+    http_response = self._send(request)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:385: in _send
+    return self.http_session.send(request)
+.local\venv311\Lib\site-packages\botocore\httpsession.py:540: in send
+    raise EndpointConnectionError(endpoint_url=request.url, error=e)
+E   botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/ea9f6bff-aaee-47c7-95d3-7099f88fe157/jobs/9317228e-f042-42b1-98fe-e1a34b6dbdde/audio"
+_____________ test_completed_job_keeps_current_attempt_metrics[1] _____________
+.local\venv311\Lib\site-packages\urllib3\connection.py:239: in _new_conn
+    sock = connection.create_connection(
+.local\venv311\Lib\site-packages\urllib3\util\connection.py:85: in create_connection
+    raise err
+.local\venv311\Lib\site-packages\urllib3\util\connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+
+The above exception was the direct cause of the following exception:
+.local\venv311\Lib\site-packages\botocore\httpsession.py:509: in send
+    urllib_response = conn.urlopen(
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:847: in urlopen
+    retries = retries.increment(
+.local\venv311\Lib\site-packages\urllib3\util\retry.py:485: in increment
+    raise reraise(type(error), error, _stacktrace)
+.local\venv311\Lib\site-packages\urllib3\util\util.py:39: in reraise
+    raise value
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:793: in urlopen
+    response = self._make_request(
+.local\venv311\Lib\site-packages\urllib3\connectionpool.py:499: in _make_request
+    conn.request(
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:96: in request
+    rval = super().request(method, url, body, headers, *args, **kwargs)
+.local\venv311\Lib\site-packages\urllib3\connection.py:567: in request
+    self.endheaders()
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\http\client.py:1298: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:123: in _send_output
+    self.send(msg)
+.local\venv311\Lib\site-packages\botocore\awsrequest.py:223: in send
+    return super().send(str)
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\http\client.py:996: in send
+    self.connect()
+.local\venv311\Lib\site-packages\urllib3\connection.py:398: in connect
+    self.sock = self._new_conn()
+.local\venv311\Lib\site-packages\urllib3\connection.py:254: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: AWSHTTPConnection(host='127.0.0.1', port=19100): Failed to establish a new connection: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+
+During handling of the above exception, another exception occurred:
+tests\workers\test_queue_revalidation.py:26: in test_completed_job_keeps_current_attempt_metrics
+    item = create(jobs)
+tests\workers\test_durable_jobs.py:54: in create
+    return submit(engine, store, settings, identity, make_wav_bytes(0.1), key, queue)
+services\workers\jobs.py:98: in submit
+    storage.put(identity.tenant_id, job_id, data)
+services\workers\storage.py:45: in put
+    self.client.put_object(
+.local\venv311\Lib\site-packages\botocore\client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+.local\venv311\Lib\site-packages\botocore\context.py:123: in wrapper
+    return func(*args, **kwargs)
+.local\venv311\Lib\site-packages\botocore\client.py:1076: in _make_api_call
+    http, parsed_response = self._make_request(
+.local\venv311\Lib\site-packages\botocore\client.py:1100: in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:119: in make_request
+    return self._send_request(request_dict, operation_model)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:202: in _send_request
+    while self._needs_retry(
+.local\venv311\Lib\site-packages\botocore\endpoint.py:362: in _needs_retry
+    responses = self._event_emitter.emit(
+.local\venv311\Lib\site-packages\botocore\hooks.py:412: in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+.local\venv311\Lib\site-packages\botocore\hooks.py:256: in emit
+    return self._emit(event_name, kwargs)
+.local\venv311\Lib\site-packages\botocore\hooks.py:239: in _emit
+    response = handler(**kwargs)
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:207: in __call__
+    if self._checker(**checker_kwargs):
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:284: in __call__
+    should_retry = self._should_retry(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:320: in _should_retry
+    return self._checker(attempt_number, response, caught_exception)
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:363: in __call__
+    checker_response = checker(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:247: in __call__
+    return self._check_caught_exception(
+.local\venv311\Lib\site-packages\botocore\retryhandler.py:416: in _check_caught_exception
+    raise caught_exception
+.local\venv311\Lib\site-packages\botocore\endpoint.py:281: in _do_get_response
+    http_response = self._send(request)
+.local\venv311\Lib\site-packages\botocore\endpoint.py:385: in _send
+    return self.http_session.send(request)
+.local\venv311\Lib\site-packages\botocore\httpsession.py:540: in send
+    raise EndpointConnectionError(endpoint_url=request.url, error=e)
+E   botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/e22f007d-b26c-4316-a5d6-2dc341a0c970/jobs/1bad13a9-774e-4957-9a57-965e6755f9f7/audio"
+============================== warnings summary ===============================
+.local\venv311\Lib\site-packages\starlette\testclient.py:45
+  C:\Users\TIJINI\OneDrive\Documents\Call center audio Analysis\Call center audio Analysis\.local\venv311\Lib\site-packages\starlette\testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+SKIPPED [1] tests\unit\test_environment_diagnostics.py:39: Windows and PowerShell 7.2+ are required
+SKIPPED [1] tests\unit\test_environment_diagnostics.py:45: Windows and PowerShell 7.2+ are required
+SKIPPED [1] tests\unit\test_environment_diagnostics.py:55: Windows and PowerShell 7.2+ are required
+SKIPPED [1] tests\unit\test_environment_diagnostics.py:64: Windows and PowerShell 7.2+ are required
+SKIPPED [1] tests\unit\test_environment_diagnostics.py:74: Windows and PowerShell 7.2+ are required
+SKIPPED [3] tests\unit\test_environment_diagnostics.py:86: Windows and PowerShell 7.2+ are required
+SKIPPED [1] tests\unit\test_environment_diagnostics.py:104: Windows and PowerShell 7.2+ are required
+SKIPPED [1] tests\unit\test_environment_diagnostics.py:112: Windows and PowerShell 7.2+ are required
+SKIPPED [1] tests\unit\test_environment_diagnostics.py:128: Windows and PowerShell 7.2+ are required
+SKIPPED [1] tests\unit\test_environment_diagnostics.py:139: Windows and PowerShell 7.2+ are required
+27 failed, 541 passed, 12 skipped, 1 warning in 434.82s (0:07:14)
+EXIT=1

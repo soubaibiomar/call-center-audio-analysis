@@ -18,8 +18,15 @@ from starlette.websockets import WebSocketDisconnect
 from services.api.auth import Principal
 from services.api.db.models import User
 from services.api.routes.jobs import get_identity
-from services.streaming.broker import LiveBroker
+from services.streaming.assistant import LiveAssistant
+from services.streaming.broker import LiveBroker, Room
 from services.streaming.contracts import (
+    AssistCancelReceipt,
+    AssistFeedback,
+    AssistFeedbackReceipt,
+    AssistMetrics,
+    AssistStatus,
+    AssistToggle,
     AudioReceipt,
     FlushReceipt,
     LiveConfig,
@@ -69,6 +76,10 @@ def live_routers(broker: LiveBroker, engine: Callable[[], Engine]) -> tuple[APIR
             analysis_available=broker.asr is not None,
             model_id="local-faster-whisper" if broker.asr else None,
             session_limit_seconds=broker.settings.ttl_seconds,
+            assist_available=broker.assistant is not None,
+            assist_min_interval_seconds=broker.settings.assist_min_interval_seconds
+            if broker.assistant is not None
+            else 0,
         )
 
     @http.get("/peers", response_model=LivePeers)
@@ -198,6 +209,63 @@ def live_routers(broker: LiveBroker, engine: Callable[[], Engine]) -> tuple[APIR
                 broker.end(room, "ended")
                 raise HTTPException(403)
         return FlushReceipt(scheduled_windows=broker.flush(room, identity, data.consent_revision))
+
+    async def members_enabled(room_id: UUID, identity: Principal) -> Room:
+        room = broker.room(str(room_id), identity)
+        for user_id in room.participants:
+            if not await run_in_threadpool(
+                available_user, Principal(room.tenant, user_id, "agent")
+            ):
+                broker.end(room, "ended")
+                raise HTTPException(403)
+        return room
+
+    def assistant() -> LiveAssistant:
+        broker.enabled()
+        if broker.assistant is None:
+            raise HTTPException(503)
+        return broker.assistant
+
+    @http.put("/sessions/{room_id}/assist", response_model=AssistStatus)
+    async def assist(
+        room_id: UUID, data: AssistToggle, request: Request, identity: Identity
+    ) -> AssistStatus:
+        """Opt in/out of private suggestions. Requires current two-party analysis consent."""
+        origin(request)
+        service = assistant()
+        room = await members_enabled(room_id, identity)
+        enabled = service.toggle(room, identity, data.enabled, data.consent_revision)
+        return AssistStatus(
+            enabled=enabled,
+            available=True,
+            min_interval_seconds=broker.settings.assist_min_interval_seconds,
+        )
+
+    @http.post("/sessions/{room_id}/assist/cancel", response_model=AssistCancelReceipt)
+    async def assist_cancel(
+        room_id: UUID, request: Request, identity: Identity
+    ) -> AssistCancelReceipt:
+        origin(request)
+        service = assistant()
+        return AssistCancelReceipt(
+            cancelled=service.cancel(broker.room(str(room_id), identity), identity)
+        )
+
+    @http.post("/sessions/{room_id}/assist/feedback", response_model=AssistFeedbackReceipt)
+    async def assist_feedback(
+        room_id: UUID, data: AssistFeedback, request: Request, identity: Identity
+    ) -> AssistFeedbackReceipt:
+        """Records the agent's own choice. Nothing is sent to the other participant."""
+        origin(request)
+        service = assistant()
+        room = broker.room(str(room_id), identity)
+        return AssistFeedbackReceipt(recorded=service.feedback(room, identity, data))
+
+    @http.get("/assist/metrics", response_model=AssistMetrics)
+    async def assist_metrics(identity: Identity) -> AssistMetrics:
+        if identity.role not in {"supervisor", "admin"}:
+            raise HTTPException(403)
+        return assistant().snapshot(identity.tenant_id)
 
     @sockets.websocket("/api/v1/live/socket/{room_id}")
     async def socket(websocket: WebSocket, room_id: UUID) -> None:

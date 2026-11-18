@@ -277,3 +277,16 @@ Darija word error stayed around 100%. An offline live replay mode now scores
 approved validation recordings through the actual windowing and reconciliation.
 Representative, human-reviewed customer calls and acceptable Darija recognition
 remain open. See the [model comparison](../benchmarks/LIVE_ASR_MODEL_COMPARISON_20261110.md).
+
+## Live agent assistance (STEP_27) — 2026-11-17
+
+Suggestions are optional, private to the opted-in agent and never sent. Relevance
+thresholds (0.35 similarity, 0.05 margin) were exercised only with a lexical test-double
+embedder and must be recalibrated for BGE-M3 on an approved labelled query set. High-risk
+detection is a bilingual keyword list and can miss paraphrased promises. Qwen phrasing,
+BGE-M3 retrieval latency/quality, GPU memory and agent helpfulness were not measured;
+the feedback endpoint collects ratings but no reviewer study has run. Metrics are in
+memory and reset on restart. The two-party demo assumes the other participant is the
+customer. The browser evidence used scripted recognition, not Whisper. On the current
+machine, Windows Smart App Control blocks some compiled wheels (ctranslate2 4.9.0,
+mypyc mypy, jiter) and Redis/MinIO are not running, so worker tests cannot execute.

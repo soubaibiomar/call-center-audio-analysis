@@ -99,18 +99,45 @@ class KnowledgeStore:
         revision: str,
         limit: int = 5,
     ) -> list[Chunk]:
+        return [
+            chunk
+            for chunk, _ in self.search_scored(
+                vector,
+                tenant_id=tenant_id,
+                department=department,
+                role=role,
+                revision=revision,
+                limit=limit,
+            )
+        ]
+
+    def search_scored(
+        self,
+        vector: list[float],
+        *,
+        tenant_id: UUID,
+        department: str,
+        role: str,
+        revision: str,
+        limit: int = 5,
+    ) -> list[tuple[Chunk, float]]:
+        """ACL-filtered nearest chunks with cosine similarity (1 - pgvector cosine distance)."""
         if not 1 <= limit <= 20 or role not in {"agent", "supervisor", "admin"}:
             raise ValueError("Invalid retrieval bounds")
+        literal = vector_literal(vector)
         rows = self.connection.execute(
-            """SELECT c.chunk FROM knowledge_chunks c
+            """SELECT c.chunk, 1 - (c.embedding <=> %s::vector) FROM knowledge_chunks c
             JOIN knowledge_documents d ON (c.tenant_id=d.tenant_id AND c.document_id=d.id)
             WHERE d.tenant_id=%s AND d.metadata->>'department'=%s
             AND d.metadata->'roles' ? %s AND (d.metadata->>'approved')::boolean
             AND (d.metadata->>'expires_at')::timestamptz > now()
             AND d.model_revision=%s ORDER BY c.embedding <=> %s::vector LIMIT %s""",
-            (tenant_id, department, role, revision, vector_literal(vector), limit),
+            (literal, tenant_id, department, role, revision, literal, limit),
         ).fetchall()
         return [
-            Chunk.model_validate(row[0] if isinstance(row[0], dict) else json.loads(row[0]))
+            (
+                Chunk.model_validate(row[0] if isinstance(row[0], dict) else json.loads(row[0])),
+                float(row[1]),
+            )
             for row in rows
         ]

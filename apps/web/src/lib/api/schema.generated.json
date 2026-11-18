@@ -425,6 +425,16 @@
             "title": "Analysis Available",
             "type": "boolean"
           },
+          "assist_available": {
+            "default": false,
+            "title": "Assist Available",
+            "type": "boolean"
+          },
+          "assist_min_interval_seconds": {
+            "default": 0,
+            "title": "Assist Min Interval Seconds",
+            "type": "number"
+          },
           "enabled": {
             "title": "Enabled",
             "type": "boolean"
@@ -595,6 +605,17 @@
       "LiveEvent": {
         "additionalProperties": false,
         "properties": {
+          "assist": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AssistSuggestion"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
           "code": {
             "anyOf": [
               {
@@ -688,7 +709,8 @@
               "transcript",
               "notice",
               "pong",
-              "terminated"
+              "terminated",
+              "assist"
             ],
             "title": "Type",
             "type": "string"
@@ -814,6 +836,253 @@
           "scheduled_windows"
         ],
         "title": "FlushReceipt",
+        "type": "object"
+      },
+      "AssistSuggestion": {
+        "additionalProperties": false,
+        "description": "Private, optional agent-facing suggestion. Never sent to the other participant.",
+        "properties": {
+          "auto_send": {
+            "const": false,
+            "default": false,
+            "title": "Auto Send",
+            "type": "boolean"
+          },
+          "citation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AssistCitation"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "context_chars": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Context Chars",
+            "type": "integer"
+          },
+          "delivery": {
+            "const": "agent_only",
+            "default": "agent_only",
+            "title": "Delivery",
+            "type": "string"
+          },
+          "generation_ms": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Generation Ms"
+          },
+          "generator": {
+            "anyOf": [
+              {
+                "enum": [
+                  "extractive",
+                  "qwen",
+                  "extractive_fallback"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Generator"
+          },
+          "human_control": {
+            "const": "agent_decides",
+            "default": "agent_decides",
+            "title": "Human Control",
+            "type": "string"
+          },
+          "prompt_chars": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Prompt Chars",
+            "type": "integer"
+          },
+          "prompt_token_estimate": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Prompt Token Estimate",
+            "type": "integer"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Reason"
+          },
+          "retrieval_ms": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Retrieval Ms"
+          },
+          "retry_after_seconds": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Retry After Seconds"
+          },
+          "risk": {
+            "default": "standard",
+            "enum": [
+              "standard",
+              "approval_required"
+            ],
+            "title": "Risk",
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "pending",
+              "ready",
+              "abstained",
+              "cancelled",
+              "rate_limited",
+              "failed"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "suggestion_id": {
+            "format": "uuid",
+            "title": "Suggestion Id",
+            "type": "string"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "maxLength": 320,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Text"
+          },
+          "total_ms": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Total Ms"
+          },
+          "trigger_utterance_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Trigger Utterance Id"
+          }
+        },
+        "required": [
+          "suggestion_id",
+          "state"
+        ],
+        "title": "AssistSuggestion",
+        "type": "object"
+      },
+      "AssistStatus": {
+        "additionalProperties": false,
+        "properties": {
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "min_interval_seconds": {
+            "title": "Min Interval Seconds",
+            "type": "number"
+          }
+        },
+        "required": [
+          "enabled",
+          "available",
+          "min_interval_seconds"
+        ],
+        "title": "AssistStatus",
+        "type": "object"
+      },
+      "AssistCancelReceipt": {
+        "additionalProperties": false,
+        "properties": {
+          "cancelled": {
+            "maximum": 1,
+            "minimum": 0,
+            "title": "Cancelled",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "cancelled"
+        ],
+        "title": "AssistCancelReceipt",
+        "type": "object"
+      },
+      "AssistFeedbackReceipt": {
+        "additionalProperties": false,
+        "properties": {
+          "recorded": {
+            "title": "Recorded",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "recorded"
+        ],
+        "title": "AssistFeedbackReceipt",
         "type": "object"
       },
       "CallReviewView": {
@@ -1788,6 +2057,80 @@
         "title": "LiveSignal",
         "type": "object"
       },
+      "AssistCitation": {
+        "additionalProperties": false,
+        "properties": {
+          "effective_date": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Effective Date"
+          },
+          "passage": {
+            "maxLength": 4000,
+            "title": "Passage",
+            "type": "string"
+          },
+          "relevance": {
+            "anyOf": [
+              {
+                "maximum": 1,
+                "minimum": -1,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Relevance"
+          },
+          "section": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Section"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Source"
+          },
+          "source_id": {
+            "maxLength": 200,
+            "title": "Source Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_id",
+          "passage"
+        ],
+        "title": "AssistCitation",
+        "type": "object"
+      },
       "ReviewSnapshot": {
         "additionalProperties": false,
         "properties": {
@@ -2319,6 +2662,39 @@
           "passage": {
             "title": "Passage",
             "type": "string"
+          },
+          "relevance": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Relevance"
+          },
+          "section": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Section"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
           },
           "source_id": {
             "title": "Source Id",

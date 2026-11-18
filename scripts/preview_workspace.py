@@ -6,7 +6,7 @@ import os
 import time
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import jwt
 import uvicorn
@@ -21,6 +21,7 @@ from services.api.app import create_app
 from services.api.db.models import ExternalIdentity, Job, ModelVersion, Tenant, User
 from services.api.settings import ApiSettings
 from services.knowledge.grounding import PolicyAnswer, PolicyEvidence
+from services.streaming.contracts import LiveTranscriptSpan
 from src.database.connection import get_engine
 from src.graph.state import ActionItem, ComplianceFlag, TranscriptionSegment
 from src.services.model_runs import ModelRun
@@ -29,10 +30,51 @@ from tests.conftest import make_wav_bytes
 from tests.integration.test_postgresql_persistence import add_report
 
 
+class ScriptedASR:
+    """STEP_27 preview only: scripted recognition so assistance can be exercised in a real
+    browser call without a local Whisper checkpoint. It is not speech recognition."""
+
+    text = "My parcel delivery is late and the tracking has not moved."
+
+    def transcribe(self, pcm: bytes) -> list[LiveTranscriptSpan]:
+        return [LiveTranscriptSpan(start_seconds=0, end_seconds=1, text=self.text)]
+
+
+def step27_live(port: int) -> dict[str, object]:
+    """Synthetic policies + lexical test-double retrieval, scoped to the caller's tenant."""
+    from services.knowledge.grounding import RankedPolicyService
+    from services.streaming.settings import LiveSettings
+    from src.agents.live_assist import LiveAssistGraph
+    from tests.live_assist.fixtures import MemoryStore, chunks_for, documents
+
+    def factory(identity):  # type: ignore[no-untyped-def]
+        tenant = UUID(identity.tenant_id)
+        memory = MemoryStore(list(chunks_for(documents(tenant)).values()))
+        return LiveAssistGraph(
+            RankedPolicyService(
+                memory.retriever(tenant, "support", identity.role),
+                tenant_id=tenant,
+                department="support",
+                role=identity.role,
+            )
+        )
+
+    return {
+        "live_settings": LiveSettings(
+            enabled=True,
+            origins=(f"http://127.0.0.1:{port}",),
+            assist_enabled=True,
+            assist_min_interval_seconds=4,
+        ),
+        "live_asr": ScriptedASR(),
+        "live_assist": factory,
+    }
+
+
 def main() -> None:
     step = os.getenv("PROJECT28_PREVIEW_STEP", "23")
     port = int(os.getenv("PROJECT28_PREVIEW_PORT", "8784"))
-    if step not in {"23", "24", "25", "26"} or port not in {8784, 8786, 8788, 8790}:
+    if step not in {"23", "24", "25", "26", "27"} or port not in {8784, 8786, 8788, 8790, 8792}:
         raise ValueError("Unsupported isolated preview")
     admin_url = Path(os.environ["PROJECT28_TEST_ADMIN_URL_FILE"]).read_text().strip()
     runtime_url = Path(os.environ["PROJECT28_TEST_APP_URL_FILE"]).read_text().strip()
@@ -183,11 +225,15 @@ def main() -> None:
         ),
         encoding="utf-8",
     )
+    live: dict[str, object] = {}
+    if step == "27":
+        live = step27_live(port)
     app = create_app(
         ApiSettings(issuer=issuer, audience=audience, public_key=public, synthetic_data=True),
         runtime,
+        **live,  # type: ignore[arg-type]
     )
-    if os.name == "nt" and step in {"25", "26"}:
+    if os.name == "nt" and step in {"25", "26", "27"}:
         # Avoid Windows Proactor shutdown callbacks when a browser drops a socket.
         asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
     uvicorn.run(
