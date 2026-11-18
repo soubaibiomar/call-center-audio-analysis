@@ -1,0 +1,36 @@
+{
+  "description": "STEP_28 reproducible live latency scenarios. Audio: scripts/generate_speech_fixtures.ps1 (local SAPI). Models: Systran faster-whisper revisions pinned in .local/models/receipt.json.",
+  "audio": {
+    "en": {
+      "file": ".local/step28-speech-en.wav",
+      "reference": "My parcel delivery is late and the tracking has not moved. I want a refund for my unused annual plan. The parcel was supposed to arrive last week. I forgot my password and cannot access my account. Can you open a delivery investigation ticket for me? Thank you, that is all for today."
+    },
+    "fr": {
+      "file": ".local/step28-speech-fr.wav",
+      "reference": "Bonjour, j'ai reçu une facture en double ce mois-ci. Les deux factures ont le même montant. Pouvez-vous corriger ce doublon rapidement ? Merci, ce sera tout pour aujourd'hui."
+    }
+  },
+  "models": {
+    "tiny": ".local/models/faster-whisper-tiny",
+    "small": ".local/models/faster-whisper-small"
+  },
+  "settings": {"assist_min_interval_seconds": 4, "pending_windows": 4, "seconds": 32},
+  "scenarios": [
+    {"name": "seq-tiny-cpu", "model": "tiny", "device": "cpu", "streams": 1, "audio": "en", "assist": true},
+    {"name": "seq-small-cpu", "model": "small", "device": "cpu", "streams": 1, "audio": "en", "assist": true},
+    {"name": "seq-small-cuda", "model": "small", "device": "cuda", "streams": 1, "audio": "en", "assist": true},
+    {"name": "seq-small-cuda-fr", "model": "small", "device": "cuda", "streams": 1, "audio": "fr", "assist": true, "seconds": 19},
+    {"name": "conc2-small-cuda", "model": "small", "device": "cuda", "streams": 2, "audio": "en", "assist": true},
+    {"name": "conc4-small-cuda", "model": "small", "device": "cuda", "streams": 4, "audio": "en", "assist": true},
+    {"name": "conc6-small-cuda", "model": "small", "device": "cuda", "streams": 6, "audio": "en", "assist": true},
+    {"name": "conc8-small-cuda", "model": "small", "device": "cuda", "streams": 8, "audio": "en", "assist": true},
+    {"name": "conc2-small-cpu", "model": "small", "device": "cpu", "streams": 2, "audio": "en", "assist": true},
+    {"name": "conc4-small-cpu", "model": "small", "device": "cpu", "streams": 4, "audio": "en", "assist": true},
+    {"name": "conc4-tiny-cpu", "model": "tiny", "device": "cpu", "streams": 4, "audio": "en", "assist": true},
+    {"name": "seq-small-cuda-en-pinned", "model": "small", "device": "cuda", "streams": 1, "audio": "en", "assist": true, "language": "en"},
+    {"name": "conc2-small-cuda-en-pinned", "model": "small", "device": "cuda", "streams": 2, "audio": "en", "assist": true, "language": "en"},
+    {"name": "conc4-small-cuda-en-pinned", "model": "small", "device": "cuda", "streams": 4, "audio": "en", "assist": true, "language": "en"},
+    {"name": "seq-tiny-cpu-en-pinned", "model": "tiny", "device": "cpu", "streams": 1, "audio": "en", "assist": true, "language": "en"},
+    {"name": "oom-small-cuda", "model": "small", "device": "cuda", "streams": 1, "audio": "en", "assist": true, "oom": true}
+  ]
+}

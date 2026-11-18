@@ -1,0 +1,14 @@
+{
+  "Systran/faster-whisper-tiny": {
+    "revision": "d90ca5fe260221311c53c58e660288d3deb8d356",
+    "path": ".local\\models\\faster-whisper-tiny",
+    "model_bin_sha256": "dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1",
+    "bytes": 75538270
+  },
+  "Systran/faster-whisper-small": {
+    "revision": "536b0662742c02347bc0e980a01041f333bce120",
+    "path": ".local\\models\\faster-whisper-small",
+    "model_bin_sha256": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+    "bytes": 483546902
+  }
+}

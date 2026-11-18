@@ -1,0 +1,13 @@
+
+> project28-web@0.1.0 test
+> vitest run
+
+
+ RUN  v5.0.5 C:/Users/TIJINI/OneDrive/Documents/Call center audio Analysis/Call center audio Analysis/apps/web
+
+
+ Test Files  8 passed (8)
+      Tests  53 passed (53)
+   Start at  20:07:12
+   Duration  77.87s (environment 41%, import 40%, setup 10%, tests 6%, transform 3%)
+

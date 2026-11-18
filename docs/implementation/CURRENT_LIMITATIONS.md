@@ -290,3 +290,14 @@ memory and reset on restart. The two-party demo assumes the other participant is
 customer. The browser evidence used scripted recognition, not Whisper. On the current
 machine, Windows Smart App Control blocks some compiled wheels (ctranslate2 4.9.0,
 mypyc mypy, jiter) and Redis/MinIO are not running, so worker tests cannot execute.
+
+## Live latency and GPU limits (STEP_28) — 2026-11-18
+
+Measured on an RTX 3050 4 GB laptop with OneDrive syncing the project; each scenario ran
+once with 4–24 finals, so p95/p99 are indicative. Live use requires the GPU here: Whisper
+Small on CPU cannot keep up with one stream and the CPU fallback after a GPU OOM preserves
+session integrity but not latency (147.9 s p95). Automatic language detection causes slow
+outliers; `LIVE_ASR_LANGUAGE` fixes this only for single-language calls. Only GPU OOM
+triggers degradation automatically; LLM pressure levels must be set by hooks not yet
+written. Latency windows are process-local and reset on restart. Qwen, BGE-M3 and emotion
+GPU co-residency, remote network jitter, telephony audio and long calls are not measured.

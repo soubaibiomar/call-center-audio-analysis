@@ -15,10 +15,13 @@ class LiveSettings:
     pending_windows: int = 4
     silero_vad: bool = False
     asr_device: str = "cpu"
+    asr_language: str | None = None
     # STEP_27 grounded assistance: opt-in, per-subscriber rate limit and generation bound.
     assist_enabled: bool = False
     assist_min_interval_seconds: float = 8.0
     assist_timeout_seconds: float = 20.0
+    # STEP_28: on GPU out-of-memory, move live ASR to CPU INT8 instead of pausing analysis.
+    asr_cpu_fallback: bool = True
 
     def __post_init__(self) -> None:
         if self.enabled and os.getenv("WEB_CONCURRENCY", "1") != "1":
@@ -59,7 +62,9 @@ class LiveSettings:
             model_path=os.getenv("LIVE_ASR_MODEL_PATH", ""),
             silero_vad=os.getenv("LIVE_SILERO_VAD", "false").lower() == "true",
             asr_device=os.getenv("LIVE_ASR_DEVICE", "cpu").strip().lower(),
+            asr_language=os.getenv("LIVE_ASR_LANGUAGE", "").strip().lower() or None,
             assist_enabled=os.getenv("LIVE_ASSIST_ENABLED", "false").lower() == "true",
             assist_min_interval_seconds=float(os.getenv("LIVE_ASSIST_MIN_INTERVAL_SECONDS", "8")),
             assist_timeout_seconds=float(os.getenv("LIVE_ASSIST_TIMEOUT_SECONDS", "20")),
+            asr_cpu_fallback=os.getenv("LIVE_ASR_CPU_FALLBACK", "true").lower() == "true",
         )

@@ -234,6 +234,7 @@ class LiveEvent(Strict):
     consent_revision: int | None = None
     transcript: TranscriptRevision | None = None
     assist: AssistSuggestion | None = None
+    emitted_at_unix_ms: float | None = Field(default=None, ge=0, allow_inf_nan=False)
     code: (
         Literal[
             "analysis_failed",
@@ -242,6 +243,8 @@ class LiveEvent(Strict):
             "disconnected",
             "expired",
             "backpressure",
+            "degraded_asr_cpu",
+            "gpu_unavailable",
         ]
         | None
     ) = None
@@ -252,3 +255,38 @@ class AudioReceipt(Strict):
     accepted_samples: int
     buffered_samples: int
     consent_revision: int
+
+
+class LatencyStage(Strict):
+    stage: str = Field(max_length=40)
+    n: int = Field(ge=0)
+    p50_ms: float | None = None
+    p95_ms: float | None = None
+    p99_ms: float | None = None
+    max_ms: float | None = None
+
+
+class GpuSnapshot(Strict):
+    name: str = Field(max_length=200)
+    used_mb: int = Field(ge=0)
+    total_mb: int = Field(ge=0)
+    utilization_percent: int = Field(ge=0, le=100)
+
+
+class DegradationView(Strict):
+    mode: Literal["full", "assist_extractive", "assist_paused", "asr_cpu", "analysis_paused"]
+    reason: str | None = Field(default=None, max_length=200)
+    since_unix: float
+    gpu_oom_events: int = Field(ge=0)
+    asr_device: str | None = Field(default=None, max_length=20)
+
+
+class LatencyReport(Strict):
+    """Process-local live latency windows (newest 2,048 samples per stage) for developers."""
+
+    stages: list[LatencyStage]
+    gpu: GpuSnapshot | None
+    process_rss_mb: float | None
+    degradation: DegradationView
+    active_rooms: int = Field(ge=0)
+    pending_windows: int = Field(ge=0)

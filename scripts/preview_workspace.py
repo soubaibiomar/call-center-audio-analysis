@@ -71,10 +71,33 @@ def step27_live(port: int) -> dict[str, object]:
     }
 
 
+def step28_live(port: int) -> dict[str, object]:
+    """STEP_28 preview: real cached Whisper (path/device from env) plus STEP_27 assistance."""
+    from services.streaming.asr import LocalWhisper
+
+    live = step27_live(port)
+    path = os.environ["PROJECT28_PREVIEW_ASR_PATH"]
+    device = os.getenv("PROJECT28_PREVIEW_ASR_DEVICE", "cuda")
+    asr = LocalWhisper(
+        path, device=device, language=os.getenv("PROJECT28_PREVIEW_ASR_LANGUAGE") or None
+    )
+    for _ in range(3):  # warm-up: first CUDA decode compiles kernels
+        asr.transcribe_words(bytes(64000))
+    live["live_asr"] = asr
+    return live
+
+
 def main() -> None:
     step = os.getenv("PROJECT28_PREVIEW_STEP", "23")
     port = int(os.getenv("PROJECT28_PREVIEW_PORT", "8784"))
-    if step not in {"23", "24", "25", "26", "27"} or port not in {8784, 8786, 8788, 8790, 8792}:
+    if step not in {"23", "24", "25", "26", "27", "28"} or port not in {
+        8784,
+        8786,
+        8788,
+        8790,
+        8792,
+        8794,
+    }:
         raise ValueError("Unsupported isolated preview")
     admin_url = Path(os.environ["PROJECT28_TEST_ADMIN_URL_FILE"]).read_text().strip()
     runtime_url = Path(os.environ["PROJECT28_TEST_APP_URL_FILE"]).read_text().strip()
@@ -228,12 +251,14 @@ def main() -> None:
     live: dict[str, object] = {}
     if step == "27":
         live = step27_live(port)
+    if step == "28":
+        live = step28_live(port)
     app = create_app(
         ApiSettings(issuer=issuer, audience=audience, public_key=public, synthetic_data=True),
         runtime,
         **live,  # type: ignore[arg-type]
     )
-    if os.name == "nt" and step in {"25", "26", "27"}:
+    if os.name == "nt" and step in {"25", "26", "27", "28"}:
         # Avoid Windows Proactor shutdown callbacks when a browser drops a socket.
         asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
     uvicorn.run(

@@ -28,7 +28,11 @@ from services.streaming.contracts import (
     AssistStatus,
     AssistToggle,
     AudioReceipt,
+    DegradationView,
     FlushReceipt,
+    GpuSnapshot,
+    LatencyReport,
+    LatencyStage,
     LiveConfig,
     LiveConsent,
     LiveCreate,
@@ -42,6 +46,7 @@ from services.streaming.contracts import (
     SocketMessage,
     TranscriptFlush,
 )
+from services.streaming.telemetry import process_rss_mb, read_gpu
 from src.database.connection import session_scope
 
 Identity = Annotated[Principal, Depends(get_identity)]
@@ -174,6 +179,7 @@ def live_routers(broker: LiveBroker, engine: Callable[[], Engine]) -> tuple[APIR
         revision: Annotated[int, Header(alias="X-Consent-Revision", ge=0)],
     ) -> AudioReceipt:
         origin(request)
+        received = time.perf_counter()
         room = broker.room(str(room_id), identity)
         if not broker.allowed(room):
             raise HTTPException(403)
@@ -192,7 +198,10 @@ def live_routers(broker: LiveBroker, engine: Callable[[], Engine]) -> tuple[APIR
             data.extend(part)
         # Consent may have changed while the body was being received: recheck membership/gates.
         room = broker.room(str(room_id), identity)
-        return broker.audio(room, identity, bytes(data), sequence, start_sample, revision)
+        receipt = broker.audio(room, identity, bytes(data), sequence, start_sample, revision)
+        # Request handling through acceptance: auth checks, body read, VAD and scheduling.
+        broker.telemetry.record("audio_ingress", (time.perf_counter() - received) * 1000)
+        return receipt
 
     @http.post("/sessions/{room_id}/finalize", response_model=FlushReceipt)
     async def finalize(
@@ -267,6 +276,43 @@ def live_routers(broker: LiveBroker, engine: Callable[[], Engine]) -> tuple[APIR
             raise HTTPException(403)
         return assistant().snapshot(identity.tenant_id)
 
+    def operator(identity: Principal) -> None:
+        broker.enabled()
+        if identity.role not in {"supervisor", "admin"}:
+            raise HTTPException(403)
+
+    def latency_report() -> LatencyReport:
+        gpu = read_gpu()
+        state = broker.degradation
+        return LatencyReport(
+            stages=[LatencyStage(**vars(stage)) for stage in broker.telemetry.stats()],
+            gpu=None if gpu is None else GpuSnapshot(**vars(gpu)),
+            process_rss_mb=process_rss_mb(),
+            degradation=DegradationView(
+                mode=state.mode,
+                reason=state.reason,
+                since_unix=state.since_unix,
+                gpu_oom_events=state.gpu_oom_events,
+                asr_device=getattr(broker.asr, "device", None),
+            ),
+            active_rooms=len(broker.rooms),
+            pending_windows=broker.work.qsize(),
+        )
+
+    @http.get("/latency", response_model=LatencyReport)
+    async def latency(identity: Identity) -> LatencyReport:
+        """Developer diagnostics: stage percentiles, VRAM and degradation; no transcript text."""
+        operator(identity)
+        return await run_in_threadpool(latency_report)
+
+    @http.post("/degradation/restore", response_model=LatencyReport)
+    async def restore(request: Request, identity: Identity) -> LatencyReport:
+        """Explicit operator return to configured devices after a GPU incident."""
+        origin(request)
+        operator(identity)
+        broker.restore_full()
+        return await run_in_threadpool(latency_report)
+
     @sockets.websocket("/api/v1/live/socket/{room_id}")
     async def socket(websocket: WebSocket, room_id: UUID) -> None:
         if (
@@ -301,6 +347,13 @@ def live_routers(broker: LiveBroker, engine: Callable[[], Engine]) -> tuple[APIR
                 while True:
                     event = await queue.get()
                     await asyncio.wait_for(websocket.send_json(event.model_dump(mode="json")), 5)
+                    if event.emitted_at_unix_ms is not None and event.type in {
+                        "transcript",
+                        "assist",
+                    }:
+                        broker.telemetry.record(
+                            "event_delivery", time.time() * 1000 - event.emitted_at_unix_ms
+                        )
                     if event.type == "terminated":
                         await websocket.close(code=1000)
                         return

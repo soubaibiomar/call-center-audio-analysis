@@ -1,0 +1,25 @@
+ apps/web/scripts/generate-api.mjs               |   2 +
+ apps/web/src/features/live/LivePage.tsx         |   8 +
+ apps/web/src/features/live/live.css             |  84 ++++
+ apps/web/src/features/live/transport.ts         |  26 ++
+ apps/web/src/lib/api/client.ts                  |   4 +-
+ apps/web/src/lib/api/generated.ts               |  38 +-
+ apps/web/src/lib/api/schema.generated.json      | 229 +++++++++-
+ apps/web/src/lib/api/validators.generated.d.mts |   1 +
+ apps/web/src/lib/api/validators.generated.mjs   |   2 +-
+ docs/api/openapi.json                           | 537 +++++++++++++++++++++++-
+ docs/implementation/CURRENT_LIMITATIONS.md      |  11 +
+ docs/implementation/PROGRESS.md                 |  17 +
+ pyproject.toml                                  |   1 +
+ requirements.txt                                |   1 +
+ scripts/preview_workspace.py                    |  29 +-
+ services/api/app.py                             |   6 +-
+ services/streaming/asr.py                       |  57 ++-
+ services/streaming/assistant.py                 |  24 +-
+ services/streaming/broker.py                    |  67 ++-
+ services/streaming/contracts.py                 |  38 ++
+ services/streaming/routes.py                    |  55 ++-
+ services/streaming/settings.py                  |   5 +
+ src/agents/live_assist.py                       |   9 +
+ tests/api/test_api.py                           |   2 +-
+ 24 files changed, 1234 insertions(+), 19 deletions(-)

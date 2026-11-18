@@ -18,6 +18,12 @@ export type MediaStats = {
     totalSamplesReceived: number | null;
     dtlsState: string | null;
     codec: string | null;
+    jitterMs: number | null;
+};
+/** Bounded browser-side samples for the developer latency panel (STEP_28). */
+export type ClientTimings = {
+    deliveryMs: number[];
+    uploadMs: number[];
 };
 export type CallUpdate = {
     session?: LiveSessionView | null;
@@ -26,6 +32,7 @@ export type CallUpdate = {
     stats?: MediaStats;
     receivedSamples?: number;
     event?: LiveEvent;
+    timings?: ClientTimings;
 };
 
 export function liveError(error: unknown): string {
@@ -57,6 +64,14 @@ export class BrowserCall {
     private finishFrame: ((upload: Promise<void>) => void) | null = null;
     private session: LiveSessionView | null = null;
     private pendingICE: RTCIceCandidateInit[] = [];
+    private timings: ClientTimings = { deliveryMs: [], uploadMs: [] };
+
+    private sample(kind: keyof ClientTimings, value: number) {
+        if (!Number.isFinite(value) || value < 0 || value > 600000) return;
+        const next = [...this.timings[kind], value].slice(-200);
+        this.timings = { ...this.timings, [kind]: next };
+        this.update({ timings: this.timings });
+    }
     private offering = false;
     private closed = false;
 
@@ -222,6 +237,12 @@ export class BrowserCall {
 
     private async event(event: LiveEvent) {
         if (this.closed) return;
+        if (
+            (event.type === "transcript" || event.type === "assist") &&
+            event.emitted_at_unix_ms != null
+        )
+            // Same-host clocks in the local demo; across machines this includes clock skew.
+            this.sample("deliveryMs", Date.now() - event.emitted_at_unix_ms);
         if (event.type === "terminated") {
             await this.stop(
                 "Call ended. Microphone, capture and session cleared.",
@@ -508,6 +529,7 @@ export class BrowserCall {
         signal: AbortSignal,
     ): Promise<AudioReceipt> {
         if (!this.session) throw new ApiError(409);
+        const sent = performance.now();
         const response = await fetch(
             `/api/v1/live/sessions/${this.session.id}/audio`,
             {
@@ -527,6 +549,7 @@ export class BrowserCall {
             },
         );
         if (!response.ok) throw new ApiError(response.status);
+        this.sample("uploadMs", performance.now() - sent);
         return validateResource<AudioReceipt>(
             "AudioReceipt",
             await response.json(),
@@ -546,6 +569,7 @@ export class BrowserCall {
             totalSamplesReceived: null,
             dtlsState: null,
             codec: null,
+            jitterMs: null,
         };
         report.forEach((item) => {
             if (item.type === "inbound-rtp" && item.kind === "audio") {
@@ -556,6 +580,8 @@ export class BrowserCall {
                 stats.concealedSamples = item.concealedSamples ?? null;
                 stats.totalSamplesReceived = item.totalSamplesReceived ?? null;
                 stats.codec = report.get(item.codecId)?.mimeType ?? null;
+                stats.jitterMs =
+                    item.jitter == null ? null : Math.round(item.jitter * 1000);
             }
             if (item.type === "media-source" && item.kind === "audio")
                 stats.localLevel = item.audioLevel ?? null;

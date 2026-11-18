@@ -823,3 +823,20 @@ scans with 0 violations. Synthetic benchmark (lexical test-double embeddings, ex
 drafter, real pgvector): citation correctness 10/10, abstention 8/8, unsafe drafts
 blocked 8/8, broker p95 17.95 ms (n=100). Helpfulness, Qwen latency and BGE-M3 quality
 not measured. See the STEP_27 report. STEP_28 next eligible, not started.
+
+## STEP_28 execution — 2026-11-18
+
+DONE — PASS WITH LIMITATIONS. Added 11-stage live latency instrumentation (p50/p95/p99,
+OpenTelemetry API spans, server emit timestamps), nvidia-smi VRAM and process RAM sampling,
+a prioritised degradation ladder with real CUDA OOM handling (CPU fallback retries the same
+window; no session state changes), native Windows CUDA DLL registration, optional
+`LIVE_ASR_LANGUAGE`, operator-only `/live/latency` and restore routes, and a collapsed
+developer latency panel. 16 reproducible scenarios on an RTX 3050 4 GB laptop with
+Whisper Tiny/Small: Small CUDA with the language pinned had stable ASR p95 595 ms,
+speech-end to final p95 1.41 s and to suggestion 1.43 s, and sustained 4 streams
+(128/128 frames, p95 3.0 s); with auto-detection p95 rose to 4.07 s and only 2 streams
+held. Small on CPU could not sustain one stream. A real OOM moved ASR to CPU with 0 failed
+rows but 147.9 s p95. Tests: 21 performance, 215 focused backend, 53 frontend; full
+backend 561 passed with the same 27 environmental failures as STEP_27; Chrome: 4 scenarios,
+4 screenshots, 0 axe violations. Qwen/BGE-M3/emotion GPU co-residency not measured.
+STEP_29 next eligible, not started.

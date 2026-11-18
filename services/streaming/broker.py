@@ -26,8 +26,17 @@ from services.streaming.contracts import (
     MediaState,
     TranscriptRevision,
 )
+from services.streaming.degradation import DegradationController, is_gpu_oom
 from services.streaming.settings import LiveSettings
+from services.streaming.telemetry import LatencyRecorder
 from src.security.pii_redactor import redact_live_transcript
+
+
+def stamped(event: LiveEvent) -> LiveEvent:
+    """Server wall-clock emission time, for delivery and UI-receipt latency (STEP_28)."""
+    if event.emitted_at_unix_ms is not None:
+        return event
+    return event.model_copy(update={"emitted_at_unix_ms": time.time() * 1000})
 
 
 @dataclass
@@ -89,6 +98,9 @@ class LiveBroker:
         self.work: asyncio.Queue[Work] = asyncio.Queue(maxsize=settings.pending_windows)
         self.worker: asyncio.Task[None] | None = None
         self.coalesced = 0
+        # STEP_28: stage latency windows and prioritised GPU degradation state.
+        self.telemetry = LatencyRecorder()
+        self.degradation = DegradationController()
         # Opt-in grounded suggestions; absent unless explicitly configured and enabled.
         self.assistant = (
             LiveAssistant(self, assist, settings)
@@ -193,6 +205,7 @@ class LiveBroker:
                 self.work.put_nowait(job)
 
     def broadcast(self, room: Room, event: LiveEvent) -> None:
+        event = stamped(event)
         for p in room.participants.values():
             if p.queue is not None:
                 try:
@@ -207,7 +220,7 @@ class LiveBroker:
         if participant is None or participant.queue is None:
             return
         try:
-            participant.queue.put_nowait(event)
+            participant.queue.put_nowait(stamped(event))
         except asyncio.QueueFull:
             self.end(room, "backpressure")
 
@@ -312,7 +325,8 @@ class LiveBroker:
         if p.anchor is None:
             p.anchor = max(0, time.monotonic() - (room.capture_started or time.monotonic()) - 1)
         try:
-            windows = p.track.push(pcm, start_sample)
+            with self.telemetry.measure("vad"):
+                windows = p.track.push(pcm, start_sample)
         except Exception:
             self.pause_analysis(room, "analysis_failed")
             raise HTTPException(503) from None
@@ -394,6 +408,11 @@ class LiveBroker:
         revision = p.reconciler.apply(job.window, words, failed=failed)
         if revision is None:
             return
+        ready_ms = (time.perf_counter() - job.ready_at) * 1000
+        if not failed:
+            self.telemetry.record("asr_ready_to_event", ready_ms, final=job.window.final)
+            if revision.state == "final":
+                self.telemetry.record("final_ready_to_event", ready_ms)
         text = redact_live_transcript(revision.text)[:4000]
         anchor = p.anchor or 0.0
         update = TranscriptRevision(
@@ -408,7 +427,7 @@ class LiveBroker:
             timing=timing,
             window_start_seconds=anchor + job.window.start_sample / 16000,
             window_end_seconds=anchor + job.window.end_sample / 16000,
-            ready_to_event_ms=(time.perf_counter() - job.ready_at) * 1000,
+            ready_to_event_ms=ready_ms,
             inference_ms=elapsed,
         )
         self.broadcast(
@@ -444,12 +463,20 @@ class LiveBroker:
                 if not self.valid_work(job) or self.asr is None:
                     continue
                 started = time.perf_counter()
+                self.telemetry.record("queue_wait", (started - job.ready_at) * 1000)
                 words, timing = await asyncio.to_thread(recognize_words, self.asr, job.window.pcm)
                 elapsed = (time.perf_counter() - started) * 1000
+                self.telemetry.record(
+                    "stable_asr" if job.window.final else "partial_asr",
+                    elapsed,
+                    device=getattr(self.asr, "device", "injected"),
+                )
                 self.reap()
                 if self.valid_work(job):
                     self.publish(job, words, timing, elapsed)
-            except Exception:
+            except Exception as error:
+                if is_gpu_oom(error) and self.valid_work(job) and self.handle_gpu_oom(job):
+                    continue
                 if self.valid_work(job):
                     self.publish(job, [], timing, 0.0, failed=True)
                     if job.attempt == 0:
@@ -462,6 +489,38 @@ class LiveBroker:
                         self.pause_analysis(job.room, "analysis_failed")
             finally:
                 self.work.task_done()
+
+    def handle_gpu_oom(self, job: Work) -> bool:
+        """Shed GPU work without touching session state; the failed window is retried.
+
+        No revision was published for the failed attempt, so speech windows, reconciler
+        ownership, utterance ids and consent epochs are exactly as before the error.
+        """
+        self.degradation.record_oom()
+        asr = self.asr
+        if (
+            self.settings.asr_cpu_fallback
+            and isinstance(asr, LocalWhisper)
+            and asr.fallback_to_cpu()
+        ):
+            self.degradation.degrade_to("asr_cpu", "GPU out of memory during live ASR")
+            for room in list(self.rooms.values()):
+                self.broadcast(room, LiveEvent(type="notice", code="degraded_asr_cpu"))
+            try:
+                self.schedule(job)
+            except HTTPException:
+                pass  # backpressure already paused that room's analysis
+            return True
+        self.degradation.degrade_to("analysis_paused", "GPU out of memory; no CPU fallback")
+        for room in list(self.rooms.values()):
+            self.pause_analysis(room, "gpu_unavailable")
+        return True
+
+    def restore_full(self) -> None:
+        """Operator action: return to the configured devices for the next windows."""
+        if isinstance(self.asr, LocalWhisper):
+            self.asr.restore_device()
+        self.degradation.restore()
 
     def end(self, room: Room, code: str) -> None:
         if self.rooms.pop(room.id, None) is None:

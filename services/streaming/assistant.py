@@ -138,6 +138,20 @@ class LiveAssistant:
         revision: int,
     ) -> None:
         metrics = self._metrics(room.tenant)
+        if not self.broker.degradation.assist_allowed:
+            metrics.add("failed")
+            self._deliver(
+                room,
+                user_id,
+                AssistSuggestion(
+                    suggestion_id=uuid4(),
+                    state="failed",
+                    trigger_utterance_id=utterance,
+                    reason="Assistance paused to protect live transcription",
+                ),
+                revision,
+            )
+            return
         now = time.monotonic()
         busy = sub.task is not None and not sub.task.done()
         wait = self.settings.assist_min_interval_seconds - (now - sub.last_started)
@@ -196,12 +210,14 @@ class LiveAssistant:
         utterance: UUID,
     ) -> None:
         metrics = self._metrics(room.tenant)
+        started = time.perf_counter()
         try:
             async with self.slot:
                 if not self._current(room, user_id, sub, token, revision):
                     return
+                graph = sub.graph if self.broker.degradation.llm_allowed else sub.graph.extractive()
                 draft = await asyncio.wait_for(
-                    asyncio.to_thread(sub.graph.run, turns),
+                    asyncio.to_thread(graph.run, turns),
                     timeout=self.settings.assist_timeout_seconds,
                 )
         except asyncio.CancelledError:
@@ -232,6 +248,12 @@ class LiveAssistant:
         metrics.prompt_tokens_max = max(metrics.prompt_tokens_max, draft.prompt_token_estimate)
         sub.delivered.append(suggestion_id)
         self._deliver(room, user_id, suggestion, revision)
+        telemetry = self.broker.telemetry
+        if draft.status == "ready" or draft.retrieval_ms:
+            telemetry.record("retrieval", draft.retrieval_ms)
+        if draft.status == "ready":
+            telemetry.record("generation", draft.generation_ms, generator=draft.generator or "")
+        telemetry.record("suggestion_total", (time.perf_counter() - started) * 1000)
 
     @staticmethod
     def _public(draft: AssistDraft, suggestion_id: UUID, utterance: UUID) -> AssistSuggestion:

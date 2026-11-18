@@ -1324,6 +1324,62 @@
         "title": "DecisionInput",
         "type": "object"
       },
+      "DegradationView": {
+        "additionalProperties": false,
+        "properties": {
+          "asr_device": {
+            "anyOf": [
+              {
+                "maxLength": 20,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Asr Device"
+          },
+          "gpu_oom_events": {
+            "minimum": 0.0,
+            "title": "Gpu Oom Events",
+            "type": "integer"
+          },
+          "mode": {
+            "enum": [
+              "full",
+              "assist_extractive",
+              "assist_paused",
+              "asr_cpu",
+              "analysis_paused"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "since_unix": {
+            "title": "Since Unix",
+            "type": "number"
+          }
+        },
+        "required": [
+          "mode",
+          "since_unix",
+          "gpu_oom_events"
+        ],
+        "title": "DegradationView",
+        "type": "object"
+      },
       "EmotionResult": {
         "properties": {
           "cache_policy": {
@@ -1616,6 +1672,40 @@
         "title": "FlushReceipt",
         "type": "object"
       },
+      "GpuSnapshot": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "maxLength": 200,
+            "title": "Name",
+            "type": "string"
+          },
+          "total_mb": {
+            "minimum": 0.0,
+            "title": "Total Mb",
+            "type": "integer"
+          },
+          "used_mb": {
+            "minimum": 0.0,
+            "title": "Used Mb",
+            "type": "integer"
+          },
+          "utilization_percent": {
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Utilization Percent",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "used_mb",
+          "total_mb",
+          "utilization_percent"
+        ],
+        "title": "GpuSnapshot",
+        "type": "object"
+      },
       "Health": {
         "properties": {
           "status": {
@@ -1898,6 +1988,128 @@
         "title": "LanguageCount",
         "type": "object"
       },
+      "LatencyReport": {
+        "additionalProperties": false,
+        "description": "Process-local live latency windows (newest 2,048 samples per stage) for developers.",
+        "properties": {
+          "active_rooms": {
+            "minimum": 0.0,
+            "title": "Active Rooms",
+            "type": "integer"
+          },
+          "degradation": {
+            "$ref": "#/components/schemas/DegradationView"
+          },
+          "gpu": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GpuSnapshot"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pending_windows": {
+            "minimum": 0.0,
+            "title": "Pending Windows",
+            "type": "integer"
+          },
+          "process_rss_mb": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Process Rss Mb"
+          },
+          "stages": {
+            "items": {
+              "$ref": "#/components/schemas/LatencyStage"
+            },
+            "title": "Stages",
+            "type": "array"
+          }
+        },
+        "required": [
+          "stages",
+          "gpu",
+          "process_rss_mb",
+          "degradation",
+          "active_rooms",
+          "pending_windows"
+        ],
+        "title": "LatencyReport",
+        "type": "object"
+      },
+      "LatencyStage": {
+        "additionalProperties": false,
+        "properties": {
+          "max_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Ms"
+          },
+          "n": {
+            "minimum": 0.0,
+            "title": "N",
+            "type": "integer"
+          },
+          "p50_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P50 Ms"
+          },
+          "p95_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P95 Ms"
+          },
+          "p99_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P99 Ms"
+          },
+          "stage": {
+            "maxLength": 40,
+            "title": "Stage",
+            "type": "string"
+          }
+        },
+        "required": [
+          "stage",
+          "n"
+        ],
+        "title": "LatencyStage",
+        "type": "object"
+      },
       "LiveConfig": {
         "additionalProperties": false,
         "properties": {
@@ -2013,7 +2225,9 @@
                   "ended",
                   "disconnected",
                   "expired",
-                  "backpressure"
+                  "backpressure",
+                  "degraded_asr_cpu",
+                  "gpu_unavailable"
                 ],
                 "type": "string"
               },
@@ -2035,6 +2249,19 @@
             ],
             "default": null,
             "title": "Consent Revision"
+          },
+          "emitted_at_unix_ms": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Emitted At Unix Ms"
           },
           "segments": {
             "items": {
@@ -8602,6 +8829,314 @@
           }
         ],
         "summary": "Config"
+      }
+    },
+    "/api/v1/live/degradation/restore": {
+      "post": {
+        "description": "Explicit operator return to configured devices after a GPU incident.",
+        "operationId": "restore_api_v1_live_degradation_restore_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LatencyReport"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Method Not Allowed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unsupported Media Type"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Gateway"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Restore"
+      }
+    },
+    "/api/v1/live/latency": {
+      "get": {
+        "description": "Developer diagnostics: stage percentiles, VRAM and degradation; no transcript text.",
+        "operationId": "latency_api_v1_live_latency_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LatencyReport"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Method Not Allowed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unsupported Media Type"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Gateway"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Latency"
       }
     },
     "/api/v1/live/peers": {

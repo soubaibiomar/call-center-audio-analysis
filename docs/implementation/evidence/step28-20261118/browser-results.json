@@ -1,0 +1,499 @@
+{
+  "fixture": "Two signed synthetic identities; Chrome WebRTC; SAPI English speech as fake microphone; real cached Whisper Small via preview step 28",
+  "assertions": [
+    "the latency panel is hidden from agents and collapsed for supervisors",
+    "a consented call with real Whisper produces final transcript rows",
+    "the supervisor opens real p50/p95/p99, GPU and browser timings",
+    "ending the call releases the session"
+  ],
+  "screenshots": [
+    {
+      "name": "latency-panel-1440",
+      "width": 1440,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "latency-panel-1024",
+      "width": 1024,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "latency-panel-390",
+      "width": 390,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "latency-panel-detail",
+      "width": 1440,
+      "horizontalOverflow": false
+    }
+  ],
+  "axe": [
+    {
+      "name": "latency-panel-1440",
+      "violations": []
+    },
+    {
+      "name": "latency-panel-1024",
+      "violations": []
+    },
+    {
+      "name": "latency-panel-390",
+      "violations": []
+    },
+    {
+      "name": "latency-panel-detail",
+      "violations": []
+    }
+  ],
+  "pageErrors": [],
+  "frames": [
+    {
+      "participant": 1,
+      "type": "transcript",
+      "state": "provisional",
+      "deliveryMs": 21.373779296875
+    },
+    {
+      "participant": 0,
+      "type": "transcript",
+      "state": "provisional",
+      "deliveryMs": 21.373779296875
+    },
+    {
+      "participant": 0,
+      "type": "transcript",
+      "state": "provisional",
+      "deliveryMs": 7.611572265625
+    },
+    {
+      "participant": 1,
+      "type": "transcript",
+      "state": "provisional",
+      "deliveryMs": 7.611572265625
+    },
+    {
+      "participant": 0,
+      "type": "transcript",
+      "state": "final",
+      "deliveryMs": 14.94140625
+    },
+    {
+      "participant": 1,
+      "type": "transcript",
+      "state": "final",
+      "deliveryMs": 24.94140625
+    },
+    {
+      "participant": 1,
+      "type": "transcript",
+      "state": "final",
+      "deliveryMs": 7.042236328125
+    },
+    {
+      "participant": 0,
+      "type": "transcript",
+      "state": "final",
+      "deliveryMs": 8.042236328125
+    },
+    {
+      "participant": 0,
+      "type": "transcript",
+      "state": "provisional",
+      "deliveryMs": 4.348876953125
+    },
+    {
+      "participant": 1,
+      "type": "transcript",
+      "state": "provisional",
+      "deliveryMs": 21.348876953125
+    },
+    {
+      "participant": 0,
+      "type": "transcript",
+      "state": "provisional",
+      "deliveryMs": 1.470703125
+    },
+    {
+      "participant": 1,
+      "type": "transcript",
+      "state": "provisional",
+      "deliveryMs": 4.470703125
+    },
+    {
+      "participant": 0,
+      "type": "transcript",
+      "state": "provisional",
+      "deliveryMs": 7.979248046875
+    },
+    {
+      "participant": 1,
+      "type": "transcript",
+      "state": "provisional",
+      "deliveryMs": 7.979248046875
+    },
+    {
+      "participant": 0,
+      "type": "transcript",
+      "state": "provisional",
+      "deliveryMs": 6.88427734375
+    },
+    {
+      "participant": 1,
+      "type": "transcript",
+      "state": "provisional",
+      "deliveryMs": 6.88427734375
+    },
+    {
+      "participant": 0,
+      "type": "transcript",
+      "state": "final",
+      "deliveryMs": 4.26416015625
+    },
+    {
+      "participant": 1,
+      "type": "transcript",
+      "state": "final",
+      "deliveryMs": 4.26416015625
+    },
+    {
+      "participant": 0,
+      "type": "transcript",
+      "state": "final",
+      "deliveryMs": 4.303466796875
+    },
+    {
+      "participant": 1,
+      "type": "transcript",
+      "state": "final",
+      "deliveryMs": 4.303466796875
+    },
+    {
+      "participant": 1,
+      "type": "transcript",
+      "state": "provisional",
+      "deliveryMs": 10.464111328125
+    },
+    {
+      "participant": 0,
+      "type": "transcript",
+      "state": "provisional",
+      "deliveryMs": 211.464111328125
+    },
+    {
+      "participant": 0,
+      "type": "transcript",
+      "state": "provisional",
+      "deliveryMs": 67.232666015625
+    },
+    {
+      "participant": 1,
+      "type": "transcript",
+      "state": "provisional",
+      "deliveryMs": 67.232666015625
+    },
+    {
+      "participant": 0,
+      "type": "transcript",
+      "state": "final",
+      "deliveryMs": 139.768310546875
+    },
+    {
+      "participant": 1,
+      "type": "transcript",
+      "state": "final",
+      "deliveryMs": 139.768310546875
+    },
+    {
+      "participant": 1,
+      "type": "transcript",
+      "state": "final",
+      "deliveryMs": 4.06396484375
+    },
+    {
+      "participant": 0,
+      "type": "transcript",
+      "state": "final",
+      "deliveryMs": 31.06396484375
+    }
+  ],
+  "uploads": [
+    {
+      "participant": 0,
+      "ms": 80.098
+    },
+    {
+      "participant": 1,
+      "ms": 80.503
+    },
+    {
+      "participant": 0,
+      "ms": 80.287
+    },
+    {
+      "participant": 1,
+      "ms": 83.803
+    },
+    {
+      "participant": 0,
+      "ms": 104.133
+    },
+    {
+      "participant": 1,
+      "ms": 108.75
+    },
+    {
+      "participant": 0,
+      "ms": 156.633
+    },
+    {
+      "participant": 1,
+      "ms": 162.804
+    },
+    {
+      "participant": 1,
+      "ms": 79.245
+    },
+    {
+      "participant": 0,
+      "ms": 81.188
+    },
+    {
+      "participant": 1,
+      "ms": 69.25
+    },
+    {
+      "participant": 0,
+      "ms": 77.021
+    },
+    {
+      "participant": 1,
+      "ms": 70.62
+    },
+    {
+      "participant": 0,
+      "ms": 68.618
+    },
+    {
+      "participant": 1,
+      "ms": 70.958
+    },
+    {
+      "participant": 0,
+      "ms": 72.447
+    },
+    {
+      "participant": 1,
+      "ms": 76.272
+    },
+    {
+      "participant": 0,
+      "ms": 87.476
+    },
+    {
+      "participant": 1,
+      "ms": 73.003
+    },
+    {
+      "participant": 0,
+      "ms": 86.093
+    },
+    {
+      "participant": 1,
+      "ms": 300.106
+    },
+    {
+      "participant": 0,
+      "ms": 300.664
+    },
+    {
+      "participant": 0,
+      "ms": 125.094
+    },
+    {
+      "participant": 1,
+      "ms": 130.464
+    },
+    {
+      "participant": 1,
+      "ms": 134.836
+    },
+    {
+      "participant": 0,
+      "ms": 166.43
+    },
+    {
+      "participant": 1,
+      "ms": 196.459
+    },
+    {
+      "participant": 0,
+      "ms": 201.697
+    },
+    {
+      "participant": 1,
+      "ms": 216.537
+    },
+    {
+      "participant": 0,
+      "ms": 188.613
+    },
+    {
+      "participant": 1,
+      "ms": 477.375
+    },
+    {
+      "participant": 0,
+      "ms": 480.964
+    },
+    {
+      "participant": 1,
+      "ms": 187.359
+    },
+    {
+      "participant": 0,
+      "ms": 158.929
+    },
+    {
+      "participant": 1,
+      "ms": 181.618
+    },
+    {
+      "participant": 0,
+      "ms": 181.338
+    },
+    {
+      "participant": 1,
+      "ms": 200.82
+    },
+    {
+      "participant": 0,
+      "ms": 216.839
+    }
+  ],
+  "serverReport": {
+    "stages": [
+      {
+        "stage": "audio_ingress",
+        "n": 102,
+        "p50_ms": 49.932,
+        "p95_ms": 254.799,
+        "p99_ms": 282.871,
+        "max_ms": 295.191
+      },
+      {
+        "stage": "vad",
+        "n": 102,
+        "p50_ms": 0.277,
+        "p95_ms": 0.631,
+        "p99_ms": 1.077,
+        "max_ms": 17.175
+      },
+      {
+        "stage": "queue_wait",
+        "n": 39,
+        "p50_ms": 2.102,
+        "p95_ms": 1005.679,
+        "p99_ms": 1534.07,
+        "max_ms": 1534.07
+      },
+      {
+        "stage": "partial_asr",
+        "n": 20,
+        "p50_ms": 488.818,
+        "p95_ms": 1094.99,
+        "p99_ms": 1148.506,
+        "max_ms": 1148.506
+      },
+      {
+        "stage": "stable_asr",
+        "n": 19,
+        "p50_ms": 473.993,
+        "p95_ms": 891.304,
+        "p99_ms": 891.304,
+        "max_ms": 891.304
+      },
+      {
+        "stage": "asr_ready_to_event",
+        "n": 37,
+        "p50_ms": 646.2,
+        "p95_ms": 1806.458,
+        "p99_ms": 2215.192,
+        "max_ms": 2215.192
+      },
+      {
+        "stage": "final_ready_to_event",
+        "n": 17,
+        "p50_ms": 656.326,
+        "p95_ms": 2215.192,
+        "p99_ms": 2215.192,
+        "max_ms": 2215.192
+      },
+      {
+        "stage": "retrieval",
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "max_ms": null
+      },
+      {
+        "stage": "generation",
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "max_ms": null
+      },
+      {
+        "stage": "suggestion_total",
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "max_ms": null
+      },
+      {
+        "stage": "event_delivery",
+        "n": 74,
+        "p50_ms": 1.973,
+        "p95_ms": 5.233,
+        "p99_ms": 24.312,
+        "max_ms": 24.312
+      }
+    ],
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "used_mb": 660,
+      "total_mb": 4096,
+      "utilization_percent": 0
+    },
+    "process_rss_mb": 750.5,
+    "degradation": {
+      "mode": "full",
+      "reason": null,
+      "since_unix": 1795031642.6742165,
+      "gpu_oom_events": 0,
+      "asr_device": "cuda"
+    },
+    "active_rooms": 1,
+    "pending_windows": 0
+  },
+  "panelText": "DEVELOPER DIAGNOSTICS\nLive latency and GPU\nSupervisors and admins\n\nMeasured on this API process (newest 2,048 samples per stage). Percentiles use the nearest-rank method; “—” means no sample yet. Values exclude microphone framing unless stated. Nothing here contains transcript text.\n\nGenuine model lag\n\n2.22 s p95 · n=17\n\nFinal window ready → stable transcript event, including queueing. Final decoder p95 891 ms.\n\nGPU memory\n\n660 / 4096 MB\n\nNVIDIA GeForce RTX 3050 Laptop GPU · 0% busy · device-wide API process RAM 751 MB.\n\nDegradation\nFull: all live features on configured devices\n\nASR device cuda · GPU out-of-memory events 0 · 1 room(s) · 0 pending window(s)\n\nServer pipeline stages\nStage\tn\tp50\tp95\tp99\tmax\nAudio upload handling\t102\t50 ms\t255 ms\t283 ms\t295 ms\nSpeech detection (per frame)\t102\t0 ms\t1 ms\t1 ms\t17 ms\nQueue wait before decoding\t39\t2 ms\t1.01 s\t1.53 s\t1.53 s\nDecoder time, provisional\t20\t489 ms\t1.09 s\t1.15 s\t1.15 s\nDecoder time, final\t19\t474 ms\t891 ms\t891 ms\t891 ms\nWindow ready → transcript event\t37\t646 ms\t1.81 s\t2.22 s\t2.22 s\nStable transcript lag (final)\t17\t656 ms\t2.22 s\t2.22 s\t2.22 s\nPolicy retrieval\t0\t—\t—\t—\t—\nSuggestion drafting\t0\t—\t—\t—\t—\nFinal row → suggestion\t0\t—\t—\t—\t—\nEvent → WebSocket send\t74\t2 ms\t5 ms\t24 ms\t24 ms\nServer → this browser (transcript/suggestion)\np50 2 ms · p95 6 ms · n=10\nAudio upload round trip\np50 77 ms · p95 297 ms · n=11\nWebRTC receive jitter\n1 ms",
+  "jitter": "Server → this browser (transcript/suggestion)\np50 2 ms · p95 6 ms · n=10\nAudio upload round trip\np50 77 ms · p95 297 ms · n=11\nWebRTC receive jitter\n1 ms",
+  "summary": {
+    "uiDelivery": {
+      "n": 28,
+      "p50": 7.979248046875,
+      "p95": 139.768310546875,
+      "p99": 211.464111328125
+    },
+    "uploadRoundTrip": {
+      "n": 38,
+      "p50": 125.094,
+      "p95": 477.375,
+      "p99": 480.964
+    }
+  },
+  "outcome": "passed"
+}

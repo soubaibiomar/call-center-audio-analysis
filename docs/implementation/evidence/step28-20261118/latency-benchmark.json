@@ -1,0 +1,2272 @@
+{
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cpus": 16,
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "total_mb": 4096
+    },
+    "ctranslate2": "4.8.3",
+    "cuda_devices": 1
+  },
+  "model_receipt": {
+    "Systran/faster-whisper-tiny": {
+      "revision": "d90ca5fe260221311c53c58e660288d3deb8d356",
+      "path": ".local\\models\\faster-whisper-tiny",
+      "model_bin_sha256": "dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1",
+      "bytes": 75538270
+    },
+    "Systran/faster-whisper-small": {
+      "revision": "536b0662742c02347bc0e980a01041f333bce120",
+      "path": ".local\\models\\faster-whisper-small",
+      "model_bin_sha256": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+      "bytes": 483546902
+    }
+  },
+  "scenario_file": "tests\\performance\\scenarios.json",
+  "definitions": "Reproducible live end-to-end latency and GPU-limit scenarios (STEP_28).\n\nRun:  python -m scripts.benchmark_live_latency --scenarios tests/performance/scenarios.json \\\n          --output docs/implementation/evidence/step28-.../latency-benchmark.json [--only NAME ...]\n\nEach scenario paces one-second PCM frames at wall-clock speed through the real ``LiveBroker``\n(HTTP/WebRTC are excluded and measured separately in the browser test). Every customer\nstream has its own two-party room; the silent agent participant subscribes to grounded\nassistance when ``assist`` is true. Metrics:\n\n* stage percentiles from the broker's ``LatencyRecorder`` (decoder, queue wait, ready->event);\n* ``speech_end_to_final_ms``: last recognised speech sample captured -> final transcript event\n  emitted. It includes 1 s framing, the 600 ms silence hangover, queueing and decoding;\n* ``speech_end_to_suggestion_ms``: same start -> private suggestion (ready/abstained) emitted;\n* frame admission, coalescing, paused rooms, effective RTF, VRAM/RSS peaks via ``GpuSampler``;\n* a WER sanity check against the known synthetic script (not an accuracy benchmark).\n\nThe ``oom`` scenario first fills the GPU with extra CTranslate2 models until a real CUDA\nallocation error occurs, then runs the live scenario under that pressure.\n",
+  "results": [
+    {
+      "streams": 1,
+      "seconds": 32,
+      "wall_seconds": 32.249,
+      "accepted_frames": 24,
+      "expected_frames": 32,
+      "rejected_frames": 1,
+      "paused_rooms": 1,
+      "coalesced_windows": 5,
+      "peak_pending_windows": 4,
+      "event_counts": {},
+      "notices": [
+        "backpressure"
+      ],
+      "degradation": {
+        "mode": "full",
+        "gpu_oom_events": 0,
+        "asr_device_after": "cpu"
+      },
+      "speech_end_to_final_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null,
+        "mean": null
+      },
+      "speech_end_to_suggestion_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null,
+        "mean": null
+      },
+      "stages": {
+        "vad": {
+          "stage": "vad",
+          "n": 25,
+          "p50_ms": 0.436,
+          "p95_ms": 0.946,
+          "p99_ms": 1.592,
+          "max_ms": 1.592
+        },
+        "queue_wait": {
+          "stage": "queue_wait",
+          "n": 1,
+          "p50_ms": 0.4,
+          "p95_ms": 0.4,
+          "p99_ms": 0.4,
+          "max_ms": 0.4
+        },
+        "partial_asr": {
+          "stage": "partial_asr",
+          "n": 1,
+          "p50_ms": 23432.212,
+          "p95_ms": 23432.212,
+          "p99_ms": 23432.212,
+          "max_ms": 23432.212
+        }
+      },
+      "effective_rtf": 0.7323,
+      "transcripts": [
+        ""
+      ],
+      "name": "seq-small-cpu",
+      "model": "small",
+      "model_dir": ".local/models/faster-whisper-small",
+      "device": "cpu",
+      "compute_type": "int8",
+      "audio": "en",
+      "assist": true,
+      "model_load_ms": 4095.1,
+      "warmup_ms": 25075.8,
+      "warmup_error": null,
+      "resources": {
+        "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "samples": 73,
+        "baseline_used_mb": null,
+        "total_mb": 4096,
+        "peak_used_mb": 0,
+        "peak_increment_mb": null,
+        "peak_utilization_percent": 0,
+        "process_rss_peak_mb": 1006.7,
+        "process_rss_samples": 73,
+        "method": "nvidia-smi device-wide polling every 0.25 s"
+      },
+      "wer_sanity": [
+        1.0
+      ]
+    },
+    {
+      "streams": 2,
+      "seconds": 32,
+      "wall_seconds": 33.045,
+      "accepted_frames": 37,
+      "expected_frames": 64,
+      "rejected_frames": 2,
+      "paused_rooms": 2,
+      "coalesced_windows": 8,
+      "peak_pending_windows": 4,
+      "event_counts": {},
+      "notices": [
+        "backpressure",
+        "backpressure"
+      ],
+      "degradation": {
+        "mode": "full",
+        "gpu_oom_events": 0,
+        "asr_device_after": "cpu"
+      },
+      "speech_end_to_final_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null,
+        "mean": null
+      },
+      "speech_end_to_suggestion_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null,
+        "mean": null
+      },
+      "stages": {
+        "vad": {
+          "stage": "vad",
+          "n": 39,
+          "p50_ms": 0.507,
+          "p95_ms": 0.873,
+          "p99_ms": 1.08,
+          "max_ms": 1.08
+        },
+        "queue_wait": {
+          "stage": "queue_wait",
+          "n": 1,
+          "p50_ms": 0.145,
+          "p95_ms": 0.145,
+          "p99_ms": 0.145,
+          "max_ms": 0.145
+        },
+        "partial_asr": {
+          "stage": "partial_asr",
+          "n": 1,
+          "p50_ms": 32014.02,
+          "p95_ms": 32014.02,
+          "p99_ms": 32014.02,
+          "max_ms": 32014.02
+        }
+      },
+      "effective_rtf": 0.5002,
+      "transcripts": [
+        ""
+      ],
+      "name": "conc2-small-cpu",
+      "model": "small",
+      "model_dir": ".local/models/faster-whisper-small",
+      "device": "cpu",
+      "compute_type": "int8",
+      "audio": "en",
+      "assist": true,
+      "model_load_ms": 6117.5,
+      "warmup_ms": 28962.5,
+      "warmup_error": null,
+      "resources": {
+        "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "samples": 62,
+        "baseline_used_mb": 0,
+        "total_mb": 4096,
+        "peak_used_mb": 0,
+        "peak_increment_mb": 0,
+        "peak_utilization_percent": 0,
+        "process_rss_peak_mb": 1022.4,
+        "process_rss_samples": 62,
+        "method": "nvidia-smi device-wide polling every 0.25 s"
+      },
+      "wer_sanity": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "streams": 4,
+      "seconds": 32,
+      "wall_seconds": 33.217,
+      "accepted_frames": 53,
+      "expected_frames": 128,
+      "rejected_frames": 4,
+      "paused_rooms": 4,
+      "coalesced_windows": 12,
+      "peak_pending_windows": 4,
+      "event_counts": {},
+      "notices": [
+        "backpressure",
+        "backpressure",
+        "backpressure",
+        "backpressure"
+      ],
+      "degradation": {
+        "mode": "full",
+        "gpu_oom_events": 0,
+        "asr_device_after": "cpu"
+      },
+      "speech_end_to_final_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null,
+        "mean": null
+      },
+      "speech_end_to_suggestion_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null,
+        "mean": null
+      },
+      "stages": {
+        "vad": {
+          "stage": "vad",
+          "n": 57,
+          "p50_ms": 0.473,
+          "p95_ms": 0.818,
+          "p99_ms": 1.224,
+          "max_ms": 1.224
+        },
+        "queue_wait": {
+          "stage": "queue_wait",
+          "n": 1,
+          "p50_ms": 0.163,
+          "p95_ms": 0.163,
+          "p99_ms": 0.163,
+          "max_ms": 0.163
+        },
+        "partial_asr": {
+          "stage": "partial_asr",
+          "n": 1,
+          "p50_ms": 32176.341,
+          "p95_ms": 32176.341,
+          "p99_ms": 32176.341,
+          "max_ms": 32176.341
+        }
+      },
+      "effective_rtf": 0.2514,
+      "transcripts": [
+        ""
+      ],
+      "name": "conc4-small-cpu",
+      "model": "small",
+      "model_dir": ".local/models/faster-whisper-small",
+      "device": "cpu",
+      "compute_type": "int8",
+      "audio": "en",
+      "assist": true,
+      "model_load_ms": 6008.4,
+      "warmup_ms": 33478.9,
+      "warmup_error": null,
+      "resources": {
+        "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "samples": 73,
+        "baseline_used_mb": 0,
+        "total_mb": 4096,
+        "peak_used_mb": 0,
+        "peak_increment_mb": 0,
+        "peak_utilization_percent": 0,
+        "process_rss_peak_mb": 1036.3,
+        "process_rss_samples": 73,
+        "method": "nvidia-smi device-wide polling every 0.25 s"
+      },
+      "wer_sanity": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "streams": 4,
+      "seconds": 32,
+      "wall_seconds": 60.57,
+      "accepted_frames": 61,
+      "expected_frames": 128,
+      "rejected_frames": 3,
+      "paused_rooms": 3,
+      "coalesced_windows": 13,
+      "peak_pending_windows": 4,
+      "event_counts": {
+        "provisional": 2,
+        "final": 6,
+        "assist_pending": 5,
+        "assist_abstained": 5,
+        "assist_rate_limited": 1
+      },
+      "notices": [
+        "backpressure",
+        "backpressure",
+        "backpressure"
+      ],
+      "degradation": {
+        "mode": "full",
+        "gpu_oom_events": 0,
+        "asr_device_after": "cpu"
+      },
+      "speech_end_to_final_ms": {
+        "n": 6,
+        "p50": 30417.731,
+        "p95": 31186.192,
+        "p99": 31186.192,
+        "max": 31186.192,
+        "mean": 28769.142
+      },
+      "speech_end_to_suggestion_ms": {
+        "n": 5,
+        "p50": 30604.554,
+        "p95": 31200.422,
+        "p99": 31200.422,
+        "max": 31200.422,
+        "mean": 28631.149
+      },
+      "stages": {
+        "vad": {
+          "stage": "vad",
+          "n": 64,
+          "p50_ms": 0.463,
+          "p95_ms": 1.225,
+          "p99_ms": 1.66,
+          "max_ms": 1.66
+        },
+        "queue_wait": {
+          "stage": "queue_wait",
+          "n": 9,
+          "p50_ms": 15059.282,
+          "p95_ms": 25386.158,
+          "p99_ms": 25386.158,
+          "max_ms": 25386.158
+        },
+        "partial_asr": {
+          "stage": "partial_asr",
+          "n": 2,
+          "p50_ms": 2709.675,
+          "p95_ms": 5439.12,
+          "p99_ms": 5439.12,
+          "max_ms": 5439.12
+        },
+        "stable_asr": {
+          "stage": "stable_asr",
+          "n": 7,
+          "p50_ms": 5719.654,
+          "p95_ms": 15807.908,
+          "p99_ms": 15807.908,
+          "max_ms": 15807.908
+        },
+        "asr_ready_to_event": {
+          "stage": "asr_ready_to_event",
+          "n": 8,
+          "p50_ms": 29016.172,
+          "p95_ms": 31106.191,
+          "p99_ms": 31106.191,
+          "max_ms": 31106.191
+        },
+        "final_ready_to_event": {
+          "stage": "final_ready_to_event",
+          "n": 6,
+          "p50_ms": 29456.294,
+          "p95_ms": 31106.191,
+          "p99_ms": 31106.191,
+          "max_ms": 31106.191
+        },
+        "retrieval": {
+          "stage": "retrieval",
+          "n": 5,
+          "p50_ms": 1.758,
+          "p95_ms": 4.644,
+          "p99_ms": 4.644,
+          "max_ms": 4.644
+        },
+        "suggestion_total": {
+          "stage": "suggestion_total",
+          "n": 5,
+          "p50_ms": 9.01,
+          "p95_ms": 154.874,
+          "p99_ms": 154.874,
+          "max_ms": 154.874
+        }
+      },
+      "effective_rtf": 0.4652,
+      "transcripts": [
+        ""
+      ],
+      "name": "conc4-tiny-cpu",
+      "model": "tiny",
+      "model_dir": ".local/models/faster-whisper-tiny",
+      "device": "cpu",
+      "compute_type": "int8",
+      "audio": "en",
+      "assist": true,
+      "model_load_ms": 873.6,
+      "warmup_ms": 2565.5,
+      "warmup_error": null,
+      "resources": {
+        "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "samples": 133,
+        "baseline_used_mb": 0,
+        "total_mb": 4096,
+        "peak_used_mb": 0,
+        "peak_increment_mb": 0,
+        "peak_utilization_percent": 0,
+        "process_rss_peak_mb": 381.2,
+        "process_rss_samples": 133,
+        "method": "nvidia-smi device-wide polling every 0.25 s"
+      },
+      "wer_sanity": [
+        1.0,
+        0.9245,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "streams": 1,
+      "seconds": 32,
+      "wall_seconds": 40.161,
+      "accepted_frames": 32,
+      "expected_frames": 32,
+      "rejected_frames": 0,
+      "paused_rooms": 0,
+      "coalesced_windows": 6,
+      "peak_pending_windows": 2,
+      "event_counts": {
+        "provisional": 2,
+        "final": 6,
+        "assist_pending": 4,
+        "assist_abstained": 4,
+        "assist_rate_limited": 2
+      },
+      "notices": [],
+      "degradation": {
+        "mode": "full",
+        "gpu_oom_events": 0,
+        "asr_device_after": "cpu"
+      },
+      "speech_end_to_final_ms": {
+        "n": 6,
+        "p50": 8832.232,
+        "p95": 11458.108,
+        "p99": 11458.108,
+        "max": 11458.108,
+        "mean": 8765.679
+      },
+      "speech_end_to_suggestion_ms": {
+        "n": 4,
+        "p50": 6577.455,
+        "p95": 11468.136,
+        "p99": 11468.136,
+        "max": 11468.136,
+        "mean": 8592.132
+      },
+      "stages": {
+        "vad": {
+          "stage": "vad",
+          "n": 32,
+          "p50_ms": 0.405,
+          "p95_ms": 0.787,
+          "p99_ms": 0.996,
+          "max_ms": 0.996
+        },
+        "queue_wait": {
+          "stage": "queue_wait",
+          "n": 8,
+          "p50_ms": 2011.043,
+          "p95_ms": 5991.344,
+          "p99_ms": 5991.344,
+          "max_ms": 5991.344
+        },
+        "partial_asr": {
+          "stage": "partial_asr",
+          "n": 2,
+          "p50_ms": 2655.662,
+          "p95_ms": 5369.743,
+          "p99_ms": 5369.743,
+          "max_ms": 5369.743
+        },
+        "stable_asr": {
+          "stage": "stable_asr",
+          "n": 6,
+          "p50_ms": 2916.801,
+          "p95_ms": 9714.577,
+          "p99_ms": 9714.577,
+          "max_ms": 9714.577
+        },
+        "asr_ready_to_event": {
+          "stage": "asr_ready_to_event",
+          "n": 8,
+          "p50_ms": 6202.388,
+          "p95_ms": 11018.597,
+          "p99_ms": 11018.597,
+          "max_ms": 11018.597
+        },
+        "final_ready_to_event": {
+          "stage": "final_ready_to_event",
+          "n": 6,
+          "p50_ms": 8752.09,
+          "p95_ms": 11018.597,
+          "p99_ms": 11018.597,
+          "max_ms": 11018.597
+        },
+        "retrieval": {
+          "stage": "retrieval",
+          "n": 4,
+          "p50_ms": 1.261,
+          "p95_ms": 1.813,
+          "p99_ms": 1.813,
+          "max_ms": 1.813
+        },
+        "suggestion_total": {
+          "stage": "suggestion_total",
+          "n": 4,
+          "p50_ms": 7.794,
+          "p95_ms": 76.829,
+          "p99_ms": 76.829,
+          "max_ms": 76.829
+        }
+      },
+      "effective_rtf": 1.2196,
+      "transcripts": [
+        "Mai par celle d'il livrit, il'l'étend se traîque, m'a chahès, nos mouvements. et on tarif en forme à un new sténuel plomb. Le parcels lois se pose de tout à rive last week. If forgot my password and can't access my account Quand il vous opunent à délivrer un vestigation tiquez, formes, [REDACTED_PHONE] plus d'attisaule fort tout d'aille."
+      ],
+      "name": "seq-tiny-cpu",
+      "model": "tiny",
+      "model_dir": ".local/models/faster-whisper-tiny",
+      "device": "cpu",
+      "compute_type": "int8",
+      "audio": "en",
+      "assist": true,
+      "model_load_ms": 889.7,
+      "warmup_ms": [
+        2976.5,
+        3203.9,
+        2794.6
+      ],
+      "warmup_error": null,
+      "resources": {
+        "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "samples": 78,
+        "baseline_used_mb": 0,
+        "total_mb": 4096,
+        "peak_used_mb": 0,
+        "peak_increment_mb": 0,
+        "peak_utilization_percent": 0,
+        "process_rss_peak_mb": 336.5,
+        "process_rss_samples": 79,
+        "method": "nvidia-smi device-wide polling every 0.25 s"
+      },
+      "wer_sanity": [
+        0.9245
+      ]
+    },
+    {
+      "streams": 1,
+      "seconds": 32,
+      "wall_seconds": 32.204,
+      "accepted_frames": 32,
+      "expected_frames": 32,
+      "rejected_frames": 0,
+      "paused_rooms": 0,
+      "coalesced_windows": 2,
+      "peak_pending_windows": 1,
+      "event_counts": {
+        "provisional": 6,
+        "final": 6,
+        "assist_pending": 5,
+        "assist_ready": 1,
+        "assist_abstained": 4,
+        "assist_rate_limited": 1
+      },
+      "notices": [],
+      "degradation": {
+        "mode": "full",
+        "gpu_oom_events": 0,
+        "asr_device_after": "cuda"
+      },
+      "speech_end_to_final_ms": {
+        "n": 6,
+        "p50": 959.933,
+        "p95": 5029.213,
+        "p99": 5029.213,
+        "max": 5029.213,
+        "mean": 1916.216
+      },
+      "speech_end_to_suggestion_ms": {
+        "n": 5,
+        "p50": 1126.074,
+        "p95": 5034.105,
+        "p99": 5034.105,
+        "max": 5034.105,
+        "mean": 2130.983
+      },
+      "stages": {
+        "vad": {
+          "stage": "vad",
+          "n": 32,
+          "p50_ms": 0.407,
+          "p95_ms": 0.963,
+          "p99_ms": 0.978,
+          "max_ms": 0.978
+        },
+        "queue_wait": {
+          "stage": "queue_wait",
+          "n": 12,
+          "p50_ms": 0.222,
+          "p95_ms": 1965.634,
+          "p99_ms": 1965.634,
+          "max_ms": 1965.634
+        },
+        "partial_asr": {
+          "stage": "partial_asr",
+          "n": 6,
+          "p50_ms": 716.974,
+          "p95_ms": 2971.634,
+          "p99_ms": 2971.634,
+          "max_ms": 2971.634
+        },
+        "stable_asr": {
+          "stage": "stable_asr",
+          "n": 6,
+          "p50_ms": 549.412,
+          "p95_ms": 4068.691,
+          "p99_ms": 4068.691,
+          "max_ms": 4068.691
+        },
+        "asr_ready_to_event": {
+          "stage": "asr_ready_to_event",
+          "n": 12,
+          "p50_ms": 717.341,
+          "p95_ms": 4069.096,
+          "p99_ms": 4069.096,
+          "max_ms": 4069.096
+        },
+        "final_ready_to_event": {
+          "stage": "final_ready_to_event",
+          "n": 6,
+          "p50_ms": 549.783,
+          "p95_ms": 4069.096,
+          "p99_ms": 4069.096,
+          "max_ms": 4069.096
+        },
+        "retrieval": {
+          "stage": "retrieval",
+          "n": 5,
+          "p50_ms": 1.239,
+          "p95_ms": 2.628,
+          "p99_ms": 2.628,
+          "max_ms": 2.628
+        },
+        "generation": {
+          "stage": "generation",
+          "n": 1,
+          "p50_ms": 0.141,
+          "p95_ms": 0.141,
+          "p99_ms": 0.141,
+          "max_ms": 0.141
+        },
+        "suggestion_total": {
+          "stage": "suggestion_total",
+          "n": 5,
+          "p50_ms": 7.016,
+          "p95_ms": 13.927,
+          "p99_ms": 13.927,
+          "max_ms": 13.927
+        }
+      },
+      "effective_rtf": 0.4238,
+      "transcripts": [
+        "My parcel delivery is lit and the trekking has not moved. Il ne va pas à former un nouveau plan. Le Parcel Lois se pose tout arrive last week. He forgot my password and can't access my account. quand you open a delivery investigation ticket formeux ? Merci, dette est tout pour aujourd'hui."
+      ],
+      "name": "seq-small-cuda",
+      "model": "small",
+      "model_dir": ".local/models/faster-whisper-small",
+      "device": "cuda",
+      "compute_type": "float16",
+      "audio": "en",
+      "assist": true,
+      "model_load_ms": 2503.6,
+      "warmup_ms": [
+        4041.4,
+        689.9,
+        496.2
+      ],
+      "warmup_error": null,
+      "resources": {
+        "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "samples": 71,
+        "baseline_used_mb": 660,
+        "total_mb": 4096,
+        "peak_used_mb": 980,
+        "peak_increment_mb": 320,
+        "peak_utilization_percent": 100,
+        "process_rss_peak_mb": 728.3,
+        "process_rss_samples": 71,
+        "method": "nvidia-smi device-wide polling every 0.25 s"
+      },
+      "wer_sanity": [
+        0.5094
+      ]
+    },
+    {
+      "streams": 1,
+      "seconds": 19,
+      "wall_seconds": 19.084,
+      "accepted_frames": 19,
+      "expected_frames": 19,
+      "rejected_frames": 0,
+      "paused_rooms": 0,
+      "coalesced_windows": 1,
+      "peak_pending_windows": 1,
+      "event_counts": {
+        "provisional": 4,
+        "final": 4,
+        "assist_pending": 3,
+        "assist_ready": 1,
+        "assist_rate_limited": 1,
+        "assist_abstained": 2
+      },
+      "notices": [],
+      "degradation": {
+        "mode": "full",
+        "gpu_oom_events": 0,
+        "asr_device_after": "cuda"
+      },
+      "speech_end_to_final_ms": {
+        "n": 4,
+        "p50": 1081.588,
+        "p95": 1537.528,
+        "p99": 1537.528,
+        "max": 1537.528,
+        "mean": 1229.602
+      },
+      "speech_end_to_suggestion_ms": {
+        "n": 3,
+        "p50": 1087.992,
+        "p95": 1558.955,
+        "p99": 1558.955,
+        "max": 1558.955,
+        "mean": 1221.514
+      },
+      "stages": {
+        "vad": {
+          "stage": "vad",
+          "n": 19,
+          "p50_ms": 0.43,
+          "p95_ms": 0.703,
+          "p99_ms": 0.703,
+          "max_ms": 0.703
+        },
+        "queue_wait": {
+          "stage": "queue_wait",
+          "n": 8,
+          "p50_ms": 0.191,
+          "p95_ms": 0.26,
+          "p99_ms": 0.26,
+          "max_ms": 0.26
+        },
+        "partial_asr": {
+          "stage": "partial_asr",
+          "n": 4,
+          "p50_ms": 651.744,
+          "p95_ms": 915.841,
+          "p99_ms": 915.841,
+          "max_ms": 915.841
+        },
+        "stable_asr": {
+          "stage": "stable_asr",
+          "n": 4,
+          "p50_ms": 666.667,
+          "p95_ms": 941.268,
+          "p99_ms": 941.268,
+          "max_ms": 941.268
+        },
+        "asr_ready_to_event": {
+          "stage": "asr_ready_to_event",
+          "n": 8,
+          "p50_ms": 667.096,
+          "p95_ms": 941.664,
+          "p99_ms": 941.664,
+          "max_ms": 941.664
+        },
+        "final_ready_to_event": {
+          "stage": "final_ready_to_event",
+          "n": 4,
+          "p50_ms": 667.096,
+          "p95_ms": 941.664,
+          "p99_ms": 941.664,
+          "max_ms": 941.664
+        },
+        "retrieval": {
+          "stage": "retrieval",
+          "n": 3,
+          "p50_ms": 1.117,
+          "p95_ms": 4.872,
+          "p99_ms": 4.872,
+          "max_ms": 4.872
+        },
+        "generation": {
+          "stage": "generation",
+          "n": 1,
+          "p50_ms": 0.231,
+          "p95_ms": 0.231,
+          "p99_ms": 0.231,
+          "max_ms": 0.231
+        },
+        "suggestion_total": {
+          "stage": "suggestion_total",
+          "n": 3,
+          "p50_ms": 6.632,
+          "p95_ms": 21.307,
+          "p99_ms": 21.307,
+          "max_ms": 21.307
+        }
+      },
+      "effective_rtf": 0.3045,
+      "transcripts": [
+        "Bonjour, j'ai re-a eu une facture en double ce mois-ci. Les deux factures ont le même montant. pouvez-vous corriger ce doublon rapidement ? Merci, ce sera tout pour aujourd'hui."
+      ],
+      "name": "seq-small-cuda-fr",
+      "model": "small",
+      "model_dir": ".local/models/faster-whisper-small",
+      "device": "cuda",
+      "compute_type": "float16",
+      "audio": "fr",
+      "assist": true,
+      "model_load_ms": 2777.5,
+      "warmup_ms": [
+        755.3,
+        542.6,
+        547.6
+      ],
+      "warmup_error": null,
+      "resources": {
+        "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "samples": 43,
+        "baseline_used_mb": 668,
+        "total_mb": 4096,
+        "peak_used_mb": 732,
+        "peak_increment_mb": 64,
+        "peak_utilization_percent": 100,
+        "process_rss_peak_mb": 729.4,
+        "process_rss_samples": 43,
+        "method": "nvidia-smi device-wide polling every 0.25 s"
+      },
+      "wer_sanity": [
+        0.1034
+      ]
+    },
+    {
+      "streams": 2,
+      "seconds": 32,
+      "wall_seconds": 32.925,
+      "accepted_frames": 64,
+      "expected_frames": 64,
+      "rejected_frames": 0,
+      "paused_rooms": 0,
+      "coalesced_windows": 5,
+      "peak_pending_windows": 3,
+      "event_counts": {
+        "provisional": 11,
+        "final": 12,
+        "assist_pending": 9,
+        "assist_ready": 2,
+        "assist_abstained": 7,
+        "assist_rate_limited": 3
+      },
+      "notices": [],
+      "degradation": {
+        "mode": "full",
+        "gpu_oom_events": 0,
+        "asr_device_after": "cuda"
+      },
+      "speech_end_to_final_ms": {
+        "n": 12,
+        "p50": 1743.554,
+        "p95": 8225.203,
+        "p99": 8225.203,
+        "max": 8225.203,
+        "mean": 3045.98
+      },
+      "speech_end_to_suggestion_ms": {
+        "n": 9,
+        "p50": 1751.203,
+        "p95": 8234.647,
+        "p99": 8234.647,
+        "max": 8234.647,
+        "mean": 2935.277
+      },
+      "stages": {
+        "vad": {
+          "stage": "vad",
+          "n": 64,
+          "p50_ms": 0.451,
+          "p95_ms": 0.801,
+          "p99_ms": 1.015,
+          "max_ms": 1.015
+        },
+        "queue_wait": {
+          "stage": "queue_wait",
+          "n": 23,
+          "p50_ms": 340.173,
+          "p95_ms": 3771.552,
+          "p99_ms": 4279.746,
+          "max_ms": 4279.746
+        },
+        "partial_asr": {
+          "stage": "partial_asr",
+          "n": 11,
+          "p50_ms": 652.128,
+          "p95_ms": 2836.868,
+          "p99_ms": 2836.868,
+          "max_ms": 2836.868
+        },
+        "stable_asr": {
+          "stage": "stable_asr",
+          "n": 12,
+          "p50_ms": 646.774,
+          "p95_ms": 4722.162,
+          "p99_ms": 4722.162,
+          "max_ms": 4722.162
+        },
+        "asr_ready_to_event": {
+          "stage": "asr_ready_to_event",
+          "n": 23,
+          "p50_ms": 1037.832,
+          "p95_ms": 4784.638,
+          "p99_ms": 7264.457,
+          "max_ms": 7264.457
+        },
+        "final_ready_to_event": {
+          "stage": "final_ready_to_event",
+          "n": 12,
+          "p50_ms": 1102.634,
+          "p95_ms": 7264.457,
+          "p99_ms": 7264.457,
+          "max_ms": 7264.457
+        },
+        "retrieval": {
+          "stage": "retrieval",
+          "n": 9,
+          "p50_ms": 2.001,
+          "p95_ms": 2.538,
+          "p99_ms": 2.538,
+          "max_ms": 2.538
+        },
+        "generation": {
+          "stage": "generation",
+          "n": 2,
+          "p50_ms": 0.061,
+          "p95_ms": 0.099,
+          "p99_ms": 0.099,
+          "max_ms": 0.099
+        },
+        "suggestion_total": {
+          "stage": "suggestion_total",
+          "n": 9,
+          "p50_ms": 9.554,
+          "p95_ms": 17.569,
+          "p99_ms": 17.569,
+          "max_ms": 17.569
+        }
+      },
+      "effective_rtf": 0.3741,
+      "transcripts": [
+        "My parcel delivery is lit and the trekking has not moved. Il ne va pas à former un nouveau plan. Le Parcel Lois se pose tout arrive last week. He forgot my password and can't access my account. quand you open a delivery investigation ticket formeux ? Merci, dette est tout pour aujourd'hui."
+      ],
+      "name": "conc2-small-cuda",
+      "model": "small",
+      "model_dir": ".local/models/faster-whisper-small",
+      "device": "cuda",
+      "compute_type": "float16",
+      "audio": "en",
+      "assist": true,
+      "model_load_ms": 2291.0,
+      "warmup_ms": [
+        690.3,
+        450.8,
+        468.2
+      ],
+      "warmup_error": null,
+      "resources": {
+        "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "samples": 64,
+        "baseline_used_mb": 676,
+        "total_mb": 4096,
+        "peak_used_mb": 932,
+        "peak_increment_mb": 256,
+        "peak_utilization_percent": 100,
+        "process_rss_peak_mb": 733.1,
+        "process_rss_samples": 64,
+        "method": "nvidia-smi device-wide polling every 0.25 s"
+      },
+      "wer_sanity": [
+        0.5094,
+        0.5094
+      ]
+    },
+    {
+      "streams": 4,
+      "seconds": 32,
+      "wall_seconds": 32.191,
+      "accepted_frames": 76,
+      "expected_frames": 128,
+      "rejected_frames": 3,
+      "paused_rooms": 3,
+      "coalesced_windows": 10,
+      "peak_pending_windows": 4,
+      "event_counts": {
+        "provisional": 8,
+        "final": 9,
+        "assist_pending": 6,
+        "assist_ready": 4,
+        "assist_abstained": 2,
+        "assist_rate_limited": 3
+      },
+      "notices": [
+        "backpressure",
+        "backpressure",
+        "backpressure"
+      ],
+      "degradation": {
+        "mode": "full",
+        "gpu_oom_events": 0,
+        "asr_device_after": "cuda"
+      },
+      "speech_end_to_final_ms": {
+        "n": 9,
+        "p50": 3883.769,
+        "p95": 14375.301,
+        "p99": 14375.301,
+        "max": 14375.301,
+        "mean": 5273.124
+      },
+      "speech_end_to_suggestion_ms": {
+        "n": 6,
+        "p50": 3467.167,
+        "p95": 14389.089,
+        "p99": 14389.089,
+        "max": 14389.089,
+        "mean": 5221.547
+      },
+      "stages": {
+        "vad": {
+          "stage": "vad",
+          "n": 79,
+          "p50_ms": 0.481,
+          "p95_ms": 1.12,
+          "p99_ms": 3.199,
+          "max_ms": 3.199
+        },
+        "queue_wait": {
+          "stage": "queue_wait",
+          "n": 19,
+          "p50_ms": 770.053,
+          "p95_ms": 9478.637,
+          "p99_ms": 9478.637,
+          "max_ms": 9478.637
+        },
+        "partial_asr": {
+          "stage": "partial_asr",
+          "n": 8,
+          "p50_ms": 589.113,
+          "p95_ms": 3197.452,
+          "p99_ms": 3197.452,
+          "max_ms": 3197.452
+        },
+        "stable_asr": {
+          "stage": "stable_asr",
+          "n": 11,
+          "p50_ms": 690.065,
+          "p95_ms": 5418.565,
+          "p99_ms": 5418.565,
+          "max_ms": 5418.565
+        },
+        "asr_ready_to_event": {
+          "stage": "asr_ready_to_event",
+          "n": 17,
+          "p50_ms": 2248.924,
+          "p95_ms": 13414.128,
+          "p99_ms": 13414.128,
+          "max_ms": 13414.128
+        },
+        "final_ready_to_event": {
+          "stage": "final_ready_to_event",
+          "n": 9,
+          "p50_ms": 3585.199,
+          "p95_ms": 13414.128,
+          "p99_ms": 13414.128,
+          "max_ms": 13414.128
+        },
+        "retrieval": {
+          "stage": "retrieval",
+          "n": 6,
+          "p50_ms": 2.447,
+          "p95_ms": 6.139,
+          "p99_ms": 6.139,
+          "max_ms": 6.139
+        },
+        "generation": {
+          "stage": "generation",
+          "n": 4,
+          "p50_ms": 0.109,
+          "p95_ms": 0.178,
+          "p99_ms": 0.178,
+          "max_ms": 0.178
+        },
+        "suggestion_total": {
+          "stage": "suggestion_total",
+          "n": 6,
+          "p50_ms": 13.488,
+          "p95_ms": 23.057,
+          "p99_ms": 23.057,
+          "max_ms": 23.057
+        }
+      },
+      "effective_rtf": 0.2066,
+      "transcripts": [
+        "My parcel delivery is lit and the trekking has not moved. Il ne va pas à former un nouveau plan. Le Parcel Lois se pose tout arrive last week. He forgot my password and can't access my account. quand you open a delivery investigation ticket formeux ? Merci, dette est tout pour aujourd'hui."
+      ],
+      "name": "conc4-small-cuda",
+      "model": "small",
+      "model_dir": ".local/models/faster-whisper-small",
+      "device": "cuda",
+      "compute_type": "float16",
+      "audio": "en",
+      "assist": true,
+      "model_load_ms": 2159.6,
+      "warmup_ms": [
+        640.8,
+        407.7,
+        415.2
+      ],
+      "warmup_error": null,
+      "resources": {
+        "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "samples": 71,
+        "baseline_used_mb": 684,
+        "total_mb": 4096,
+        "peak_used_mb": 972,
+        "peak_increment_mb": 288,
+        "peak_utilization_percent": 94,
+        "process_rss_peak_mb": 735.3,
+        "process_rss_samples": 71,
+        "method": "nvidia-smi device-wide polling every 0.25 s"
+      },
+      "wer_sanity": [
+        0.5094,
+        0.8302,
+        0.8302,
+        0.8302
+      ]
+    },
+    {
+      "streams": 6,
+      "seconds": 32,
+      "wall_seconds": 32.254,
+      "accepted_frames": 82,
+      "expected_frames": 192,
+      "rejected_frames": 5,
+      "paused_rooms": 5,
+      "coalesced_windows": 9,
+      "peak_pending_windows": 4,
+      "event_counts": {
+        "provisional": 10,
+        "final": 9,
+        "assist_pending": 7,
+        "assist_ready": 4,
+        "assist_abstained": 3,
+        "assist_rate_limited": 2
+      },
+      "notices": [
+        "backpressure",
+        "backpressure",
+        "backpressure",
+        "backpressure",
+        "backpressure"
+      ],
+      "degradation": {
+        "mode": "full",
+        "gpu_oom_events": 0,
+        "asr_device_after": "cuda"
+      },
+      "speech_end_to_final_ms": {
+        "n": 9,
+        "p50": 1884.954,
+        "p95": 10521.194,
+        "p99": 10521.194,
+        "max": 10521.194,
+        "mean": 3175.792
+      },
+      "speech_end_to_suggestion_ms": {
+        "n": 7,
+        "p50": 1908.508,
+        "p95": 10534.328,
+        "p99": 10534.328,
+        "max": 10534.328,
+        "mean": 3073.324
+      },
+      "stages": {
+        "vad": {
+          "stage": "vad",
+          "n": 87,
+          "p50_ms": 0.475,
+          "p95_ms": 0.866,
+          "p99_ms": 2.551,
+          "max_ms": 2.551
+        },
+        "queue_wait": {
+          "stage": "queue_wait",
+          "n": 21,
+          "p50_ms": 627.093,
+          "p95_ms": 5427.566,
+          "p99_ms": 5526.706,
+          "max_ms": 5526.706
+        },
+        "partial_asr": {
+          "stage": "partial_asr",
+          "n": 11,
+          "p50_ms": 610.418,
+          "p95_ms": 1268.871,
+          "p99_ms": 1268.871,
+          "max_ms": 1268.871
+        },
+        "stable_asr": {
+          "stage": "stable_asr",
+          "n": 10,
+          "p50_ms": 705.096,
+          "p95_ms": 4133.233,
+          "p99_ms": 4133.233,
+          "max_ms": 4133.233
+        },
+        "asr_ready_to_event": {
+          "stage": "asr_ready_to_event",
+          "n": 19,
+          "p50_ms": 1269.373,
+          "p95_ms": 9560.97,
+          "p99_ms": 9560.97,
+          "max_ms": 9560.97
+        },
+        "final_ready_to_event": {
+          "stage": "final_ready_to_event",
+          "n": 9,
+          "p50_ms": 1584.041,
+          "p95_ms": 9560.97,
+          "p99_ms": 9560.97,
+          "max_ms": 9560.97
+        },
+        "retrieval": {
+          "stage": "retrieval",
+          "n": 7,
+          "p50_ms": 2.003,
+          "p95_ms": 4.29,
+          "p99_ms": 4.29,
+          "max_ms": 4.29
+        },
+        "generation": {
+          "stage": "generation",
+          "n": 4,
+          "p50_ms": 0.091,
+          "p95_ms": 0.835,
+          "p99_ms": 0.835,
+          "max_ms": 0.835
+        },
+        "suggestion_total": {
+          "stage": "suggestion_total",
+          "n": 7,
+          "p50_ms": 12.859,
+          "p95_ms": 23.711,
+          "p99_ms": 23.711,
+          "max_ms": 23.711
+        }
+      },
+      "effective_rtf": 0.1152,
+      "transcripts": [
+        "My parcel delivery is lit and the trekking has not moved. Il ne va pas à former un nouveau plan. Le Parcel Lois se pose tout arrive last week. He forgot my password and can't access my account. quand you open a delivery investigation ticket formeux ? Merci, dette est tout pour aujourd'hui."
+      ],
+      "name": "conc6-small-cuda",
+      "model": "small",
+      "model_dir": ".local/models/faster-whisper-small",
+      "device": "cuda",
+      "compute_type": "float16",
+      "audio": "en",
+      "assist": true,
+      "model_load_ms": 2183.9,
+      "warmup_ms": [
+        777.3,
+        437.5,
+        438.7
+      ],
+      "warmup_error": null,
+      "resources": {
+        "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "samples": 71,
+        "baseline_used_mb": 692,
+        "total_mb": 4096,
+        "peak_used_mb": 1012,
+        "peak_increment_mb": 320,
+        "peak_utilization_percent": 89,
+        "process_rss_peak_mb": 735.5,
+        "process_rss_samples": 71,
+        "method": "nvidia-smi device-wide polling every 0.25 s"
+      },
+      "wer_sanity": [
+        0.5094,
+        0.8302,
+        0.8302,
+        1.0,
+        0.8302,
+        1.0
+      ]
+    },
+    {
+      "streams": 8,
+      "seconds": 32,
+      "wall_seconds": 32.23,
+      "accepted_frames": 69,
+      "expected_frames": 256,
+      "rejected_frames": 7,
+      "paused_rooms": 7,
+      "coalesced_windows": 9,
+      "peak_pending_windows": 4,
+      "event_counts": {
+        "provisional": 6,
+        "final": 6,
+        "assist_pending": 2,
+        "assist_ready": 1,
+        "assist_abstained": 1,
+        "assist_rate_limited": 4
+      },
+      "notices": [
+        "backpressure",
+        "backpressure",
+        "backpressure",
+        "backpressure",
+        "backpressure",
+        "backpressure",
+        "backpressure"
+      ],
+      "degradation": {
+        "mode": "full",
+        "gpu_oom_events": 0,
+        "asr_device_after": "cuda"
+      },
+      "speech_end_to_final_ms": {
+        "n": 6,
+        "p50": 9682.1,
+        "p95": 18932.865,
+        "p99": 18932.865,
+        "max": 18932.865,
+        "mean": 10828.138
+      },
+      "speech_end_to_suggestion_ms": {
+        "n": 2,
+        "p50": 15467.534,
+        "p95": 18939.943,
+        "p99": 18939.943,
+        "max": 18939.943,
+        "mean": 17203.739
+      },
+      "stages": {
+        "vad": {
+          "stage": "vad",
+          "n": 76,
+          "p50_ms": 0.469,
+          "p95_ms": 1.062,
+          "p99_ms": 4.075,
+          "max_ms": 4.075
+        },
+        "queue_wait": {
+          "stage": "queue_wait",
+          "n": 14,
+          "p50_ms": 1118.212,
+          "p95_ms": 14288.748,
+          "p99_ms": 14288.748,
+          "max_ms": 14288.748
+        },
+        "partial_asr": {
+          "stage": "partial_asr",
+          "n": 8,
+          "p50_ms": 455.13,
+          "p95_ms": 14863.831,
+          "p99_ms": 14863.831,
+          "max_ms": 14863.831
+        },
+        "stable_asr": {
+          "stage": "stable_asr",
+          "n": 6,
+          "p50_ms": 740.431,
+          "p95_ms": 8902.057,
+          "p99_ms": 8902.057,
+          "max_ms": 8902.057
+        },
+        "asr_ready_to_event": {
+          "stage": "asr_ready_to_event",
+          "n": 12,
+          "p50_ms": 1573.495,
+          "p95_ms": 17973.453,
+          "p99_ms": 17973.453,
+          "max_ms": 17973.453
+        },
+        "final_ready_to_event": {
+          "stage": "final_ready_to_event",
+          "n": 6,
+          "p50_ms": 9601.592,
+          "p95_ms": 17973.453,
+          "p99_ms": 17973.453,
+          "max_ms": 17973.453
+        },
+        "retrieval": {
+          "stage": "retrieval",
+          "n": 2,
+          "p50_ms": 0.939,
+          "p95_ms": 4.741,
+          "p99_ms": 4.741,
+          "max_ms": 4.741
+        },
+        "generation": {
+          "stage": "generation",
+          "n": 1,
+          "p50_ms": 0.182,
+          "p95_ms": 0.182,
+          "p99_ms": 0.182,
+          "max_ms": 0.182
+        },
+        "suggestion_total": {
+          "stage": "suggestion_total",
+          "n": 2,
+          "p50_ms": 6.619,
+          "p95_ms": 45.579,
+          "p99_ms": 45.579,
+          "max_ms": 45.579
+        }
+      },
+      "effective_rtf": 0.1208,
+      "transcripts": [
+        ""
+      ],
+      "name": "conc8-small-cuda",
+      "model": "small",
+      "model_dir": ".local/models/faster-whisper-small",
+      "device": "cuda",
+      "compute_type": "float16",
+      "audio": "en",
+      "assist": true,
+      "model_load_ms": 2584.5,
+      "warmup_ms": [
+        790.8,
+        434.0,
+        502.0
+      ],
+      "warmup_error": null,
+      "resources": {
+        "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "samples": 66,
+        "baseline_used_mb": 700,
+        "total_mb": 4096,
+        "peak_used_mb": 956,
+        "peak_increment_mb": 256,
+        "peak_utilization_percent": 83,
+        "process_rss_peak_mb": 736.7,
+        "process_rss_samples": 66,
+        "method": "nvidia-smi device-wide polling every 0.25 s"
+      },
+      "wer_sanity": [
+        1.0,
+        1.0,
+        1.0,
+        0.5094,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "streams": 1,
+      "seconds": 32,
+      "wall_seconds": 32.247,
+      "accepted_frames": 32,
+      "expected_frames": 32,
+      "rejected_frames": 0,
+      "paused_rooms": 0,
+      "coalesced_windows": 1,
+      "peak_pending_windows": 1,
+      "event_counts": {
+        "provisional": 7,
+        "final": 6,
+        "assist_pending": 5,
+        "assist_ready": 4,
+        "assist_rate_limited": 1,
+        "assist_abstained": 1
+      },
+      "notices": [],
+      "degradation": {
+        "mode": "full",
+        "gpu_oom_events": 0,
+        "asr_device_after": "cuda"
+      },
+      "speech_end_to_final_ms": {
+        "n": 6,
+        "p50": 833.24,
+        "p95": 1410.49,
+        "p99": 1410.49,
+        "max": 1410.49,
+        "mean": 875.176
+      },
+      "speech_end_to_suggestion_ms": {
+        "n": 5,
+        "p50": 951.686,
+        "p95": 1425.497,
+        "p99": 1425.497,
+        "max": 1425.497,
+        "mean": 968.84
+      },
+      "stages": {
+        "vad": {
+          "stage": "vad",
+          "n": 32,
+          "p50_ms": 0.404,
+          "p95_ms": 0.653,
+          "p99_ms": 1.428,
+          "max_ms": 1.428
+        },
+        "queue_wait": {
+          "stage": "queue_wait",
+          "n": 13,
+          "p50_ms": 0.168,
+          "p95_ms": 0.255,
+          "p99_ms": 0.255,
+          "max_ms": 0.255
+        },
+        "partial_asr": {
+          "stage": "partial_asr",
+          "n": 7,
+          "p50_ms": 650.502,
+          "p95_ms": 819.061,
+          "p99_ms": 819.061,
+          "max_ms": 819.061
+        },
+        "stable_asr": {
+          "stage": "stable_asr",
+          "n": 6,
+          "p50_ms": 418.96,
+          "p95_ms": 595.327,
+          "p99_ms": 595.327,
+          "max_ms": 595.327
+        },
+        "asr_ready_to_event": {
+          "stage": "asr_ready_to_event",
+          "n": 13,
+          "p50_ms": 575.539,
+          "p95_ms": 819.476,
+          "p99_ms": 819.476,
+          "max_ms": 819.476
+        },
+        "final_ready_to_event": {
+          "stage": "final_ready_to_event",
+          "n": 6,
+          "p50_ms": 419.329,
+          "p95_ms": 595.739,
+          "p99_ms": 595.739,
+          "max_ms": 595.739
+        },
+        "retrieval": {
+          "stage": "retrieval",
+          "n": 5,
+          "p50_ms": 1.958,
+          "p95_ms": 2.458,
+          "p99_ms": 2.458,
+          "max_ms": 2.458
+        },
+        "generation": {
+          "stage": "generation",
+          "n": 4,
+          "p50_ms": 0.108,
+          "p95_ms": 0.149,
+          "p99_ms": 0.149,
+          "max_ms": 0.149
+        },
+        "suggestion_total": {
+          "stage": "suggestion_total",
+          "n": 5,
+          "p50_ms": 8.229,
+          "p95_ms": 54.702,
+          "p99_ms": 54.702,
+          "max_ms": 54.702
+        }
+      },
+      "effective_rtf": 0.2203,
+      "transcripts": [
+        "My parcel delivery is late and the trekking has not moved. He won't arrive home for my new staining plan. The parcel was supposed to arrive last week. He forgot my password and can't access my account. Can you open a delivery investigation ticket for me? Thank you, that is all for today."
+      ],
+      "name": "seq-small-cuda-en-pinned",
+      "model": "small",
+      "model_dir": ".local/models/faster-whisper-small",
+      "device": "cuda",
+      "compute_type": "float16",
+      "audio": "en",
+      "assist": true,
+      "language": "en",
+      "model_load_ms": 2702.9,
+      "warmup_ms": [
+        1268.4,
+        300.4,
+        285.6
+      ],
+      "warmup_error": null,
+      "resources": {
+        "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "samples": 74,
+        "baseline_used_mb": 660,
+        "total_mb": 4096,
+        "peak_used_mb": 724,
+        "peak_increment_mb": 64,
+        "peak_utilization_percent": 100,
+        "process_rss_peak_mb": 699.3,
+        "process_rss_samples": 74,
+        "method": "nvidia-smi device-wide polling every 0.25 s"
+      },
+      "wer_sanity": [
+        0.1698
+      ]
+    },
+    {
+      "streams": 2,
+      "seconds": 32,
+      "wall_seconds": 32.219,
+      "accepted_frames": 64,
+      "expected_frames": 64,
+      "rejected_frames": 0,
+      "paused_rooms": 0,
+      "coalesced_windows": 2,
+      "peak_pending_windows": 1,
+      "event_counts": {
+        "provisional": 14,
+        "final": 12,
+        "assist_pending": 11,
+        "assist_ready": 8,
+        "assist_abstained": 3,
+        "assist_rate_limited": 1
+      },
+      "notices": [],
+      "degradation": {
+        "mode": "full",
+        "gpu_oom_events": 0,
+        "asr_device_after": "cuda"
+      },
+      "speech_end_to_final_ms": {
+        "n": 12,
+        "p50": 874.08,
+        "p95": 1531.057,
+        "p99": 1531.057,
+        "max": 1531.057,
+        "mean": 916.615
+      },
+      "speech_end_to_suggestion_ms": {
+        "n": 11,
+        "p50": 1007.057,
+        "p95": 1545.495,
+        "p99": 1545.495,
+        "max": 1545.495,
+        "mean": 964.093
+      },
+      "stages": {
+        "vad": {
+          "stage": "vad",
+          "n": 64,
+          "p50_ms": 0.408,
+          "p95_ms": 0.648,
+          "p99_ms": 0.944,
+          "max_ms": 0.944
+        },
+        "queue_wait": {
+          "stage": "queue_wait",
+          "n": 26,
+          "p50_ms": 0.19,
+          "p95_ms": 121.144,
+          "p99_ms": 242.98,
+          "max_ms": 242.98
+        },
+        "partial_asr": {
+          "stage": "partial_asr",
+          "n": 14,
+          "p50_ms": 459.682,
+          "p95_ms": 628.851,
+          "p99_ms": 628.851,
+          "max_ms": 628.851
+        },
+        "stable_asr": {
+          "stage": "stable_asr",
+          "n": 12,
+          "p50_ms": 428.858,
+          "p95_ms": 707.029,
+          "p99_ms": 707.029,
+          "max_ms": 707.029
+        },
+        "asr_ready_to_event": {
+          "stage": "asr_ready_to_event",
+          "n": 26,
+          "p50_ms": 460.415,
+          "p95_ms": 693.136,
+          "p99_ms": 755.49,
+          "max_ms": 755.49
+        },
+        "final_ready_to_event": {
+          "stage": "final_ready_to_event",
+          "n": 12,
+          "p50_ms": 432.519,
+          "p95_ms": 755.49,
+          "p99_ms": 755.49,
+          "max_ms": 755.49
+        },
+        "retrieval": {
+          "stage": "retrieval",
+          "n": 11,
+          "p50_ms": 2.526,
+          "p95_ms": 4.701,
+          "p99_ms": 4.701,
+          "max_ms": 4.701
+        },
+        "generation": {
+          "stage": "generation",
+          "n": 8,
+          "p50_ms": 0.133,
+          "p95_ms": 0.639,
+          "p99_ms": 0.639,
+          "max_ms": 0.639
+        },
+        "suggestion_total": {
+          "stage": "suggestion_total",
+          "n": 11,
+          "p50_ms": 10.769,
+          "p95_ms": 13.545,
+          "p99_ms": 13.545,
+          "max_ms": 13.545
+        }
+      },
+      "effective_rtf": 0.1898,
+      "transcripts": [
+        "My parcel delivery is late and the trekking has not moved. He won't arrive home for my new staining plan. The parcel was supposed to arrive last week. He forgot my password and can't access my account. Can you open a delivery investigation ticket for me? Thank you, that is all for today."
+      ],
+      "name": "conc2-small-cuda-en-pinned",
+      "model": "small",
+      "model_dir": ".local/models/faster-whisper-small",
+      "device": "cuda",
+      "compute_type": "float16",
+      "audio": "en",
+      "assist": true,
+      "language": "en",
+      "model_load_ms": 2242.1,
+      "warmup_ms": [
+        419.0,
+        316.2,
+        280.9
+      ],
+      "warmup_error": null,
+      "resources": {
+        "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "samples": 62,
+        "baseline_used_mb": 668,
+        "total_mb": 4096,
+        "peak_used_mb": 732,
+        "peak_increment_mb": 64,
+        "peak_utilization_percent": 100,
+        "process_rss_peak_mb": 702.9,
+        "process_rss_samples": 63,
+        "method": "nvidia-smi device-wide polling every 0.25 s"
+      },
+      "wer_sanity": [
+        0.1698,
+        0.1698
+      ]
+    },
+    {
+      "streams": 4,
+      "seconds": 32,
+      "wall_seconds": 34.487,
+      "accepted_frames": 128,
+      "expected_frames": 128,
+      "rejected_frames": 0,
+      "paused_rooms": 0,
+      "coalesced_windows": 4,
+      "peak_pending_windows": 4,
+      "event_counts": {
+        "provisional": 28,
+        "final": 24,
+        "assist_pending": 22,
+        "assist_ready": 16,
+        "assist_abstained": 6,
+        "assist_rate_limited": 2
+      },
+      "notices": [],
+      "degradation": {
+        "mode": "full",
+        "gpu_oom_events": 0,
+        "asr_device_after": "cuda"
+      },
+      "speech_end_to_final_ms": {
+        "n": 24,
+        "p50": 1556.219,
+        "p95": 3004.91,
+        "p99": 3141.815,
+        "max": 3141.815,
+        "mean": 1805.954
+      },
+      "speech_end_to_suggestion_ms": {
+        "n": 22,
+        "p50": 1863.6,
+        "p95": 3013.578,
+        "p99": 3158.178,
+        "max": 3158.178,
+        "mean": 1871.493
+      },
+      "stages": {
+        "vad": {
+          "stage": "vad",
+          "n": 128,
+          "p50_ms": 0.469,
+          "p95_ms": 0.89,
+          "p99_ms": 1.087,
+          "max_ms": 1.414
+        },
+        "queue_wait": {
+          "stage": "queue_wait",
+          "n": 52,
+          "p50_ms": 449.054,
+          "p95_ms": 1831.918,
+          "p99_ms": 2156.919,
+          "max_ms": 2156.919
+        },
+        "partial_asr": {
+          "stage": "partial_asr",
+          "n": 28,
+          "p50_ms": 427.561,
+          "p95_ms": 618.143,
+          "p99_ms": 633.767,
+          "max_ms": 633.767
+        },
+        "stable_asr": {
+          "stage": "stable_asr",
+          "n": 24,
+          "p50_ms": 528.156,
+          "p95_ms": 669.349,
+          "p99_ms": 722.922,
+          "max_ms": 722.922
+        },
+        "asr_ready_to_event": {
+          "stage": "asr_ready_to_event",
+          "n": 52,
+          "p50_ms": 889.997,
+          "p95_ms": 2411.154,
+          "p99_ms": 2705.468,
+          "max_ms": 2705.468
+        },
+        "final_ready_to_event": {
+          "stage": "final_ready_to_event",
+          "n": 24,
+          "p50_ms": 1210.014,
+          "p95_ms": 2501.418,
+          "p99_ms": 2705.468,
+          "max_ms": 2705.468
+        },
+        "retrieval": {
+          "stage": "retrieval",
+          "n": 22,
+          "p50_ms": 1.71,
+          "p95_ms": 6.082,
+          "p99_ms": 6.552,
+          "max_ms": 6.552
+        },
+        "generation": {
+          "stage": "generation",
+          "n": 16,
+          "p50_ms": 0.113,
+          "p95_ms": 1.459,
+          "p99_ms": 1.459,
+          "max_ms": 1.459
+        },
+        "suggestion_total": {
+          "stage": "suggestion_total",
+          "n": 22,
+          "p50_ms": 13.25,
+          "p95_ms": 31.098,
+          "p99_ms": 34.82,
+          "max_ms": 34.82
+        }
+      },
+      "effective_rtf": 0.1981,
+      "transcripts": [
+        "My parcel delivery is late and the trekking has not moved. He won't arrive home for my new staining plan. The parcel was supposed to arrive last week. He forgot my password and can't access my account. Can you open a delivery investigation ticket for me? Thank you, that is all for today."
+      ],
+      "name": "conc4-small-cuda-en-pinned",
+      "model": "small",
+      "model_dir": ".local/models/faster-whisper-small",
+      "device": "cuda",
+      "compute_type": "float16",
+      "audio": "en",
+      "assist": true,
+      "language": "en",
+      "model_load_ms": 2602.8,
+      "warmup_ms": [
+        479.9,
+        258.2,
+        327.7
+      ],
+      "warmup_error": null,
+      "resources": {
+        "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "samples": 77,
+        "baseline_used_mb": 676,
+        "total_mb": 4096,
+        "peak_used_mb": 740,
+        "peak_increment_mb": 64,
+        "peak_utilization_percent": 100,
+        "process_rss_peak_mb": 704.6,
+        "process_rss_samples": 77,
+        "method": "nvidia-smi device-wide polling every 0.25 s"
+      },
+      "wer_sanity": [
+        0.1698,
+        0.1698,
+        0.1698,
+        0.1698
+      ]
+    },
+    {
+      "streams": 1,
+      "seconds": 32,
+      "wall_seconds": 178.652,
+      "accepted_frames": 32,
+      "expected_frames": 32,
+      "rejected_frames": 0,
+      "paused_rooms": 0,
+      "coalesced_windows": 7,
+      "peak_pending_windows": 4,
+      "event_counts": {
+        "provisional": 1,
+        "final": 6,
+        "assist_pending": 1,
+        "assist_ready": 1,
+        "assist_failed": 5
+      },
+      "notices": [
+        "degraded_asr_cpu"
+      ],
+      "degradation": {
+        "mode": "asr_cpu",
+        "gpu_oom_events": 1,
+        "asr_device_after": "cpu"
+      },
+      "speech_end_to_final_ms": {
+        "n": 6,
+        "p50": 111200.786,
+        "p95": 147880.956,
+        "p99": 147880.956,
+        "max": 147880.956,
+        "mean": 103358.36
+      },
+      "speech_end_to_suggestion_ms": {
+        "n": 1,
+        "p50": 6505.211,
+        "p95": 6505.211,
+        "p99": 6505.211,
+        "max": 6505.211,
+        "mean": 6505.211
+      },
+      "stages": {
+        "vad": {
+          "stage": "vad",
+          "n": 32,
+          "p50_ms": 0.674,
+          "p95_ms": 9.017,
+          "p99_ms": 31.484,
+          "max_ms": 31.484
+        },
+        "queue_wait": {
+          "stage": "queue_wait",
+          "n": 8,
+          "p50_ms": 4862.651,
+          "p95_ms": 130134.643,
+          "p99_ms": 130134.643,
+          "max_ms": 130134.643
+        },
+        "partial_asr": {
+          "stage": "partial_asr",
+          "n": 1,
+          "p50_ms": 4005.333,
+          "p95_ms": 4005.333,
+          "p99_ms": 4005.333,
+          "max_ms": 4005.333
+        },
+        "stable_asr": {
+          "stage": "stable_asr",
+          "n": 6,
+          "p50_ms": 17842.325,
+          "p95_ms": 90436.857,
+          "p99_ms": 90436.857,
+          "max_ms": 90436.857
+        },
+        "asr_ready_to_event": {
+          "stage": "asr_ready_to_event",
+          "n": 7,
+          "p50_ms": 111120.553,
+          "p95_ms": 147240.802,
+          "p99_ms": 147240.802,
+          "max_ms": 147240.802
+        },
+        "final_ready_to_event": {
+          "stage": "final_ready_to_event",
+          "n": 6,
+          "p50_ms": 111120.553,
+          "p95_ms": 147240.802,
+          "p99_ms": 147240.802,
+          "max_ms": 147240.802
+        },
+        "retrieval": {
+          "stage": "retrieval",
+          "n": 1,
+          "p50_ms": 15.384,
+          "p95_ms": 15.384,
+          "p99_ms": 15.384,
+          "max_ms": 15.384
+        },
+        "generation": {
+          "stage": "generation",
+          "n": 1,
+          "p50_ms": 0.252,
+          "p95_ms": 0.252,
+          "p99_ms": 0.252,
+          "max_ms": 0.252
+        },
+        "suggestion_total": {
+          "stage": "suggestion_total",
+          "n": 1,
+          "p50_ms": 188.086,
+          "p95_ms": 188.086,
+          "p99_ms": 188.086,
+          "max_ms": 188.086
+        }
+      },
+      "effective_rtf": 5.3976,
+      "transcripts": [
+        "My parcel delivery is lit and the trekking has not moved. Il ne pas arriver à former un nouveau plan. Le Parcel Lois se pose tout arrive last week. He forgot my password and can't access my account. Quand you open a delivery investigation ticket et formeux ? Merci, dette est all for today."
+      ],
+      "name": "oom-small-cuda",
+      "model": "small",
+      "model_dir": ".local/models/faster-whisper-small",
+      "device": "cuda",
+      "compute_type": "float16",
+      "audio": "en",
+      "assist": true,
+      "language": "auto",
+      "model_load_ms": 2487.3,
+      "warmup_ms": [
+        4110.1,
+        3805.2,
+        3765.7
+      ],
+      "warmup_error": null,
+      "resources": {
+        "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "samples": 368,
+        "baseline_used_mb": 3948,
+        "total_mb": 4096,
+        "peak_used_mb": 3948,
+        "peak_increment_mb": 0,
+        "peak_utilization_percent": 100,
+        "process_rss_peak_mb": 3101.1,
+        "process_rss_samples": 368,
+        "method": "nvidia-smi device-wide polling every 0.25 s"
+      },
+      "wer_sanity": [
+        0.4528
+      ],
+      "gpu_pressure": {
+        "replicas_loaded": 8,
+        "used_mb_after_each": [
+          1060,
+          1988,
+          2916,
+          3844,
+          3940,
+          3940,
+          3940,
+          3940
+        ],
+        "allocation_error": "RuntimeError: CUDA failed with error out of memory",
+        "classified_as_gpu_oom": true
+      }
+    },
+    {
+      "streams": 1,
+      "seconds": 32,
+      "wall_seconds": 34.747,
+      "accepted_frames": 32,
+      "expected_frames": 32,
+      "rejected_frames": 0,
+      "paused_rooms": 0,
+      "coalesced_windows": 2,
+      "peak_pending_windows": 1,
+      "event_counts": {
+        "provisional": 6,
+        "final": 6,
+        "assist_pending": 4,
+        "assist_abstained": 4,
+        "assist_rate_limited": 2
+      },
+      "notices": [],
+      "degradation": {
+        "mode": "full",
+        "gpu_oom_events": 0,
+        "asr_device_after": "cpu"
+      },
+      "speech_end_to_final_ms": {
+        "n": 6,
+        "p50": 3367.382,
+        "p95": 7618.977,
+        "p99": 7618.977,
+        "max": 7618.977,
+        "mean": 3992.105
+      },
+      "speech_end_to_suggestion_ms": {
+        "n": 4,
+        "p50": 3374.388,
+        "p95": 7630.556,
+        "p99": 7630.556,
+        "max": 7630.556,
+        "mean": 4555.78
+      },
+      "stages": {
+        "vad": {
+          "stage": "vad",
+          "n": 32,
+          "p50_ms": 0.434,
+          "p95_ms": 0.704,
+          "p99_ms": 0.725,
+          "max_ms": 0.725
+        },
+        "queue_wait": {
+          "stage": "queue_wait",
+          "n": 12,
+          "p50_ms": 0.244,
+          "p95_ms": 2996.868,
+          "p99_ms": 2996.868,
+          "max_ms": 2996.868
+        },
+        "partial_asr": {
+          "stage": "partial_asr",
+          "n": 6,
+          "p50_ms": 1381.086,
+          "p95_ms": 4011.858,
+          "p99_ms": 4011.858,
+          "max_ms": 4011.858
+        },
+        "stable_asr": {
+          "stage": "stable_asr",
+          "n": 6,
+          "p50_ms": 1584.516,
+          "p95_ms": 7178.839,
+          "p99_ms": 7178.839,
+          "max_ms": 7178.839
+        },
+        "asr_ready_to_event": {
+          "stage": "asr_ready_to_event",
+          "n": 12,
+          "p50_ms": 1916.994,
+          "p95_ms": 7179.238,
+          "p99_ms": 7179.238,
+          "max_ms": 7179.238
+        },
+        "final_ready_to_event": {
+          "stage": "final_ready_to_event",
+          "n": 6,
+          "p50_ms": 2406.663,
+          "p95_ms": 7179.238,
+          "p99_ms": 7179.238,
+          "max_ms": 7179.238
+        },
+        "retrieval": {
+          "stage": "retrieval",
+          "n": 4,
+          "p50_ms": 1.533,
+          "p95_ms": 3.039,
+          "p99_ms": 3.039,
+          "max_ms": 3.039
+        },
+        "suggestion_total": {
+          "stage": "suggestion_total",
+          "n": 4,
+          "p50_ms": 11.322,
+          "p95_ms": 60.987,
+          "p99_ms": 60.987,
+          "max_ms": 60.987
+        }
+      },
+      "effective_rtf": 0.8521,
+      "transcripts": [
+        "My parcel delivered is let in the trek in a shyness not moved. I want a refund for my new Stenuel plan. The parcel was supposed to arrive last week. If forgot my password and can't access my account When you open the delivery, investigation is taken away. Thank you, Daddy Soul for today."
+      ],
+      "name": "seq-tiny-cpu-en-pinned",
+      "model": "tiny",
+      "model_dir": ".local/models/faster-whisper-tiny",
+      "device": "cpu",
+      "compute_type": "int8",
+      "audio": "en",
+      "assist": true,
+      "language": "en",
+      "model_load_ms": 817.7,
+      "warmup_ms": [
+        1794.5,
+        1569.5,
+        1359.1
+      ],
+      "warmup_error": null,
+      "resources": {
+        "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "samples": 79,
+        "baseline_used_mb": 0,
+        "total_mb": 4096,
+        "peak_used_mb": 0,
+        "peak_increment_mb": 0,
+        "peak_utilization_percent": 0,
+        "process_rss_peak_mb": 337.4,
+        "process_rss_samples": 79,
+        "method": "nvidia-smi device-wide polling every 0.25 s"
+      },
+      "wer_sanity": [
+        0.3585
+      ]
+    }
+  ]
+}

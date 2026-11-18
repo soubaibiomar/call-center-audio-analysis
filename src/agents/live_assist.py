@@ -289,6 +289,15 @@ class LiveAssistGraph:
         self.drafter: Drafter = drafter or ExtractiveDrafter()
         self.fallback = ExtractiveDrafter()
         self.graph = self._build()
+        self._extractive: LiveAssistGraph | None = None
+
+    def extractive(self) -> LiveAssistGraph:
+        """Same policy scope without LLM phrasing (STEP_28 degradation level 1)."""
+        if self.drafter.name == "extractive":
+            return self
+        if self._extractive is None:
+            self._extractive = LiveAssistGraph(self.policy, ExtractiveDrafter())
+        return self._extractive
 
     # Nodes -----------------------------------------------------------------------
     def _screen(self, state: AssistState) -> AssistState:

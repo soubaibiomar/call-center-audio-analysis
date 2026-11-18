@@ -21,6 +21,7 @@ import {
     type AssistView,
 } from "./assist";
 import { AssistPanel, type AssistAction } from "./AssistPanel";
+import { LatencyPanel } from "./LatencyPanel";
 import "./live.css";
 
 export function LivePage() {
@@ -618,6 +619,13 @@ function BrowserCalling({ config }: { config: LiveConfig }) {
                     onFeedback={assistFeedback}
                 />
             </div>
+            {(identity.data?.role === "supervisor" ||
+                identity.data?.role === "admin") && (
+                <LatencyPanel
+                    timings={view.timings}
+                    jitterMs={view.stats?.jitterMs ?? null}
+                />
+            )}
         </>
     );
 }

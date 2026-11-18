@@ -211,7 +211,11 @@ def create_app(
     gate = BoundedSemaphore(1)
     live_settings = live_settings or LiveSettings.from_env()
     if live_asr is None and live_settings.enabled and live_settings.model_path:
-        live_asr = LocalWhisper(live_settings.model_path, device=live_settings.asr_device)
+        live_asr = LocalWhisper(
+            live_settings.model_path,
+            device=live_settings.asr_device,
+            language=live_settings.asr_language,
+        )
     if live_assist is None and live_settings.enabled and live_settings.assist_enabled:
         live_assist = assist_factory_from_env()
     live = LiveBroker(live_settings, live_asr, live_assist)

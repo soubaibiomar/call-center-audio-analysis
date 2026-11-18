@@ -242,3 +242,87 @@ fieldset.assist-rating legend {
     margin: 0 8px 0 0;
     padding: 9px 0 0;
 }
+
+/* STEP_28 developer latency panel: collapsed by default, operators only. */
+.latency-panel {
+    padding: 0;
+    margin-top: 20px;
+}
+.latency-panel > summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 24px;
+    cursor: pointer;
+    list-style-position: inside;
+}
+.latency-panel > summary > span:first-child {
+    display: grid;
+    gap: 2px;
+}
+.latency-panel > summary .eyebrow {
+    margin-bottom: 0;
+}
+.latency-body {
+    padding: 0 24px 24px;
+    display: grid;
+    gap: 16px;
+}
+.latency-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+.latency-cards section {
+    border: 1px solid #eceee8;
+    border-radius: 18px;
+    padding: 16px;
+    background: #fafbf8;
+}
+.latency-cards h3 {
+    font-size: 0.8rem;
+    color: #56645d;
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+.latency-figure {
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin: 0 0 6px;
+}
+.latency-figure small {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: #56645d;
+}
+.latency-cards .field-hint {
+    margin-top: 6px;
+}
+.latency-panel table caption {
+    text-align: left;
+    margin: 0 0 8px;
+}
+@media (max-width: 1024px) {
+    .latency-cards {
+        grid-template-columns: 1fr;
+    }
+}
+/* Wrap labels so the six-column table fits a 390 px screen without a scroll region. */
+.latency-table table {
+    white-space: normal;
+}
+.latency-table th,
+.latency-table td {
+    padding: 10px 6px;
+}
+@media (max-width: 600px) {
+    .latency-table table {
+        font-size: 0.68rem;
+    }
+    .latency-table th,
+    .latency-table td {
+        padding: 8px 3px;
+    }
+}

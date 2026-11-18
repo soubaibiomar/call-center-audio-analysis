@@ -1,0 +1,36 @@
+ M apps/web/scripts/generate-api.mjs
+ M apps/web/src/features/live/LivePage.tsx
+ M apps/web/src/features/live/live.css
+ M apps/web/src/features/live/transport.ts
+ M apps/web/src/lib/api/client.ts
+ M apps/web/src/lib/api/generated.ts
+ M apps/web/src/lib/api/schema.generated.json
+ M apps/web/src/lib/api/validators.generated.d.mts
+ M apps/web/src/lib/api/validators.generated.mjs
+ M docs/api/openapi.json
+ M docs/implementation/CURRENT_LIMITATIONS.md
+ M docs/implementation/PROGRESS.md
+ M pyproject.toml
+ M requirements.txt
+ M scripts/preview_workspace.py
+ M services/api/app.py
+ M services/streaming/asr.py
+ M services/streaming/assistant.py
+ M services/streaming/broker.py
+ M services/streaming/contracts.py
+ M services/streaming/routes.py
+ M services/streaming/settings.py
+ M src/agents/live_assist.py
+ M tests/api/test_api.py
+?? .serena/
+?? apps/web/src/features/live/LatencyPanel.tsx
+?? apps/web/src/features/live/latency.test.tsx
+?? docs/benchmarks/LIVE_LATENCY.md
+?? docs/implementation/STEP_28_measure_live_end_to_end_latency_and_gpu_limits_REPORT.md
+?? docs/implementation/evidence/step28-20261118/
+?? scripts/benchmark_live_latency.py
+?? scripts/generate_speech_fixtures.ps1
+?? services/streaming/degradation.py
+?? services/streaming/telemetry.py
+?? tests/frontend/live-latency.mjs
+?? tests/performance/
