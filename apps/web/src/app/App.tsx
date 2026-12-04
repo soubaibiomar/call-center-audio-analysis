@@ -49,6 +49,11 @@ const DashboardPage = lazy(() =>
         default: m.DashboardPage,
     })),
 );
+const CoachingPage = lazy(() =>
+    import("../features/coaching/CoachingPage").then((m) => ({
+        default: m.CoachingPage,
+    })),
+);
 const OperationsPage = lazy(() =>
     import("../features/analytics/OperationsPage").then((m) => ({
         default: m.OperationsPage,
@@ -114,7 +119,7 @@ const routes = [
         path: "/coaching",
         name: "Coaching",
         icon: BookOpen,
-        description: "Review call-specific follow-up.",
+        description: "Evidence-grounded coaching plans from reviewed calls.",
     },
     {
         path: "/live",
@@ -171,6 +176,14 @@ export function App() {
                                 }
                             />
                         ))}
+                    <Route
+                        path="coaching/calls"
+                        element={
+                            <Suspense fallback={<Pending />}>
+                                <ReportWorkspace kind="coaching" />
+                            </Suspense>
+                        }
+                    />
                     <Route
                         path="reviews/:callId"
                         element={
@@ -415,7 +428,7 @@ function FeaturePage({
         ) : path === "/knowledge" ? (
             <ReportWorkspace kind="knowledge" />
         ) : path === "/coaching" ? (
-            <ReportWorkspace kind="coaching" />
+            <CoachingPage />
         ) : (
             <WorkspacePage name={name} description={description} />
         );

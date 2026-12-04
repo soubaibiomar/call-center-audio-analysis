@@ -64,8 +64,15 @@ def provision_runtime(engine: Engine, password: str) -> None:
                 "external_identities",
             }:
                 rights = "SELECT"
-            elif table in {"audit_log", "call_annotation_events", "emotion_partition_keys"}:
+            elif table in {
+                "audit_log",
+                "call_annotation_events",
+                "emotion_partition_keys",
+                "coaching_plan_events",
+            }:
                 rights = "SELECT, INSERT"
+            elif table == "coaching_plans":
+                rights = "SELECT, INSERT, UPDATE"
             else:
                 rights = "SELECT, INSERT, UPDATE, DELETE"
             connection.execute(

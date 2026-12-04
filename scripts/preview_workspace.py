@@ -161,10 +161,79 @@ def step29_seed(session: Session, tenant: str, users: dict[str, str]) -> None:
                 )
 
 
+def step30_seed(session: Session, tenant: str, users: dict[str, str]) -> None:
+    """Approved reviews with real review snapshots for the STEP_30 coaching preview."""
+    from services.api.db.models import CallAnnotation, User
+    from services.reviews.call_contracts import ReviewSnapshot
+    from src.graph.state import QADimensionScore
+
+    session.execute(
+        User.__table__.update()
+        .where(User.id.in_([users["agent"], users["empty"]]))
+        .values(team="North")
+    )
+    plan = [("agent", 2, 5)] * 4 + [("agent", 4, 5), ("agent", 3, 3)] + [("empty", 2, 4)] * 2
+    for index, (owner, clarity, professionalism) in enumerate(plan):
+        report = fixture_report()
+        report.qa_scores.communication_clarity = QADimensionScore(
+            score=clarity, justification=f"Reviewer-checked closing summary note {index}."
+        )
+        report.qa_scores.professionalism = QADimensionScore(
+            score=professionalism, justification=f"Opening and closing followed the guide {index}."
+        )
+        for dimension in ("empathy", "problem_resolution", "compliance"):
+            setattr(
+                report.qa_scores,
+                dimension,
+                QADimensionScore(score=3, justification="Neutral synthetic rubric note."),
+            )
+        call = add_report(session, report, tenant, users[owner])
+        call.processed_at = datetime.now(UTC) - timedelta(days=1 + index)
+        session.flush()
+        snapshot = ReviewSnapshot(
+            transcription=report.transcription,
+            qa_scores=report.qa_scores,
+            duration_seconds=report.intake.audio_properties.duration_seconds,
+            model_runs=report.model_runs,
+        ).model_dump(mode="json")
+        session.add(
+            CallAnnotation(
+                tenant_id=tenant,
+                call_id=call.id,
+                original=snapshot,
+                original_digest="0" * 64,
+                source_digest="1" * 64,
+                source_attestation="synthetic coaching preview fixture",
+                group_keys=[f"coaching-{index}"],
+                partition="train",
+                consent_to_train=True,
+                consent_evidence="Synthetic preview permission",
+                payload={
+                    "segments": [
+                        {
+                            "segment_index": i,
+                            "text": segment.text,
+                            "speaker_role": "Agent" if i % 2 == 0 else "Customer",
+                            "uncertain": False,
+                        }
+                        for i, segment in enumerate(report.transcription.segments)
+                    ],
+                    "qa_override": None,
+                    "resolution_outcome": "resolved" if index % 2 else "unresolved",
+                },
+                state="approved",
+                revision=4,
+                author_id=users["supervisor"],
+                submitter_id=users["supervisor"],
+                approver_id=users["admin"],
+            )
+        )
+
+
 def main() -> None:
     step = os.getenv("PROJECT28_PREVIEW_STEP", "23")
     port = int(os.getenv("PROJECT28_PREVIEW_PORT", "8784"))
-    if step not in {"23", "24", "25", "26", "27", "28", "29"} or port not in {
+    if step not in {"23", "24", "25", "26", "27", "28", "29", "30"} or port not in {
         8784,
         8786,
         8788,
@@ -172,6 +241,7 @@ def main() -> None:
         8792,
         8794,
         8796,
+        8798,
     }:
         raise ValueError("Unsupported isolated preview")
     admin_url = Path(os.environ["PROJECT28_TEST_ADMIN_URL_FILE"]).read_text().strip()
@@ -315,6 +385,8 @@ def main() -> None:
         session.add(Job(id=job_id, tenant_id=tenant, call_id=ids[0], status="queued", attempts=0))
         if step == "29":
             step29_seed(session, tenant, users)
+        if step == "30":
+            step30_seed(session, tenant, users)
     now = int(time.time())
     tokens = {
         role: jwt.encode(

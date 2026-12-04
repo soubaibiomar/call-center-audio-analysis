@@ -855,3 +855,19 @@ environmental failures (Redis/MinIO, scikit-learn, git); frontend 57; Chrome 5 s
 7 screenshots, 0 axe violations. At 20,000 synthetic calls the API total equals SQL
 (19,944); p95 160 ms (30 days), 1.30 s (365 days), 85 ms agent scope after fixing two
 quadratic IN-subquery plans. STEP_30 next eligible, not started.
+
+## STEP_30 execution — 2026-12-04
+
+DONE — PASS WITH LIMITATIONS. Added evidence-grounded multi-call coaching: pattern
+aggregation over approved, train-partition review snapshots (>=3 calls and >=50% of the
+period), a deterministic template drafter plus an optional local-LLM structured-output
+drafter with few-shot examples, a grounding filter (pattern, citation, support, emotion,
+injection, duplicate rules) with support-capped confidence and explicit abstention, migration
+0007 (coaching_plans with frozen evidence and coaching_plan_events append-only, RLS), a
+supervisor edit/approve/reject workflow with rationale and audit, agent-private read access to
+approved plans only, and a Coaching page. Emotion is absent from coaching inputs by
+construction. Tests: 17 coaching in PostgreSQL; full Linux backend 582 passed with the same
+environmental failures as STEP_29; frontend 62; Chrome 5 scenarios, 7 screenshots, 0 axe
+violations. Benchmark (12 labelled synthetic agents): template 100% support; scripted
+adversarial drafter 20% support with accepted precision/recall 1.0. Real-LLM drafting and
+human approval/review time not measured. STEP_31 next eligible.

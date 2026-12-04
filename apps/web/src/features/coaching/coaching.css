@@ -1,0 +1,217 @@
+/* STEP_30 coaching: neutral status badges, evidence-first cards, no celebratory effects. */
+.coaching-form {
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    display: grid;
+    gap: 12px;
+}
+.coaching-form h2 {
+    margin: 0;
+    font-size: 1rem;
+}
+.coaching-form .field-hint {
+    margin: 0;
+}
+.coaching-fields {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+}
+.coaching-fields label,
+.theme-edit label,
+.decision-panel label,
+.task-row label {
+    display: grid;
+    gap: 6px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #56645d;
+}
+.coaching-fields label {
+    flex: 1 1 160px;
+}
+.coaching-form input,
+.coaching-form select,
+.theme-edit input,
+.theme-edit textarea,
+.decision-panel textarea,
+.task-row select {
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 400;
+    padding: 9px 12px;
+    border: 1px solid #c8d1ca;
+    border-radius: 12px;
+    background: #fff;
+    color: #182820;
+}
+.coaching-layout {
+    display: grid;
+    grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+.plan-list {
+    padding: 18px;
+}
+.plan-list h2 {
+    font-size: 0.9rem;
+    margin: 0 0 10px;
+}
+.plan-list ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 8px;
+}
+.plan-link {
+    width: 100%;
+    text-align: left;
+    display: grid;
+    gap: 4px;
+    padding: 12px;
+    border: 1px solid #eceee8;
+    border-radius: 16px;
+    background: #fff;
+    color: #182820;
+    font: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+.plan-link[aria-current="true"] {
+    border-color: #1d5b49;
+    background: #f3f8ef;
+}
+.plan-link .pill {
+    justify-self: start;
+}
+.plan-detail {
+    display: grid;
+    gap: 14px;
+}
+.plan-detail > h3 {
+    margin: 6px 0 0;
+    font-size: 0.95rem;
+}
+.plan-meta,
+.decision-panel,
+.history-panel {
+    padding: 20px 22px;
+}
+.plan-meta .section-title {
+    margin-bottom: 8px;
+}
+.plan-meta .field-hint {
+    margin: 4px 0;
+}
+.caution-note {
+    border: 0;
+    background: #fff4e0;
+    color: #6f4513;
+    padding: 10px 14px;
+    border-radius: 12px;
+}
+.theme-card {
+    padding: 18px 22px;
+    display: grid;
+    gap: 10px;
+    border-left: 4px solid #cbd8c5;
+}
+.theme-card.improvement {
+    border-left-color: #1d5b49;
+}
+.theme-card h3 {
+    margin: 0;
+    font-size: 0.95rem;
+}
+.theme-card p {
+    margin: 0;
+}
+.theme-head,
+.theme-actions,
+.task-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+.theme-exercise {
+    font-size: 0.85rem;
+}
+.theme-evidence summary,
+.history-panel summary,
+.plan-meta summary {
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #1d5b49;
+}
+.theme-evidence ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    font-size: 0.8rem;
+    display: grid;
+    gap: 6px;
+}
+.theme-evidence .field-hint {
+    margin: 2px 0 0;
+}
+.theme-edit {
+    display: grid;
+    gap: 8px;
+}
+.decision-panel {
+    display: grid;
+    gap: 10px;
+}
+.decision-panel h3 {
+    margin: 0;
+    font-size: 0.95rem;
+}
+.history-panel ol {
+    font-size: 0.8rem;
+    display: grid;
+    gap: 4px;
+    margin: 10px 0 0;
+}
+.coaching-form .segmented,
+.coaching-fields .segmented {
+    align-self: flex-end;
+}
+@media (max-width: 900px) {
+    .coaching-layout {
+        grid-template-columns: 1fr;
+    }
+}
+.coaching-form .segmented {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid #e4e8e1;
+    border-radius: 999px;
+    margin: 0;
+    min-width: 0;
+}
+.coaching-form .segmented button {
+    border: 0;
+    background: transparent;
+    color: #34463c;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    min-height: 32px;
+    cursor: pointer;
+}
+.coaching-form .segmented button[aria-pressed="true"] {
+    background: #1d5b49;
+    color: #fff;
+}
+.plan-detail .compact,
+.theme-card .compact {
+    min-height: 34px;
+    padding: 6px 14px;
+}

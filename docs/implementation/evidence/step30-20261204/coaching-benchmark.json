@@ -1,0 +1,39 @@
+{
+  "conditions": {
+    "agents": 12,
+    "ground_truth": "3 clear-pattern groups and 2 no-pattern groups (minority, too few)",
+    "thresholds": {
+      "min_support": 3,
+      "min_share": 0.5
+    },
+    "prompt_revision": "sha256:4cf7134635b130f4",
+    "note": "Synthetic labelled fixtures; the adversarial drafter is scripted, not an LLM"
+  },
+  "template": {
+    "agents": 12,
+    "themes_proposed": 6,
+    "themes_accepted": 6,
+    "evidence_support_rate": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "abstention_correct": "6/6",
+    "accepted_themes_with_invalid_citations": 0,
+    "rejection_reasons": {}
+  },
+  "adversarial": {
+    "agents": 12,
+    "themes_proposed": 30,
+    "themes_accepted": 6,
+    "evidence_support_rate": 0.2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "abstention_correct": "6/6",
+    "accepted_themes_with_invalid_citations": 0,
+    "rejection_reasons": {
+      "No repeated reviewed pattern supports this theme": 12,
+      "Cites fewer than 3 reviewed calls": 3,
+      "Relies on emotion inference, which is excluded from coaching": 6,
+      "Cites a call outside the reviewed evidence": 3
+    }
+  }
+}

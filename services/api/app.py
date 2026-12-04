@@ -3,6 +3,7 @@
 Run: uvicorn services.api.app:create_app --factory --host 127.0.0.1 --port 8000
 """
 
+import os
 from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -52,6 +53,7 @@ from services.api.schemas import (
     Report,
 )
 from services.api.settings import ApiSettings
+from services.coaching.router import coaching_router
 from services.streaming.asr import ASRPort, LocalWhisper
 from services.streaming.assistant import AssistFactory, assist_factory_from_env
 from services.streaming.broker import LiveBroker
@@ -60,6 +62,7 @@ from services.streaming.routes import live_routers
 from services.streaming.settings import LiveSettings
 from services.workers.jobs import owned_job
 from services.workers.settings import QueueSettings
+from src.agents.coaching import Coach, LLMCoach, TemplateCoach
 from src.database.connection import get_engine, init_db, session_scope
 from src.database.models import CallRecord
 from src.database.scope import database_identity
@@ -192,6 +195,15 @@ def principal(
 PrincipalDependency = Annotated[Principal, Depends(principal)]
 
 
+def coach_from_env() -> Coach:
+    """Template coach by default; COACHING_DRAFTER=llm uses the verified-local Ollama model."""
+    if os.getenv("COACHING_DRAFTER", "template") == "llm":
+        from src.utils.llm_factory import get_llm
+
+        return LLMCoach(lambda: get_llm("ollama", timeout=60), provider="ollama")
+    return TemplateCoach()
+
+
 def create_app(
     settings: ApiSettings | None = None,
     engine: Engine | None = None,
@@ -200,6 +212,7 @@ def create_app(
     live_settings: LiveSettings | None = None,
     live_asr: ASRPort | None = None,
     live_assist: AssistFactory | None = None,
+    coaching_coach: Callable[[], Coach] | None = None,
 ) -> FastAPI:
     settings = settings or ApiSettings.from_env()
     owned_engine = engine is None
@@ -488,6 +501,9 @@ def create_app(
         dependencies=[Depends(principal)],
     )
     router.include_router(analytics_router(db, call_query), dependencies=[Depends(principal)])
+    router.include_router(
+        coaching_router(db, coaching_coach or coach_from_env), dependencies=[Depends(principal)]
+    )
     app.include_router(router)
     review_assets = Path(__file__).resolve().parents[2] / "apps/web/dist"
     if review_assets.is_dir():

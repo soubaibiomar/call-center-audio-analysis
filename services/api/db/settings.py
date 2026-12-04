@@ -5,7 +5,7 @@ from pathlib import Path
 
 LEGACY_TENANT_ID = "00000000-0000-0000-0000-000000000001"
 LEGACY_USER_ID = "00000000-0000-0000-0000-000000000002"
-SCHEMA_REVISION = "0006_operational_analytics"
+SCHEMA_REVISION = "0007_coaching_plans"
 
 
 def database_url() -> str | None:

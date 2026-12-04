@@ -1,6 +1,6 @@
 """Normalized PostgreSQL models plus tenant-scoped legacy compatibility tables."""
 
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from typing import Any
 from uuid import uuid4
 
@@ -8,6 +8,7 @@ from sqlalchemy import (
     Boolean,
     CheckConstraint,
     Column,
+    Date,
     DateTime,
     Float,
     ForeignKey,
@@ -399,6 +400,73 @@ class CallAnnotationEvent(OwnedRecord):
     annotation_id: Mapped[str] = mapped_column(String(36))
     actor_id: Mapped[str] = mapped_column(String(36))
     action: Mapped[str] = mapped_column(String(24))
+    revision: Mapped[int] = mapped_column(Integer)
+    payload: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    payload_digest: Mapped[str] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class CoachingPlan(OwnedRecord):
+    """Advisory multi-call coaching plan (STEP_30); evidence frozen at generation."""
+
+    __tablename__ = "coaching_plans"
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "id", name="uq_coaching_plan_tenant"),
+        ForeignKeyConstraint(["tenant_id", "agent_user_id"], ["users.tenant_id", "users.id"]),
+        ForeignKeyConstraint(["tenant_id", "created_by"], ["users.tenant_id", "users.id"]),
+        ForeignKeyConstraint(["tenant_id", "decided_by"], ["users.tenant_id", "users.id"]),
+        CheckConstraint(
+            "(scope_type='agent' AND agent_user_id IS NOT NULL AND team IS NULL) OR "
+            "(scope_type='team' AND agent_user_id IS NULL AND team IS NOT NULL)",
+            name="ck_coaching_plan_scope",
+        ),
+        CheckConstraint(
+            "state IN ('draft','approved','rejected') AND revision > 0 "
+            "AND window_start <= window_end",
+            name="ck_coaching_plan_state",
+        ),
+        CheckConstraint("(state='draft') = (decided_by IS NULL)", name="ck_coaching_plan_decision"),
+        Index("ix_coaching_plans_tenant_agent", "tenant_id", "agent_user_id", "created_at"),
+        Index("ix_coaching_plans_tenant_team", "tenant_id", "team", "created_at"),
+    )
+    scope_type: Mapped[str] = mapped_column(String(8))
+    agent_user_id: Mapped[str | None] = mapped_column(String(36))
+    team: Mapped[str | None] = mapped_column(String(100))
+    window_start: Mapped[date] = mapped_column(Date)
+    window_end: Mapped[date] = mapped_column(Date)
+    state: Mapped[str] = mapped_column(String(10), default="draft")
+    revision: Mapped[int] = mapped_column(Integer, default=1)
+    generator: Mapped[str] = mapped_column(String(60))
+    model_id: Mapped[str | None] = mapped_column(String(200))
+    prompt_revision: Mapped[str] = mapped_column(String(16))
+    content: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    evidence: Mapped[list[dict[str, Any]]] = mapped_column(JSONB)
+    evidence_digest: Mapped[str] = mapped_column(String(64))
+    grounding: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    created_by: Mapped[str] = mapped_column(String(36))
+    decided_by: Mapped[str | None] = mapped_column(String(36))
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    decision_rationale: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class CoachingPlanEvent(OwnedRecord):
+    """Append-only audit trail: generated, edited, approved, rejected (STEP_30)."""
+
+    __tablename__ = "coaching_plan_events"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["tenant_id", "plan_id"],
+            ["coaching_plans.tenant_id", "coaching_plans.id"],
+            ondelete="CASCADE",
+        ),
+        ForeignKeyConstraint(["tenant_id", "actor_id"], ["users.tenant_id", "users.id"]),
+        UniqueConstraint("tenant_id", "plan_id", "revision", name="uq_coaching_plan_event"),
+    )
+    plan_id: Mapped[str] = mapped_column(String(36))
+    actor_id: Mapped[str] = mapped_column(String(36))
+    action: Mapped[str] = mapped_column(String(16))
     revision: Mapped[int] = mapped_column(Integer)
     payload: Mapped[dict[str, Any]] = mapped_column(JSONB)
     payload_digest: Mapped[str] = mapped_column(String(64))

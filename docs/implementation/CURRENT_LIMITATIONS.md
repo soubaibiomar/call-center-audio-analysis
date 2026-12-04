@@ -313,3 +313,14 @@ only audio submitted through the durable job API. A 365-day summary takes about 
 at 20,000 calls on the laptop container. On this Windows host Smart App Control blocks some
 unsigned Python wheels; backend tests run in the Linux runner, which lacks git, Redis,
 MinIO and scikit-learn.
+
+## Multi-call coaching (STEP_30) — 2026-12-04
+
+The default drafter is a deterministic template; the local-LLM drafter (`COACHING_DRAFTER=llm`)
+was tested only with a fake structured-output model because no Ollama/Qwen runs on this
+machine. Patterns use fixed thresholds (3 calls, 50%) rather than statistical tests, so rare
+but serious issues are left to per-call QA. Rubric dimension scores on reviewed calls are
+still AI scores (reviewers override only overall QA). The emotion guard on wording is a word
+list; emotion is excluded structurally from inputs. Approval rate and review time come from
+scripted tests, not supervisors, and coaching effectiveness on later outcomes is not yet
+measured (STEP_31).

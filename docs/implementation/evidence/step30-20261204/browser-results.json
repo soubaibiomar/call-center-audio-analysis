@@ -1,0 +1,79 @@
+{
+  "fixture": "Synthetic preview tenant: agent with 6 approved reviews (4 low clarity, 5 strong professionalism), second agent with 2 approved reviews",
+  "assertions": [
+    "supervisor drafts a plan whose every theme cites three or more reviewed calls",
+    "supervisor edits wording with an audited reason and approves",
+    "too little reviewed evidence produces an explicit abstention",
+    "the agent reads only their own approved plan, without edit controls",
+    "another agent sees neither plan (no cross-agent leakage)"
+  ],
+  "screenshots": [
+    {
+      "name": "coaching-draft-1440",
+      "width": 1440,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "coaching-draft-1024",
+      "width": 1024,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "coaching-draft-390",
+      "width": 390,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "coaching-approved-audit",
+      "width": 1440,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "coaching-abstained",
+      "width": 1440,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "coaching-agent-1440",
+      "width": 1440,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "coaching-agent-390",
+      "width": 390,
+      "horizontalOverflow": false
+    }
+  ],
+  "axe": [
+    {
+      "name": "coaching-draft-1440",
+      "violations": []
+    },
+    {
+      "name": "coaching-draft-1024",
+      "violations": []
+    },
+    {
+      "name": "coaching-draft-390",
+      "violations": []
+    },
+    {
+      "name": "coaching-approved-audit",
+      "violations": []
+    },
+    {
+      "name": "coaching-abstained",
+      "violations": []
+    },
+    {
+      "name": "coaching-agent-1440",
+      "violations": []
+    },
+    {
+      "name": "coaching-agent-390",
+      "violations": []
+    }
+  ],
+  "pageErrors": [],
+  "outcome": "passed"
+}
