@@ -1,0 +1,19 @@
+ apps/web/scripts/generate-api.mjs                |    4 +
+ apps/web/src/app/App.tsx                         |   15 +
+ apps/web/src/features/reviews/CallReviewPage.tsx |   31 +
+ apps/web/src/lib/api/client.ts                   |    2 +-
+ apps/web/src/lib/api/generated.ts                |  105 +-
+ apps/web/src/lib/api/schema.generated.json       |  666 ++++++++++++
+ apps/web/src/lib/api/validators.generated.d.mts  |    2 +
+ apps/web/src/lib/api/validators.generated.mjs    |    2 +-
+ docs/api/openapi.json                            | 1252 +++++++++++++++++++++-
+ docs/implementation/CURRENT_LIMITATIONS.md       |   12 +
+ docs/implementation/PROGRESS.md                  |   15 +
+ scripts/preview_workspace.py                     |   97 +-
+ services/api/app.py                              |    2 +
+ services/api/db/models.py                        |   10 +
+ services/api/db/settings.py                      |    2 +-
+ services/reviews/call_contracts.py               |    3 +
+ services/reviews/call_service.py                 |    6 +-
+ tests/api/test_api.py                            |    2 +-
+ 18 files changed, 2201 insertions(+), 27 deletions(-)

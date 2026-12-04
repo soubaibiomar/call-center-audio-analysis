@@ -301,3 +301,15 @@ outliers; `LIVE_ASR_LANGUAGE` fixes this only for single-language calls. Only GP
 triggers degradation automatically; LLM pressure levels must be set by hooks not yet
 written. Latency windows are process-local and reset on restart. Qwen, BGE-M3 and emotion
 GPU co-residency, remote network jitter, telephony audio and long calls are not measured.
+
+## Operational analytics (STEP_29) — 2026-12-04
+
+Metrics are computed at query time: status changes and approvals rewrite history, and there
+are no frozen report snapshots. Teams are the owner's current `users.team`, and calls are
+attributed to the uploading owner rather than a captured handling agent. Verified outcomes
+come only from independently approved reviews (no CRM feed). "Reviewed audio minutes" is
+attested playback, not reviewer effort, which is not recorded. Duplicate detection covers
+only audio submitted through the durable job API. A 365-day summary takes about 1.3 s p95
+at 20,000 calls on the laptop container. On this Windows host Smart App Control blocks some
+unsigned Python wheels; backend tests run in the Linux runner, which lacks git, Redis,
+MinIO and scikit-learn.

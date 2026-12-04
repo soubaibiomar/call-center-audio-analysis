@@ -20,6 +20,7 @@ import {
     ArrowRight,
     ArrowSquareOut,
     BookOpen,
+    ChartBar,
     CheckCircle,
     Flask,
     Gear,
@@ -46,6 +47,11 @@ const CallReviewPage = lazy(() =>
 const DashboardPage = lazy(() =>
     import("../features/analytics/DashboardPage").then((m) => ({
         default: m.DashboardPage,
+    })),
+);
+const OperationsPage = lazy(() =>
+    import("../features/analytics/OperationsPage").then((m) => ({
+        default: m.OperationsPage,
     })),
 );
 const CallsPage = lazy(() =>
@@ -84,6 +90,13 @@ const routes = [
         name: "Calls",
         icon: Phone,
         description: "Find recordings and follow analysis progress.",
+    },
+    {
+        path: "/analytics",
+        name: "Operations analytics",
+        icon: ChartBar,
+        description:
+            "Coverage, review and outcome measures with exact denominators.",
     },
     {
         path: "/qa",
@@ -389,6 +402,8 @@ function FeaturePage({
             <DashboardPage />
         ) : path === "/calls" ? (
             <CallsPage />
+        ) : path === "/analytics" ? (
+            <OperationsPage />
         ) : path === "/live" ? (
             <LivePage />
         ) : path === "/models" ? (

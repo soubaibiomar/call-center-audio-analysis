@@ -261,7 +261,11 @@ def edit(
         or redact_pii(" ".join(s.text for s in segments)).pii_found
     ):
         raise HTTPException(422)
-    payload = CorrectionPayload(segments=segments, qa_override=data.qa_override)
+    payload = CorrectionPayload(
+        segments=segments,
+        qa_override=data.qa_override,
+        resolution_outcome=data.resolution_outcome,
+    )
     if payload.qa_override is not None:
         payload.qa_override.rationale = redact_pii(payload.qa_override.rationale).redacted_text[
             :2000

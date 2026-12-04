@@ -582,6 +582,37 @@ function Editor({
                 </ol>
             </section>
             <section className="panel summary-panel review-form">
+                <h2>Verified call outcome</h2>
+                <label>
+                    Outcome you verified by listening
+                    <select
+                        value={payload.resolution_outcome ?? ""}
+                        onChange={(e) =>
+                            changed({
+                                ...payload,
+                                resolution_outcome:
+                                    e.target.value === ""
+                                        ? null
+                                        : (e.target.value as
+                                              | "resolved"
+                                              | "unresolved"
+                                              | "escalated"),
+                            })
+                        }
+                    >
+                        <option value="">Not verified</option>
+                        <option value="resolved">Resolved</option>
+                        <option value="unresolved">Not resolved</option>
+                        <option value="escalated">Escalated</option>
+                    </select>
+                </label>
+                <p className="field-hint">
+                    Counts in verified resolution analytics only after an
+                    independent reviewer approves this review. Leave “Not
+                    verified” when the recording does not show the outcome.
+                </p>
+            </section>
+            <section className="panel summary-panel review-form">
                 <h2>QA score correction</h2>
                 <label className="check-label">
                     <input

@@ -19,6 +19,8 @@ export declare function AssistStatus(data: unknown): boolean;
 export declare function AssistCancelReceipt(data: unknown): boolean;
 export declare function AssistFeedbackReceipt(data: unknown): boolean;
 export declare function LatencyReport(data: unknown): boolean;
+export declare function AnalyticsSummary(data: unknown): boolean;
+export declare function AnalyticsCallPage(data: unknown): boolean;
 export declare function CallReviewView(data: unknown): boolean;
 export declare function CallEnrollment(data: unknown): boolean;
 export declare function CorrectionInput(data: unknown): boolean;

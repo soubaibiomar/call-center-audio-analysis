@@ -34,6 +34,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from services.api.analysis import analyze_call
+from services.api.analytics.router import analytics_router
 from services.api.auth import Authenticator, Principal
 from services.api.db.models import Call, Job
 from services.api.routes.call_reviews import call_reviews_router
@@ -486,6 +487,7 @@ def create_app(
         workspace_router(db, call_query, settings.synthetic_data, live_settings.enabled),
         dependencies=[Depends(principal)],
     )
+    router.include_router(analytics_router(db, call_query), dependencies=[Depends(principal)])
     app.include_router(router)
     review_assets = Path(__file__).resolve().parents[2] / "apps/web/dist"
     if review_assets.is_dir():

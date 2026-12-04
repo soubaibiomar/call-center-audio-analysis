@@ -56,6 +56,9 @@ class QAOverride(Strict):
 class CorrectionPayload(Strict):
     segments: list[SegmentCorrection] = Field(min_length=1, max_length=500)
     qa_override: QAOverride | None = None
+    # Reviewer-verified call outcome (STEP_29). Counts as verified only once the review is
+    # independently approved; None means the reviewer did not or could not verify it.
+    resolution_outcome: Literal["resolved", "unresolved", "escalated"] | None = None
 
 
 class CorrectionInput(CorrectionPayload):

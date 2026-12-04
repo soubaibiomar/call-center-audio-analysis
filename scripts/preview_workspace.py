@@ -87,27 +87,107 @@ def step28_live(port: int) -> dict[str, object]:
     return live
 
 
+def step29_seed(session: Session, tenant: str, users: dict[str, str]) -> None:
+    """Synthetic operations data for the STEP_29 analytics preview (21 days, 2 teams)."""
+    from services.api.db.models import CallAnnotation, CallAnnotationEvent, User
+
+    session.execute(User.__table__.update().where(User.id == users["agent"]).values(team="North"))
+    session.execute(User.__table__.update().where(User.id == users["empty"]).values(team="South"))
+    versions = [str(uuid4()), str(uuid4())]
+    session.add_all(
+        [
+            ModelVersion(id=versions[0], tenant_id=tenant, family="analysis", version="v1"),
+            ModelVersion(id=versions[1], tenant_id=tenant, family="analysis", version="v2"),
+        ]
+    )
+    session.flush()
+    today = datetime.now(UTC).replace(hour=9, minute=0, second=0, microsecond=0)
+    labels = ["resolved", "resolved", "unresolved", "escalated"]
+    languages = ["fr", "ar", "ary", "en", "fr"]
+    for index in range(42):
+        owner = users["agent"] if index % 3 else users["empty"]
+        report = fixture_report()
+        call = add_report(session, report, tenant, owner)
+        call.processed_at = today - timedelta(days=index % 21, hours=index % 5)
+        call.status = (
+            "failed" if index % 13 == 0 else "flagged_for_review" if index % 7 == 0 else "completed"
+        )
+        call.qa_score = None if call.status == "failed" or index % 11 == 0 else 2.5 + index % 5 / 2
+        call.resolution_status = None if call.status == "failed" else labels[index % 4]
+        call.language = languages[index % 5]
+        call.model_version_id = versions[0] if index % 21 > 6 else versions[1]
+        session.flush()
+        if call.status != "failed" and index % 3 == 0:
+            approved = index % 2 == 0
+            annotation = CallAnnotation(
+                tenant_id=tenant,
+                call_id=call.id,
+                original={"duration_seconds": 60 + index * 7},
+                original_digest="0" * 64,
+                source_digest="1" * 64,
+                source_attestation="synthetic preview fixture",
+                group_keys=[f"preview-{index}"],
+                partition="evaluation",
+                consent_to_train=False,
+                consent_evidence="",
+                payload={
+                    "segments": [],
+                    "qa_override": None,
+                    "resolution_outcome": labels[(index + 1) % 4],
+                },
+                state="approved" if approved else "submitted",
+                author_id=users["supervisor"],
+                submitter_id=users["supervisor"],
+                approver_id=users["admin"] if approved else None,
+            )
+            session.add(annotation)
+            session.flush()
+            submitted = call.processed_at + timedelta(hours=1)
+            events = [("submit", submitted)]
+            if approved:
+                events.append(("approve", submitted + timedelta(hours=1 + index % 9)))
+            for revision, (action, when) in enumerate(events, 2):
+                session.add(
+                    CallAnnotationEvent(
+                        tenant_id=tenant,
+                        annotation_id=annotation.id,
+                        actor_id=users["admin"],
+                        action=action,
+                        revision=revision,
+                        payload={},
+                        payload_digest=str(revision) * 64,
+                        created_at=when,
+                    )
+                )
+
+
 def main() -> None:
     step = os.getenv("PROJECT28_PREVIEW_STEP", "23")
     port = int(os.getenv("PROJECT28_PREVIEW_PORT", "8784"))
-    if step not in {"23", "24", "25", "26", "27", "28"} or port not in {
+    if step not in {"23", "24", "25", "26", "27", "28", "29"} or port not in {
         8784,
         8786,
         8788,
         8790,
         8792,
         8794,
+        8796,
     }:
         raise ValueError("Unsupported isolated preview")
     admin_url = Path(os.environ["PROJECT28_TEST_ADMIN_URL_FILE"]).read_text().strip()
     runtime_url = Path(os.environ["PROJECT28_TEST_APP_URL_FILE"]).read_text().strip()
     owner, app_url = make_url(admin_url), make_url(runtime_url)
+    # In the STEP_29 Linux test runner the host's loopback database is reached through
+    # Docker's host alias; that alias is accepted only in that container mode.
+    loopback = {"127.0.0.1"}
+    if os.getenv("PROJECT28_PREVIEW_HOST") == "0.0.0.0":
+        loopback.add("host.docker.internal")
     if (
         not owner.database
         or "test" not in owner.database
         or owner.database != app_url.database
-        or owner.host != "127.0.0.1"
-        or app_url.host != "127.0.0.1"
+        or owner.host not in loopback
+        or app_url.host not in loopback
     ):
         raise RuntimeError("Preview requires matching, explicitly isolated loopback test databases")
     admin = create_engine(owner, hide_parameters=True)
@@ -233,6 +313,8 @@ def main() -> None:
             call = add_report(session, report, tenant, users["agent"])
             call.language = language
         session.add(Job(id=job_id, tenant_id=tenant, call_id=ids[0], status="queued", attempts=0))
+        if step == "29":
+            step29_seed(session, tenant, users)
     now = int(time.time())
     tokens = {
         role: jwt.encode(
@@ -261,9 +343,12 @@ def main() -> None:
     if os.name == "nt" and step in {"25", "26", "27", "28"}:
         # Avoid Windows Proactor shutdown callbacks when a browser drops a socket.
         asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
-    uvicorn.run(
-        app, host="127.0.0.1", port=port, log_level="warning", ws_max_size=65536, ws_max_queue=8
-    )
+    # Inside the STEP_29 Linux test runner the server must bind the container interface; the
+    # container port is published to 127.0.0.1 on the host only.
+    host = os.getenv("PROJECT28_PREVIEW_HOST", "127.0.0.1")
+    if host not in {"127.0.0.1", "0.0.0.0"}:
+        raise ValueError("Preview binds loopback, or all interfaces inside a container only")
+    uvicorn.run(app, host=host, port=port, log_level="warning", ws_max_size=65536, ws_max_queue=8)
 
 
 if __name__ == "__main__":

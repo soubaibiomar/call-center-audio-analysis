@@ -1157,6 +1157,152 @@
         "title": "LatencyReport",
         "type": "object"
       },
+      "AnalyticsSummary": {
+        "properties": {
+          "bucket": {
+            "enum": [
+              "day",
+              "week"
+            ],
+            "title": "Bucket",
+            "type": "string"
+          },
+          "by_agent": {
+            "items": {
+              "$ref": "#/components/schemas/BreakdownRow"
+            },
+            "title": "By Agent",
+            "type": "array"
+          },
+          "by_language": {
+            "items": {
+              "$ref": "#/components/schemas/BreakdownRow"
+            },
+            "title": "By Language",
+            "type": "array"
+          },
+          "by_model_version": {
+            "items": {
+              "$ref": "#/components/schemas/BreakdownRow"
+            },
+            "title": "By Model Version",
+            "type": "array"
+          },
+          "by_team": {
+            "items": {
+              "$ref": "#/components/schemas/BreakdownRow"
+            },
+            "title": "By Team",
+            "type": "array"
+          },
+          "filters": {
+            "$ref": "#/components/schemas/AnalyticsFilters"
+          },
+          "generated_at": {
+            "format": "date-time",
+            "title": "Generated At",
+            "type": "string"
+          },
+          "metrics": {
+            "items": {
+              "$ref": "#/components/schemas/MetricValue"
+            },
+            "title": "Metrics",
+            "type": "array"
+          },
+          "mixed_model_versions": {
+            "title": "Mixed Model Versions",
+            "type": "boolean"
+          },
+          "reconciliation": {
+            "$ref": "#/components/schemas/Reconciliation"
+          },
+          "role": {
+            "enum": [
+              "agent",
+              "supervisor",
+              "admin"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "scope": {
+            "enum": [
+              "owned_calls",
+              "tenant"
+            ],
+            "title": "Scope",
+            "type": "string"
+          },
+          "timezone": {
+            "const": "UTC",
+            "default": "UTC",
+            "title": "Timezone",
+            "type": "string"
+          },
+          "trend": {
+            "items": {
+              "$ref": "#/components/schemas/TrendBucket"
+            },
+            "title": "Trend",
+            "type": "array"
+          }
+        },
+        "required": [
+          "scope",
+          "role",
+          "filters",
+          "bucket",
+          "metrics",
+          "trend",
+          "by_agent",
+          "by_team",
+          "by_language",
+          "by_model_version",
+          "reconciliation",
+          "mixed_model_versions",
+          "generated_at"
+        ],
+        "title": "AnalyticsSummary",
+        "type": "object"
+      },
+      "AnalyticsCallPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsCallRow"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "segment": {
+            "title": "Segment",
+            "type": "string"
+          },
+          "total": {
+            "minimum": 0,
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "segment",
+          "total",
+          "limit",
+          "offset",
+          "items"
+        ],
+        "title": "AnalyticsCallPage",
+        "type": "object"
+      },
       "CallReviewView": {
         "additionalProperties": false,
         "properties": {
@@ -1365,6 +1511,22 @@
                 "type": "null"
               }
             ]
+          },
+          "resolution_outcome": {
+            "anyOf": [
+              {
+                "enum": [
+                  "resolved",
+                  "unresolved",
+                  "escalated"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolution Outcome"
           },
           "segments": {
             "items": {
@@ -2358,6 +2520,494 @@
         "title": "LatencyStage",
         "type": "object"
       },
+      "BreakdownRow": {
+        "properties": {
+          "ai_qa_mean": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ai Qa Mean"
+          },
+          "ai_qa_scored": {
+            "minimum": 0,
+            "title": "Ai Qa Scored",
+            "type": "integer"
+          },
+          "ai_resolution_known": {
+            "minimum": 0,
+            "title": "Ai Resolution Known",
+            "type": "integer"
+          },
+          "ai_resolved": {
+            "minimum": 0,
+            "title": "Ai Resolved",
+            "type": "integer"
+          },
+          "analysed": {
+            "minimum": 0,
+            "title": "Analysed",
+            "type": "integer"
+          },
+          "calls": {
+            "minimum": 0,
+            "title": "Calls",
+            "type": "integer"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "model_versions": {
+            "minimum": 0,
+            "title": "Model Versions",
+            "type": "integer"
+          },
+          "reviewed": {
+            "minimum": 0,
+            "title": "Reviewed",
+            "type": "integer"
+          },
+          "verified_known": {
+            "minimum": 0,
+            "title": "Verified Known",
+            "type": "integer"
+          },
+          "verified_resolved": {
+            "minimum": 0,
+            "title": "Verified Resolved",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "calls",
+          "analysed",
+          "ai_qa_scored",
+          "reviewed",
+          "ai_resolution_known",
+          "ai_resolved",
+          "verified_known",
+          "verified_resolved",
+          "model_versions"
+        ],
+        "title": "BreakdownRow",
+        "type": "object"
+      },
+      "AnalyticsFilters": {
+        "properties": {
+          "agent_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agent Id"
+          },
+          "date_from": {
+            "format": "date",
+            "title": "Date From",
+            "type": "string"
+          },
+          "date_to": {
+            "format": "date",
+            "title": "Date To",
+            "type": "string"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language"
+          },
+          "model_version_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Version Id"
+          },
+          "team": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Team"
+          }
+        },
+        "required": [
+          "date_from",
+          "date_to"
+        ],
+        "title": "AnalyticsFilters",
+        "type": "object"
+      },
+      "MetricValue": {
+        "properties": {
+          "denominator": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Denominator"
+          },
+          "denominator_definition": {
+            "title": "Denominator Definition",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "count",
+              "ratio",
+              "mean",
+              "minutes",
+              "hours"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "n": {
+            "minimum": 0,
+            "title": "N",
+            "type": "integer"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "numerator": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Numerator"
+          },
+          "numerator_definition": {
+            "title": "Numerator Definition",
+            "type": "string"
+          },
+          "p50": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P50"
+          },
+          "p95": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P95"
+          },
+          "source": {
+            "enum": [
+              "records",
+              "ai_estimate",
+              "human_verified"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "kind",
+          "source",
+          "numerator_definition",
+          "denominator_definition",
+          "n"
+        ],
+        "title": "MetricValue",
+        "type": "object"
+      },
+      "Reconciliation": {
+        "properties": {
+          "by_status": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "By Status",
+            "type": "object"
+          },
+          "calls_total": {
+            "minimum": 0,
+            "title": "Calls Total",
+            "type": "integer"
+          },
+          "status_sum_matches": {
+            "title": "Status Sum Matches",
+            "type": "boolean"
+          },
+          "trend_sum_matches": {
+            "title": "Trend Sum Matches",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "calls_total",
+          "by_status",
+          "status_sum_matches",
+          "trend_sum_matches"
+        ],
+        "title": "Reconciliation",
+        "type": "object"
+      },
+      "TrendBucket": {
+        "properties": {
+          "ai_qa_scored": {
+            "minimum": 0,
+            "title": "Ai Qa Scored",
+            "type": "integer"
+          },
+          "ai_resolution_known": {
+            "minimum": 0,
+            "title": "Ai Resolution Known",
+            "type": "integer"
+          },
+          "ai_resolved": {
+            "minimum": 0,
+            "title": "Ai Resolved",
+            "type": "integer"
+          },
+          "analysed": {
+            "minimum": 0,
+            "title": "Analysed",
+            "type": "integer"
+          },
+          "bucket": {
+            "format": "date",
+            "title": "Bucket",
+            "type": "string"
+          },
+          "calls": {
+            "minimum": 0,
+            "title": "Calls",
+            "type": "integer"
+          },
+          "comparable": {
+            "title": "Comparable",
+            "type": "boolean"
+          },
+          "model_versions": {
+            "minimum": 0,
+            "title": "Model Versions",
+            "type": "integer"
+          },
+          "reviewed": {
+            "minimum": 0,
+            "title": "Reviewed",
+            "type": "integer"
+          },
+          "verified_known": {
+            "minimum": 0,
+            "title": "Verified Known",
+            "type": "integer"
+          },
+          "verified_resolved": {
+            "minimum": 0,
+            "title": "Verified Resolved",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "bucket",
+          "calls",
+          "analysed",
+          "ai_qa_scored",
+          "reviewed",
+          "ai_resolution_known",
+          "ai_resolved",
+          "verified_known",
+          "verified_resolved",
+          "model_versions",
+          "comparable"
+        ],
+        "title": "TrendBucket",
+        "type": "object"
+      },
+      "AnalyticsCallRow": {
+        "properties": {
+          "agent_id": {
+            "format": "uuid",
+            "title": "Agent Id",
+            "type": "string"
+          },
+          "agent_name": {
+            "title": "Agent Name",
+            "type": "string"
+          },
+          "ai_qa_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ai Qa Score"
+          },
+          "ai_resolution": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ai Resolution"
+          },
+          "call_id": {
+            "format": "uuid",
+            "title": "Call Id",
+            "type": "string"
+          },
+          "language": {
+            "title": "Language",
+            "type": "string"
+          },
+          "model_version_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Version Id"
+          },
+          "processed_at": {
+            "format": "date-time",
+            "title": "Processed At",
+            "type": "string"
+          },
+          "review_state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review State"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "team": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Team"
+          },
+          "verified_resolution": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verified Resolution"
+          }
+        },
+        "required": [
+          "call_id",
+          "processed_at",
+          "agent_id",
+          "agent_name",
+          "team",
+          "language",
+          "status",
+          "ai_qa_score",
+          "ai_resolution",
+          "review_state",
+          "verified_resolution",
+          "model_version_id"
+        ],
+        "title": "AnalyticsCallRow",
+        "type": "object"
+      },
       "ReviewSnapshot": {
         "additionalProperties": false,
         "properties": {
@@ -2402,6 +3052,22 @@
                 "type": "null"
               }
             ]
+          },
+          "resolution_outcome": {
+            "anyOf": [
+              {
+                "enum": [
+                  "resolved",
+                  "unresolved",
+                  "escalated"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolution Outcome"
           },
           "segments": {
             "items": {

@@ -1,0 +1,117 @@
+{
+  "fixture": "Synthetic preview tenant: 42 seeded calls over 21 days, teams North/South, two model versions, approved reviews with verified outcomes",
+  "assertions": [
+    "supervisor KPIs show the API's exact numerators and denominators",
+    "drill-down count equals the metric numerator",
+    "team breakdown drills into that team's calls",
+    "a team filter recomputes every figure for that population",
+    "agents see only their own calls and no team or agent comparison"
+  ],
+  "screenshots": [
+    {
+      "name": "analytics-supervisor-1440",
+      "width": 1440,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "analytics-supervisor-1024",
+      "width": 1024,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "analytics-supervisor-390",
+      "width": 390,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "analytics-drilldown-reviewed",
+      "width": 1440,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "analytics-team-north-trend-table",
+      "width": 1440,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "analytics-agent-1440",
+      "width": 1440,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "analytics-agent-390",
+      "width": 390,
+      "horizontalOverflow": false
+    }
+  ],
+  "axe": [
+    {
+      "name": "analytics-supervisor-1440",
+      "violations": []
+    },
+    {
+      "name": "analytics-supervisor-1024",
+      "violations": []
+    },
+    {
+      "name": "analytics-supervisor-390",
+      "violations": []
+    },
+    {
+      "name": "analytics-drilldown-reviewed",
+      "violations": []
+    },
+    {
+      "name": "analytics-team-north-trend-table",
+      "violations": []
+    },
+    {
+      "name": "analytics-agent-1440",
+      "violations": []
+    },
+    {
+      "name": "analytics-agent-390",
+      "violations": []
+    }
+  ],
+  "pageErrors": [],
+  "apiSummary": {
+    "calls": 45,
+    "by_status": {
+      "completed": 35,
+      "failed": 4,
+      "flagged_for_review": 6
+    },
+    "review": {
+      "id": "human_review_coverage",
+      "label": "Human review coverage",
+      "kind": "ratio",
+      "source": "human_verified",
+      "numerator_definition": "analysed calls whose review is independently approved",
+      "denominator_definition": "analysed calls",
+      "numerator": 6,
+      "denominator": 41,
+      "value": 0.1463,
+      "n": 41,
+      "p50": null,
+      "p95": null,
+      "note": null
+    },
+    "verified": {
+      "id": "verified_resolution_rate",
+      "label": "Verified resolution",
+      "kind": "ratio",
+      "source": "human_verified",
+      "numerator_definition": "approved reviews whose reviewer verified the outcome as resolved",
+      "denominator_definition": "approved reviews with a verified outcome",
+      "numerator": 3,
+      "denominator": 6,
+      "value": 0.5,
+      "n": 6,
+      "p50": null,
+      "p95": null,
+      "note": null
+    }
+  },
+  "outcome": "passed"
+}

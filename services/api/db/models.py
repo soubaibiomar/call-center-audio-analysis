@@ -58,12 +58,18 @@ class User(OwnedRecord):
         UniqueConstraint("tenant_id", "id", name="uq_user_tenant_id"),
         UniqueConstraint("tenant_id", "email", name="uq_user_tenant_email"),
         CheckConstraint("role IN ('agent','supervisor','admin','service')", name="ck_user_role"),
+        CheckConstraint(
+            "team IS NULL OR length(btrim(team)) BETWEEN 1 AND 100", name="ck_user_team"
+        ),
+        Index("ix_users_tenant_team", "tenant_id", "team"),
     )
     email: Mapped[str | None] = mapped_column(String(320))
     display_name: Mapped[str] = mapped_column(String(200))
     role: Mapped[str] = mapped_column(String(20), default="agent")
     enabled: Mapped[bool] = mapped_column(Boolean, default=False)
     password_hash: Mapped[str | None] = mapped_column(Text)
+    # Operational team label for analytics (STEP_29); current assignment, not history.
+    team: Mapped[str | None] = mapped_column(String(100))
 
 
 class ExternalIdentity(OwnedRecord):
@@ -108,6 +114,9 @@ class Call(OwnedRecord):
         CheckConstraint("qa_score IS NULL OR (qa_score >= 0 AND qa_score <= 5)", name="ck_call_qa"),
         Index("ix_calls_tenant_processed", "tenant_id", "processed_at"),
         Index("ix_calls_tenant_status", "tenant_id", "status"),
+        Index("ix_calls_tenant_owner_processed", "tenant_id", "owner_user_id", "processed_at"),
+        Index("ix_calls_tenant_language_processed", "tenant_id", "language", "processed_at"),
+        Index("ix_calls_tenant_model_processed", "tenant_id", "model_version_id", "processed_at"),
     )
     owner_user_id: Mapped[str] = mapped_column(String(36))
     model_version_id: Mapped[str | None] = mapped_column(String(36))
@@ -353,6 +362,7 @@ class CallAnnotation(OwnedRecord):
             "AND approver_id<>submitter_id)",
             name="ck_call_annotation_independence",
         ),
+        Index("ix_call_annotations_tenant_state", "tenant_id", "state"),
     )
     call_id: Mapped[str] = mapped_column(String(36))
     original: Mapped[dict[str, Any]] = mapped_column(JSONB)

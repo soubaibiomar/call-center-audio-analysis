@@ -1,0 +1,32 @@
+ M apps/web/scripts/generate-api.mjs
+ M apps/web/src/app/App.tsx
+ M apps/web/src/features/reviews/CallReviewPage.tsx
+ M apps/web/src/lib/api/client.ts
+ M apps/web/src/lib/api/generated.ts
+ M apps/web/src/lib/api/schema.generated.json
+ M apps/web/src/lib/api/validators.generated.d.mts
+ M apps/web/src/lib/api/validators.generated.mjs
+ M docs/api/openapi.json
+ M docs/implementation/CURRENT_LIMITATIONS.md
+ M docs/implementation/PROGRESS.md
+ M scripts/preview_workspace.py
+ M services/api/app.py
+ M services/api/db/models.py
+ M services/api/db/settings.py
+ M services/reviews/call_contracts.py
+ M services/reviews/call_service.py
+ M tests/api/test_api.py
+?? .serena/
+?? apps/web/src/features/analytics/OperationsPage.tsx
+?? apps/web/src/features/analytics/operations.css
+?? apps/web/src/features/analytics/operations.test.tsx
+?? apps/web/src/features/analytics/operations.ts
+?? docs/analytics/
+?? docs/implementation/STEP_29_aggregate_accurate_agent_team_operational_analytics_REPORT.md
+?? docs/implementation/evidence/step29-20261204/
+?? infrastructure/test-runner/
+?? migrations/versions/0006_operational_analytics.py
+?? scripts/benchmark_analytics.py
+?? services/api/analytics/
+?? tests/analytics/
+?? tests/frontend/operations-analytics.mjs

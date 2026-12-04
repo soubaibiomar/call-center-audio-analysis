@@ -840,3 +840,18 @@ rows but 147.9 s p95. Tests: 21 performance, 215 focused backend, 53 frontend; f
 backend 561 passed with the same 27 environmental failures as STEP_27; Chrome: 4 scenarios,
 4 screenshots, 0 axe violations. Qwen/BGE-M3/emotion GPU co-residency not measured.
 STEP_29 next eligible, not started.
+
+## STEP_29 execution — 2026-12-04
+
+DONE — PASS WITH LIMITATIONS. Added operational analytics with a documented metric
+catalogue (17 metrics, explicit grain, numerator, denominator and AI-estimate vs
+human-verified source), PostgreSQL FILTER aggregations over one row per call, migration
+0006 (users.team plus five indexes), a reviewer-verified resolution outcome that counts only
+after independent approval, role-aware /analytics/summary and /analytics/calls drill-down,
+and an Operations analytics page. Windows Smart App Control began blocking unsigned Python
+DLLs (xxhash), so backend tests ran in a new Linux test runner (infrastructure/test-runner).
+Tests: 7 analytics plus 27 review in PostgreSQL; full Linux backend 565 passed with only
+environmental failures (Redis/MinIO, scikit-learn, git); frontend 57; Chrome 5 scenarios,
+7 screenshots, 0 axe violations. At 20,000 synthetic calls the API total equals SQL
+(19,944); p95 160 ms (30 days), 1.30 s (365 days), 85 ms agent scope after fixing two
+quadratic IN-subquery plans. STEP_30 next eligible, not started.

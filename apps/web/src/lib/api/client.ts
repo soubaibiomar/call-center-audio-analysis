@@ -58,7 +58,7 @@ export async function getResource<T>(
     signal?: AbortSignal,
 ): Promise<T> {
     if (
-        !/^\/api\/v1\/(?:dashboard(?:\/activity)?|workspace-context|model-versions|calls(?:\/[0-9a-f-]{36}\/(?:report|review))?|call-reviews\/[0-9a-f-]{36}\/history|call-review-dataset|jobs\/[0-9a-f-]{36}|live\/(?:config|peers|sessions|latency))(?:\?[^#]*)?$/i.test(
+        !/^\/api\/v1\/(?:dashboard(?:\/activity)?|workspace-context|model-versions|calls(?:\/[0-9a-f-]{36}\/(?:report|review))?|call-reviews\/[0-9a-f-]{36}\/history|call-review-dataset|jobs\/[0-9a-f-]{36}|live\/(?:config|peers|sessions|latency)|analytics\/(?:summary|calls))(?:\?[^#]*)?$/i.test(
             path,
         ) ||
         !token

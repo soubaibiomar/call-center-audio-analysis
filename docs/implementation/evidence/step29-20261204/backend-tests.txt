@@ -1,0 +1,1548 @@
+/usr/local/lib/python3.11/site-packages/pytest_asyncio/plugin.py:207: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+........................................................................ [ 11%]
+..........................F.........................FFF....F............ [ 23%]
+........F............................................................... [ 35%]
+........................................................................ [ 47%]
+........................................................................ [ 59%]
+........................................................................ [ 71%]
+..............ssssssssssss.............................................. [ 82%]
+...........................................EEEEEEEEEE................... [ 94%]
+.................FFFFFFFFFFFFFFF                                         [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_capture_hashes_committed_bytes_and_never_imports_app __
+tests/unit/test_repository_fingerprint.py:28: in repository
+    run_git(repo, "init", "--initial-branch=main")
+tests/unit/test_repository_fingerprint.py:21: in run_git
+    subprocess.run(["git", "-C", str(repository), *arguments], check=True, capture_output=True)
+/usr/local/lib/python3.11/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/usr/local/lib/python3.11/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/local/lib/python3.11/subprocess.py:1955: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   FileNotFoundError: [Errno 2] No such file or directory: 'git'
+______________ ERROR at setup of test_reject_dirty_baseline[True] ______________
+tests/unit/test_repository_fingerprint.py:28: in repository
+    run_git(repo, "init", "--initial-branch=main")
+tests/unit/test_repository_fingerprint.py:21: in run_git
+    subprocess.run(["git", "-C", str(repository), *arguments], check=True, capture_output=True)
+/usr/local/lib/python3.11/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/usr/local/lib/python3.11/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/local/lib/python3.11/subprocess.py:1955: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   FileNotFoundError: [Errno 2] No such file or directory: 'git'
+_____________ ERROR at setup of test_reject_dirty_baseline[False] ______________
+tests/unit/test_repository_fingerprint.py:28: in repository
+    run_git(repo, "init", "--initial-branch=main")
+tests/unit/test_repository_fingerprint.py:21: in run_git
+    subprocess.run(["git", "-C", str(repository), *arguments], check=True, capture_output=True)
+/usr/local/lib/python3.11/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/usr/local/lib/python3.11/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/local/lib/python3.11/subprocess.py:1955: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   FileNotFoundError: [Errno 2] No such file or directory: 'git'
+_______________ ERROR at setup of test_preserve_existing_output ________________
+tests/unit/test_repository_fingerprint.py:28: in repository
+    run_git(repo, "init", "--initial-branch=main")
+tests/unit/test_repository_fingerprint.py:21: in run_git
+    subprocess.run(["git", "-C", str(repository), *arguments], check=True, capture_output=True)
+/usr/local/lib/python3.11/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/usr/local/lib/python3.11/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/local/lib/python3.11/subprocess.py:1955: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   FileNotFoundError: [Errno 2] No such file or directory: 'git'
+_____________ ERROR at setup of test_reject_output_inside_baseline _____________
+tests/unit/test_repository_fingerprint.py:28: in repository
+    run_git(repo, "init", "--initial-branch=main")
+tests/unit/test_repository_fingerprint.py:21: in run_git
+    subprocess.run(["git", "-C", str(repository), *arguments], check=True, capture_output=True)
+/usr/local/lib/python3.11/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/usr/local/lib/python3.11/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/local/lib/python3.11/subprocess.py:1955: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   FileNotFoundError: [Errno 2] No such file or directory: 'git'
+_ ERROR at setup of test_subdirectory_cannot_bypass_baseline_write_protection __
+tests/unit/test_repository_fingerprint.py:28: in repository
+    run_git(repo, "init", "--initial-branch=main")
+tests/unit/test_repository_fingerprint.py:21: in run_git
+    subprocess.run(["git", "-C", str(repository), *arguments], check=True, capture_output=True)
+/usr/local/lib/python3.11/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/usr/local/lib/python3.11/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/local/lib/python3.11/subprocess.py:1955: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   FileNotFoundError: [Errno 2] No such file or directory: 'git'
+__ ERROR at setup of test_capture_from_subdirectory_uses_complete_repository ___
+tests/unit/test_repository_fingerprint.py:28: in repository
+    run_git(repo, "init", "--initial-branch=main")
+tests/unit/test_repository_fingerprint.py:21: in run_git
+    subprocess.run(["git", "-C", str(repository), *arguments], check=True, capture_output=True)
+/usr/local/lib/python3.11/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/usr/local/lib/python3.11/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/local/lib/python3.11/subprocess.py:1955: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   FileNotFoundError: [Errno 2] No such file or directory: 'git'
+_____ ERROR at setup of test_reject_unapproved_remote_without_exporting_it _____
+tests/unit/test_repository_fingerprint.py:28: in repository
+    run_git(repo, "init", "--initial-branch=main")
+tests/unit/test_repository_fingerprint.py:21: in run_git
+    subprocess.run(["git", "-C", str(repository), *arguments], check=True, capture_output=True)
+/usr/local/lib/python3.11/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/usr/local/lib/python3.11/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/local/lib/python3.11/subprocess.py:1955: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   FileNotFoundError: [Errno 2] No such file or directory: 'git'
+________________ ERROR at setup of test_reject_shallow_history _________________
+tests/unit/test_repository_fingerprint.py:28: in repository
+    run_git(repo, "init", "--initial-branch=main")
+tests/unit/test_repository_fingerprint.py:21: in run_git
+    subprocess.run(["git", "-C", str(repository), *arguments], check=True, capture_output=True)
+/usr/local/lib/python3.11/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/usr/local/lib/python3.11/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/local/lib/python3.11/subprocess.py:1955: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   FileNotFoundError: [Errno 2] No such file or directory: 'git'
+_________ ERROR at setup of test_reject_missing_license_before_writing _________
+tests/unit/test_repository_fingerprint.py:28: in repository
+    run_git(repo, "init", "--initial-branch=main")
+tests/unit/test_repository_fingerprint.py:21: in run_git
+    subprocess.run(["git", "-C", str(repository), *arguments], check=True, capture_output=True)
+/usr/local/lib/python3.11/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/usr/local/lib/python3.11/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/local/lib/python3.11/subprocess.py:1955: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   FileNotFoundError: [Errno 2] No such file or directory: 'git'
+=================================== FAILURES ===================================
+_______ test_cli_writes_exclusively_and_git_ignores_sensitive_artifacts ________
+tests/datasets/test_manifest_and_split.py:198: in test_cli_writes_exclusively_and_git_ignores_sensitive_artifacts
+    assert subprocess.run(["git", "check-ignore", "--quiet", path]).returncode == 0
+/usr/local/lib/python3.11/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/usr/local/lib/python3.11/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/local/lib/python3.11/subprocess.py:1955: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   FileNotFoundError: [Errno 2] No such file or directory: 'git'
+_____________ test_perfect_classifier_and_known_calibration_error ______________
+tests/emotion/test_evaluation.py:27: in test_perfect_classifier_and_known_calibration_error
+    result = metrics([row(i, label) for i, label in enumerate(LABELS)])
+ml/evaluation/emotion.py:41: in metrics
+    sklearn = importlib.import_module("sklearn.metrics")
+/usr/local/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1126: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:241: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'sklearn'
+______________ test_majority_classifier_imbalance_and_abstention _______________
+tests/emotion/test_evaluation.py:39: in test_majority_classifier_imbalance_and_abstention
+    result = metrics(rows)
+ml/evaluation/emotion.py:41: in metrics
+    sklearn = importlib.import_module("sklearn.metrics")
+/usr/local/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1126: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:241: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'sklearn'
+__________ test_domain_separation_and_missing_slices_are_not_zero_gap __________
+tests/emotion/test_evaluation.py:48: in test_domain_separation_and_missing_slices_are_not_zero_gap
+    result = evaluate([row(0, "neutral"), row(1, "sad", domain="media", language="ary")])
+ml/evaluation/emotion.py:106: in evaluate
+    slices[axis] = {
+ml/evaluation/emotion.py:107: in <dictcomp>
+    value: metrics([r for r in group if getattr(r, axis) == value])
+ml/evaluation/emotion.py:41: in metrics
+    sklearn = importlib.import_module("sklearn.metrics")
+/usr/local/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1126: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:241: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'sklearn'
+_________________ test_noise_gap_and_confidence_one_final_bin __________________
+tests/emotion/test_evaluation.py:92: in test_noise_gap_and_confidence_one_final_bin
+    result = evaluate(good + bad)["domains"]["acted"]
+ml/evaluation/emotion.py:106: in evaluate
+    slices[axis] = {
+ml/evaluation/emotion.py:107: in <dictcomp>
+    value: metrics([r for r in group if getattr(r, axis) == value])
+ml/evaluation/emotion.py:41: in metrics
+    sklearn = importlib.import_module("sklearn.metrics")
+/usr/local/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1126: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:241: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'sklearn'
+______________ test_runtime_provisioning_rejects_role_memberships ______________
+tests/integration/test_postgresql_persistence.py:438: in test_runtime_provisioning_rejects_role_memberships
+    assert admin_url.database.startswith("project28_step08_check_")
+E   AssertionError: assert False
+E    +  where False = <built-in method startswith of str object at 0x717ee449ff30>('project28_step08_check_')
+E    +    where <built-in method startswith of str object at 0x717ee449ff30> = 'project28_step29_test_20261204_092851'.startswith
+E    +      where 'project28_step29_test_20261204_092851' = postgresql+psycopg://project28:***@host.docker.internal:5548/project28_step29_test_20261204_092851.database
+___________ test_duplicate_and_conflicting_submission_and_admission ____________
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:239: in _new_conn
+    sock = connection.create_connection(
+/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py:85: in create_connection
+    raise err
+/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:509: in send
+    urllib_response = conn.urlopen(
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:847: in urlopen
+    retries = retries.increment(
+/usr/local/lib/python3.11/site-packages/urllib3/util/retry.py:485: in increment
+    raise reraise(type(error), error, _stacktrace)
+/usr/local/lib/python3.11/site-packages/urllib3/util/util.py:39: in reraise
+    raise value
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:793: in urlopen
+    response = self._make_request(
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:499: in _make_request
+    conn.request(
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:96: in request
+    rval = super().request(method, url, body, headers, *args, **kwargs)
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:567: in request
+    self.endheaders()
+/usr/local/lib/python3.11/http/client.py:1346: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:123: in _send_output
+    self.send(msg)
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:223: in send
+    return super().send(str)
+/usr/local/lib/python3.11/http/client.py:1044: in send
+    self.connect()
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:398: in connect
+    self.sock = self._new_conn()
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:254: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: AWSHTTPConnection(host='127.0.0.1', port=19100): Failed to establish a new connection: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+tests/workers/test_durable_jobs.py:60: in test_duplicate_and_conflicting_submission_and_admission
+    results = list(pool.map(lambda _: create(jobs), range(3)))
+/usr/local/lib/python3.11/concurrent/futures/_base.py:619: in result_iterator
+    yield _result_or_cancel(fs.pop())
+/usr/local/lib/python3.11/concurrent/futures/_base.py:317: in _result_or_cancel
+    return fut.result(timeout)
+/usr/local/lib/python3.11/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+/usr/local/lib/python3.11/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+/usr/local/lib/python3.11/concurrent/futures/thread.py:58: in run
+    result = self.fn(*self.args, **self.kwargs)
+tests/workers/test_durable_jobs.py:60: in <lambda>
+    results = list(pool.map(lambda _: create(jobs), range(3)))
+tests/workers/test_durable_jobs.py:54: in create
+    return submit(engine, store, settings, identity, make_wav_bytes(0.1), key, queue)
+services/workers/jobs.py:98: in submit
+    storage.put(identity.tenant_id, job_id, data)
+services/workers/storage.py:45: in put
+    self.client.put_object(
+/usr/local/lib/python3.11/site-packages/botocore/client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/client.py:1076: in _make_api_call
+    http, parsed_response = self._make_request(
+/usr/local/lib/python3.11/site-packages/botocore/client.py:1100: in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:119: in make_request
+    return self._send_request(request_dict, operation_model)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:202: in _send_request
+    while self._needs_retry(
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:362: in _needs_retry
+    responses = self._event_emitter.emit(
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:412: in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:256: in emit
+    return self._emit(event_name, kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:239: in _emit
+    response = handler(**kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:207: in __call__
+    if self._checker(**checker_kwargs):
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:284: in __call__
+    should_retry = self._should_retry(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:320: in _should_retry
+    return self._checker(attempt_number, response, caught_exception)
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:363: in __call__
+    checker_response = checker(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:247: in __call__
+    return self._check_caught_exception(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:416: in _check_caught_exception
+    raise caught_exception
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:281: in _do_get_response
+    http_response = self._send(request)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:385: in _send
+    return self.http_session.send(request)
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:540: in send
+    raise EndpointConnectionError(endpoint_url=request.url, error=e)
+E   botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/ffc30383-c99d-4e7d-8634-e448fffe5c90/jobs/42eae43e-0341-4785-b04d-217dffa7f8cd/audio"
+______ test_retry_then_finish_and_duplicate_delivery_produces_one_report _______
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:239: in _new_conn
+    sock = connection.create_connection(
+/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py:85: in create_connection
+    raise err
+/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:509: in send
+    urllib_response = conn.urlopen(
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:847: in urlopen
+    retries = retries.increment(
+/usr/local/lib/python3.11/site-packages/urllib3/util/retry.py:485: in increment
+    raise reraise(type(error), error, _stacktrace)
+/usr/local/lib/python3.11/site-packages/urllib3/util/util.py:39: in reraise
+    raise value
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:793: in urlopen
+    response = self._make_request(
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:499: in _make_request
+    conn.request(
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:96: in request
+    rval = super().request(method, url, body, headers, *args, **kwargs)
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:567: in request
+    self.endheaders()
+/usr/local/lib/python3.11/http/client.py:1346: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:123: in _send_output
+    self.send(msg)
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:223: in send
+    return super().send(str)
+/usr/local/lib/python3.11/http/client.py:1044: in send
+    self.connect()
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:398: in connect
+    self.sock = self._new_conn()
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:254: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: AWSHTTPConnection(host='127.0.0.1', port=19100): Failed to establish a new connection: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+tests/workers/test_durable_jobs.py:75: in test_retry_then_finish_and_duplicate_delivery_produces_one_report
+    item = create(jobs)
+tests/workers/test_durable_jobs.py:54: in create
+    return submit(engine, store, settings, identity, make_wav_bytes(0.1), key, queue)
+services/workers/jobs.py:98: in submit
+    storage.put(identity.tenant_id, job_id, data)
+services/workers/storage.py:45: in put
+    self.client.put_object(
+/usr/local/lib/python3.11/site-packages/botocore/client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/client.py:1076: in _make_api_call
+    http, parsed_response = self._make_request(
+/usr/local/lib/python3.11/site-packages/botocore/client.py:1100: in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:119: in make_request
+    return self._send_request(request_dict, operation_model)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:202: in _send_request
+    while self._needs_retry(
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:362: in _needs_retry
+    responses = self._event_emitter.emit(
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:412: in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:256: in emit
+    return self._emit(event_name, kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:239: in _emit
+    response = handler(**kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:207: in __call__
+    if self._checker(**checker_kwargs):
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:284: in __call__
+    should_retry = self._should_retry(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:320: in _should_retry
+    return self._checker(attempt_number, response, caught_exception)
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:363: in __call__
+    checker_response = checker(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:247: in __call__
+    return self._check_caught_exception(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:416: in _check_caught_exception
+    raise caught_exception
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:281: in _do_get_response
+    http_response = self._send(request)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:385: in _send
+    return self.http_session.send(request)
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:540: in send
+    raise EndpointConnectionError(endpoint_url=request.url, error=e)
+E   botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/9779ae26-c586-4aba-ac2a-37dfe6894eb5/jobs/e52a8db6-b78f-433b-ad9f-cb7fd5384883/audio"
+______ test_exhausted_failure_is_terminal_and_persists_sanitized_metrics _______
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:239: in _new_conn
+    sock = connection.create_connection(
+/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py:85: in create_connection
+    raise err
+/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:509: in send
+    urllib_response = conn.urlopen(
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:847: in urlopen
+    retries = retries.increment(
+/usr/local/lib/python3.11/site-packages/urllib3/util/retry.py:485: in increment
+    raise reraise(type(error), error, _stacktrace)
+/usr/local/lib/python3.11/site-packages/urllib3/util/util.py:39: in reraise
+    raise value
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:793: in urlopen
+    response = self._make_request(
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:499: in _make_request
+    conn.request(
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:96: in request
+    rval = super().request(method, url, body, headers, *args, **kwargs)
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:567: in request
+    self.endheaders()
+/usr/local/lib/python3.11/http/client.py:1346: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:123: in _send_output
+    self.send(msg)
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:223: in send
+    return super().send(str)
+/usr/local/lib/python3.11/http/client.py:1044: in send
+    self.connect()
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:398: in connect
+    self.sock = self._new_conn()
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:254: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: AWSHTTPConnection(host='127.0.0.1', port=19100): Failed to establish a new connection: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+tests/workers/test_durable_jobs.py:101: in test_exhausted_failure_is_terminal_and_persists_sanitized_metrics
+    item = create(jobs)
+tests/workers/test_durable_jobs.py:54: in create
+    return submit(engine, store, settings, identity, make_wav_bytes(0.1), key, queue)
+services/workers/jobs.py:98: in submit
+    storage.put(identity.tenant_id, job_id, data)
+services/workers/storage.py:45: in put
+    self.client.put_object(
+/usr/local/lib/python3.11/site-packages/botocore/client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/client.py:1076: in _make_api_call
+    http, parsed_response = self._make_request(
+/usr/local/lib/python3.11/site-packages/botocore/client.py:1100: in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:119: in make_request
+    return self._send_request(request_dict, operation_model)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:202: in _send_request
+    while self._needs_retry(
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:362: in _needs_retry
+    responses = self._event_emitter.emit(
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:412: in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:256: in emit
+    return self._emit(event_name, kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:239: in _emit
+    response = handler(**kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:207: in __call__
+    if self._checker(**checker_kwargs):
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:284: in __call__
+    should_retry = self._should_retry(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:320: in _should_retry
+    return self._checker(attempt_number, response, caught_exception)
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:363: in __call__
+    checker_response = checker(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:247: in __call__
+    return self._check_caught_exception(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:416: in _check_caught_exception
+    raise caught_exception
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:281: in _do_get_response
+    http_response = self._send(request)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:385: in _send
+    return self.http_session.send(request)
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:540: in send
+    raise EndpointConnectionError(endpoint_url=request.url, error=e)
+E   botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/1512b1e9-79e6-45f0-b815-cfeb9ce79cee/jobs/5ccaf098-e21e-4ed8-9af2-5533ce115017/audio"
+______________ test_cancel_queued_and_inflight_rolls_back_report _______________
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:239: in _new_conn
+    sock = connection.create_connection(
+/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py:85: in create_connection
+    raise err
+/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:509: in send
+    urllib_response = conn.urlopen(
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:847: in urlopen
+    retries = retries.increment(
+/usr/local/lib/python3.11/site-packages/urllib3/util/retry.py:485: in increment
+    raise reraise(type(error), error, _stacktrace)
+/usr/local/lib/python3.11/site-packages/urllib3/util/util.py:39: in reraise
+    raise value
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:793: in urlopen
+    response = self._make_request(
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:499: in _make_request
+    conn.request(
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:96: in request
+    rval = super().request(method, url, body, headers, *args, **kwargs)
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:567: in request
+    self.endheaders()
+/usr/local/lib/python3.11/http/client.py:1346: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:123: in _send_output
+    self.send(msg)
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:223: in send
+    return super().send(str)
+/usr/local/lib/python3.11/http/client.py:1044: in send
+    self.connect()
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:398: in connect
+    self.sock = self._new_conn()
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:254: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: AWSHTTPConnection(host='127.0.0.1', port=19100): Failed to establish a new connection: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+tests/workers/test_durable_jobs.py:116: in test_cancel_queued_and_inflight_rolls_back_report
+    queued = create(jobs)
+tests/workers/test_durable_jobs.py:54: in create
+    return submit(engine, store, settings, identity, make_wav_bytes(0.1), key, queue)
+services/workers/jobs.py:98: in submit
+    storage.put(identity.tenant_id, job_id, data)
+services/workers/storage.py:45: in put
+    self.client.put_object(
+/usr/local/lib/python3.11/site-packages/botocore/client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/client.py:1076: in _make_api_call
+    http, parsed_response = self._make_request(
+/usr/local/lib/python3.11/site-packages/botocore/client.py:1100: in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:119: in make_request
+    return self._send_request(request_dict, operation_model)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:202: in _send_request
+    while self._needs_retry(
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:362: in _needs_retry
+    responses = self._event_emitter.emit(
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:412: in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:256: in emit
+    return self._emit(event_name, kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:239: in _emit
+    response = handler(**kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:207: in __call__
+    if self._checker(**checker_kwargs):
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:284: in __call__
+    should_retry = self._should_retry(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:320: in _should_retry
+    return self._checker(attempt_number, response, caught_exception)
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:363: in __call__
+    checker_response = checker(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:247: in __call__
+    return self._check_caught_exception(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:416: in _check_caught_exception
+    raise caught_exception
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:281: in _do_get_response
+    http_response = self._send(request)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:385: in _send
+    return self.http_session.send(request)
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:540: in send
+    raise EndpointConnectionError(endpoint_url=request.url, error=e)
+E   botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/f2530475-1102-406e-8985-f6d80cc81227/jobs/0097530e-9a50-4aea-a87e-fe16ba5ea233/audio"
+_____ test_integrity_tampering_is_permanent_failure_and_bucket_is_private ______
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:239: in _new_conn
+    sock = connection.create_connection(
+/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py:85: in create_connection
+    raise err
+/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:509: in send
+    urllib_response = conn.urlopen(
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:847: in urlopen
+    retries = retries.increment(
+/usr/local/lib/python3.11/site-packages/urllib3/util/retry.py:485: in increment
+    raise reraise(type(error), error, _stacktrace)
+/usr/local/lib/python3.11/site-packages/urllib3/util/util.py:39: in reraise
+    raise value
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:793: in urlopen
+    response = self._make_request(
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:499: in _make_request
+    conn.request(
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:96: in request
+    rval = super().request(method, url, body, headers, *args, **kwargs)
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:567: in request
+    self.endheaders()
+/usr/local/lib/python3.11/http/client.py:1346: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:123: in _send_output
+    self.send(msg)
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:223: in send
+    return super().send(str)
+/usr/local/lib/python3.11/http/client.py:1044: in send
+    self.connect()
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:398: in connect
+    self.sock = self._new_conn()
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:254: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: AWSHTTPConnection(host='127.0.0.1', port=19100): Failed to establish a new connection: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+tests/workers/test_durable_jobs.py:131: in test_integrity_tampering_is_permanent_failure_and_bucket_is_private
+    item = create(jobs)
+tests/workers/test_durable_jobs.py:54: in create
+    return submit(engine, store, settings, identity, make_wav_bytes(0.1), key, queue)
+services/workers/jobs.py:98: in submit
+    storage.put(identity.tenant_id, job_id, data)
+services/workers/storage.py:45: in put
+    self.client.put_object(
+/usr/local/lib/python3.11/site-packages/botocore/client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/client.py:1076: in _make_api_call
+    http, parsed_response = self._make_request(
+/usr/local/lib/python3.11/site-packages/botocore/client.py:1100: in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:119: in make_request
+    return self._send_request(request_dict, operation_model)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:202: in _send_request
+    while self._needs_retry(
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:362: in _needs_retry
+    responses = self._event_emitter.emit(
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:412: in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:256: in emit
+    return self._emit(event_name, kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:239: in _emit
+    response = handler(**kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:207: in __call__
+    if self._checker(**checker_kwargs):
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:284: in __call__
+    should_retry = self._should_retry(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:320: in _should_retry
+    return self._checker(attempt_number, response, caught_exception)
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:363: in __call__
+    checker_response = checker(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:247: in __call__
+    return self._check_caught_exception(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:416: in _check_caught_exception
+    raise caught_exception
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:281: in _do_get_response
+    http_response = self._send(request)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:385: in _send
+    return self.http_session.send(request)
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:540: in send
+    raise EndpointConnectionError(endpoint_url=request.url, error=e)
+E   botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/9ae0a5bb-5834-4a0a-b9f4-1a0df11ccb10/jobs/26c41941-15c8-40bd-8e01-147f5384620a/audio"
+___________________________ test_cpu_gpu_separation ____________________________
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:239: in _new_conn
+    sock = connection.create_connection(
+/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py:85: in create_connection
+    raise err
+/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:509: in send
+    urllib_response = conn.urlopen(
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:847: in urlopen
+    retries = retries.increment(
+/usr/local/lib/python3.11/site-packages/urllib3/util/retry.py:485: in increment
+    raise reraise(type(error), error, _stacktrace)
+/usr/local/lib/python3.11/site-packages/urllib3/util/util.py:39: in reraise
+    raise value
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:793: in urlopen
+    response = self._make_request(
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:499: in _make_request
+    conn.request(
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:96: in request
+    rval = super().request(method, url, body, headers, *args, **kwargs)
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:567: in request
+    self.endheaders()
+/usr/local/lib/python3.11/http/client.py:1346: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:123: in _send_output
+    self.send(msg)
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:223: in send
+    return super().send(str)
+/usr/local/lib/python3.11/http/client.py:1044: in send
+    self.connect()
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:398: in connect
+    self.sock = self._new_conn()
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:254: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: AWSHTTPConnection(host='127.0.0.1', port=19100): Failed to establish a new connection: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+tests/workers/test_durable_jobs.py:144: in test_cpu_gpu_separation
+    item = create(jobs, queue="gpu")
+tests/workers/test_durable_jobs.py:54: in create
+    return submit(engine, store, settings, identity, make_wav_bytes(0.1), key, queue)
+services/workers/jobs.py:98: in submit
+    storage.put(identity.tenant_id, job_id, data)
+services/workers/storage.py:45: in put
+    self.client.put_object(
+/usr/local/lib/python3.11/site-packages/botocore/client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/client.py:1076: in _make_api_call
+    http, parsed_response = self._make_request(
+/usr/local/lib/python3.11/site-packages/botocore/client.py:1100: in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:119: in make_request
+    return self._send_request(request_dict, operation_model)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:202: in _send_request
+    while self._needs_retry(
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:362: in _needs_retry
+    responses = self._event_emitter.emit(
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:412: in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:256: in emit
+    return self._emit(event_name, kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:239: in _emit
+    response = handler(**kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:207: in __call__
+    if self._checker(**checker_kwargs):
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:284: in __call__
+    should_retry = self._should_retry(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:320: in _should_retry
+    return self._checker(attempt_number, response, caught_exception)
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:363: in __call__
+    checker_response = checker(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:247: in __call__
+    return self._check_caught_exception(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:416: in _check_caught_exception
+    raise caught_exception
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:281: in _do_get_response
+    http_response = self._send(request)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:385: in _send
+    return self.http_session.send(request)
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:540: in send
+    raise EndpointConnectionError(endpoint_url=request.url, error=e)
+E   botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/ac03109f-6916-48f9-b9aa-6da480682fe5/jobs/f11ebef4-efb3-4841-ad3e-ab4faee40ba2/audio"
+__________ test_http_upload_returns_owned_job_id_and_cancel_is_scoped __________
+tests/workers/test_durable_jobs.py:168: in test_http_upload_returns_owned_job_id_and_cancel_is_scoped
+    assert response.status_code == 202, response.text
+E   AssertionError: {"error":{"code":"unavailable","message":"The required service is not ready","request_id":"7373444f-e52f-4d67-8946-c99269d772aa","retryable":true}}
+E   assert 503 == 202
+E    +  where 503 = <Response [503 Service Unavailable]>.status_code
+__________________ test_actual_redis_dispatch_and_redelivery ___________________
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:239: in _new_conn
+    sock = connection.create_connection(
+/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py:85: in create_connection
+    raise err
+/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:509: in send
+    urllib_response = conn.urlopen(
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:847: in urlopen
+    retries = retries.increment(
+/usr/local/lib/python3.11/site-packages/urllib3/util/retry.py:485: in increment
+    raise reraise(type(error), error, _stacktrace)
+/usr/local/lib/python3.11/site-packages/urllib3/util/util.py:39: in reraise
+    raise value
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:793: in urlopen
+    response = self._make_request(
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:499: in _make_request
+    conn.request(
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:96: in request
+    rval = super().request(method, url, body, headers, *args, **kwargs)
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:567: in request
+    self.endheaders()
+/usr/local/lib/python3.11/http/client.py:1346: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:123: in _send_output
+    self.send(msg)
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:223: in send
+    return super().send(str)
+/usr/local/lib/python3.11/http/client.py:1044: in send
+    self.connect()
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:398: in connect
+    self.sock = self._new_conn()
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:254: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: AWSHTTPConnection(host='127.0.0.1', port=19100): Failed to establish a new connection: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+tests/workers/test_durable_jobs.py:181: in test_actual_redis_dispatch_and_redelivery
+    item = create(jobs)
+tests/workers/test_durable_jobs.py:54: in create
+    return submit(engine, store, settings, identity, make_wav_bytes(0.1), key, queue)
+services/workers/jobs.py:98: in submit
+    storage.put(identity.tenant_id, job_id, data)
+services/workers/storage.py:45: in put
+    self.client.put_object(
+/usr/local/lib/python3.11/site-packages/botocore/client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/client.py:1076: in _make_api_call
+    http, parsed_response = self._make_request(
+/usr/local/lib/python3.11/site-packages/botocore/client.py:1100: in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:119: in make_request
+    return self._send_request(request_dict, operation_model)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:202: in _send_request
+    while self._needs_retry(
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:362: in _needs_retry
+    responses = self._event_emitter.emit(
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:412: in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:256: in emit
+    return self._emit(event_name, kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:239: in _emit
+    response = handler(**kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:207: in __call__
+    if self._checker(**checker_kwargs):
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:284: in __call__
+    should_retry = self._should_retry(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:320: in _should_retry
+    return self._checker(attempt_number, response, caught_exception)
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:363: in __call__
+    checker_response = checker(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:247: in __call__
+    return self._check_caught_exception(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:416: in _check_caught_exception
+    raise caught_exception
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:281: in _do_get_response
+    http_response = self._send(request)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:385: in _send
+    return self.http_session.send(request)
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:540: in send
+    raise EndpointConnectionError(endpoint_url=request.url, error=e)
+E   botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/e075db6b-4180-46e3-a0e6-c21890cf48d7/jobs/34bf6113-3fd1-468a-8801-aebe1bbad9b3/audio"
+__________ test_killed_worker_restarts_and_commits_one_logical_result __________
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:239: in _new_conn
+    sock = connection.create_connection(
+/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py:85: in create_connection
+    raise err
+/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:509: in send
+    urllib_response = conn.urlopen(
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:847: in urlopen
+    retries = retries.increment(
+/usr/local/lib/python3.11/site-packages/urllib3/util/retry.py:485: in increment
+    raise reraise(type(error), error, _stacktrace)
+/usr/local/lib/python3.11/site-packages/urllib3/util/util.py:39: in reraise
+    raise value
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:793: in urlopen
+    response = self._make_request(
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:499: in _make_request
+    conn.request(
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:96: in request
+    rval = super().request(method, url, body, headers, *args, **kwargs)
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:567: in request
+    self.endheaders()
+/usr/local/lib/python3.11/http/client.py:1346: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:123: in _send_output
+    self.send(msg)
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:223: in send
+    return super().send(str)
+/usr/local/lib/python3.11/http/client.py:1044: in send
+    self.connect()
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:398: in connect
+    self.sock = self._new_conn()
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:254: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: AWSHTTPConnection(host='127.0.0.1', port=19100): Failed to establish a new connection: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+tests/workers/test_durable_jobs.py:210: in test_killed_worker_restarts_and_commits_one_logical_result
+    item = create(jobs)
+tests/workers/test_durable_jobs.py:54: in create
+    return submit(engine, store, settings, identity, make_wav_bytes(0.1), key, queue)
+services/workers/jobs.py:98: in submit
+    storage.put(identity.tenant_id, job_id, data)
+services/workers/storage.py:45: in put
+    self.client.put_object(
+/usr/local/lib/python3.11/site-packages/botocore/client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/client.py:1076: in _make_api_call
+    http, parsed_response = self._make_request(
+/usr/local/lib/python3.11/site-packages/botocore/client.py:1100: in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:119: in make_request
+    return self._send_request(request_dict, operation_model)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:202: in _send_request
+    while self._needs_retry(
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:362: in _needs_retry
+    responses = self._event_emitter.emit(
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:412: in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:256: in emit
+    return self._emit(event_name, kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:239: in _emit
+    response = handler(**kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:207: in __call__
+    if self._checker(**checker_kwargs):
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:284: in __call__
+    should_retry = self._should_retry(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:320: in _should_retry
+    return self._checker(attempt_number, response, caught_exception)
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:363: in __call__
+    checker_response = checker(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:247: in __call__
+    return self._check_caught_exception(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:416: in _check_caught_exception
+    raise caught_exception
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:281: in _do_get_response
+    http_response = self._send(request)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:385: in _send
+    return self.http_session.send(request)
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:540: in send
+    raise EndpointConnectionError(endpoint_url=request.url, error=e)
+E   botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/bc010a24-8072-46ee-bdc9-bfaa35ecb1b4/jobs/0767d400-8173-4eb0-a623-aa3fbfd00c6b/audio"
+______________ test_failure_after_commit_does_not_repeat_analysis ______________
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:239: in _new_conn
+    sock = connection.create_connection(
+/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py:85: in create_connection
+    raise err
+/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:509: in send
+    urllib_response = conn.urlopen(
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:847: in urlopen
+    retries = retries.increment(
+/usr/local/lib/python3.11/site-packages/urllib3/util/retry.py:485: in increment
+    raise reraise(type(error), error, _stacktrace)
+/usr/local/lib/python3.11/site-packages/urllib3/util/util.py:39: in reraise
+    raise value
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:793: in urlopen
+    response = self._make_request(
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:499: in _make_request
+    conn.request(
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:96: in request
+    rval = super().request(method, url, body, headers, *args, **kwargs)
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:567: in request
+    self.endheaders()
+/usr/local/lib/python3.11/http/client.py:1346: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:123: in _send_output
+    self.send(msg)
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:223: in send
+    return super().send(str)
+/usr/local/lib/python3.11/http/client.py:1044: in send
+    self.connect()
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:398: in connect
+    self.sock = self._new_conn()
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:254: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: AWSHTTPConnection(host='127.0.0.1', port=19100): Failed to establish a new connection: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+tests/workers/test_durable_jobs.py:263: in test_failure_after_commit_does_not_repeat_analysis
+    item = create(jobs)
+tests/workers/test_durable_jobs.py:54: in create
+    return submit(engine, store, settings, identity, make_wav_bytes(0.1), key, queue)
+services/workers/jobs.py:98: in submit
+    storage.put(identity.tenant_id, job_id, data)
+services/workers/storage.py:45: in put
+    self.client.put_object(
+/usr/local/lib/python3.11/site-packages/botocore/client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/client.py:1076: in _make_api_call
+    http, parsed_response = self._make_request(
+/usr/local/lib/python3.11/site-packages/botocore/client.py:1100: in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:119: in make_request
+    return self._send_request(request_dict, operation_model)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:202: in _send_request
+    while self._needs_retry(
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:362: in _needs_retry
+    responses = self._event_emitter.emit(
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:412: in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:256: in emit
+    return self._emit(event_name, kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:239: in _emit
+    response = handler(**kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:207: in __call__
+    if self._checker(**checker_kwargs):
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:284: in __call__
+    should_retry = self._should_retry(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:320: in _should_retry
+    return self._checker(attempt_number, response, caught_exception)
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:363: in __call__
+    checker_response = checker(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:247: in __call__
+    return self._check_caught_exception(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:416: in _check_caught_exception
+    raise caught_exception
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:281: in _do_get_response
+    http_response = self._send(request)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:385: in _send
+    return self.http_session.send(request)
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:540: in send
+    raise EndpointConnectionError(endpoint_url=request.url, error=e)
+E   botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/d2a95743-c79b-4dc3-965f-e56245e1a0fb/jobs/15dcf3f3-f61d-4ebc-acc7-5016ed6ca85f/audio"
+__________ test_overlapping_duplicate_deliveries_do_not_execute_twice __________
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:239: in _new_conn
+    sock = connection.create_connection(
+/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py:85: in create_connection
+    raise err
+/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:509: in send
+    urllib_response = conn.urlopen(
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:847: in urlopen
+    retries = retries.increment(
+/usr/local/lib/python3.11/site-packages/urllib3/util/retry.py:485: in increment
+    raise reraise(type(error), error, _stacktrace)
+/usr/local/lib/python3.11/site-packages/urllib3/util/util.py:39: in reraise
+    raise value
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:793: in urlopen
+    response = self._make_request(
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:499: in _make_request
+    conn.request(
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:96: in request
+    rval = super().request(method, url, body, headers, *args, **kwargs)
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:567: in request
+    self.endheaders()
+/usr/local/lib/python3.11/http/client.py:1346: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:123: in _send_output
+    self.send(msg)
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:223: in send
+    return super().send(str)
+/usr/local/lib/python3.11/http/client.py:1044: in send
+    self.connect()
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:398: in connect
+    self.sock = self._new_conn()
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:254: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: AWSHTTPConnection(host='127.0.0.1', port=19100): Failed to establish a new connection: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+tests/workers/test_durable_jobs.py:283: in test_overlapping_duplicate_deliveries_do_not_execute_twice
+    item = create(jobs)
+tests/workers/test_durable_jobs.py:54: in create
+    return submit(engine, store, settings, identity, make_wav_bytes(0.1), key, queue)
+services/workers/jobs.py:98: in submit
+    storage.put(identity.tenant_id, job_id, data)
+services/workers/storage.py:45: in put
+    self.client.put_object(
+/usr/local/lib/python3.11/site-packages/botocore/client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/client.py:1076: in _make_api_call
+    http, parsed_response = self._make_request(
+/usr/local/lib/python3.11/site-packages/botocore/client.py:1100: in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:119: in make_request
+    return self._send_request(request_dict, operation_model)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:202: in _send_request
+    while self._needs_retry(
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:362: in _needs_retry
+    responses = self._event_emitter.emit(
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:412: in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:256: in emit
+    return self._emit(event_name, kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:239: in _emit
+    response = handler(**kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:207: in __call__
+    if self._checker(**checker_kwargs):
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:284: in __call__
+    should_retry = self._should_retry(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:320: in _should_retry
+    return self._checker(attempt_number, response, caught_exception)
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:363: in __call__
+    checker_response = checker(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:247: in __call__
+    return self._check_caught_exception(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:416: in _check_caught_exception
+    raise caught_exception
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:281: in _do_get_response
+    http_response = self._send(request)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:385: in _send
+    return self.http_session.send(request)
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:540: in send
+    raise EndpointConnectionError(endpoint_url=request.url, error=e)
+E   botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/aabeaf84-a7ca-477f-a91d-990aecfb84ce/jobs/4a309132-2ea8-4e53-8ac9-68110bc4293a/audio"
+___________ test_broker_ack_gap_redelivers_without_duplicate_result ____________
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:239: in _new_conn
+    sock = connection.create_connection(
+/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py:85: in create_connection
+    raise err
+/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:509: in send
+    urllib_response = conn.urlopen(
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:847: in urlopen
+    retries = retries.increment(
+/usr/local/lib/python3.11/site-packages/urllib3/util/retry.py:485: in increment
+    raise reraise(type(error), error, _stacktrace)
+/usr/local/lib/python3.11/site-packages/urllib3/util/util.py:39: in reraise
+    raise value
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:793: in urlopen
+    response = self._make_request(
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:499: in _make_request
+    conn.request(
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:96: in request
+    rval = super().request(method, url, body, headers, *args, **kwargs)
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:567: in request
+    self.endheaders()
+/usr/local/lib/python3.11/http/client.py:1346: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:123: in _send_output
+    self.send(msg)
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:223: in send
+    return super().send(str)
+/usr/local/lib/python3.11/http/client.py:1044: in send
+    self.connect()
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:398: in connect
+    self.sock = self._new_conn()
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:254: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: AWSHTTPConnection(host='127.0.0.1', port=19100): Failed to establish a new connection: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+tests/workers/test_durable_jobs.py:306: in test_broker_ack_gap_redelivers_without_duplicate_result
+    item = create(jobs)
+tests/workers/test_durable_jobs.py:54: in create
+    return submit(engine, store, settings, identity, make_wav_bytes(0.1), key, queue)
+services/workers/jobs.py:98: in submit
+    storage.put(identity.tenant_id, job_id, data)
+services/workers/storage.py:45: in put
+    self.client.put_object(
+/usr/local/lib/python3.11/site-packages/botocore/client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/client.py:1076: in _make_api_call
+    http, parsed_response = self._make_request(
+/usr/local/lib/python3.11/site-packages/botocore/client.py:1100: in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:119: in make_request
+    return self._send_request(request_dict, operation_model)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:202: in _send_request
+    while self._needs_retry(
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:362: in _needs_retry
+    responses = self._event_emitter.emit(
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:412: in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:256: in emit
+    return self._emit(event_name, kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:239: in _emit
+    response = handler(**kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:207: in __call__
+    if self._checker(**checker_kwargs):
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:284: in __call__
+    should_retry = self._should_retry(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:320: in _should_retry
+    return self._checker(attempt_number, response, caught_exception)
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:363: in __call__
+    checker_response = checker(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:247: in __call__
+    return self._check_caught_exception(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:416: in _check_caught_exception
+    raise caught_exception
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:281: in _do_get_response
+    http_response = self._send(request)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:385: in _send
+    return self.http_session.send(request)
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:540: in send
+    raise EndpointConnectionError(endpoint_url=request.url, error=e)
+E   botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/c6c399eb-60f9-4bea-b224-43c1b66e0686/jobs/4e783d9b-3954-4728-a0fd-1b07659606da/audio"
+___________ test_valid_compact_tenant_allowlist_does_not_strand_job ____________
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:239: in _new_conn
+    sock = connection.create_connection(
+/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py:85: in create_connection
+    raise err
+/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:509: in send
+    urllib_response = conn.urlopen(
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:847: in urlopen
+    retries = retries.increment(
+/usr/local/lib/python3.11/site-packages/urllib3/util/retry.py:485: in increment
+    raise reraise(type(error), error, _stacktrace)
+/usr/local/lib/python3.11/site-packages/urllib3/util/util.py:39: in reraise
+    raise value
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:793: in urlopen
+    response = self._make_request(
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:499: in _make_request
+    conn.request(
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:96: in request
+    rval = super().request(method, url, body, headers, *args, **kwargs)
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:567: in request
+    self.endheaders()
+/usr/local/lib/python3.11/http/client.py:1346: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:123: in _send_output
+    self.send(msg)
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:223: in send
+    return super().send(str)
+/usr/local/lib/python3.11/http/client.py:1044: in send
+    self.connect()
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:398: in connect
+    self.sock = self._new_conn()
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:254: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: AWSHTTPConnection(host='127.0.0.1', port=19100): Failed to establish a new connection: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+tests/workers/test_queue_revalidation.py:16: in test_valid_compact_tenant_allowlist_does_not_strand_job
+    item = create(jobs)
+tests/workers/test_durable_jobs.py:54: in create
+    return submit(engine, store, settings, identity, make_wav_bytes(0.1), key, queue)
+services/workers/jobs.py:98: in submit
+    storage.put(identity.tenant_id, job_id, data)
+services/workers/storage.py:45: in put
+    self.client.put_object(
+/usr/local/lib/python3.11/site-packages/botocore/client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/client.py:1076: in _make_api_call
+    http, parsed_response = self._make_request(
+/usr/local/lib/python3.11/site-packages/botocore/client.py:1100: in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:119: in make_request
+    return self._send_request(request_dict, operation_model)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:202: in _send_request
+    while self._needs_retry(
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:362: in _needs_retry
+    responses = self._event_emitter.emit(
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:412: in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:256: in emit
+    return self._emit(event_name, kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:239: in _emit
+    response = handler(**kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:207: in __call__
+    if self._checker(**checker_kwargs):
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:284: in __call__
+    should_retry = self._should_retry(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:320: in _should_retry
+    return self._checker(attempt_number, response, caught_exception)
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:363: in __call__
+    checker_response = checker(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:247: in __call__
+    return self._check_caught_exception(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:416: in _check_caught_exception
+    raise caught_exception
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:281: in _do_get_response
+    http_response = self._send(request)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:385: in _send
+    return self.http_session.send(request)
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:540: in send
+    raise EndpointConnectionError(endpoint_url=request.url, error=e)
+E   botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/fc7d2b0c-ba34-4492-9155-6cecdbbe8514/jobs/8929e12b-1984-486b-b40a-80fb20074af2/audio"
+_____________ test_completed_job_keeps_current_attempt_metrics[0] ______________
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:239: in _new_conn
+    sock = connection.create_connection(
+/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py:85: in create_connection
+    raise err
+/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:509: in send
+    urllib_response = conn.urlopen(
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:847: in urlopen
+    retries = retries.increment(
+/usr/local/lib/python3.11/site-packages/urllib3/util/retry.py:485: in increment
+    raise reraise(type(error), error, _stacktrace)
+/usr/local/lib/python3.11/site-packages/urllib3/util/util.py:39: in reraise
+    raise value
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:793: in urlopen
+    response = self._make_request(
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:499: in _make_request
+    conn.request(
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:96: in request
+    rval = super().request(method, url, body, headers, *args, **kwargs)
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:567: in request
+    self.endheaders()
+/usr/local/lib/python3.11/http/client.py:1346: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:123: in _send_output
+    self.send(msg)
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:223: in send
+    return super().send(str)
+/usr/local/lib/python3.11/http/client.py:1044: in send
+    self.connect()
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:398: in connect
+    self.sock = self._new_conn()
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:254: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: AWSHTTPConnection(host='127.0.0.1', port=19100): Failed to establish a new connection: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+tests/workers/test_queue_revalidation.py:26: in test_completed_job_keeps_current_attempt_metrics
+    item = create(jobs)
+tests/workers/test_durable_jobs.py:54: in create
+    return submit(engine, store, settings, identity, make_wav_bytes(0.1), key, queue)
+services/workers/jobs.py:98: in submit
+    storage.put(identity.tenant_id, job_id, data)
+services/workers/storage.py:45: in put
+    self.client.put_object(
+/usr/local/lib/python3.11/site-packages/botocore/client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/client.py:1076: in _make_api_call
+    http, parsed_response = self._make_request(
+/usr/local/lib/python3.11/site-packages/botocore/client.py:1100: in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:119: in make_request
+    return self._send_request(request_dict, operation_model)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:202: in _send_request
+    while self._needs_retry(
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:362: in _needs_retry
+    responses = self._event_emitter.emit(
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:412: in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:256: in emit
+    return self._emit(event_name, kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:239: in _emit
+    response = handler(**kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:207: in __call__
+    if self._checker(**checker_kwargs):
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:284: in __call__
+    should_retry = self._should_retry(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:320: in _should_retry
+    return self._checker(attempt_number, response, caught_exception)
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:363: in __call__
+    checker_response = checker(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:247: in __call__
+    return self._check_caught_exception(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:416: in _check_caught_exception
+    raise caught_exception
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:281: in _do_get_response
+    http_response = self._send(request)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:385: in _send
+    return self.http_session.send(request)
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:540: in send
+    raise EndpointConnectionError(endpoint_url=request.url, error=e)
+E   botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/e4bd1cec-9b05-4c01-aa6e-123e9da46f9d/jobs/71db5654-4ee0-4049-b35d-96d8fd7ab39e/audio"
+_____________ test_completed_job_keeps_current_attempt_metrics[1] ______________
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:239: in _new_conn
+    sock = connection.create_connection(
+/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py:85: in create_connection
+    raise err
+/usr/local/lib/python3.11/site-packages/urllib3/util/connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:509: in send
+    urllib_response = conn.urlopen(
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:847: in urlopen
+    retries = retries.increment(
+/usr/local/lib/python3.11/site-packages/urllib3/util/retry.py:485: in increment
+    raise reraise(type(error), error, _stacktrace)
+/usr/local/lib/python3.11/site-packages/urllib3/util/util.py:39: in reraise
+    raise value
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:793: in urlopen
+    response = self._make_request(
+/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py:499: in _make_request
+    conn.request(
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:96: in request
+    rval = super().request(method, url, body, headers, *args, **kwargs)
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:567: in request
+    self.endheaders()
+/usr/local/lib/python3.11/http/client.py:1346: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:123: in _send_output
+    self.send(msg)
+/usr/local/lib/python3.11/site-packages/botocore/awsrequest.py:223: in send
+    return super().send(str)
+/usr/local/lib/python3.11/http/client.py:1044: in send
+    self.connect()
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:398: in connect
+    self.sock = self._new_conn()
+/usr/local/lib/python3.11/site-packages/urllib3/connection.py:254: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: AWSHTTPConnection(host='127.0.0.1', port=19100): Failed to establish a new connection: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+tests/workers/test_queue_revalidation.py:26: in test_completed_job_keeps_current_attempt_metrics
+    item = create(jobs)
+tests/workers/test_durable_jobs.py:54: in create
+    return submit(engine, store, settings, identity, make_wav_bytes(0.1), key, queue)
+services/workers/jobs.py:98: in submit
+    storage.put(identity.tenant_id, job_id, data)
+services/workers/storage.py:45: in put
+    self.client.put_object(
+/usr/local/lib/python3.11/site-packages/botocore/client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/client.py:1076: in _make_api_call
+    http, parsed_response = self._make_request(
+/usr/local/lib/python3.11/site-packages/botocore/client.py:1100: in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:119: in make_request
+    return self._send_request(request_dict, operation_model)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:202: in _send_request
+    while self._needs_retry(
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:362: in _needs_retry
+    responses = self._event_emitter.emit(
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:412: in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:256: in emit
+    return self._emit(event_name, kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/hooks.py:239: in _emit
+    response = handler(**kwargs)
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:207: in __call__
+    if self._checker(**checker_kwargs):
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:284: in __call__
+    should_retry = self._should_retry(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:320: in _should_retry
+    return self._checker(attempt_number, response, caught_exception)
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:363: in __call__
+    checker_response = checker(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:247: in __call__
+    return self._check_caught_exception(
+/usr/local/lib/python3.11/site-packages/botocore/retryhandler.py:416: in _check_caught_exception
+    raise caught_exception
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:281: in _do_get_response
+    http_response = self._send(request)
+/usr/local/lib/python3.11/site-packages/botocore/endpoint.py:385: in _send
+    return self.http_session.send(request)
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:540: in send
+    raise EndpointConnectionError(endpoint_url=request.url, error=e)
+E   botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/4826ce17-9e39-4c02-bb8a-fe3eeb32ca29/jobs/45a6f84f-e912-4f59-90ea-fc3eed866763/audio"
+=============================== warnings summary ===============================
+../usr/local/lib/python3.11/site-packages/starlette/testclient.py:45
+  /usr/local/lib/python3.11/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/datasets/test_manifest_and_split.py::test_cli_writes_exclusively_and_git_ignores_sensitive_artifacts
+FAILED tests/emotion/test_evaluation.py::test_perfect_classifier_and_known_calibration_error
+FAILED tests/emotion/test_evaluation.py::test_majority_classifier_imbalance_and_abstention
+FAILED tests/emotion/test_evaluation.py::test_domain_separation_and_missing_slices_are_not_zero_gap
+FAILED tests/emotion/test_evaluation.py::test_noise_gap_and_confidence_one_final_bin
+FAILED tests/integration/test_postgresql_persistence.py::test_runtime_provisioning_rejects_role_memberships
+FAILED tests/workers/test_durable_jobs.py::test_duplicate_and_conflicting_submission_and_admission
+FAILED tests/workers/test_durable_jobs.py::test_retry_then_finish_and_duplicate_delivery_produces_one_report
+FAILED tests/workers/test_durable_jobs.py::test_exhausted_failure_is_terminal_and_persists_sanitized_metrics
+FAILED tests/workers/test_durable_jobs.py::test_cancel_queued_and_inflight_rolls_back_report
+FAILED tests/workers/test_durable_jobs.py::test_integrity_tampering_is_permanent_failure_and_bucket_is_private
+FAILED tests/workers/test_durable_jobs.py::test_cpu_gpu_separation - botocore...
+FAILED tests/workers/test_durable_jobs.py::test_http_upload_returns_owned_job_id_and_cancel_is_scoped
+FAILED tests/workers/test_durable_jobs.py::test_actual_redis_dispatch_and_redelivery
+FAILED tests/workers/test_durable_jobs.py::test_killed_worker_restarts_and_commits_one_logical_result
+FAILED tests/workers/test_durable_jobs.py::test_failure_after_commit_does_not_repeat_analysis
+FAILED tests/workers/test_durable_jobs.py::test_overlapping_duplicate_deliveries_do_not_execute_twice
+FAILED tests/workers/test_durable_jobs.py::test_broker_ack_gap_redelivers_without_duplicate_result
+FAILED tests/workers/test_queue_revalidation.py::test_valid_compact_tenant_allowlist_does_not_strand_job
+FAILED tests/workers/test_queue_revalidation.py::test_completed_job_keeps_current_attempt_metrics[0]
+FAILED tests/workers/test_queue_revalidation.py::test_completed_job_keeps_current_attempt_metrics[1]
+ERROR tests/unit/test_repository_fingerprint.py::test_capture_hashes_committed_bytes_and_never_imports_app
+ERROR tests/unit/test_repository_fingerprint.py::test_reject_dirty_baseline[True]
+ERROR tests/unit/test_repository_fingerprint.py::test_reject_dirty_baseline[False]
+ERROR tests/unit/test_repository_fingerprint.py::test_preserve_existing_output
+ERROR tests/unit/test_repository_fingerprint.py::test_reject_output_inside_baseline
+ERROR tests/unit/test_repository_fingerprint.py::test_subdirectory_cannot_bypass_baseline_write_protection
+ERROR tests/unit/test_repository_fingerprint.py::test_capture_from_subdirectory_uses_complete_repository
+ERROR tests/unit/test_repository_fingerprint.py::test_reject_unapproved_remote_without_exporting_it
+ERROR tests/unit/test_repository_fingerprint.py::test_reject_shallow_history
+ERROR tests/unit/test_repository_fingerprint.py::test_reject_missing_license_before_writing
+SKIPPED [1] tests/unit/test_environment_diagnostics.py:39: Windows and PowerShell 7.2+ are required
+SKIPPED [1] tests/unit/test_environment_diagnostics.py:45: Windows and PowerShell 7.2+ are required
+SKIPPED [1] tests/unit/test_environment_diagnostics.py:55: Windows and PowerShell 7.2+ are required
+SKIPPED [1] tests/unit/test_environment_diagnostics.py:64: Windows and PowerShell 7.2+ are required
+SKIPPED [1] tests/unit/test_environment_diagnostics.py:74: Windows and PowerShell 7.2+ are required
+SKIPPED [3] tests/unit/test_environment_diagnostics.py:86: Windows and PowerShell 7.2+ are required
+SKIPPED [1] tests/unit/test_environment_diagnostics.py:104: Windows and PowerShell 7.2+ are required
+SKIPPED [1] tests/unit/test_environment_diagnostics.py:112: Windows and PowerShell 7.2+ are required
+SKIPPED [1] tests/unit/test_environment_diagnostics.py:128: Windows and PowerShell 7.2+ are required
+SKIPPED [1] tests/unit/test_environment_diagnostics.py:139: Windows and PowerShell 7.2+ are required
+21 failed, 565 passed, 12 skipped, 1 warning, 10 errors in 264.93s (0:04:24)
+EXIT=1
