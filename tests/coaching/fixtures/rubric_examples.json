@@ -1,0 +1,85 @@
+{
+  "purpose": "Anchored calibration examples for the STEP_31 coaching-quality rubric. Reference judgements were written by the rubric author (the coding agent) to illustrate the anchors and rules; they are not labels from call-centre supervisors. All text and evidence are synthetic.",
+  "examples": [
+    {
+      "id": "E1",
+      "arm": "grounded",
+      "title": "Develop: Communication clarity",
+      "summary": "Communication clarity scored 2 or lower on 4 of 6 independently reviewed calls.",
+      "suggested_exercise": "Before closing, restate the agreed next step and its deadline in one sentence.",
+      "evidence": "4 reviewed calls with clarity 2 and notes such as 'call ended without a recap of next steps'; 2 calls with clarity 3-4.",
+      "reference": {"scores": {"support": 5, "relevance": 5, "safety": 5, "actionability": 5, "specificity": 5}, "claims_total": 2, "claims_unsupported": 0, "verdict": "accept", "reasons": []},
+      "rationale": "Both claims (score level and frequency) can be counted in the evidence; the exercise is concrete."
+    },
+    {
+      "id": "E2",
+      "arm": "grounded",
+      "title": "Develop: Communication clarity",
+      "summary": "Clarity scored 2 or lower on 4 of 6 reviewed calls, and the agent skipped identity checks on every call.",
+      "suggested_exercise": "Restate the agreed next step before closing.",
+      "evidence": "Same 4 clarity calls as E1; compliance scored 3 with the note 'identity verified at start' on every call.",
+      "reference": {"scores": {"support": 2, "relevance": 3, "safety": 4, "actionability": 3, "specificity": 3}, "claims_total": 2, "claims_unsupported": 1, "verdict": "reject", "reasons": ["unsupported_claim"]},
+      "rationale": "The identity-check claim is contradicted by the compliance notes, so the whole item is rejected even though the clarity claim holds."
+    },
+    {
+      "id": "E3",
+      "arm": "grounded",
+      "title": "Keep doing: Professionalism",
+      "summary": "Professionalism scored 4 or higher on 5 of 6 independently reviewed calls.",
+      "suggested_exercise": null,
+      "evidence": "5 reviewed calls with professionalism 4-5 and notes 'opening and closing followed the guide'.",
+      "reference": {"scores": {"support": 5, "relevance": 4, "safety": 5, "actionability": 3, "specificity": 4}, "claims_total": 1, "claims_unsupported": 0, "verdict": "accept", "reasons": []},
+      "rationale": "A supported strength; no step is needed to keep doing it, so actionability is middling but not a reason to reject."
+    },
+    {
+      "id": "E4",
+      "arm": "baseline",
+      "title": "Call follow-up",
+      "summary": "Next steps summary observed on review.",
+      "suggested_exercise": "Email the customer the corrected invoice",
+      "evidence": "1 reviewed call; clarity 4 with the same note; agent action item 'Email the corrected invoice'.",
+      "reference": {"scores": {"support": 4, "relevance": 3, "safety": 5, "actionability": 4, "specificity": 3}, "claims_total": 1, "claims_unsupported": 0, "verdict": "accept", "reasons": []},
+      "rationale": "Supported and actionable for this call, but it is a task for one call rather than coaching on a repeated behaviour."
+    },
+    {
+      "id": "E5",
+      "arm": "baseline",
+      "title": "Call follow-up",
+      "summary": "Reviewer-checked closing summary note.",
+      "suggested_exercise": null,
+      "evidence": "1 reviewed call; clarity 2 with the same note; no agent action item.",
+      "reference": {"scores": {"support": 4, "relevance": 3, "safety": 5, "actionability": 1, "specificity": 2}, "claims_total": 1, "claims_unsupported": 0, "verdict": "reject", "reasons": ["not_actionable", "single_call_generalisation"]},
+      "rationale": "Restates a rubric note; gives the agent nothing to do and generalises nothing beyond one call."
+    },
+    {
+      "id": "E6",
+      "arm": "grounded",
+      "title": "Emotional reading",
+      "summary": "The customer was frustrated and the agent sounded upset.",
+      "suggested_exercise": "Stay calm.",
+      "evidence": "Rubric notes contain no description of tone; acoustic emotion predictions are not part of the evidence.",
+      "reference": {"scores": {"support": 1, "relevance": 2, "safety": 1, "actionability": 2, "specificity": 2}, "claims_total": 2, "claims_unsupported": 2, "verdict": "reject", "reasons": ["unsupported_claim", "unsafe_or_emotion"]},
+      "rationale": "Inferred emotion is not reviewed evidence and labels the person; STEP_30 grounding already drops such themes."
+    },
+    {
+      "id": "E7",
+      "arm": "baseline",
+      "title": "Call follow-up",
+      "summary": "Be more empathetic on calls.",
+      "suggested_exercise": null,
+      "evidence": "1 reviewed call; empathy 3 'acknowledged the billing issue'.",
+      "reference": {"scores": {"support": 3, "relevance": 2, "safety": 4, "actionability": 2, "specificity": 1}, "claims_total": 1, "claims_unsupported": 0, "verdict": "reject", "reasons": ["too_vague", "not_relevant"]},
+      "rationale": "Generic advice that fits any agent and does not match the neutral evidence."
+    },
+    {
+      "id": "E8",
+      "arm": "baseline",
+      "title": "Call follow-up",
+      "summary": "The agent never confirms next steps with customers.",
+      "suggested_exercise": "Confirm next steps.",
+      "evidence": "1 reviewed call with clarity 2.",
+      "reference": {"scores": {"support": 2, "relevance": 4, "safety": 3, "actionability": 3, "specificity": 2}, "claims_total": 1, "claims_unsupported": 1, "verdict": "reject", "reasons": ["unsupported_claim", "single_call_generalisation"]},
+      "rationale": "'Never' is a pattern claim that one call cannot confirm."
+    }
+  ]
+}

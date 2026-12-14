@@ -58,7 +58,7 @@ export async function getResource<T>(
     signal?: AbortSignal,
 ): Promise<T> {
     if (
-        !/^\/api\/v1\/(?:dashboard(?:\/activity)?|workspace-context|model-versions|calls(?:\/[0-9a-f-]{36}\/(?:report|review))?|call-reviews\/[0-9a-f-]{36}\/history|call-review-dataset|jobs\/[0-9a-f-]{36}|live\/(?:config|peers|sessions|latency)|analytics\/(?:summary|calls)|coaching\/(?:metrics|plans(?:\/[0-9a-f-]{36}(?:\/history)?)?))(?:\?[^#]*)?$/i.test(
+        !/^\/api\/v1\/(?:dashboard(?:\/activity)?|workspace-context|model-versions|calls(?:\/[0-9a-f-]{36}\/(?:report|review))?|call-reviews\/[0-9a-f-]{36}\/history|call-review-dataset|jobs\/[0-9a-f-]{36}|live\/(?:config|peers|sessions|latency)|analytics\/(?:summary|calls)|coaching\/(?:metrics|evaluations\/(?:queue|report)|plans(?:\/[0-9a-f-]{36}(?:\/history)?)?))(?:\?[^#]*)?$/i.test(
             path,
         ) ||
         !token
@@ -75,7 +75,7 @@ export async function sendResource(
 ): Promise<unknown> {
     if (
         !token ||
-        !/^\/api\/v1\/(?:calls\/[0-9a-f-]{36}\/reviews|call-reviews\/[0-9a-f-]{36}(?:\/(?:decisions|consent))?|coaching\/plans(?:\/[0-9a-f-]{36}(?:\/decisions)?)?|live\/(?:degradation\/restore|sessions(?:\/[0-9a-f-]{36}(?:\/(?:tickets|consent|finalize|assist(?:\/(?:cancel|feedback))?))?)?))(?:\?expected_revision=\d+)?$/i.test(
+        !/^\/api\/v1\/(?:calls\/[0-9a-f-]{36}\/reviews|call-reviews\/[0-9a-f-]{36}(?:\/(?:decisions|consent))?|coaching\/(?:plans(?:\/[0-9a-f-]{36}(?:\/decisions)?)?|evaluations\/(?:samples|items\/[0-9a-f-]{36}\/reviews))|live\/(?:degradation\/restore|sessions(?:\/[0-9a-f-]{36}(?:\/(?:tickets|consent|finalize|assist(?:\/(?:cancel|feedback))?))?)?))(?:\?expected_revision=\d+)?$/i.test(
             path,
         )
     )

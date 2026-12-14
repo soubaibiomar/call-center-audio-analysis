@@ -26,7 +26,7 @@ import "./coaching.css";
 function errorText(error: unknown): string {
     if (error instanceof ApiError) {
         if (error.status === 409)
-            return "The plan changed since you opened it. Reload and try again.";
+            return "The plan changed since you opened it, or a theme still has an unresolved unsupported-claim flag. Reload and try again.";
         if (error.status === 422)
             return "This change was refused. Text cannot rely on emotion inference, and only plans with grounded themes can be approved.";
         if (error.status === 403)
@@ -167,6 +167,7 @@ function ThemeCard({
     const [exercise, setExercise] = useState(theme.suggested_exercise ?? "");
     const [rationale, setRationale] = useState("");
     const draft = plan.state === "draft";
+    const flagged = (plan.flagged_themes ?? []).includes(theme.theme_id);
     return (
         <article
             className={`panel theme-card ${theme.kind}`}
@@ -185,7 +186,23 @@ function ThemeCard({
                 <span className="pill neutral">
                     Confidence: {theme.confidence}
                 </span>
+                {draft && (
+                    <span className="pill hypothesis" data-testid="hypothesis">
+                        Hypothesis · not yet approved
+                    </span>
+                )}
             </div>
+            {operator && flagged && (
+                <p
+                    className="notice caution-note"
+                    role="note"
+                    data-testid="theme-flag"
+                >
+                    Reviewers found a claim that the cited evidence does not
+                    confirm. Remove this theme, or revise it and have it
+                    reviewed again before approving the plan.
+                </p>
+            )}
             {editing ? (
                 <div className="theme-edit">
                     <label>
@@ -485,7 +502,8 @@ function PlanDetail({ id, operator }: { id: string; operator: boolean }) {
                             className="button"
                             disabled={
                                 rationale.trim().length < 10 ||
-                                !data.themes.length
+                                !data.themes.length ||
+                                (data.flagged_themes ?? []).length > 0
                             }
                             onClick={() => decide("approve")}
                         >
@@ -563,6 +581,14 @@ export function CoachingPage() {
                 <Link to="/coaching/calls">
                     Call-specific follow-up for a single call
                 </Link>
+                {operator && (
+                    <>
+                        {" · "}
+                        <Link to="/coaching/evaluation">
+                            Coaching quality review
+                        </Link>
+                    </>
+                )}
             </p>
             {operator && (
                 <GenerateForm

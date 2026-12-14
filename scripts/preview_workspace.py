@@ -161,11 +161,17 @@ def step29_seed(session: Session, tenant: str, users: dict[str, str]) -> None:
                 )
 
 
-def step30_seed(session: Session, tenant: str, users: dict[str, str]) -> None:
-    """Approved reviews with real review snapshots for the STEP_30 coaching preview."""
+def step30_seed(
+    session: Session, tenant: str, users: dict[str, str], *, actions: bool = False
+) -> None:
+    """Approved reviews with real review snapshots for the STEP_30/31 coaching previews.
+
+    ``actions`` (STEP_31) gives every other call an agent action item, so the baseline
+    single-call follow-up has a suggested step on some items and none on others.
+    """
     from services.api.db.models import CallAnnotation, User
     from services.reviews.call_contracts import ReviewSnapshot
-    from src.graph.state import QADimensionScore
+    from src.graph.state import ActionItem, QADimensionScore
 
     session.execute(
         User.__table__.update()
@@ -175,6 +181,10 @@ def step30_seed(session: Session, tenant: str, users: dict[str, str]) -> None:
     plan = [("agent", 2, 5)] * 4 + [("agent", 4, 5), ("agent", 3, 3)] + [("empty", 2, 4)] * 2
     for index, (owner, clarity, professionalism) in enumerate(plan):
         report = fixture_report()
+        if actions and index % 2 == 0:
+            report.summary.action_items = [
+                ActionItem(description="Email the customer the corrected invoice", owner="agent")
+            ]
         report.qa_scores.communication_clarity = QADimensionScore(
             score=clarity, justification=f"Reviewer-checked closing summary note {index}."
         )
@@ -233,7 +243,7 @@ def step30_seed(session: Session, tenant: str, users: dict[str, str]) -> None:
 def main() -> None:
     step = os.getenv("PROJECT28_PREVIEW_STEP", "23")
     port = int(os.getenv("PROJECT28_PREVIEW_PORT", "8784"))
-    if step not in {"23", "24", "25", "26", "27", "28", "29", "30"} or port not in {
+    if step not in {"23", "24", "25", "26", "27", "28", "29", "30", "31"} or port not in {
         8784,
         8786,
         8788,
@@ -242,6 +252,7 @@ def main() -> None:
         8794,
         8796,
         8798,
+        8800,
     }:
         raise ValueError("Unsupported isolated preview")
     admin_url = Path(os.environ["PROJECT28_TEST_ADMIN_URL_FILE"]).read_text().strip()
@@ -387,6 +398,8 @@ def main() -> None:
             step29_seed(session, tenant, users)
         if step == "30":
             step30_seed(session, tenant, users)
+        if step == "31":
+            step30_seed(session, tenant, users, actions=True)
     now = int(time.time())
     tokens = {
         role: jwt.encode(

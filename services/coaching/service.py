@@ -15,6 +15,8 @@ from services.api.auth import Principal
 from services.api.db.models import (
     Call,
     CallAnnotation,
+    CoachingEvalItem,
+    CoachingEvalReview,
     CoachingPlan,
     CoachingPlanEvent,
     User,
@@ -223,6 +225,42 @@ def visible(identity: Principal, plan: CoachingPlan) -> bool:
     )
 
 
+def flagged_themes(session: Session, plan: CoachingPlan) -> list[str]:
+    """Themes whose most recent *reviewed* evaluation item has an unsupported-claim rejection.
+
+    Rewording a theme does not clear the flag by itself: the old reviewed item stays the
+    latest reviewed one until the revised wording is sampled and reviewed again.
+    """
+    rows = session.execute(
+        select(
+            CoachingEvalItem.theme_id,
+            CoachingEvalItem.id,
+            CoachingEvalItem.created_at,
+            CoachingEvalReview.verdict,
+            CoachingEvalReview.reasons,
+        )
+        .join(
+            CoachingEvalReview,
+            (CoachingEvalReview.tenant_id == CoachingEvalItem.tenant_id)
+            & (CoachingEvalReview.item_id == CoachingEvalItem.id),
+        )
+        .where(
+            CoachingEvalItem.tenant_id == plan.tenant_id,
+            CoachingEvalItem.plan_id == plan.id,
+        )
+    ).all()
+    latest: dict[str, tuple[datetime, str]] = {}
+    flags: dict[str, bool] = {}
+    for theme_id, item_id, created_at, verdict, reasons in rows:
+        if theme_id not in latest or (created_at, item_id) > latest[theme_id]:
+            latest[theme_id] = (created_at, item_id)
+        flags[item_id] = flags.get(item_id, False) or (
+            verdict == "reject" and "unsupported_claim" in reasons
+        )
+    current = {t["theme_id"] for t in plan.content.get("themes", [])}
+    return sorted(t for t, (_, item) in latest.items() if flags[item] and t in current)
+
+
 def view(session: Session, identity: Principal, plan: CoachingPlan) -> CoachingPlanView:
     evidence = plan.evidence
     current = {
@@ -282,6 +320,7 @@ def view(session: Session, identity: Principal, plan: CoachingPlan) -> CoachingP
         decided_by=UUID(plan.decided_by) if plan.decided_by else None,
         decided_at=plan.decided_at,
         decision_rationale=plan.decision_rationale,
+        flagged_themes=flagged_themes(session, plan) if identity.role in OPERATORS else [],
     )
 
 
@@ -413,6 +452,12 @@ def decide(
         raise HTTPException(409)
     if data.action == "approve" and not plan.content.get("themes"):
         raise HTTPException(422)  # nothing grounded to approve; reject or regenerate
+    if data.action == "approve" and (flagged := flagged_themes(session, plan)):
+        raise HTTPException(
+            409,
+            f"Reviewers found unsupported claims in {', '.join(flagged)}: "
+            "remove them, or revise and have them reviewed again",
+        )
     plan.state = "approved" if data.action == "approve" else "rejected"
     plan.decided_by = identity.user_id
     plan.decided_at = datetime.now(UTC)

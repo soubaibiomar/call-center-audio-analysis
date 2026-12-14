@@ -1,0 +1,9 @@
+
+ RUN  v5.0.5 C:/Users/TIJINI/OneDrive/Documents/Call center audio Analysis/Call center audio Analysis/apps/web
+
+
+ Test Files  11 passed (11)
+      Tests  67 passed (67)
+   Start at  10:14:56
+   Duration  83.78s (environment 54%, import 31%, setup 8%, tests 6%, transform 2%)
+

@@ -69,6 +69,8 @@ def provision_runtime(engine: Engine, password: str) -> None:
                 "call_annotation_events",
                 "emotion_partition_keys",
                 "coaching_plan_events",
+                "coaching_eval_items",
+                "coaching_eval_reviews",
             }:
                 rights = "SELECT, INSERT"
             elif table == "coaching_plans":

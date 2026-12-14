@@ -871,3 +871,21 @@ environmental failures as STEP_29; frontend 62; Chrome 5 scenarios, 7 screenshot
 violations. Benchmark (12 labelled synthetic agents): template 100% support; scripted
 adversarial drafter 20% support with accepted precision/recall 1.0. Real-LLM drafting and
 human approval/review time not measured. STEP_31 next eligible.
+
+## STEP_31 execution — 2026-12-14
+
+DONE — PASS WITH LIMITATIONS. Added a coaching-quality evaluation: a five-criterion reviewer
+rubric (evidence support, relevance, safe wording, actionability, specificity) with anchored
+scores, claim counts, coded reasons and consistency rules that force unsupported or unsafe
+text to be rejected; an 8-item reference example set; migration 0008 (append-only
+coaching_eval_items and coaching_eval_reviews, RLS); blinded sampling of STEP_30 plan themes
+against the baseline per-call QA follow-up; exactly two independent reviews per item under an
+advisory lock; acceptance, factual support, unsupported-claim counts, Cohen's and
+quadratic-weighted kappa with bootstrap intervals, disagreement reasons and mandatory
+non-causal caveats; a flag that blocks plan approval (409) when reviewers reject a theme as
+unsupported; hypothesis labels on draft themes; and a Coaching quality review page. Tests:
+coaching plus API 75 in PostgreSQL; full Linux backend 603 passed with the same environmental
+failures as STEP_30; frontend 67; Chrome 6 scenarios, 7 screenshots, 0 axe violations. All
+double reviews are scripted (browser run: baseline 25% vs grounded 66.7% acceptance, kappa
+0.31 over 11 pairs); human reviewer quality and workforce impact are not measured.
+STEP_32 next eligible.

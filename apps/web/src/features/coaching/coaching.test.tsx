@@ -246,3 +246,23 @@ it("agents read their approved plan without generation, edit or audit controls",
     expect(screen.getByTestId("plan-state").className).toContain("positive");
     expect(screen.getByText("Your approved plans")).toBeTruthy();
 });
+
+it("draft themes read as hypotheses and a reviewer flag blocks approval", () => {
+    setup(plan({ flagged_themes: ["i1"] }));
+    expect(screen.getByTestId("hypothesis").textContent).toContain(
+        "Hypothesis",
+    );
+    expect(screen.getByTestId("theme-flag").textContent).toContain(
+        "does not confirm",
+    );
+    fireEvent.change(screen.getByLabelText(/Decision rationale/), {
+        target: { value: "Checked every cited call" },
+    });
+    expect(screen.getByRole("button", { name: "Approve plan" })).toHaveProperty(
+        "disabled",
+        true,
+    );
+    expect(
+        screen.getByRole("link", { name: "Coaching quality review" }),
+    ).toBeTruthy();
+});

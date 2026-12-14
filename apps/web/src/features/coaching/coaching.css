@@ -19,6 +19,8 @@
     gap: 12px;
 }
 .coaching-fields label,
+.eval-form > label,
+.claim-counts label,
 .theme-edit label,
 .decision-panel label,
 .task-row label {
@@ -33,6 +35,8 @@
 }
 .coaching-form input,
 .coaching-form select,
+.eval-form input[type="number"],
+.eval-form textarea,
 .theme-edit input,
 .theme-edit textarea,
 .decision-panel textarea,
@@ -214,4 +218,235 @@
 .theme-card .compact {
     min-height: 34px;
     padding: 6px 14px;
+}
+.pill.hypothesis {
+    background: #ffffff;
+    border: 1px dashed #56645d;
+    color: #3d4a43;
+}
+/* STEP_31 coaching quality review */
+.queue-title,
+.eval-results > h2 {
+    font-size: 1rem;
+    margin: 22px 0 12px;
+}
+.eval-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+.eval-item,
+.eval-form,
+.agreement-panel {
+    padding: 20px 22px;
+    display: grid;
+    gap: 10px;
+}
+.eval-item h2,
+.eval-form h2 {
+    font-size: 1rem;
+    margin: 0;
+}
+.eval-item .pill {
+    justify-self: start;
+}
+.eval-evidence h3 {
+    font-size: 0.85rem;
+    margin: 6px 0;
+    color: #56645d;
+}
+.eval-evidence details {
+    border-top: 1px solid #ecede8;
+    padding: 8px 0;
+}
+.eval-evidence summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: #1d5b49;
+}
+.eval-evidence table {
+    font-size: 0.78rem;
+    margin: 8px 0;
+}
+.passages {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.78rem;
+    color: #3d4a43;
+}
+.rubric-row {
+    border: 1px solid #ecede8;
+    border-radius: 12px;
+    padding: 8px 12px;
+    margin: 0;
+}
+.rubric-row legend {
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 0 4px;
+}
+.rubric-row legend .field-hint {
+    display: block;
+    font-weight: 400;
+}
+.score-scale {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.score-scale label,
+.reason-list label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+}
+.anchors {
+    margin: 4px 0 0;
+    font-size: 0.72rem;
+}
+.claim-counts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+.reason-list {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 6px;
+}
+.reason-list legend,
+.eval-form .segmented legend {
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+}
+.eval-caveats {
+    margin: 0 0 14px;
+    font-size: 0.82rem;
+}
+.eval-caveats ul {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 4px;
+}
+.eval-arms {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+}
+.eval-arm h3 {
+    font-size: 0.9rem;
+    margin: 0;
+}
+.arm-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+}
+.arm-stats dt {
+    font-size: 0.72rem;
+    color: #56645d;
+}
+.arm-stats dd {
+    margin: 2px 0 0;
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+.agreement-panel h3,
+.agreement-panel h4 {
+    margin: 0;
+    font-size: 0.9rem;
+}
+.reason-counts {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.82rem;
+}
+@media (max-width: 900px) {
+    .eval-grid,
+    .eval-arms,
+    .arm-stats,
+    .claim-counts {
+        grid-template-columns: 1fr;
+    }
+}
+.sample-result {
+    display: block;
+    margin-top: 10px;
+}
+.eval-grid > *,
+.eval-arms > * {
+    min-width: 0;
+}
+.eval-item p,
+.passages li {
+    overflow-wrap: anywhere;
+}
+.eval-item > *,
+.eval-form > *,
+.agreement-panel > * {
+    min-width: 0;
+}
+.evidence-table {
+    table-layout: fixed;
+    white-space: normal;
+}
+.evidence-table th,
+.evidence-table td {
+    padding: 8px 6px;
+    overflow-wrap: anywhere;
+    vertical-align: top;
+}
+.evidence-table th:nth-child(2),
+.evidence-table td:nth-child(2) {
+    width: 56px;
+}
+.eval-form .segmented {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+.eval-form .segmented legend {
+    width: 100%;
+}
+.eval-form .segmented button {
+    border: 1px solid #c8d1ca;
+    background: #fff;
+    color: #34463c;
+    border-radius: 999px;
+    padding: 6px 18px;
+    min-height: 34px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.eval-form .segmented button[aria-pressed="true"] {
+    background: #1d5b49;
+    border-color: #1d5b49;
+    color: #fff;
+}
+.eval-arm {
+    padding: 20px 22px;
+    display: grid;
+    gap: 10px;
+    align-content: start;
+}
+.eval-arm .field-hint {
+    margin: 0;
+}
+.agreement-table th:nth-child(n + 2),
+.agreement-table td:nth-child(n + 2) {
+    width: 24%;
 }

@@ -324,3 +324,16 @@ still AI scores (reviewers override only overall QA). The emotion guard on wordi
 list; emotion is excluded structurally from inputs. Approval rate and review time come from
 scripted tests, not supervisors, and coaching effectiveness on later outcomes is not yet
 measured (STEP_31).
+
+## Coaching quality evaluation (STEP_31) — 2026-12-14
+
+No call-centre supervisor has reviewed any coaching item. Every double review so far comes
+from two reviewers scripted by the coding agent, so approval %, factual support % and
+inter-rater agreement for real supervisors are not measured, and the example set's reference
+judgements are the rubric author's, not supervisor labels. Blinding is partial (one evidence
+call vs three or more reveals the source), and the code does not stop a plan's author from
+reviewing its themes. The baseline per-call follow-up restates its own call, so it is
+factually supported by construction. Results are associational quality judgements of text
+against evidence; workforce performance impact needs a controlled longitudinal evaluation
+(randomised or stepped-wedge rollout, pre-registered outcomes, several weeks), which has not
+been run. Kappa intervals are omitted below 5 double-reviewed items.

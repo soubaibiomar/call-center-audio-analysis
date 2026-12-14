@@ -9,7 +9,7 @@ from sqlalchemy.engine import Engine
 
 from services.api.auth import Principal
 from services.api.routes.jobs import get_identity
-from services.coaching import service
+from services.coaching import evaluation, service
 from services.coaching.contracts import (
     CoachingMetrics,
     CoachingPlanPage,
@@ -18,6 +18,14 @@ from services.coaching.contracts import (
     PlanDecision,
     PlanEdit,
     PlanHistory,
+)
+from services.coaching.eval_contracts import (
+    EvalReport,
+    QueuePage,
+    ReviewReceipt,
+    ReviewSubmit,
+    SampleRequest,
+    SampleResult,
 )
 from src.agents.coaching import Coach, TemplateCoach
 from src.database.connection import session_scope
@@ -70,5 +78,29 @@ def coaching_router(
     def coaching_metrics(identity: Identity) -> CoachingMetrics:
         with session_scope(engine(), tenant_id=identity.tenant_id) as session:
             return service.metrics(session, identity)
+
+    @router.post("/evaluations/samples", response_model=SampleResult, status_code=201)
+    def sample(data: SampleRequest, identity: Identity) -> SampleResult:
+        with session_scope(engine(), tenant_id=identity.tenant_id) as session:
+            return evaluation.sample(session, identity, data)
+
+    @router.get("/evaluations/queue", response_model=QueuePage)
+    def review_queue(
+        identity: Identity, limit: Annotated[int, Query(ge=1, le=50)] = 20
+    ) -> QueuePage:
+        with session_scope(engine(), tenant_id=identity.tenant_id) as session:
+            return evaluation.queue(session, identity, limit)
+
+    @router.post(
+        "/evaluations/items/{item_id}/reviews", response_model=ReviewReceipt, status_code=201
+    )
+    def review(item_id: UUID, data: ReviewSubmit, identity: Identity) -> ReviewReceipt:
+        with session_scope(engine(), tenant_id=identity.tenant_id) as session:
+            return evaluation.submit(session, identity, str(item_id), data)
+
+    @router.get("/evaluations/report", response_model=EvalReport)
+    def evaluation_report(identity: Identity) -> EvalReport:
+        with session_scope(engine(), tenant_id=identity.tenant_id) as session:
+            return evaluation.report(session, identity)
 
     return router

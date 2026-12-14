@@ -1,0 +1,54 @@
+ apps/web/scripts/generate-api.mjs                  |   12 +
+ apps/web/src/app/App.tsx                           |   21 +-
+ apps/web/src/features/coaching/CoachingPage.tsx    |   30 +-
+ apps/web/src/features/coaching/EvaluationPage.tsx  |  538 +++++
+ apps/web/src/features/coaching/coaching.css        |  235 ++
+ apps/web/src/features/coaching/coaching.test.tsx   |   20 +
+ apps/web/src/features/coaching/evaluation.test.tsx |  260 +++
+ apps/web/src/features/coaching/evaluation.ts       |  105 +
+ apps/web/src/lib/api/client.ts                     |    4 +-
+ apps/web/src/lib/api/generated.ts                  |  110 +-
+ apps/web/src/lib/api/schema.generated.json         |  637 +++++
+ apps/web/src/lib/api/validators.generated.d.mts    |    6 +
+ apps/web/src/lib/api/validators.generated.mjs      |    2 +-
+ docs/api/openapi.json                              | 2463 +++++++++++++++-----
+ docs/benchmarks/COACHING.md                        |  188 ++
+ docs/implementation/CURRENT_LIMITATIONS.md         |   13 +
+ docs/implementation/PROGRESS.md                    |   18 +
+ ...g_quality_and_intervention_usefulness_REPORT.md |  507 ++++
+ .../evidence/step31-20261212/backend-tests.txt     | 1547 ++++++++++++
+ .../evidence/step31-20261212/browser-results.json  |  298 +++
+ .../step31-20261212/coaching-flagged-theme.png     |  Bin 0 -> 174783 bytes
+ .../evidence/step31-20261212/coaching-tests.txt    |   13 +
+ .../step31-20261212/evaluation-agent-390.png       |  Bin 0 -> 35859 bytes
+ .../step31-20261212/evaluation-results-1440.png    |  Bin 0 -> 152897 bytes
+ .../step31-20261212/evaluation-results-390.png     |  Bin 0 -> 126315 bytes
+ .../step31-20261212/evaluation-review-1024.png     |  Bin 0 -> 277086 bytes
+ .../step31-20261212/evaluation-review-1440.png     |  Bin 0 -> 261127 bytes
+ .../step31-20261212/evaluation-review-390.png      |  Bin 0 -> 231782 bytes
+ .../evidence/step31-20261212/format.txt            |    1 +
+ .../evidence/step31-20261212/frontend-build.txt    |  229 ++
+ .../evidence/step31-20261212/frontend-contract.txt |    4 +
+ .../evidence/step31-20261212/frontend-lint.txt     |    4 +
+ .../evidence/step31-20261212/frontend-tests.txt    |    9 +
+ .../evidence/step31-20261212/frontend-types.txt    |    4 +
+ .../evidence/step31-20261212/mypy.txt              |    1 +
+ .../evidence/step31-20261212/ruff.txt              |    1 +
+ migrations/versions/0008_coaching_evaluations.py   |   96 +
+ scripts/preview_workspace.py                       |   21 +-
+ services/api/db/admin.py                           |    2 +
+ services/api/db/models.py                          |   69 +
+ services/api/db/settings.py                        |    2 +-
+ services/coaching/contracts.py                     |    3 +
+ services/coaching/eval_contracts.py                |  146 ++
+ services/coaching/evaluation.py                    |  396 ++++
+ services/coaching/router.py                        |   34 +-
+ services/coaching/service.py                       |   45 +
+ src/agents/coaching_eval.py                        |  315 +++
+ tests/api/test_api.py                              |    2 +-
+ tests/coaching/conftest.py                         |    1 +
+ tests/coaching/fixtures/rubric_examples.json       |   85 +
+ tests/coaching/test_evaluation.py                  |  169 ++
+ tests/coaching/test_rubric.py                      |  149 ++
+ tests/frontend/coaching_evaluation.mjs             |  221 ++
+ 53 files changed, 8437 insertions(+), 599 deletions(-)

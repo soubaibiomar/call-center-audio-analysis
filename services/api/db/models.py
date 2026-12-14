@@ -471,3 +471,72 @@ class CoachingPlanEvent(OwnedRecord):
     payload: Mapped[dict[str, Any]] = mapped_column(JSONB)
     payload_digest: Mapped[str] = mapped_column(String(64))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class CoachingEvalItem(OwnedRecord):
+    """A frozen coaching text plus its evidence, sampled for blind human review (STEP_31).
+
+    ``arm`` is ``grounded`` (a STEP_30 plan theme) or ``baseline`` (the upstream per-call QA
+    follow-up: clarity justification plus agent action items of one reviewed call).
+    """
+
+    __tablename__ = "coaching_eval_items"
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "id", name="uq_coaching_eval_item_tenant"),
+        UniqueConstraint(
+            "tenant_id", "source_key", "content_digest", name="uq_coaching_eval_item_source"
+        ),
+        ForeignKeyConstraint(
+            ["tenant_id", "plan_id"],
+            ["coaching_plans.tenant_id", "coaching_plans.id"],
+            ondelete="CASCADE",
+        ),
+        ForeignKeyConstraint(["tenant_id", "agent_user_id"], ["users.tenant_id", "users.id"]),
+        ForeignKeyConstraint(["tenant_id", "created_by"], ["users.tenant_id", "users.id"]),
+        CheckConstraint(
+            "(arm='grounded' AND plan_id IS NOT NULL AND theme_id IS NOT NULL) OR "
+            "(arm='baseline' AND plan_id IS NULL AND theme_id IS NULL AND call_id IS NOT NULL)",
+            name="ck_coaching_eval_item_arm",
+        ),
+        Index("ix_coaching_eval_items_tenant_plan", "tenant_id", "plan_id", "theme_id"),
+    )
+    arm: Mapped[str] = mapped_column(String(10))
+    source_key: Mapped[str] = mapped_column(String(80))
+    plan_id: Mapped[str | None] = mapped_column(String(36))
+    theme_id: Mapped[str | None] = mapped_column(String(4))
+    call_id: Mapped[str | None] = mapped_column(String(36))
+    agent_user_id: Mapped[str | None] = mapped_column(String(36))
+    content: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    evidence: Mapped[list[dict[str, Any]]] = mapped_column(JSONB)
+    content_digest: Mapped[str] = mapped_column(String(64))
+    created_by: Mapped[str] = mapped_column(String(36))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class CoachingEvalReview(OwnedRecord):
+    """One reviewer's rubric judgement of one item; append-only, one per reviewer (STEP_31)."""
+
+    __tablename__ = "coaching_eval_reviews"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["tenant_id", "item_id"],
+            ["coaching_eval_items.tenant_id", "coaching_eval_items.id"],
+            ondelete="CASCADE",
+        ),
+        ForeignKeyConstraint(["tenant_id", "reviewer_id"], ["users.tenant_id", "users.id"]),
+        UniqueConstraint("tenant_id", "item_id", "reviewer_id", name="uq_coaching_eval_review"),
+        CheckConstraint(
+            "verdict IN ('accept','reject') AND claims_total BETWEEN 1 AND 20 "
+            "AND claims_unsupported BETWEEN 0 AND claims_total",
+            name="ck_coaching_eval_review",
+        ),
+    )
+    item_id: Mapped[str] = mapped_column(String(36))
+    reviewer_id: Mapped[str] = mapped_column(String(36))
+    scores: Mapped[dict[str, int]] = mapped_column(JSONB)
+    claims_total: Mapped[int] = mapped_column(Integer)
+    claims_unsupported: Mapped[int] = mapped_column(Integer)
+    verdict: Mapped[str] = mapped_column(String(6))
+    reasons: Mapped[list[str]] = mapped_column(JSONB)
+    comment: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

@@ -86,6 +86,9 @@ class CoachingPlanView(Strict):
     decided_by: UUID | None
     decided_at: datetime | None
     decision_rationale: str | None
+    # STEP_31: themes whose latest reviewed evaluation found an unsupported claim; approval
+    # is refused until they are removed, or revised and reviewed again.
+    flagged_themes: list[str] = Field(default_factory=list)
 
 
 class CoachingPlanSummary(Strict):

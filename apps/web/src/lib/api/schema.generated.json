@@ -1400,6 +1400,13 @@
             "title": "Evidence Digest",
             "type": "string"
           },
+          "flagged_themes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Flagged Themes",
+            "type": "array"
+          },
           "generator": {
             "title": "Generator",
             "type": "string"
@@ -1635,6 +1642,232 @@
           "decisions"
         ],
         "title": "CoachingMetrics",
+        "type": "object"
+      },
+      "QueuePage": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/QueueItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "remaining": {
+            "title": "Remaining",
+            "type": "integer"
+          },
+          "rubric": {
+            "$ref": "#/components/schemas/RubricView"
+          }
+        },
+        "required": [
+          "items",
+          "remaining",
+          "rubric"
+        ],
+        "title": "QueuePage",
+        "type": "object"
+      },
+      "EvalReport": {
+        "additionalProperties": false,
+        "description": "Reviewer judgements per arm; associational, never a causal effect estimate.",
+        "properties": {
+          "agreement": {
+            "$ref": "#/components/schemas/AgreementView"
+          },
+          "arms": {
+            "items": {
+              "$ref": "#/components/schemas/ArmView"
+            },
+            "title": "Arms",
+            "type": "array"
+          },
+          "caveats": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Caveats",
+            "type": "array"
+          },
+          "generated_at": {
+            "format": "date-time",
+            "title": "Generated At",
+            "type": "string"
+          },
+          "reviewers": {
+            "title": "Reviewers",
+            "type": "integer"
+          },
+          "rubric": {
+            "$ref": "#/components/schemas/RubricView"
+          }
+        },
+        "required": [
+          "rubric",
+          "arms",
+          "agreement",
+          "reviewers",
+          "caveats",
+          "generated_at"
+        ],
+        "title": "EvalReport",
+        "type": "object"
+      },
+      "SampleResult": {
+        "additionalProperties": false,
+        "properties": {
+          "already_sampled": {
+            "title": "Already Sampled",
+            "type": "integer"
+          },
+          "created": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Created",
+            "type": "object"
+          },
+          "items_total": {
+            "title": "Items Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "created",
+          "already_sampled",
+          "items_total"
+        ],
+        "title": "SampleResult",
+        "type": "object"
+      },
+      "ReviewReceipt": {
+        "additionalProperties": false,
+        "properties": {
+          "item_id": {
+            "format": "uuid",
+            "title": "Item Id",
+            "type": "string"
+          },
+          "reviews_done": {
+            "title": "Reviews Done",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "item_id",
+          "reviews_done"
+        ],
+        "title": "ReviewReceipt",
+        "type": "object"
+      },
+      "ReviewSubmit": {
+        "additionalProperties": false,
+        "properties": {
+          "claims_total": {
+            "maximum": 20,
+            "minimum": 1,
+            "title": "Claims Total",
+            "type": "integer"
+          },
+          "claims_unsupported": {
+            "maximum": 20,
+            "minimum": 0,
+            "title": "Claims Unsupported",
+            "type": "integer"
+          },
+          "comment": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "minLength": 3,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comment"
+          },
+          "reasons": {
+            "items": {
+              "enum": [
+                "unsupported_claim",
+                "not_relevant",
+                "unsafe_or_emotion",
+                "not_actionable",
+                "too_vague",
+                "single_call_generalisation",
+                "other"
+              ],
+              "type": "string"
+            },
+            "maxItems": 7,
+            "title": "Reasons",
+            "type": "array"
+          },
+          "scores": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "enum": [
+                "support",
+                "relevance",
+                "safety",
+                "actionability",
+                "specificity"
+              ]
+            },
+            "title": "Scores",
+            "type": "object"
+          },
+          "verdict": {
+            "enum": [
+              "accept",
+              "reject"
+            ],
+            "title": "Verdict",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scores",
+          "claims_total",
+          "claims_unsupported",
+          "verdict"
+        ],
+        "title": "ReviewSubmit",
+        "type": "object"
+      },
+      "SampleRequest": {
+        "additionalProperties": false,
+        "description": "Freeze up to ``per_arm`` items of each arm from this window for review.",
+        "properties": {
+          "date_from": {
+            "format": "date",
+            "title": "Date From",
+            "type": "string"
+          },
+          "date_to": {
+            "format": "date",
+            "title": "Date To",
+            "type": "string"
+          },
+          "per_arm": {
+            "default": 10,
+            "maximum": 50,
+            "minimum": 1,
+            "title": "Per Arm",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "date_from",
+          "date_to"
+        ],
+        "title": "SampleRequest",
         "type": "object"
       },
       "CallReviewView": {
@@ -3693,6 +3926,279 @@
         "title": "PlanEventView",
         "type": "object"
       },
+      "QueueItem": {
+        "additionalProperties": false,
+        "description": "A blinded item: no arm, plan, generator or other reviewer's judgement.",
+        "properties": {
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/EvalEvidence"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "reviews_done": {
+            "title": "Reviews Done",
+            "type": "integer"
+          },
+          "suggested_exercise": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suggested Exercise"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "summary",
+          "suggested_exercise",
+          "evidence",
+          "reviews_done"
+        ],
+        "title": "QueueItem",
+        "type": "object"
+      },
+      "RubricView": {
+        "additionalProperties": false,
+        "properties": {
+          "criteria": {
+            "items": {
+              "$ref": "#/components/schemas/RubricCriterionView"
+            },
+            "title": "Criteria",
+            "type": "array"
+          },
+          "failing_at_or_below": {
+            "title": "Failing At Or Below",
+            "type": "integer"
+          },
+          "reasons": {
+            "items": {
+              "$ref": "#/components/schemas/ReasonView"
+            },
+            "title": "Reasons",
+            "type": "array"
+          }
+        },
+        "required": [
+          "criteria",
+          "reasons",
+          "failing_at_or_below"
+        ],
+        "title": "RubricView",
+        "type": "object"
+      },
+      "AgreementView": {
+        "additionalProperties": false,
+        "properties": {
+          "criterion_weighted_kappa": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Criterion Weighted Kappa",
+            "type": "object"
+          },
+          "disagreement_reasons": {
+            "items": {
+              "$ref": "#/components/schemas/ReasonCount"
+            },
+            "title": "Disagreement Reasons",
+            "type": "array"
+          },
+          "pairs": {
+            "title": "Pairs",
+            "type": "integer"
+          },
+          "score_gaps_ge_2": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Score Gaps Ge 2",
+            "type": "object"
+          },
+          "verdict_disagreements": {
+            "title": "Verdict Disagreements",
+            "type": "integer"
+          },
+          "verdict_kappa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verdict Kappa"
+          },
+          "verdict_kappa_ci95": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verdict Kappa Ci95"
+          },
+          "verdict_percent_agreement": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verdict Percent Agreement"
+          }
+        },
+        "required": [
+          "pairs",
+          "verdict_percent_agreement",
+          "verdict_kappa",
+          "verdict_kappa_ci95",
+          "verdict_disagreements",
+          "criterion_weighted_kappa",
+          "score_gaps_ge_2",
+          "disagreement_reasons"
+        ],
+        "title": "AgreementView",
+        "type": "object"
+      },
+      "ArmView": {
+        "additionalProperties": false,
+        "properties": {
+          "acceptance_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acceptance Rate"
+          },
+          "agreement": {
+            "$ref": "#/components/schemas/AgreementView"
+          },
+          "arm": {
+            "enum": [
+              "grounded",
+              "baseline"
+            ],
+            "title": "Arm",
+            "type": "string"
+          },
+          "claims_total": {
+            "title": "Claims Total",
+            "type": "integer"
+          },
+          "claims_unsupported": {
+            "title": "Claims Unsupported",
+            "type": "integer"
+          },
+          "double_reviewed": {
+            "title": "Double Reviewed",
+            "type": "integer"
+          },
+          "factual_support_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Factual Support Rate"
+          },
+          "item_acceptance_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Item Acceptance Rate"
+          },
+          "items": {
+            "title": "Items",
+            "type": "integer"
+          },
+          "items_flagged_unsupported": {
+            "title": "Items Flagged Unsupported",
+            "type": "integer"
+          },
+          "mean_scores": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Mean Scores",
+            "type": "object"
+          },
+          "reviews": {
+            "title": "Reviews",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "arm",
+          "items",
+          "reviews",
+          "double_reviewed",
+          "acceptance_rate",
+          "item_acceptance_rate",
+          "claims_total",
+          "claims_unsupported",
+          "factual_support_rate",
+          "items_flagged_unsupported",
+          "mean_scores",
+          "agreement"
+        ],
+        "title": "ArmView",
+        "type": "object"
+      },
       "ReviewSnapshot": {
         "additionalProperties": false,
         "properties": {
@@ -4221,6 +4727,137 @@
           "low_confidence"
         ],
         "title": "TranscriptionSegment",
+        "type": "object"
+      },
+      "EvalEvidence": {
+        "additionalProperties": false,
+        "properties": {
+          "call_id": {
+            "format": "uuid",
+            "title": "Call Id",
+            "type": "string"
+          },
+          "justifications": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Justifications",
+            "type": "object"
+          },
+          "passages": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Passages",
+            "type": "array"
+          },
+          "processed_at": {
+            "format": "date-time",
+            "title": "Processed At",
+            "type": "string"
+          },
+          "scores": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Scores",
+            "type": "object"
+          }
+        },
+        "required": [
+          "call_id",
+          "processed_at",
+          "scores",
+          "justifications",
+          "passages"
+        ],
+        "title": "EvalEvidence",
+        "type": "object"
+      },
+      "RubricCriterionView": {
+        "additionalProperties": false,
+        "properties": {
+          "anchors": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Anchors",
+            "type": "object"
+          },
+          "key": {
+            "enum": [
+              "support",
+              "relevance",
+              "safety",
+              "actionability",
+              "specificity"
+            ],
+            "title": "Key",
+            "type": "string"
+          },
+          "question": {
+            "title": "Question",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "question",
+          "anchors"
+        ],
+        "title": "RubricCriterionView",
+        "type": "object"
+      },
+      "ReasonView": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "enum": [
+              "unsupported_claim",
+              "not_relevant",
+              "unsafe_or_emotion",
+              "not_actionable",
+              "too_vague",
+              "single_call_generalisation",
+              "other"
+            ],
+            "title": "Code",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "label"
+        ],
+        "title": "ReasonView",
+        "type": "object"
+      },
+      "ReasonCount": {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason",
+          "label",
+          "count"
+        ],
+        "title": "ReasonCount",
         "type": "object"
       },
       "PolicyEvidence": {

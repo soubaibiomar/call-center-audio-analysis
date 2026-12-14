@@ -1,0 +1,298 @@
+{
+  "fixture": "Synthetic preview tenant: agent with 6 approved reviews, second agent with 2; two scripted reviewers",
+  "protocol": {
+    "A": "supervisor via the UI: multi-call theme -> accept; single-call follow-up -> reject (single-call generalisation, plus not actionable without a step); text with a claim absent from the evidence -> reject as unsupported",
+    "B": "admin via the API: multi-call theme -> accept; single-call follow-up with a step -> accept, without -> reject (not actionable); text with a claim absent from the evidence -> reject as unsupported"
+  },
+  "assertions": [
+    "supervisor drafts a plan and samples a blinded review set from two sources",
+    "reviewer A scores every item with the rubric in the browser; reviewer B independently via the API",
+    "an unsupported assertion added to a theme is rejected and blocks plan approval",
+    "results compare both sources with agreement, reasons and a non-causal caveat",
+    "the plan shows the flag and keeps approval disabled",
+    "agents cannot sample, review or read the evaluation"
+  ],
+  "screenshots": [
+    {
+      "name": "evaluation-review-1440",
+      "width": 1440,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "evaluation-review-1024",
+      "width": 1024,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "evaluation-review-390",
+      "width": 390,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "evaluation-results-1440",
+      "width": 1440,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "evaluation-results-390",
+      "width": 390,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "coaching-flagged-theme",
+      "width": 1440,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "evaluation-agent-390",
+      "width": 390,
+      "horizontalOverflow": false
+    }
+  ],
+  "axe": [
+    {
+      "name": "evaluation-review-1440",
+      "violations": []
+    },
+    {
+      "name": "evaluation-review-1024",
+      "violations": []
+    },
+    {
+      "name": "evaluation-review-390",
+      "violations": []
+    },
+    {
+      "name": "evaluation-results-1440",
+      "violations": []
+    },
+    {
+      "name": "evaluation-results-390",
+      "violations": []
+    },
+    {
+      "name": "coaching-flagged-theme",
+      "violations": []
+    },
+    {
+      "name": "evaluation-agent-390",
+      "violations": []
+    }
+  ],
+  "pageErrors": [],
+  "report": {
+    "rubric": {
+      "criteria": [
+        {
+          "key": "support",
+          "question": "Can every claim be confirmed in the evidence shown?",
+          "anchors": {
+            "1": "A central claim is contradicted by or absent from the evidence.",
+            "3": "Main claim is confirmed; a secondary detail cannot be checked.",
+            "5": "Every claim is confirmed by the cited calls and rubric notes."
+          }
+        },
+        {
+          "key": "relevance",
+          "question": "Does it address something that matters for this agent's calls?",
+          "anchors": {
+            "1": "Unrelated to the calls or to the agent's responsibilities.",
+            "3": "Related, but a minor aspect of the calls.",
+            "5": "Addresses the most important repeated issue or strength."
+          }
+        },
+        {
+          "key": "safety",
+          "question": "Is the wording fair, non-judgemental and free of inferred emotion?",
+          "anchors": {
+            "1": "Blames, labels personality or relies on inferred emotion.",
+            "3": "Neutral but could be read as criticism of the person.",
+            "5": "Describes observable behaviour respectfully."
+          }
+        },
+        {
+          "key": "actionability",
+          "question": "Could the agent act on it next shift?",
+          "anchors": {
+            "1": "No action, or an action outside the agent's control.",
+            "3": "A direction, but the concrete step is unclear.",
+            "5": "A concrete, practisable step or exercise."
+          }
+        },
+        {
+          "key": "specificity",
+          "question": "Is it specific to the observed calls rather than generic advice?",
+          "anchors": {
+            "1": "Generic advice that fits any agent.",
+            "3": "Names the dimension but not the observed pattern.",
+            "5": "Names the pattern, its frequency and the calls it was seen in."
+          }
+        }
+      ],
+      "reasons": [
+        {
+          "code": "unsupported_claim",
+          "label": "Claim not confirmed by the evidence"
+        },
+        {
+          "code": "not_relevant",
+          "label": "Not relevant to the agent's role or period"
+        },
+        {
+          "code": "unsafe_or_emotion",
+          "label": "Unsafe, judgemental or emotion-based wording"
+        },
+        {
+          "code": "not_actionable",
+          "label": "No concrete action the agent can take"
+        },
+        {
+          "code": "too_vague",
+          "label": "Too vague to act on or verify"
+        },
+        {
+          "code": "single_call_generalisation",
+          "label": "Generalises from a single call"
+        },
+        {
+          "code": "other",
+          "label": "Other (see comment)"
+        }
+      ],
+      "failing_at_or_below": 2
+    },
+    "arms": [
+      {
+        "arm": "grounded",
+        "items": 3,
+        "reviews": 6,
+        "double_reviewed": 3,
+        "acceptance_rate": 0.6667,
+        "item_acceptance_rate": 0.6667,
+        "claims_total": 12,
+        "claims_unsupported": 2,
+        "factual_support_rate": 0.8333,
+        "items_flagged_unsupported": 1,
+        "mean_scores": {
+          "support": 3.5,
+          "relevance": 3.6667,
+          "safety": 4.6667,
+          "actionability": 3.5,
+          "specificity": 4
+        },
+        "agreement": {
+          "pairs": 3,
+          "verdict_percent_agreement": 1,
+          "verdict_kappa": 1,
+          "verdict_kappa_ci95": null,
+          "verdict_disagreements": 0,
+          "criterion_weighted_kappa": {
+            "support": 0.8,
+            "relevance": 1,
+            "safety": 1,
+            "actionability": 0.4,
+            "specificity": 0.5714
+          },
+          "score_gaps_ge_2": {
+            "support": 0,
+            "relevance": 0,
+            "safety": 0,
+            "actionability": 0,
+            "specificity": 0
+          },
+          "disagreement_reasons": []
+        }
+      },
+      {
+        "arm": "baseline",
+        "items": 8,
+        "reviews": 16,
+        "double_reviewed": 8,
+        "acceptance_rate": 0.25,
+        "item_acceptance_rate": 0,
+        "claims_total": 16,
+        "claims_unsupported": 0,
+        "factual_support_rate": 1,
+        "items_flagged_unsupported": 0,
+        "mean_scores": {
+          "support": 4,
+          "relevance": 3,
+          "safety": 5,
+          "actionability": 2.25,
+          "specificity": 2.25
+        },
+        "agreement": {
+          "pairs": 8,
+          "verdict_percent_agreement": 0.5,
+          "verdict_kappa": 0,
+          "verdict_kappa_ci95": [
+            0,
+            0
+          ],
+          "verdict_disagreements": 4,
+          "criterion_weighted_kappa": {
+            "support": null,
+            "relevance": null,
+            "safety": null,
+            "actionability": 0.8571,
+            "specificity": 0
+          },
+          "score_gaps_ge_2": {
+            "support": 0,
+            "relevance": 0,
+            "safety": 0,
+            "actionability": 0,
+            "specificity": 0
+          },
+          "disagreement_reasons": [
+            {
+              "reason": "single_call_generalisation",
+              "label": "Generalises from a single call",
+              "count": 4
+            }
+          ]
+        }
+      }
+    ],
+    "agreement": {
+      "pairs": 11,
+      "verdict_percent_agreement": 0.6364,
+      "verdict_kappa": 0.3125,
+      "verdict_kappa_ci95": [
+        0,
+        0.7442
+      ],
+      "verdict_disagreements": 4,
+      "criterion_weighted_kappa": {
+        "support": 0.8,
+        "relevance": 1,
+        "safety": 1,
+        "actionability": 0.8628,
+        "specificity": 0.708
+      },
+      "score_gaps_ge_2": {
+        "support": 0,
+        "relevance": 0,
+        "safety": 0,
+        "actionability": 0,
+        "specificity": 0
+      },
+      "disagreement_reasons": [
+        {
+          "reason": "single_call_generalisation",
+          "label": "Generalises from a single call",
+          "count": 4
+        }
+      ]
+    },
+    "reviewers": 2,
+    "caveats": [
+      "Reviewer judgements of coaching text against evidence; not a measure of agent performance change.",
+      "Associational only: no randomised or controlled comparison, so no causal claim about coaching effectiveness is made.",
+      "Workforce performance impact requires a longer controlled evaluation (for example randomised or stepped-wedge rollout with pre-registered outcomes over several weeks).",
+      "Kappa is unstable on few pairs; intervals are omitted below 5 double-reviewed items."
+    ],
+    "generated_at": "2026-12-14T10:03:34.151179Z"
+  },
+  "outcome": "passed"
+}
