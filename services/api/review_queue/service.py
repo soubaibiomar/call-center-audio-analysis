@@ -117,7 +117,7 @@ def record_permission(
     )
 
 
-def _latest_permissions(
+def latest_permissions(
     session: Session, tenant: str, call_ids: list[str]
 ) -> dict[str, tuple[TrainingPermission, bool]]:
     """Latest permission per call, plus whether any earlier row had granted it."""
@@ -178,7 +178,7 @@ def queue(
         .order_by(Segment.call_id, Segment.position)
     ):
         segments[segment.call_id].append(segment)
-    permissions = _latest_permissions(session, tenant, ids)
+    permissions = latest_permissions(session, tenant, ids)
     keys = {
         key
         for row, _ in permissions.values()

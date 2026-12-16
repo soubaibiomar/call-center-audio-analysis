@@ -350,3 +350,16 @@ benchmark), so labelled data from it is not representative and evaluation must s
 separate partition; language can act as a proxy for region or origin. The queue considers
 the 2,000 newest calls and silently skips calls without stored ASR segments. The preview
 tenant has only two agents, so the per-agent cap is relaxed there.
+
+## Training dataset versions (STEP_33) — 2026-12-16
+
+No real sample may be used for training: the 9 approved Common Voice clips passed their
+retention date on 2026-11-28 and are still on disk awaiting the owner's decision. The
+committed pipeline uses synthetic metadata only. Expiry and revocation are checked when a
+dataset is built, verified or used, not by a scheduled job. A revocation does not remove a
+person's influence from a trained model, and older snapshots keep a hash and reference as
+lineage evidence. Splits rely on correct speaker keys; one person under two keys is not
+detected. The registry trusts the administrator's card and cannot compare it with the private
+snapshot. The DVC store is local, unencrypted and not backed up. `npm run typecheck` and
+`npm run build` do not run on the development host while the native TypeScript compiler is
+missing.

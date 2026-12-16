@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
+import { useSession } from "../../app/auth";
 import type { ModelVersionPage } from "../../lib/api/generated";
 import { useApiQuery } from "../../lib/api/queries";
+import { DatasetVersions } from "../learning/DatasetVersions";
 import { ReportWorkspace } from "../workspace/ReportWorkspace";
 import {
     Empty,
@@ -11,9 +13,13 @@ import {
 } from "../workspace/shared";
 
 export function ModelsPage() {
+    const { identity } = useSession();
+    // The registry API is administrator-only, so nobody else asks for it.
+    const admin = identity.data?.role === "admin";
     const models = useApiQuery<ModelVersionPage>(
         "/api/v1/model-versions?limit=100&offset=0",
         "ModelVersionPage",
+        admin,
     );
     return (
         <>
@@ -30,14 +36,24 @@ export function ModelsPage() {
                     that a candidate improved.
                 </span>
             </div>
-            {models.isError ? (
+            {!admin ? (
+                <Empty title="Model registry">
+                    Registered model versions are visible to administrators.
+                </Empty>
+            ) : models.isError ? (
                 <QueryProblem error={models.error} retry={models.refetch} />
             ) : !models.data ? (
                 <Pending />
             ) : models.data.items.length ? (
                 <section className="panel calls-panel">
                     <h2>Registered model versions (latest 100)</h2>
-                    <div className="table-scroll">
+                    <section
+                        className="table-scroll"
+                        aria-label="Registered model versions"
+                        // Keyboard users must be able to scroll this region (axe: scrollable-region-focusable).
+                        // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+                        tabIndex={0}
+                    >
                         <table>
                             <caption className="sr-only">
                                 Tenant model registry; artifact locations are
@@ -68,7 +84,7 @@ export function ModelsPage() {
                                 ))}
                             </tbody>
                         </table>
-                    </div>
+                    </section>
                 </section>
             ) : (
                 <Empty title="No registered model versions">
@@ -76,6 +92,7 @@ export function ModelsPage() {
                     inferred from cached model files.
                 </Empty>
             )}
+            <DatasetVersions />
             <ReportWorkspace kind="receipts" />
         </>
     );

@@ -1,0 +1,53 @@
+{
+  "fixture": "Synthetic preview tenant: the two committed synthetic DVC cards plus one synthetic card with expired rights",
+  "assertions": [
+    "supervisor sees version, permission, language, split, origin and exclusion reasons for three versions",
+    "no audio player, sample identifier, audio request or training-record request",
+    "agents see no dataset table and the API answers 403"
+  ],
+  "screenshots": [
+    {
+      "name": "datasets-1440",
+      "width": 1440,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "datasets-1024",
+      "width": 1024,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "datasets-390",
+      "width": 390,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "datasets-agent-390",
+      "width": 390,
+      "horizontalOverflow": false
+    }
+  ],
+  "axe": [
+    {
+      "name": "datasets-1440",
+      "violations": []
+    },
+    {
+      "name": "datasets-1024",
+      "violations": []
+    },
+    {
+      "name": "datasets-390",
+      "violations": []
+    },
+    {
+      "name": "datasets-agent-390",
+      "violations": []
+    }
+  ],
+  "httpErrors": [
+    "agent 403 /api/v1/dataset-versions",
+    "agent 403 /api/v1/training-records"
+  ],
+  "pageErrors": []
+}

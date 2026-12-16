@@ -1806,6 +1806,143 @@
         "title": "CallReviewView",
         "type": "object"
       },
+      "Card": {
+        "additionalProperties": false,
+        "description": "Aggregate description that is safe to commit and show: no sample or group identifiers.",
+        "properties": {
+          "as_of": {
+            "format": "date",
+            "title": "As Of",
+            "type": "string"
+          },
+          "candidates": {
+            "minimum": 1.0,
+            "title": "Candidates",
+            "type": "integer"
+          },
+          "candidates_by_language": {
+            "patternProperties": {
+              "^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$": {
+                "type": "integer"
+              }
+            },
+            "title": "Candidates By Language",
+            "type": "object"
+          },
+          "counts": {
+            "items": {
+              "$ref": "#/components/schemas/SplitCount"
+            },
+            "title": "Counts",
+            "type": "array"
+          },
+          "dataset_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Dataset Sha256",
+            "type": "string"
+          },
+          "excluded": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "enum": [
+                "rights_not_approved",
+                "purpose_not_permitted",
+                "retention_expired",
+                "revoked",
+                "label_not_verified",
+                "held_out_group",
+                "removed_at_source"
+              ]
+            },
+            "title": "Excluded",
+            "type": "object"
+          },
+          "included": {
+            "minimum": 1.0,
+            "title": "Included",
+            "type": "integer"
+          },
+          "leakage_count": {
+            "minimum": 0.0,
+            "title": "Leakage Count",
+            "type": "integer"
+          },
+          "name": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+            "title": "Name",
+            "type": "string"
+          },
+          "origins": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "enum": [
+                "public",
+                "platform"
+              ]
+            },
+            "title": "Origins",
+            "type": "object"
+          },
+          "parent_sha256": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Sha256"
+          },
+          "rights_bases": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "enum": [
+                "license",
+                "consent",
+                "unknown"
+              ]
+            },
+            "title": "Rights Bases",
+            "type": "object"
+          },
+          "schema_version": {
+            "const": "dataset-card-v1",
+            "default": "dataset-card-v1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "valid_until": {
+            "format": "date",
+            "title": "Valid Until",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "dataset_sha256",
+          "parent_sha256",
+          "as_of",
+          "valid_until",
+          "origins",
+          "rights_bases",
+          "candidates",
+          "candidates_by_language",
+          "included",
+          "excluded",
+          "counts",
+          "leakage_count"
+        ],
+        "title": "Card",
+        "type": "object"
+      },
       "CoachingMetrics": {
         "additionalProperties": false,
         "description": "Process counts over this tenant's plans; not a measure of agent improvement.",
@@ -2474,6 +2611,73 @@
           "scope"
         ],
         "title": "Dashboard",
+        "type": "object"
+      },
+      "DatasetVersionPage": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/DatasetVersionView"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "limit",
+          "offset"
+        ],
+        "title": "DatasetVersionPage",
+        "type": "object"
+      },
+      "DatasetVersionView": {
+        "additionalProperties": false,
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/Card"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "permitted_percent": {
+            "title": "Permitted Percent",
+            "type": "number"
+          },
+          "registered_at": {
+            "format": "date-time",
+            "title": "Registered At",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "current",
+              "superseded",
+              "expired"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "card",
+          "permitted_percent",
+          "status",
+          "registered_at"
+        ],
+        "title": "DatasetVersionView",
         "type": "object"
       },
       "DecisionInput": {
@@ -5515,6 +5719,186 @@
         "title": "SocketMessage",
         "type": "object"
       },
+      "SourceRecord": {
+        "additionalProperties": false,
+        "description": "One candidate sample, whatever its origin. No text, names or file paths.",
+        "properties": {
+          "audio_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Audio Sha256",
+            "type": "string"
+          },
+          "duration_seconds": {
+            "exclusiveMinimum": 0.0,
+            "title": "Duration Seconds",
+            "type": "number"
+          },
+          "evaluate": {
+            "title": "Evaluate",
+            "type": "boolean"
+          },
+          "group_keys": {
+            "items": {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Group Keys",
+            "type": "array"
+          },
+          "label_evidence_ref": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label Evidence Ref"
+          },
+          "label_status": {
+            "enum": [
+              "human_verified",
+              "machine_only",
+              "unreviewed"
+            ],
+            "title": "Label Status",
+            "type": "string"
+          },
+          "language": {
+            "pattern": "^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$",
+            "title": "Language",
+            "type": "string"
+          },
+          "origin": {
+            "enum": [
+              "public",
+              "platform"
+            ],
+            "title": "Origin",
+            "type": "string"
+          },
+          "retention_until": {
+            "format": "date",
+            "title": "Retention Until",
+            "type": "string"
+          },
+          "reviewed_on": {
+            "format": "date",
+            "title": "Reviewed On",
+            "type": "string"
+          },
+          "rights_basis": {
+            "enum": [
+              "license",
+              "consent",
+              "unknown"
+            ],
+            "title": "Rights Basis",
+            "type": "string"
+          },
+          "rights_evidence_ref": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+            "title": "Rights Evidence Ref",
+            "type": "string"
+          },
+          "rights_status": {
+            "enum": [
+              "approved",
+              "pending",
+              "denied",
+              "revoked"
+            ],
+            "title": "Rights Status",
+            "type": "string"
+          },
+          "sample_id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+            "title": "Sample Id",
+            "type": "string"
+          },
+          "source_id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+            "title": "Source Id",
+            "type": "string"
+          },
+          "source_version": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+            "title": "Source Version",
+            "type": "string"
+          },
+          "train": {
+            "title": "Train",
+            "type": "boolean"
+          },
+          "transcript_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Transcript Sha256",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sample_id",
+          "origin",
+          "source_id",
+          "source_version",
+          "audio_sha256",
+          "transcript_sha256",
+          "group_keys",
+          "language",
+          "duration_seconds",
+          "label_status",
+          "rights_status",
+          "rights_basis",
+          "rights_evidence_ref",
+          "train",
+          "evaluate",
+          "reviewed_on",
+          "retention_until"
+        ],
+        "title": "SourceRecord",
+        "type": "object"
+      },
+      "SplitCount": {
+        "additionalProperties": false,
+        "properties": {
+          "language": {
+            "pattern": "^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$",
+            "title": "Language",
+            "type": "string"
+          },
+          "samples": {
+            "minimum": 0.0,
+            "title": "Samples",
+            "type": "integer"
+          },
+          "seconds": {
+            "minimum": 0.0,
+            "title": "Seconds",
+            "type": "number"
+          },
+          "split": {
+            "enum": [
+              "train",
+              "validation",
+              "test"
+            ],
+            "title": "Split",
+            "type": "string"
+          }
+        },
+        "required": [
+          "language",
+          "split",
+          "samples",
+          "seconds"
+        ],
+        "title": "SplitCount",
+        "type": "object"
+      },
       "SummaryResult": {
         "properties": {
           "action_items": {
@@ -5735,6 +6119,29 @@
           "task_status"
         ],
         "title": "ThemeView",
+        "type": "object"
+      },
+      "TrainingRecords": {
+        "additionalProperties": false,
+        "description": "Every reviewed call as a snapshot candidate, with its rights as of now.",
+        "properties": {
+          "records": {
+            "items": {
+              "$ref": "#/components/schemas/SourceRecord"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "truncated": {
+            "title": "Truncated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "records",
+          "truncated"
+        ],
+        "title": "TrainingRecords",
         "type": "object"
       },
       "TranscriptFlush": {
@@ -11976,6 +12383,346 @@
         "summary": "Activity"
       }
     },
+    "/api/v1/dataset-versions": {
+      "get": {
+        "operationId": "versions_api_v1_dataset_versions_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 10000,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DatasetVersionPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Method Not Allowed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unsupported Media Type"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Gateway"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Versions"
+      },
+      "post": {
+        "operationId": "register_api_v1_dataset_versions_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Card"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DatasetVersionView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Method Not Allowed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unsupported Media Type"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Gateway"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Register"
+      }
+    },
     "/api/v1/emotion-review-metrics": {
       "get": {
         "operationId": "metrics_api_v1_emotion_review_metrics_get",
@@ -16596,6 +17343,159 @@
           }
         ],
         "summary": "Models"
+      }
+    },
+    "/api/v1/training-records": {
+      "get": {
+        "operationId": "training_records_api_v1_training_records_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrainingRecords"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Method Not Allowed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unsupported Media Type"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Gateway"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Training Records"
       }
     },
     "/api/v1/workspace-context": {

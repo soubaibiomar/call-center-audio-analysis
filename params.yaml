@@ -1,0 +1,6 @@
+# Inputs of the synthetic dataset pipeline in dvc.yaml. Dates are explicit so a rerun gives
+# the same dataset hash. No real dataset is configured here.
+synthetic:
+  seed: synthetic-v1
+  v1_as_of: "2026-12-16"
+  v2_as_of: "2026-12-17"

@@ -1,0 +1,49 @@
+# STEP_33: versioned dataset snapshots, demonstrated on synthetic metadata only.
+# Snapshots go to the Git-ignored data/datasets tree and DVC's private store; Git gets only
+# hashes (dvc.lock) and aggregate cards. Audio and transcripts are never pipeline inputs.
+stages:
+  synthetic_records:
+    cmd: python -m ml.datasets fixture --out data/datasets/sources/synthetic.json
+    deps:
+      - ml/datasets/fixture.py
+      - ml/datasets/snapshot.py
+    outs:
+      - data/datasets/sources/synthetic.json
+  synthetic_v1:
+    cmd: >-
+      python -m ml.datasets build --source data/datasets/sources/synthetic.json
+      --name synthetic --seed ${synthetic.seed} --as-of ${synthetic.v1_as_of}
+      --out data/datasets/versions/synthetic-v1 --card docs/data/cards/synthetic-v1.json
+    deps:
+      - data/datasets/sources/synthetic.json
+      - ml/datasets/snapshot.py
+      - ml/datasets/store.py
+    params:
+      - synthetic.seed
+      - synthetic.v1_as_of
+    outs:
+      - data/datasets/versions/synthetic-v1
+    metrics:
+      - docs/data/cards/synthetic-v1.json:
+          cache: false
+  synthetic_v2_after_revocation:
+    cmd: >-
+      python -m ml.datasets build --source data/datasets/sources/synthetic.json
+      --name synthetic --seed ${synthetic.seed} --as-of ${synthetic.v2_as_of}
+      --parent data/datasets/versions/synthetic-v1
+      --revoked ml/datasets/pipeline/synthetic-revoked.txt
+      --out data/datasets/versions/synthetic-v2 --card docs/data/cards/synthetic-v2.json
+    deps:
+      - data/datasets/sources/synthetic.json
+      - data/datasets/versions/synthetic-v1
+      - ml/datasets/pipeline/synthetic-revoked.txt
+      - ml/datasets/snapshot.py
+      - ml/datasets/store.py
+    params:
+      - synthetic.seed
+      - synthetic.v2_as_of
+    outs:
+      - data/datasets/versions/synthetic-v2
+    metrics:
+      - docs/data/cards/synthetic-v2.json:
+          cache: false

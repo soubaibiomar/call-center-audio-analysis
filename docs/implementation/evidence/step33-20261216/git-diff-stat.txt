@@ -1,0 +1,70 @@
+ .dvc/.gitignore                                    |   3 +
+ .dvc/config                                        |   2 +
+ .dvcignore                                         |   3 +
+ .gitattributes                                     |   6 +
+ apps/web/scripts/generate-api.mjs                  |   2 +
+ apps/web/src/features/learning/DatasetVersions.tsx | 173 ++++
+ apps/web/src/features/learning/datasets.test.tsx   |  87 ++
+ apps/web/src/features/learning/learning.css        |  30 +
+ apps/web/src/features/models/ModelsPage.tsx        |  23 +-
+ .../web/src/features/workspace/ReportWorkspace.tsx |  10 +-
+ apps/web/src/lib/api/client.ts                     |   2 +-
+ apps/web/src/lib/api/generated.ts                  |  40 +-
+ apps/web/src/lib/api/schema.generated.json         | 241 ++++++
+ apps/web/src/lib/api/validators.generated.d.mts    |   1 +
+ apps/web/src/lib/api/validators.generated.mjs      |   2 +-
+ docs/api/openapi.json                              | 910 ++++++++++++++++++++-
+ docs/data/DATA_LINEAGE.md                          | 125 +++
+ docs/data/cards/synthetic-v1.json                  |  89 ++
+ docs/data/cards/synthetic-v2.json                  |  83 ++
+ docs/implementation/CURRENT_LIMITATIONS.md         |  13 +
+ docs/implementation/PROGRESS.md                    |  16 +
+ ...ssion_checked_audio_datasets_with_dvc_REPORT.md | 372 +++++++++
+ .../evidence/step33-20261216/backend-tests.txt     | 106 +++
+ .../evidence/step33-20261216/browser-results.json  |  53 ++
+ .../evidence/step33-20261216/dataset-api-tests.txt |  13 +
+ .../evidence/step33-20261216/datasets-1024.png     | Bin 0 -> 166291 bytes
+ .../evidence/step33-20261216/datasets-1440.png     | Bin 0 -> 164577 bytes
+ .../evidence/step33-20261216/datasets-390.png      | Bin 0 -> 126468 bytes
+ .../step33-20261216/datasets-agent-390.png         | Bin 0 -> 57825 bytes
+ .../evidence/step33-20261216/dvc-roundtrip.txt     |  35 +
+ .../step33-20261216/frontend-api-check.txt         |   4 +
+ .../evidence/step33-20261216/frontend-build.txt    | 223 +++++
+ .../evidence/step33-20261216/frontend-lint.txt     |   4 +
+ .../evidence/step33-20261216/frontend-tests.txt    |   9 +
+ .../step33-20261216/frontend-typecheck.txt         |   3 +
+ .../evidence/step33-20261216/mypy.txt              |   1 +
+ .../evidence/step33-20261216/ruff-format.txt       |   1 +
+ .../evidence/step33-20261216/ruff.txt              |   1 +
+ dvc.lock                                           | 101 +++
+ dvc.yaml                                           |  49 ++
+ infrastructure/dataset-runner/Dockerfile           |  14 +
+ migrations/versions/0010_dataset_versions.py       |  55 ++
+ ml/datasets/__init__.py                            |   1 +
+ ml/datasets/__main__.py                            | 138 ++++
+ ml/datasets/fixture.py                             |  47 ++
+ ml/datasets/pipeline/synthetic-revoked.txt         |   3 +
+ ml/datasets/snapshot.py                            | 359 ++++++++
+ ml/datasets/store.py                               |  62 ++
+ params.yaml                                        |   6 +
+ pyproject.toml                                     |   5 +
+ scripts/preview_workspace.py                       |  49 +-
+ services/api/app.py                                |   2 +
+ services/api/datasets/__init__.py                  |   1 +
+ services/api/datasets/contracts.py                 |  29 +
+ services/api/datasets/router.py                    |  45 +
+ services/api/datasets/service.py                   | 159 ++++
+ services/api/db/admin.py                           |   1 +
+ services/api/db/models.py                          |  21 +
+ services/api/db/settings.py                        |   2 +-
+ services/api/review_queue/service.py               |   4 +-
+ src/datasets/split.py                              |  95 ++-
+ tests/api/test_api.py                              |   2 +-
+ tests/coaching/test_workflow.py                    |   4 +-
+ tests/dataset_versions/__init__.py                 |   0
+ tests/dataset_versions/conftest.py                 |   4 +
+ tests/dataset_versions/test_registry.py            | 114 +++
+ tests/dataset_versions/test_snapshot.py            | 197 +++++
+ tests/dataset_versions/test_store.py               |  56 ++
+ tests/frontend/dataset_versions.mjs                | 157 ++++
+ 69 files changed, 4410 insertions(+), 58 deletions(-)

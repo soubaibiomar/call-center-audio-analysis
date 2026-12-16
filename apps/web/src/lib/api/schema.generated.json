@@ -1973,6 +1973,33 @@
         "title": "ActiveLearningQueue",
         "type": "object"
       },
+      "DatasetVersionPage": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/DatasetVersionView"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "limit",
+          "offset"
+        ],
+        "title": "DatasetVersionPage",
+        "type": "object"
+      },
       "PermissionRequest": {
         "additionalProperties": false,
         "properties": {
@@ -4562,6 +4589,46 @@
         "title": "QueueSettingsView",
         "type": "object"
       },
+      "DatasetVersionView": {
+        "additionalProperties": false,
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/Card"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "permitted_percent": {
+            "title": "Permitted Percent",
+            "type": "number"
+          },
+          "registered_at": {
+            "format": "date-time",
+            "title": "Registered At",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "current",
+              "superseded",
+              "expired"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "card",
+          "permitted_percent",
+          "status",
+          "registered_at"
+        ],
+        "title": "DatasetVersionView",
+        "type": "object"
+      },
       "ReviewSnapshot": {
         "additionalProperties": false,
         "properties": {
@@ -5223,6 +5290,143 @@
         "title": "ReasonCount",
         "type": "object"
       },
+      "Card": {
+        "additionalProperties": false,
+        "description": "Aggregate description that is safe to commit and show: no sample or group identifiers.",
+        "properties": {
+          "as_of": {
+            "format": "date",
+            "title": "As Of",
+            "type": "string"
+          },
+          "candidates": {
+            "minimum": 1,
+            "title": "Candidates",
+            "type": "integer"
+          },
+          "candidates_by_language": {
+            "patternProperties": {
+              "^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$": {
+                "type": "integer"
+              }
+            },
+            "title": "Candidates By Language",
+            "type": "object"
+          },
+          "counts": {
+            "items": {
+              "$ref": "#/components/schemas/SplitCount"
+            },
+            "title": "Counts",
+            "type": "array"
+          },
+          "dataset_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Dataset Sha256",
+            "type": "string"
+          },
+          "excluded": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "enum": [
+                "rights_not_approved",
+                "purpose_not_permitted",
+                "retention_expired",
+                "revoked",
+                "label_not_verified",
+                "held_out_group",
+                "removed_at_source"
+              ]
+            },
+            "title": "Excluded",
+            "type": "object"
+          },
+          "included": {
+            "minimum": 1,
+            "title": "Included",
+            "type": "integer"
+          },
+          "leakage_count": {
+            "minimum": 0,
+            "title": "Leakage Count",
+            "type": "integer"
+          },
+          "name": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+            "title": "Name",
+            "type": "string"
+          },
+          "origins": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "enum": [
+                "public",
+                "platform"
+              ]
+            },
+            "title": "Origins",
+            "type": "object"
+          },
+          "parent_sha256": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Sha256"
+          },
+          "rights_bases": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "enum": [
+                "license",
+                "consent",
+                "unknown"
+              ]
+            },
+            "title": "Rights Bases",
+            "type": "object"
+          },
+          "schema_version": {
+            "const": "dataset-card-v1",
+            "default": "dataset-card-v1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "valid_until": {
+            "format": "date",
+            "title": "Valid Until",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "dataset_sha256",
+          "parent_sha256",
+          "as_of",
+          "valid_until",
+          "origins",
+          "rights_bases",
+          "candidates",
+          "candidates_by_language",
+          "included",
+          "excluded",
+          "counts",
+          "leakage_count"
+        ],
+        "title": "Card",
+        "type": "object"
+      },
       "PolicyEvidence": {
         "properties": {
           "effective_date": {
@@ -5284,6 +5488,43 @@
           "passage"
         ],
         "title": "PolicyEvidence",
+        "type": "object"
+      },
+      "SplitCount": {
+        "additionalProperties": false,
+        "properties": {
+          "language": {
+            "pattern": "^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$",
+            "title": "Language",
+            "type": "string"
+          },
+          "samples": {
+            "minimum": 0,
+            "title": "Samples",
+            "type": "integer"
+          },
+          "seconds": {
+            "minimum": 0,
+            "title": "Seconds",
+            "type": "number"
+          },
+          "split": {
+            "enum": [
+              "train",
+              "validation",
+              "test"
+            ],
+            "title": "Split",
+            "type": "string"
+          }
+        },
+        "required": [
+          "language",
+          "split",
+          "samples",
+          "seconds"
+        ],
+        "title": "SplitCount",
         "type": "object"
       }
     }

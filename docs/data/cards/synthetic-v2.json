@@ -1,0 +1,83 @@
+{
+  "schema_version": "dataset-card-v1",
+  "name": "synthetic",
+  "dataset_sha256": "f2152d56781f7b3d5fda22d4b29cd87d0b55ec914e1807e2cb9664552726b406",
+  "parent_sha256": "db6790f4011ff29487e0852c0fd49afd8469ce3e63d241018110d23b99cb45ef",
+  "as_of": "2026-12-17",
+  "valid_until": "2027-12-31",
+  "origins": {
+    "platform": 24,
+    "public": 24
+  },
+  "rights_bases": {
+    "consent": 24,
+    "license": 24
+  },
+  "candidates": 60,
+  "candidates_by_language": {
+    "ar-MA": 12,
+    "en": 24,
+    "fr": 24
+  },
+  "included": 48,
+  "excluded": {
+    "rights_not_approved": 3,
+    "purpose_not_permitted": 2,
+    "retention_expired": 2,
+    "revoked": 3,
+    "label_not_verified": 2,
+    "held_out_group": 0,
+    "removed_at_source": 0
+  },
+  "counts": [
+    {
+      "language": "ar-MA",
+      "split": "test",
+      "samples": 2,
+      "seconds": 19.0
+    },
+    {
+      "language": "ar-MA",
+      "split": "train",
+      "samples": 7,
+      "seconds": 52.0
+    },
+    {
+      "language": "ar-MA",
+      "split": "validation",
+      "samples": 1,
+      "seconds": 7.0
+    },
+    {
+      "language": "en",
+      "split": "test",
+      "samples": 2,
+      "seconds": 15.0
+    },
+    {
+      "language": "en",
+      "split": "train",
+      "samples": 14,
+      "seconds": 110.0
+    },
+    {
+      "language": "fr",
+      "split": "test",
+      "samples": 1,
+      "seconds": 11.0
+    },
+    {
+      "language": "fr",
+      "split": "train",
+      "samples": 20,
+      "seconds": 154.0
+    },
+    {
+      "language": "fr",
+      "split": "validation",
+      "samples": 1,
+      "seconds": 11.0
+    }
+  ],
+  "leakage_count": 0
+}

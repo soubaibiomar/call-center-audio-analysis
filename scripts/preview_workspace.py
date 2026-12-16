@@ -18,7 +18,7 @@ from sqlalchemy.orm import Session
 
 from ml.emotion.contracts import EmotionResult, EmotionSignal
 from services.api.app import create_app
-from services.api.db.models import ExternalIdentity, Job, ModelVersion, Tenant, User
+from services.api.db.models import DatasetVersion, ExternalIdentity, Job, ModelVersion, Tenant, User
 from services.api.settings import ApiSettings
 from services.knowledge.grounding import PolicyAnswer, PolicyEvidence
 from services.streaming.contracts import LiveTranscriptSpan
@@ -334,10 +334,52 @@ def step32_seed(session: Session, tenant: str, users: dict[str, str]) -> dict[st
     return named
 
 
+def step33_seed(session: Session, tenant: str, users: dict[str, str]) -> None:
+    """The committed cards of the synthetic DVC pipeline, plus one whose rights have expired."""
+    from ml.datasets.snapshot import Card
+
+    cards = [
+        Card.model_validate_json(Path(f"docs/data/cards/synthetic-{v}.json").read_bytes())
+        for v in ("v1", "v2")
+    ]
+    old = {
+        "name": "synthetic-expired",
+        "dataset_sha256": "e" * 64,
+        "as_of": "2026-01-01",
+        "valid_until": "2026-02-01",
+    }
+    cards.insert(0, Card.model_validate(cards[0].model_dump(mode="json") | old))
+    for order, card in enumerate(cards):
+        session.add(
+            DatasetVersion(
+                tenant_id=tenant,
+                name=card.name,
+                dataset_sha256=card.dataset_sha256,
+                parent_sha256=card.parent_sha256,
+                card_json=card.model_dump_json(),
+                registered_by=users["admin"],
+                created_at=datetime.now(UTC) - timedelta(minutes=10 - order),
+            )
+        )
+    session.flush()
+
+
 def main() -> None:
     step = os.getenv("PROJECT28_PREVIEW_STEP", "23")
     port = int(os.getenv("PROJECT28_PREVIEW_PORT", "8784"))
-    if step not in {"23", "24", "25", "26", "27", "28", "29", "30", "31", "32"} or port not in {
+    if step not in {
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+    } or port not in {
         8784,
         8786,
         8788,
@@ -348,6 +390,7 @@ def main() -> None:
         8798,
         8800,
         8802,
+        8804,
     }:
         raise ValueError("Unsupported isolated preview")
     admin_url = Path(os.environ["PROJECT28_TEST_ADMIN_URL_FILE"]).read_text().strip()
@@ -498,6 +541,8 @@ def main() -> None:
         named: dict[str, str] = {}
         if step == "32":
             named = step32_seed(session, tenant, users)
+        if step == "33":
+            step33_seed(session, tenant, users)
     now = int(time.time())
     tokens = {
         role: jwt.encode(

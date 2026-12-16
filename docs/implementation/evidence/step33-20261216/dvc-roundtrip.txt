@@ -1,0 +1,35 @@
+== status after repro
+Data and pipelines are up to date.
+== forced repro
+dataset_sha256=db6790f4011ff29487e0852c0fd49afd8469ce3e63d241018110d23b99cb45ef included=51
+dataset_sha256=f2152d56781f7b3d5fda22d4b29cd87d0b55ec914e1807e2cb9664552726b406 included=48
+dvc.lock identical after forced rebuild
+== push
+7 files pushed
+== remove workspace copies and cache of the synthetic snapshots
+synthetic_records:
+	changed outs:
+		not in cache:       data/datasets/sources/synthetic.json
+synthetic_v1:
+	changed deps:
+		deleted:            data/datasets/sources/synthetic.json
+	changed outs:
+		not in cache:       data/datasets/versions/synthetic-v1
+synthetic_v2_after_revocation:
+	changed deps:
+		deleted:            data/datasets/sources/synthetic.json
+		deleted:            data/datasets/versions/synthetic-v1
+== pull
+A       data/datasets/versions/synthetic-v2/
+A       data/datasets/sources/synthetic.json
+7 files fetched and 5 files added
+Data and pipelines are up to date.
+== verify v1 with the revocation list
+exit 1
+== verify v2
+usable dataset_sha256=f2152d56781f7b3d5fda22d4b29cd87d0b55ec914e1807e2cb9664552726b406
+exit 0
+== impact
+{"db6790f4011ff29487e0852c0fd49afd8469ce3e63d241018110d23b99cb45ef": 3}
+== metrics diff
+{"": {"data": {"docs/data/cards/synthetic-v1.json": {"data": {"schema_version": "dataset-card-v1", "name": "synthetic", "dataset_sha256": "db6790f4011ff29487e0852c0fd49afd8469ce3e63d241018110d23b99cb45ef", "as_of": "2026-12-16", "valid_until": "2027-12-31", "origins": {"platform": 25, "public": 26}, "rights_bases": {"consent": 25, "license": 26}, "candidates": 60, "candidates_by_language": {"ar-MA": 12, "en": 24, "fr": 24}, "included": 51, "excluded": {"rights_not_approved": 3, "purpose_not_permitted": 2, "retention_expired": 2, "revoked": 0, "label_not_verified": 2, "held_out_group": 0, "remo

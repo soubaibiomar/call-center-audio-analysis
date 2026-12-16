@@ -3,6 +3,7 @@
 import hashlib
 import json
 from collections import defaultdict
+from collections.abc import Hashable, Iterable, Mapping
 from datetime import date
 from typing import Literal
 
@@ -24,6 +25,68 @@ class Lock(StrictModel):
 def _fingerprint(value: object) -> str:
     raw = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+def split_components(
+    samples: Mapping[str, Iterable[Hashable]], *, seed: str, prior: Mapping[str, Split] | None
+) -> dict[str, Split]:
+    """Split so that samples sharing any key (audio, conversation, speaker) stay together.
+
+    Known samples keep their prior split; new components join train once a split exists.
+    """
+    parent = {key: key for key in samples}
+
+    def find(item: str) -> str:
+        while parent[item] != item:
+            parent[item] = parent[parent[item]]
+            item = parent[item]
+        return item
+
+    def union(left: str, right: str) -> None:
+        left, right = find(left), find(right)
+        if left != right:
+            parent[max(left, right)] = min(left, right)
+
+    seen: dict[Hashable, str] = {}
+    for sample_id, keys in samples.items():
+        for key in keys:
+            if key in seen:
+                union(sample_id, seen[key])
+            else:
+                seen[key] = sample_id
+    groups: dict[str, list[str]] = defaultdict(list)
+    for sample_id in samples:
+        groups[find(sample_id)].append(sample_id)
+    if len(groups) < 3:
+        raise ValueError("at least three independent components are required")
+    ordered = sorted(
+        (sorted(g) for g in groups.values()), key=lambda g: (_fingerprint([seed, g]), g)
+    )
+    holdout_count = max(1, len(ordered) // 10)
+    assignments: dict[str, Split] = {}
+    for index, group in enumerate(ordered):
+        pinned = {prior[x] for x in group if prior and x in prior}
+        if len(pinned) > 1:
+            raise ValueError("new links bridge previously locked partitions")
+        if pinned and "test" in pinned and prior and any(x not in prior for x in group):
+            raise ValueError("new records cannot enter a locked test component")
+        choice: Split = (
+            next(iter(pinned))
+            if pinned
+            else (
+                "train"
+                if prior
+                else "test"
+                if index < holdout_count
+                else "validation"
+                if index < 2 * holdout_count
+                else "train"
+            )
+        )
+        assignments.update({item: choice for item in group})
+    if set(assignments.values()) != {"train", "validation", "test"}:
+        raise ValueError("split must contain train, validation, and test")
+    return assignments
 
 
 def plan_splits(manifest: Manifest, *, as_of: date, seed: str, prior: Lock | None = None) -> Lock:
@@ -54,60 +117,18 @@ def plan_splits(manifest: Manifest, *, as_of: date, seed: str, prior: Lock | Non
             if _fingerprint(r.model_dump(mode="json")) != prior.fingerprints[r.sample_id]:
                 raise ValueError(f"locked record changed: {r.sample_id}")
 
-    parent = {key: key for key in records}
-
-    def find(item: str) -> str:
-        while parent[item] != item:
-            parent[item] = parent[parent[item]]
-            item = parent[item]
-        return item
-
-    def union(left: str, right: str) -> None:
-        left, right = find(left), find(right)
-        if left != right:
-            parent[max(left, right)] = min(left, right)
-
-    seen: dict[tuple[str, str], str] = {}
-    for r in manifest.records:
-        keys = [("conversation", r.conversation_id), ("audio", r.audio_sha256)]
-        keys.extend(("speaker", speaker) for speaker in r.speaker_ids)
-        for key in keys:
-            if key in seen:
-                union(r.sample_id, seen[key])
-            else:
-                seen[key] = r.sample_id
-    groups: dict[str, list[str]] = defaultdict(list)
-    for sample_id in records:
-        groups[find(sample_id)].append(sample_id)
-    if len(groups) < 3:
-        raise ValueError("at least three independent components are required")
-    ordered = sorted(
-        (sorted(g) for g in groups.values()), key=lambda g: (_fingerprint([seed, g]), g)
+    assignments = split_components(
+        {
+            r.sample_id: [
+                ("conversation", r.conversation_id),
+                ("audio", r.audio_sha256),
+                *(("speaker", speaker) for speaker in r.speaker_ids),
+            ]
+            for r in manifest.records
+        },
+        seed=seed,
+        prior=prior.assignments if prior else None,
     )
-    holdout_count = max(1, len(ordered) // 10)
-    assignments: dict[str, Split] = {}
-    for index, group in enumerate(ordered):
-        pinned = {prior.assignments[x] for x in group if prior and x in prior.assignments}
-        if len(pinned) > 1:
-            raise ValueError("new links bridge previously locked partitions")
-        if pinned and "test" in pinned and prior and any(x not in prior.assignments for x in group):
-            raise ValueError("new records cannot enter a locked test component")
-        choice: Split = (
-            next(iter(pinned))
-            if pinned
-            else (
-                "train"
-                if prior
-                else "test"
-                if index < holdout_count
-                else "validation"
-                if index < 2 * holdout_count
-                else "train"
-            )
-        )
-        assignments.update({item: choice for item in group})
-    if set(assignments.values()) != {"train", "validation", "test"}:
-        raise ValueError("split must contain train, validation, and test")
     return Lock(
         seed=seed,
         assignments=assignments,

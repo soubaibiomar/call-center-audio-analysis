@@ -14,14 +14,14 @@ from tests.api.test_api import fixture_report
 from tests.integration.test_postgresql_persistence import add_report
 
 
-def review(api, call_id):
+def review(api, call_id, sha="a" * 64):
     client, token = api[0], api[1]
     enrolled = client.post(
         f"/api/v1/calls/{call_id}/reviews",
         headers=token("admin"),
         json=dict(
             partition="train",
-            audio_sha256="a" * 64,
+            audio_sha256=sha,
             conversation_key=f"conversation-{call_id}",
             speaker_keys=[f"speaker-{call_id}"],
             consent_to_train=True,

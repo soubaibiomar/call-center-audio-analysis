@@ -310,7 +310,13 @@ function ReportContent({ report, kind }: { report: Report; kind: Kind }) {
     return (
         <Panel title="Inference receipts for the selected report">
             {report.model_runs?.length ? (
-                <div className="table-scroll">
+                <section
+                    className="table-scroll"
+                    aria-label="Inference receipts"
+                    // Keyboard users must be able to scroll this region (axe: scrollable-region-focusable).
+                    // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+                    tabIndex={0}
+                >
                     <table>
                         <caption className="sr-only">
                             Stored inference receipts, not registry promotion
@@ -339,7 +345,7 @@ function ReportContent({ report, kind }: { report: Report; kind: Kind }) {
                             ))}
                         </tbody>
                     </table>
-                </div>
+                </section>
             ) : (
                 <p className="muted">
                     No inference receipts were stored. A configured model name

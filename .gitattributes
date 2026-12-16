@@ -1,0 +1,6 @@
+# DVC hashes file bytes: keep pipeline inputs LF on every platform so dvc.lock stays valid.
+ml/datasets/** text eol=lf
+dvc.yaml text eol=lf
+dvc.lock text eol=lf
+params.yaml text eol=lf
+docs/data/cards/*.json text eol=lf

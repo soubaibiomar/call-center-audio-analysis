@@ -907,3 +907,19 @@ violations. Synthetic benchmark (400 calls, 8 reviewer hours, 200 random runs): 
 errors per reviewer hour vs random 162.6 when confidence is informative, 252.9 vs 168.1 when
 it is not (the latter gain comes from the language signal); duplicate fraction 0. WER gain
 per labelled hour and human review time are not measured. STEP_33 next eligible.
+
+## STEP_33 execution — 2026-12-16
+
+DONE — PASS WITH LIMITATIONS. Added versioned, permission-checked training datasets: metadata
+snapshots (hashes and references, never audio or text) with a rights filter that counts each
+exclusion, stable splits by speaker and call, a dataset hash verified on load, a gate to run
+before training and a list of versions touched by a revocation; Parquet storage; a DVC
+pipeline on synthetic metadata with a private local store; migration 0010 (append-only
+dataset_versions, RLS); GET /training-records, POST and GET /dataset-versions; and a dataset
+table in Model lab. Tests: datasets, active learning and API 75 in PostgreSQL; full Linux
+backend 641 passed with the same environmental failures as STEP_32; frontend 74; Chrome 3
+scenarios, 4 screenshots, 0 axe violations. Synthetic versions: 51 then 48 samples after
+revoking 3, leakage 0. Real data: 0 permitted samples, because the Common Voice retention
+ended on 2026-11-28. The native TypeScript compiler is missing on this host (probably
+quarantined by Norton, not confirmed); types were checked with TypeScript 6.0.3. STEP_34 next
+eligible; it needs the owner's decision on training data and on installing PyTorch.

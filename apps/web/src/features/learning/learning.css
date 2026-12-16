@@ -167,6 +167,36 @@
     padding-left: 18px;
     line-height: 1.7;
 }
+/* STEP_33 dataset versions in Model lab. */
+.dataset-table {
+    margin: 18px 0;
+}
+.learning-table.dataset-table thead th {
+    width: auto;
+}
+.learning-table.dataset-table thead th:first-child {
+    width: 20%;
+}
+.dataset-hash,
+.dataset-split {
+    display: block;
+}
+.dataset-split {
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+.dataset-table .pill {
+    background: #f1f3ee;
+    color: #34463c;
+}
+.dataset-table .pill.dataset-current {
+    background: #dff0d0;
+    color: #1d4a3b;
+}
+.dataset-table .pill.dataset-expired {
+    background: #fff4e0;
+    color: #6f4513;
+}
 @media (max-width: 1100px) {
     .learning-summary dl {
         grid-template-columns: repeat(2, minmax(0, 1fr));

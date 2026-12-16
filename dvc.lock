@@ -1,0 +1,101 @@
+schema: '2.0'
+stages:
+  synthetic_records:
+    cmd: python -m ml.datasets fixture --out 
+      data/datasets/sources/synthetic.json
+    deps:
+    - path: ml/datasets/fixture.py
+      hash: md5
+      md5: 1c6723429724c413afed3f344c23933d
+      size: 1948
+      isexec: true
+    - path: ml/datasets/snapshot.py
+      hash: md5
+      md5: 230e94867126c77e3a450b7859879cc2
+      size: 13949
+      isexec: true
+    outs:
+    - path: data/datasets/sources/synthetic.json
+      hash: md5
+      md5: b8d0774e805981f3a97c15a141665ed5
+      size: 51030
+  synthetic_v1:
+    cmd: python -m ml.datasets build --source 
+      data/datasets/sources/synthetic.json --name synthetic --seed synthetic-v1 
+      --as-of 2026-12-16 --out data/datasets/versions/synthetic-v1 --card 
+      docs/data/cards/synthetic-v1.json
+    deps:
+    - path: data/datasets/sources/synthetic.json
+      hash: md5
+      md5: b8d0774e805981f3a97c15a141665ed5
+      size: 51030
+    - path: ml/datasets/snapshot.py
+      hash: md5
+      md5: 230e94867126c77e3a450b7859879cc2
+      size: 13949
+      isexec: true
+    - path: ml/datasets/store.py
+      hash: md5
+      md5: 0852dd237347054ae5c12022db74a04f
+      size: 2523
+      isexec: true
+    params:
+      params.yaml:
+        synthetic.seed: synthetic-v1
+        synthetic.v1_as_of: '2026-12-16'
+    outs:
+    - path: data/datasets/versions/synthetic-v1
+      hash: md5
+      md5: f6eb3f8efd678096dcb830c2a180a558.dir
+      size: 25504
+      nfiles: 2
+    - path: docs/data/cards/synthetic-v1.json
+      hash: md5
+      md5: 124d37b8d84706808d451c86b3c3ea52
+      size: 1670
+  synthetic_v2_after_revocation:
+    cmd: python -m ml.datasets build --source 
+      data/datasets/sources/synthetic.json --name synthetic --seed synthetic-v1 
+      --as-of 2026-12-17 --parent data/datasets/versions/synthetic-v1 --revoked 
+      ml/datasets/pipeline/synthetic-revoked.txt --out 
+      data/datasets/versions/synthetic-v2 --card 
+      docs/data/cards/synthetic-v2.json
+    deps:
+    - path: data/datasets/sources/synthetic.json
+      hash: md5
+      md5: b8d0774e805981f3a97c15a141665ed5
+      size: 51030
+    - path: data/datasets/versions/synthetic-v1
+      hash: md5
+      md5: f6eb3f8efd678096dcb830c2a180a558.dir
+      size: 25504
+      nfiles: 2
+    - path: ml/datasets/pipeline/synthetic-revoked.txt
+      hash: md5
+      md5: 01dcbe5ab178050438a2cdf24a4592b8
+      size: 42
+      isexec: true
+    - path: ml/datasets/snapshot.py
+      hash: md5
+      md5: 230e94867126c77e3a450b7859879cc2
+      size: 13949
+      isexec: true
+    - path: ml/datasets/store.py
+      hash: md5
+      md5: 0852dd237347054ae5c12022db74a04f
+      size: 2523
+      isexec: true
+    params:
+      params.yaml:
+        synthetic.seed: synthetic-v1
+        synthetic.v2_as_of: '2026-12-17'
+    outs:
+    - path: data/datasets/versions/synthetic-v2
+      hash: md5
+      md5: d903b55922110a5e58cad6a4c73adc26.dir
+      size: 25159
+      nfiles: 2
+    - path: docs/data/cards/synthetic-v2.json
+      hash: md5
+      md5: e0bc2b89551fdf8f5dbeca6eafdb3458
+      size: 1625

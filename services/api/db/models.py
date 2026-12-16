@@ -571,3 +571,24 @@ class TrainingPermission(OwnedRecord):
     evidence: Mapped[str] = mapped_column(String(300))
     recorded_by: Mapped[str] = mapped_column(String(36))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class DatasetVersion(OwnedRecord):
+    """Append-only aggregate card of a training dataset snapshot (STEP_33)."""
+
+    __tablename__ = "dataset_versions"
+    __table_args__ = (
+        ForeignKeyConstraint(["tenant_id", "registered_by"], ["users.tenant_id", "users.id"]),
+        UniqueConstraint("tenant_id", "dataset_sha256", name="uq_dataset_version_sha"),
+        CheckConstraint(
+            "dataset_sha256 ~ '^[a-f0-9]{64}$' AND "
+            "(parent_sha256 IS NULL OR parent_sha256 ~ '^[a-f0-9]{64}$')",
+            name="ck_dataset_version_digests",
+        ),
+    )
+    name: Mapped[str] = mapped_column(String(128))
+    dataset_sha256: Mapped[str] = mapped_column(String(64))
+    parent_sha256: Mapped[str | None] = mapped_column(String(64))
+    card_json: Mapped[str] = mapped_column(Text)
+    registered_by: Mapped[str] = mapped_column(String(36))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
