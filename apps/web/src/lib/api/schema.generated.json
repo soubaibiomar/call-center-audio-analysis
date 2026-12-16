@@ -1870,6 +1870,192 @@
         "title": "SampleRequest",
         "type": "object"
       },
+      "ActiveLearningQueue": {
+        "additionalProperties": false,
+        "properties": {
+          "already_labelled": {
+            "title": "Already Labelled",
+            "type": "integer"
+          },
+          "budget_minutes": {
+            "title": "Budget Minutes",
+            "type": "number"
+          },
+          "caps_relaxed": {
+            "title": "Caps Relaxed",
+            "type": "boolean"
+          },
+          "caveats": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Caveats",
+            "type": "array"
+          },
+          "disagreement_available": {
+            "title": "Disagreement Available",
+            "type": "boolean"
+          },
+          "duplicates_skipped": {
+            "title": "Duplicates Skipped",
+            "type": "integer"
+          },
+          "eligible": {
+            "title": "Eligible",
+            "type": "integer"
+          },
+          "excluded": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "enum": [
+                "no_training_permission",
+                "permission_revoked",
+                "legal_hold",
+                "evaluation_partition",
+                "retention_expired"
+              ]
+            },
+            "title": "Excluded",
+            "type": "object"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PriorityItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "labelled_minutes_by_language": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Labelled Minutes By Language",
+            "type": "object"
+          },
+          "near_duplicates_skipped": {
+            "title": "Near Duplicates Skipped",
+            "type": "integer"
+          },
+          "over_budget_skipped": {
+            "title": "Over Budget Skipped",
+            "type": "integer"
+          },
+          "pool": {
+            "title": "Pool",
+            "type": "integer"
+          },
+          "settings": {
+            "$ref": "#/components/schemas/QueueSettingsView"
+          },
+          "used_minutes": {
+            "title": "Used Minutes",
+            "type": "number"
+          }
+        },
+        "required": [
+          "items",
+          "pool",
+          "eligible",
+          "already_labelled",
+          "excluded",
+          "duplicates_skipped",
+          "near_duplicates_skipped",
+          "over_budget_skipped",
+          "budget_minutes",
+          "used_minutes",
+          "caps_relaxed",
+          "disagreement_available",
+          "labelled_minutes_by_language",
+          "settings"
+        ],
+        "title": "ActiveLearningQueue",
+        "type": "object"
+      },
+      "PermissionRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "audio_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Audio Sha256",
+            "type": "string"
+          },
+          "call_id": {
+            "format": "uuid",
+            "title": "Call Id",
+            "type": "string"
+          },
+          "consent_to_train": {
+            "title": "Consent To Train",
+            "type": "boolean"
+          },
+          "conversation_key": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conversation Key"
+          },
+          "evidence": {
+            "maxLength": 300,
+            "minLength": 3,
+            "title": "Evidence",
+            "type": "string"
+          }
+        },
+        "required": [
+          "call_id",
+          "consent_to_train",
+          "audio_sha256",
+          "evidence"
+        ],
+        "title": "PermissionRequest",
+        "type": "object"
+      },
+      "PermissionView": {
+        "additionalProperties": false,
+        "properties": {
+          "call_id": {
+            "format": "uuid",
+            "title": "Call Id",
+            "type": "string"
+          },
+          "consent_to_train": {
+            "title": "Consent To Train",
+            "type": "boolean"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "revoked": {
+            "title": "Revoked",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "call_id",
+          "consent_to_train",
+          "revoked",
+          "created_at"
+        ],
+        "title": "PermissionView",
+        "type": "object"
+      },
       "CallReviewView": {
         "additionalProperties": false,
         "properties": {
@@ -4197,6 +4383,183 @@
           "agreement"
         ],
         "title": "ArmView",
+        "type": "object"
+      },
+      "PriorityItem": {
+        "additionalProperties": false,
+        "properties": {
+          "call_id": {
+            "format": "uuid",
+            "title": "Call Id",
+            "type": "string"
+          },
+          "chips": {
+            "items": {
+              "enum": [
+                "uncertainty",
+                "disagreement",
+                "language",
+                "novelty"
+              ],
+              "type": "string"
+            },
+            "title": "Chips",
+            "type": "array"
+          },
+          "duration_seconds": {
+            "title": "Duration Seconds",
+            "type": "number"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language"
+          },
+          "low_confidence_share": {
+            "title": "Low Confidence Share",
+            "type": "number"
+          },
+          "processed_at": {
+            "format": "date-time",
+            "title": "Processed At",
+            "type": "string"
+          },
+          "rank": {
+            "title": "Rank",
+            "type": "integer"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "review_minutes": {
+            "title": "Review Minutes",
+            "type": "number"
+          },
+          "score": {
+            "title": "Score",
+            "type": "number"
+          },
+          "signals": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "propertyNames": {
+              "enum": [
+                "uncertainty",
+                "disagreement",
+                "language",
+                "novelty"
+              ]
+            },
+            "title": "Signals",
+            "type": "object"
+          },
+          "uncertain": {
+            "title": "Uncertain",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "rank",
+          "call_id",
+          "processed_at",
+          "language",
+          "duration_seconds",
+          "review_minutes",
+          "score",
+          "signals",
+          "chips",
+          "reasons",
+          "uncertain",
+          "low_confidence_share"
+        ],
+        "title": "PriorityItem",
+        "type": "object"
+      },
+      "QueueSettingsView": {
+        "additionalProperties": false,
+        "properties": {
+          "config_digest": {
+            "title": "Config Digest",
+            "type": "string"
+          },
+          "language_target_minutes": {
+            "title": "Language Target Minutes",
+            "type": "number"
+          },
+          "low_confidence": {
+            "title": "Low Confidence",
+            "type": "number"
+          },
+          "max_language_share": {
+            "title": "Max Language Share",
+            "type": "number"
+          },
+          "max_owner_share": {
+            "title": "Max Owner Share",
+            "type": "number"
+          },
+          "method": {
+            "enum": [
+              "least_confidence",
+              "entropy"
+            ],
+            "title": "Method",
+            "type": "string"
+          },
+          "near_duplicate": {
+            "title": "Near Duplicate",
+            "type": "number"
+          },
+          "review_minutes_per_audio_minute": {
+            "title": "Review Minutes Per Audio Minute",
+            "type": "number"
+          },
+          "weights": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "propertyNames": {
+              "enum": [
+                "uncertainty",
+                "disagreement",
+                "language",
+                "novelty"
+              ]
+            },
+            "title": "Weights",
+            "type": "object"
+          }
+        },
+        "required": [
+          "weights",
+          "method",
+          "review_minutes_per_audio_minute",
+          "low_confidence",
+          "near_duplicate",
+          "max_owner_share",
+          "max_language_share",
+          "language_target_minutes",
+          "config_digest"
+        ],
+        "title": "QueueSettingsView",
         "type": "object"
       },
       "ReviewSnapshot": {

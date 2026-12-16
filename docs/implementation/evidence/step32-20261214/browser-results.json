@@ -1,0 +1,282 @@
+{
+  "fixture": "Synthetic preview tenant: 8 permitted calls (en/fr/ar, one duplicated recording), 4 restricted calls (no permission, revoked, legal hold, evaluation partition), approved English labels from the coaching seed",
+  "assertions": [
+    "supervisor opens the queue from the model lab; restricted calls never appear",
+    "the queue is deterministic and uncertain calls are labelled with reasons",
+    "a smaller reviewer budget re-ranks within the budget",
+    "revoking a permission removes the call from the next queue",
+    "opening a call goes to its human review with local, checksum-verified playback",
+    "agents cannot see priorities or record permissions"
+  ],
+  "screenshots": [
+    {
+      "name": "queue-1440",
+      "width": 1440,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "queue-1024",
+      "width": 1024,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "queue-390",
+      "width": 390,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "queue-after-revocation",
+      "width": 1440,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "queue-agent-390",
+      "width": 390,
+      "horizontalOverflow": false
+    }
+  ],
+  "axe": [
+    {
+      "name": "queue-1440",
+      "violations": []
+    },
+    {
+      "name": "queue-1024",
+      "violations": []
+    },
+    {
+      "name": "queue-390",
+      "violations": []
+    },
+    {
+      "name": "queue-after-revocation",
+      "violations": []
+    },
+    {
+      "name": "queue-agent-390",
+      "violations": []
+    }
+  ],
+  "pageErrors": [],
+  "queue": {
+    "items": [
+      {
+        "rank": 1,
+        "call_id": "3847299d-78ed-491e-badd-fffd844c20a4",
+        "processed_at": "2026-12-14T09:24:49.450757Z",
+        "language": "ar",
+        "duration_seconds": 240,
+        "review_minutes": 16,
+        "score": 0.804,
+        "signals": {
+          "uncertainty": 0.58,
+          "disagreement": null,
+          "language": 1,
+          "novelty": 1
+        },
+        "chips": [
+          "uncertainty",
+          "language",
+          "novelty"
+        ],
+        "reasons": [
+          "Low ASR confidence: 100% of the audio below 0.60",
+          "Under-covered language: ar (0 min labelled or queued)",
+          "Unlike labelled and queued calls (closest similarity 0.00)"
+        ],
+        "uncertain": true,
+        "low_confidence_share": 1
+      },
+      {
+        "rank": 2,
+        "call_id": "0d8207de-655a-4207-bb44-3261108bef86",
+        "processed_at": "2026-12-14T08:24:49.576146Z",
+        "language": "fr",
+        "duration_seconds": 210,
+        "review_minutes": 14,
+        "score": 0.7433,
+        "signals": {
+          "uncertainty": 0.45,
+          "disagreement": null,
+          "language": 1,
+          "novelty": 1
+        },
+        "chips": [
+          "language",
+          "novelty",
+          "uncertainty"
+        ],
+        "reasons": [
+          "Under-covered language: fr (0 min labelled or queued)",
+          "Unlike labelled and queued calls (closest similarity 0.00)",
+          "Low ASR confidence: 50% of the audio below 0.60"
+        ],
+        "uncertain": true,
+        "low_confidence_share": 0.5
+      },
+      {
+        "rank": 3,
+        "call_id": "1bdb66a4-2fb8-42b9-b936-d7f54f4034fc",
+        "processed_at": "2026-12-14T07:24:49.640316Z",
+        "language": "en",
+        "duration_seconds": 300,
+        "review_minutes": 20,
+        "score": 0.7636,
+        "signals": {
+          "uncertainty": 0.52,
+          "disagreement": null,
+          "language": 0.9783,
+          "novelty": 0.9752
+        },
+        "chips": [
+          "language",
+          "novelty",
+          "uncertainty"
+        ],
+        "reasons": [
+          "Under-covered language: en (1 min labelled or queued)",
+          "Unlike labelled and queued calls (closest similarity 0.02)",
+          "Low ASR confidence: 100% of the audio below 0.60"
+        ],
+        "uncertain": true,
+        "low_confidence_share": 1
+      },
+      {
+        "rank": 4,
+        "call_id": "28dfcaa5-86e3-4822-bc5d-536bf75d4721",
+        "processed_at": "2026-12-14T02:24:49.996806Z",
+        "language": "ar",
+        "duration_seconds": 360,
+        "review_minutes": 24,
+        "score": 0.4917,
+        "signals": {
+          "uncertainty": 0.26,
+          "disagreement": null,
+          "language": 0.9375,
+          "novelty": 0.4513
+        },
+        "chips": [
+          "language"
+        ],
+        "reasons": [
+          "Under-covered language: ar (4 min labelled or queued)"
+        ],
+        "uncertain": false,
+        "low_confidence_share": 0
+      },
+      {
+        "rank": 5,
+        "call_id": "82abc260-18ab-40cc-8a51-588dc3aec61d",
+        "processed_at": "2026-12-14T05:24:49.779175Z",
+        "language": "en",
+        "duration_seconds": 180,
+        "review_minutes": 12,
+        "score": 0.457,
+        "signals": {
+          "uncertainty": 0.22,
+          "disagreement": null,
+          "language": 0.9045,
+          "novelty": 0.4242
+        },
+        "chips": [
+          "language"
+        ],
+        "reasons": [
+          "Under-covered language: en (6 min labelled or queued)"
+        ],
+        "uncertain": false,
+        "low_confidence_share": 0
+      },
+      {
+        "rank": 6,
+        "call_id": "758208d9-23c3-4f26-9598-c73fbfe2e39d",
+        "processed_at": "2026-12-14T03:24:49.950747Z",
+        "language": "en",
+        "duration_seconds": 120,
+        "review_minutes": 8,
+        "score": 0.374,
+        "signals": {
+          "uncertainty": 0.07,
+          "disagreement": null,
+          "language": 0.8654,
+          "novelty": 0.4146
+        },
+        "chips": [
+          "language"
+        ],
+        "reasons": [
+          "Under-covered language: en (9 min labelled or queued)"
+        ],
+        "uncertain": false,
+        "low_confidence_share": 0
+      },
+      {
+        "rank": 7,
+        "call_id": "6ca8755b-93ee-4b6a-8e73-92aad7e3cb0c",
+        "processed_at": "2026-12-14T04:24:49.880178Z",
+        "language": "fr",
+        "duration_seconds": 150,
+        "review_minutes": 10,
+        "score": 0.4326,
+        "signals": {
+          "uncertainty": 0.17,
+          "disagreement": null,
+          "language": 0.9449,
+          "novelty": 0.3799
+        },
+        "chips": [
+          "language"
+        ],
+        "reasons": [
+          "Under-covered language: fr (4 min labelled or queued)"
+        ],
+        "uncertain": false,
+        "low_confidence_share": 0
+      }
+    ],
+    "pool": 15,
+    "eligible": 8,
+    "already_labelled": 8,
+    "excluded": {
+      "no_training_permission": 4,
+      "permission_revoked": 1,
+      "legal_hold": 1,
+      "evaluation_partition": 1,
+      "retention_expired": 0
+    },
+    "duplicates_skipped": 1,
+    "near_duplicates_skipped": 0,
+    "over_budget_skipped": 0,
+    "budget_minutes": 480,
+    "used_minutes": 104,
+    "caps_relaxed": true,
+    "disagreement_available": false,
+    "labelled_minutes_by_language": {
+      "en": 1.3
+    },
+    "settings": {
+      "weights": {
+        "uncertainty": 0.35,
+        "disagreement": 0.25,
+        "language": 0.2,
+        "novelty": 0.2
+      },
+      "method": "least_confidence",
+      "review_minutes_per_audio_minute": 4,
+      "low_confidence": 0.6,
+      "near_duplicate": 0.75,
+      "max_owner_share": 0.34,
+      "max_language_share": 0.5,
+      "language_target_minutes": 60,
+      "config_digest": "dd8aa19aa79a4a97"
+    },
+    "caveats": [
+      "Priorities rank calls for human review; low confidence is not a label and not a verdict on the call.",
+      "Only calls with a current administrator-recorded training permission are ranked; restricted calls are counted, never shown.",
+      "Review time per call is an assumption (minutes of review per audio minute), not a measurement.",
+      "Owner and language caps limit concentration; caller, department, speaker and emotion data are not inputs.",
+      "ASR disagreement is not available: no second ASR hypothesis is stored, so its weight is redistributed."
+    ]
+  },
+  "outcome": "passed"
+}

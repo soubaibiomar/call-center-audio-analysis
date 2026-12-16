@@ -59,6 +59,11 @@ const EvaluationPage = lazy(() =>
         default: m.EvaluationPage,
     })),
 );
+const ActiveLearningPage = lazy(() =>
+    import("../features/learning/ActiveLearningPage").then((m) => ({
+        default: m.ActiveLearningPage,
+    })),
+);
 const OperationsPage = lazy(() =>
     import("../features/analytics/OperationsPage").then((m) => ({
         default: m.OperationsPage,
@@ -190,6 +195,14 @@ export function App() {
                         }
                     />
                     <Route
+                        path="models/active-learning"
+                        element={
+                            <Suspense fallback={<Pending />}>
+                                <ActiveLearningPage />
+                            </Suspense>
+                        }
+                    />
+                    <Route
                         path="coaching/calls"
                         element={
                             <Suspense fallback={<Pending />}>
@@ -260,7 +273,9 @@ function AppShell() {
                   ? "Coaching quality review"
                   : location.pathname === "/coaching/calls"
                     ? "Coaching"
-                    : "Workspace access");
+                    : location.pathname === "/models/active-learning"
+                      ? "Annotation priorities"
+                      : "Workspace access");
     useEffect(() => {
         document.title = `${title} · Adaptive Call Center Intelligence`;
         heading.current?.focus();
@@ -466,7 +481,7 @@ function ConnectPage() {
                         (route) =>
                             (route.path === destination &&
                                 destination !== "/health") ||
-                            /^\/(?:(?:calls|reviews)\/[0-9a-f-]{36}|coaching\/(?:calls|evaluation))$/i.test(
+                            /^\/(?:(?:calls|reviews)\/[0-9a-f-]{36}|coaching\/(?:calls|evaluation)|models\/active-learning)$/i.test(
                                 destination || "",
                             ),
                     )

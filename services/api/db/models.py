@@ -540,3 +540,34 @@ class CoachingEvalReview(OwnedRecord):
     reasons: Mapped[list[str]] = mapped_column(JSONB)
     comment: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class TrainingPermission(OwnedRecord):
+    """Administrator-recorded training permission for one call (STEP_32); append-only.
+
+    The latest row per call is the current state: a later row with ``consent_to_train`` false
+    revokes an earlier grant. ``audio_sha256`` and ``conversation_digest`` use the same key
+    convention as review enrollment, so the active-learning queue can keep a recording out of
+    training when it is already bound to the evaluation partition.
+    """
+
+    __tablename__ = "training_permissions"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["tenant_id", "call_id"], ["calls.tenant_id", "calls.id"], ondelete="CASCADE"
+        ),
+        ForeignKeyConstraint(["tenant_id", "recorded_by"], ["users.tenant_id", "users.id"]),
+        CheckConstraint(
+            "audio_sha256 ~ '^[a-f0-9]{64}$' AND "
+            "(conversation_digest IS NULL OR conversation_digest ~ '^[a-f0-9]{64}$')",
+            name="ck_training_permission_digests",
+        ),
+        Index("ix_training_permissions_tenant_call", "tenant_id", "call_id", "created_at"),
+    )
+    call_id: Mapped[str] = mapped_column(String(36))
+    consent_to_train: Mapped[bool] = mapped_column(Boolean)
+    audio_sha256: Mapped[str] = mapped_column(String(64))
+    conversation_digest: Mapped[str | None] = mapped_column(String(64))
+    evidence: Mapped[str] = mapped_column(String(300))
+    recorded_by: Mapped[str] = mapped_column(String(36))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

@@ -1,0 +1,226 @@
+{
+  "generated_at": "2026-12-16T21:08:57+00:00",
+  "python": "3.11.9",
+  "elapsed_seconds": 45.58,
+  "metric_note": "errors_per_reviewer_hour is a proxy for WER gain per labelled hour; reviewer time is an assumption (review minutes per audio minute)",
+  "results": {
+    "informative": {
+      "scenario": "informative",
+      "pool": 400,
+      "permitted": 335,
+      "budget_hours": 8.0,
+      "review_minutes_per_audio_minute": 4.0,
+      "proposed": {
+        "items": 25.0,
+        "reviewer_hours": 7.993,
+        "errors_exposed": 2841.0,
+        "errors_per_reviewer_hour": 355.42,
+        "duplicate_fraction": 0.0,
+        "languages_covered": 3.0,
+        "non_english_share": 0.96,
+        "max_owner_share": 0.28,
+        "restricted_selected": 0.0,
+        "duplicates_skipped": 25.0,
+        "near_duplicates_skipped": 0.0,
+        "caps_relaxed": 0.0
+      },
+      "proposed_without_language": {
+        "items": 25.0,
+        "reviewer_hours": 7.993,
+        "errors_exposed": 2841.0,
+        "errors_per_reviewer_hour": 355.42,
+        "duplicate_fraction": 0.0,
+        "languages_covered": 3.0,
+        "non_english_share": 0.96,
+        "max_owner_share": 0.28,
+        "restricted_selected": 0.0
+      },
+      "uncertainty_only": {
+        "items": 24.0,
+        "reviewer_hours": 7.96,
+        "errors_exposed": 2654.0,
+        "errors_per_reviewer_hour": 333.43,
+        "duplicate_fraction": 0.0833,
+        "languages_covered": 3.0,
+        "non_english_share": 0.9583,
+        "max_owner_share": 0.375,
+        "restricted_selected": 0.0
+      },
+      "random": {
+        "items": {
+          "mean": 24.31,
+          "p2_5": 21.0,
+          "p97_5": 28.0
+        },
+        "reviewer_hours": {
+          "mean": 7.9518,
+          "p2_5": 7.874,
+          "p97_5": 7.999
+        },
+        "errors_exposed": {
+          "mean": 1292.775,
+          "p2_5": 971.0,
+          "p97_5": 1631.0
+        },
+        "errors_per_reviewer_hour": {
+          "mean": 162.5636,
+          "p2_5": 122.06,
+          "p97_5": 204.15
+        },
+        "duplicate_fraction": {
+          "mean": 0.0123,
+          "p2_5": 0.0,
+          "p97_5": 0.0741
+        },
+        "languages_covered": {
+          "mean": 2.83,
+          "p2_5": 2.0,
+          "p97_5": 3.0
+        },
+        "non_english_share": {
+          "mean": 0.3002,
+          "p2_5": 0.12,
+          "p97_5": 0.4815
+        },
+        "max_owner_share": {
+          "mean": 0.3264,
+          "p2_5": 0.1852,
+          "p97_5": 0.5
+        },
+        "restricted_selected": {
+          "mean": 0.0,
+          "p2_5": 0.0,
+          "p97_5": 0.0
+        }
+      },
+      "random_runs": 200,
+      "config": {
+        "budget_hours": 8.0,
+        "review_minutes_per_audio_minute": 4.0,
+        "weights": {
+          "uncertainty": 0.35,
+          "disagreement": 0.25,
+          "language": 0.2,
+          "novelty": 0.2
+        },
+        "method": "least_confidence",
+        "low_confidence": 0.6,
+        "near_duplicate": 0.75,
+        "max_owner_share": 0.34,
+        "max_language_share": 0.5,
+        "language_target_minutes": 60.0,
+        "max_items": 200,
+        "seed": "step32"
+      }
+    },
+    "uninformative": {
+      "scenario": "uninformative",
+      "pool": 400,
+      "permitted": 315,
+      "budget_hours": 8.0,
+      "review_minutes_per_audio_minute": 4.0,
+      "proposed": {
+        "items": 22.0,
+        "reviewer_hours": 7.938,
+        "errors_exposed": 2008.0,
+        "errors_per_reviewer_hour": 252.94,
+        "duplicate_fraction": 0.0,
+        "languages_covered": 3.0,
+        "non_english_share": 0.9091,
+        "max_owner_share": 0.3182,
+        "restricted_selected": 0.0,
+        "duplicates_skipped": 21.0,
+        "near_duplicates_skipped": 1.0,
+        "caps_relaxed": 0.0
+      },
+      "proposed_without_language": {
+        "items": 24.0,
+        "reviewer_hours": 7.987,
+        "errors_exposed": 1539.0,
+        "errors_per_reviewer_hour": 192.69,
+        "duplicate_fraction": 0.0,
+        "languages_covered": 3.0,
+        "non_english_share": 0.5,
+        "max_owner_share": 0.3333,
+        "restricted_selected": 0.0
+      },
+      "uncertainty_only": {
+        "items": 23.0,
+        "reviewer_hours": 7.971,
+        "errors_exposed": 1011.0,
+        "errors_per_reviewer_hour": 126.84,
+        "duplicate_fraction": 0.0,
+        "languages_covered": 3.0,
+        "non_english_share": 0.1739,
+        "max_owner_share": 0.3913,
+        "restricted_selected": 0.0
+      },
+      "random": {
+        "items": {
+          "mean": 24.085,
+          "p2_5": 21.0,
+          "p97_5": 28.0
+        },
+        "reviewer_hours": {
+          "mean": 7.9458,
+          "p2_5": 7.867,
+          "p97_5": 7.998
+        },
+        "errors_exposed": {
+          "mean": 1335.49,
+          "p2_5": 893.0,
+          "p97_5": 1752.0
+        },
+        "errors_per_reviewer_hour": {
+          "mean": 168.0881,
+          "p2_5": 112.92,
+          "p97_5": 220.78
+        },
+        "duplicate_fraction": {
+          "mean": 0.0084,
+          "p2_5": 0.0,
+          "p97_5": 0.0435
+        },
+        "languages_covered": {
+          "mean": 2.885,
+          "p2_5": 2.0,
+          "p97_5": 3.0
+        },
+        "non_english_share": {
+          "mean": 0.2705,
+          "p2_5": 0.1154,
+          "p97_5": 0.4348
+        },
+        "max_owner_share": {
+          "mean": 0.3803,
+          "p2_5": 0.1905,
+          "p97_5": 0.6
+        },
+        "restricted_selected": {
+          "mean": 0.0,
+          "p2_5": 0.0,
+          "p97_5": 0.0
+        }
+      },
+      "random_runs": 200,
+      "config": {
+        "budget_hours": 8.0,
+        "review_minutes_per_audio_minute": 4.0,
+        "weights": {
+          "uncertainty": 0.35,
+          "disagreement": 0.25,
+          "language": 0.2,
+          "novelty": 0.2
+        },
+        "method": "least_confidence",
+        "low_confidence": 0.6,
+        "near_duplicate": 0.75,
+        "max_owner_share": 0.34,
+        "max_language_share": 0.5,
+        "language_target_minutes": 60.0,
+        "max_items": 200,
+        "seed": "step32"
+      }
+    }
+  }
+}

@@ -71,6 +71,7 @@ def provision_runtime(engine: Engine, password: str) -> None:
                 "coaching_plan_events",
                 "coaching_eval_items",
                 "coaching_eval_reviews",
+                "training_permissions",
             }:
                 rights = "SELECT, INSERT"
             elif table == "coaching_plans":

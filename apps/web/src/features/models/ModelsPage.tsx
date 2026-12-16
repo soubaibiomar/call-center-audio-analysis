@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import type { ModelVersionPage } from "../../lib/api/generated";
 import { useApiQuery } from "../../lib/api/queries";
 import { ReportWorkspace } from "../workspace/ReportWorkspace";
@@ -19,6 +20,9 @@ export function ModelsPage() {
             <Heading title="Model lab">
                 Inspect registered versions and recorded inference receipts.
             </Heading>
+            <p className="scope-label">
+                <Link to="/models/active-learning">Annotation priorities</Link>
+            </p>
             <div className="data-notice">
                 <strong>Training and promotion controls are unavailable</strong>
                 <span>

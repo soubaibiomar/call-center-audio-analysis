@@ -10,7 +10,7 @@
     "build:review": "vite build",
     "build:workspace": "vite build --config vite.workspace.config.ts",
     "typecheck": "tsc --noEmit && tsc --project tsconfig.workspace.json",
-    "lint": "oxlint --deny-warnings --react-plugin --jsx-a11y-plugin src/app src/lib src/features/calls src/features/analytics src/features/live src/features/models src/features/workspace src/features/reviews src/features/coaching scripts vite.workspace.config.ts vitest.config.ts",
+    "lint": "oxlint --deny-warnings --react-plugin --jsx-a11y-plugin src/app src/lib src/features/calls src/features/analytics src/features/live src/features/models src/features/workspace src/features/reviews src/features/coaching src/features/learning scripts vite.workspace.config.ts vitest.config.ts",
     "test": "vitest run",
     "api:generate": "node scripts/generate-api.mjs",
     "api:check": "node scripts/generate-api.mjs --check",

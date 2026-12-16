@@ -337,3 +337,16 @@ factually supported by construction. Results are associational quality judgement
 against evidence; workforce performance impact needs a controlled longitudinal evaluation
 (randomised or stepped-wedge rollout, pre-registered outcomes, several weeks), which has not
 been run. Kappa intervals are omitted below 5 double-reviewed items.
+
+## Active-learning prioritisation (STEP_32) — 2026-12-14
+
+No model is fine-tuned, so WER gain per labelled hour is not measured; the benchmark counts
+known errors in a synthetic pool as a proxy. When confidence is uninformative, uncertainty
+alone is worse than random and the remaining gain depends on the assumption that
+under-covered languages have more errors. Only one ASR hypothesis is stored per call, so the
+disagreement signal is unavailable in production. Review cost is an assumption (4 review
+minutes per audio minute). The queue is strongly non-English by design (91-96% in the
+benchmark), so labelled data from it is not representative and evaluation must stay on the
+separate partition; language can act as a proxy for region or origin. The queue considers
+the 2,000 newest calls and silently skips calls without stored ASR segments. The preview
+tenant has only two agents, so the per-agent cap is relaxed there.

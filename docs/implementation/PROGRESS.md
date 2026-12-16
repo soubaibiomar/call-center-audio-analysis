@@ -889,3 +889,21 @@ failures as STEP_30; frontend 67; Chrome 6 scenarios, 7 screenshots, 0 axe viola
 double reviews are scripted (browser run: baseline 25% vs grounded 66.7% acceptance, kappa
 0.31 over 11 pairs); human reviewer quality and workforce impact are not measured.
 STEP_32 next eligible.
+
+## STEP_32 execution — 2026-12-14
+
+DONE — PASS WITH LIMITATIONS. Added active-learning sample prioritisation: a deterministic
+selector (duration-weighted least-confidence or entropy uncertainty, ASR disagreement,
+language coverage and hashed-feature novelty) with exact-duplicate collapsing, a
+near-duplicate guard, per-agent (34%) and per-language (50%) caps, a reviewer-hour budget,
+plain-language reasons and a seeded random baseline; migration 0009 (append-only
+training_permissions, RLS) with admin-recorded grants and revocations; exclusion before
+scoring of calls without permission, revoked, on legal hold or bound to the evaluation
+partition; GET /active-learning/queue and POST /active-learning/permissions; and an
+Annotation priorities page linked from Model lab. Tests: active learning plus API 51 in
+PostgreSQL; full Linux backend 617 passed with the same environmental
+failures as STEP_31; frontend 71; Chrome 6 scenarios, 5 screenshots, 0 axe
+violations. Synthetic benchmark (400 calls, 8 reviewer hours, 200 random runs): 355.4 true
+errors per reviewer hour vs random 162.6 when confidence is informative, 252.9 vs 168.1 when
+it is not (the latter gain comes from the language signal); duplicate fraction 0. WER gain
+per labelled hour and human review time are not measured. STEP_33 next eligible.

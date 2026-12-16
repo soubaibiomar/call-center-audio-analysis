@@ -38,6 +38,7 @@ from services.api.analysis import analyze_call
 from services.api.analytics.router import analytics_router
 from services.api.auth import Authenticator, Principal
 from services.api.db.models import Call, Job
+from services.api.review_queue.router import review_queue_router
 from services.api.routes.call_reviews import call_reviews_router
 from services.api.routes.jobs import jobs_router
 from services.api.routes.reviews import reviews_router
@@ -504,6 +505,7 @@ def create_app(
     router.include_router(
         coaching_router(db, coaching_coach or coach_from_env), dependencies=[Depends(principal)]
     )
+    router.include_router(review_queue_router(db), dependencies=[Depends(principal)])
     app.include_router(router)
     review_assets = Path(__file__).resolve().parents[2] / "apps/web/dist"
     if review_assets.is_dir():

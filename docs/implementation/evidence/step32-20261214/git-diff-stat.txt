@@ -1,0 +1,59 @@
+ apps/web/package.json                              |    2 +-
+ apps/web/scripts/generate-api.mjs                  |    6 +
+ apps/web/src/app/App.tsx                           |   19 +-
+ .../src/features/learning/ActiveLearningPage.tsx   |  319 ++++
+ apps/web/src/features/learning/learning.css        |  209 +++
+ apps/web/src/features/learning/learning.test.tsx   |  223 +++
+ apps/web/src/features/learning/learning.ts         |   54 +
+ apps/web/src/features/models/ModelsPage.tsx        |    4 +
+ apps/web/src/lib/api/client.ts                     |    4 +-
+ apps/web/src/lib/api/generated.ts                  |   63 +-
+ apps/web/src/lib/api/schema.generated.json         |  363 +++++
+ apps/web/src/lib/api/validators.generated.d.mts    |    3 +
+ apps/web/src/lib/api/validators.generated.mjs      |    2 +-
+ docs/api/openapi.json                              |  705 +++++++++
+ docs/benchmarks/ACTIVE_LEARNING.md                 |  163 +++
+ docs/implementation/CURRENT_LIMITATIONS.md         |   13 +
+ docs/implementation/PROGRESS.md                    |   18 +
+ ...active_learning_sample_prioritization_REPORT.md |  533 +++++++
+ .../step32-20261214/active-learning-api-tests.txt  |   12 +
+ .../step32-20261214/active-learning-benchmark.json |  226 +++
+ .../evidence/step32-20261214/backend-tests.txt     | 1548 ++++++++++++++++++++
+ .../evidence/step32-20261214/browser-results.json  |  282 ++++
+ .../step32-20261214/frontend-api-check.txt         |    4 +
+ .../evidence/step32-20261214/frontend-build.txt    |  231 +++
+ .../evidence/step32-20261214/frontend-lint.txt     |    4 +
+ .../evidence/step32-20261214/frontend-tests.txt    |   13 +
+ .../step32-20261214/frontend-typecheck.txt         |    4 +
+ .../evidence/step32-20261214/git-diff-stat.txt     |   56 +
+ .../evidence/step32-20261214/git-name-status.txt   |   55 +
+ .../evidence/step32-20261214/git-status.txt        |   58 +
+ .../evidence/step32-20261214/mypy.txt              |    1 +
+ .../evidence/step32-20261214/queue-1024.png        |  Bin 0 -> 249278 bytes
+ .../evidence/step32-20261214/queue-1440.png        |  Bin 0 -> 239319 bytes
+ .../evidence/step32-20261214/queue-390.png         |  Bin 0 -> 214997 bytes
+ .../step32-20261214/queue-after-revocation.png     |  Bin 0 -> 244609 bytes
+ .../evidence/step32-20261214/queue-agent-390.png   |  Bin 0 -> 33280 bytes
+ .../evidence/step32-20261214/ruff-format.txt       |    1 +
+ .../evidence/step32-20261214/ruff.txt              |    1 +
+ migrations/versions/0009_training_permissions.py   |   65 +
+ ml/active_learning/__init__.py                     |    1 +
+ ml/active_learning/selection.py                    |  476 ++++++
+ ml/active_learning/simulation.py                   |  262 ++++
+ scripts/benchmark_active_learning.py               |   76 +
+ scripts/preview_workspace.py                       |  109 +-
+ services/api/app.py                                |    2 +
+ services/api/db/admin.py                           |    1 +
+ services/api/db/models.py                          |   31 +
+ services/api/db/settings.py                        |    2 +-
+ services/api/review_queue/__init__.py              |    1 +
+ services/api/review_queue/contracts.py             |   75 +
+ services/api/review_queue/router.py                |   39 +
+ services/api/review_queue/service.py               |  290 ++++
+ tests/active_learning/__init__.py                  |    0
+ tests/active_learning/conftest.py                  |    4 +
+ tests/active_learning/test_queue.py                |  179 +++
+ tests/active_learning/test_selection.py            |  192 +++
+ tests/api/test_api.py                              |    2 +-
+ tests/frontend/active_learning.mjs                 |  158 ++
+ 58 files changed, 7153 insertions(+), 11 deletions(-)

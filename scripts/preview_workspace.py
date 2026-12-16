@@ -240,10 +240,104 @@ def step30_seed(
         )
 
 
+def step32_seed(session: Session, tenant: str, users: dict[str, str]) -> dict[str, str]:
+    """Permitted, restricted and duplicated synthetic calls for the active-learning preview.
+
+    Labelled context comes from the STEP_30 approved English reviews. Returns name -> call id.
+    """
+    import hashlib
+    from random import Random
+
+    from services.api.db.models import Call, EmotionPartitionKey, TrainingPermission
+
+    step30_seed(session, tenant, users)
+    session.execute(
+        Call.__table__.update()
+        .where(Call.tenant_id == tenant, Call.language.is_(None))
+        .values(language="en")
+    )
+    # Distinct synthetic vocabulary per call, so transcripts are not near-identical templates.
+    words = {
+        "en": "invoice refund parcel router contract upgrade billing password delivery warranty "
+        "roaming balance outage tariff appointment cancel transfer statement fibre handset",
+        "fr": "facture remboursement colis livraison contrat abonnement paiement retard compte "
+        "panne forfait rendez-vous resiliation garantie releve transfert box mobile tarif",
+        "ar": "fatoura istirdad tard tawsil aqd ishtirak daf3 hisab inqita3 baqa maw3id ilgha "
+        "daman kashf tahwil hatif jihaz shabaka raseed",
+    }
+    plan = [
+        # name, language, confidence, minutes, owner, sha, permission, extra
+        ("ar_low", "ar", 0.42, 4.0, "agent", "a1", "grant", None),
+        ("fr_low", "fr", 0.55, 3.5, "empty", "a2", "grant", None),
+        ("en_low", "en", 0.48, 5.0, "agent", "a3", "grant", None),
+        ("en_low_copy", "en", 0.50, 5.0, "empty", "a3", "grant", None),  # same recording
+        ("en_mid", "en", 0.78, 3.0, "agent", "a4", "grant", None),
+        ("fr_mid", "fr", 0.83, 2.5, "agent", "a5", "grant", None),
+        ("en_high", "en", 0.95, 2.0, "empty", "a6", "grant", None),
+        ("ar_mid", "ar", 0.74, 6.0, "agent", "a7", "grant", None),
+        ("no_permit", "en", 0.30, 3.0, "agent", "b1", None, None),
+        ("revoked", "fr", 0.35, 3.0, "agent", "b2", "revoke", None),
+        ("on_hold", "ar", 0.30, 3.0, "empty", "b3", "grant", "hold"),
+        ("eval_bound", "en", 0.30, 3.0, "agent", "b4", "grant", "evaluation"),
+    ]
+    named: dict[str, str] = {}
+    for index, (name, language, confidence, minutes, owner, sha, permission, extra) in enumerate(
+        plan
+    ):
+        report = fixture_report()
+        seconds = minutes * 60
+        segments = 6
+        report.intake.audio_properties.duration_seconds = seconds
+        report.transcription.segments = [
+            TranscriptionSegment(
+                text=" ".join(
+                    Random(f"{name}-{i}").sample(words[language].split(), 7) + [f"{name}{i}"]
+                ),
+                start_time=i * seconds / segments,
+                end_time=(i + 1) * seconds / segments,
+                speaker="Agent" if i % 2 == 0 else "Customer",
+                # Alternate around the call's level so some segments fall below 0.6.
+                confidence=max(0.05, min(0.99, confidence + (0.08 if i % 2 else -0.08))),
+                low_confidence=confidence < 0.6,
+            )
+            for i in range(segments)
+        ]
+        call = add_report(session, report, tenant, users[owner])
+        call.language = language
+        call.processed_at = datetime.now(UTC) - timedelta(hours=2 + index)
+        call.legal_hold = extra == "hold"
+        session.flush()
+        named[name] = call.id
+        audio = sha * 32
+        if extra == "evaluation":
+            session.add(
+                EmotionPartitionKey(
+                    tenant_id=tenant,
+                    key_digest=hashlib.sha256(f"audio:{audio}".encode()).hexdigest(),
+                    partition="evaluation",
+                )
+            )
+        grants = {"grant": [True], "revoke": [True, False]}.get(permission or "", [])
+        for order, consent in enumerate(grants):
+            session.add(
+                TrainingPermission(
+                    tenant_id=tenant,
+                    call_id=call.id,
+                    consent_to_train=consent,
+                    audio_sha256=audio,
+                    evidence="Synthetic preview consent record",
+                    recorded_by=users["admin"],
+                    created_at=datetime.now(UTC) - timedelta(minutes=10 - order),
+                )
+            )
+    session.flush()
+    return named
+
+
 def main() -> None:
     step = os.getenv("PROJECT28_PREVIEW_STEP", "23")
     port = int(os.getenv("PROJECT28_PREVIEW_PORT", "8784"))
-    if step not in {"23", "24", "25", "26", "27", "28", "29", "30", "31"} or port not in {
+    if step not in {"23", "24", "25", "26", "27", "28", "29", "30", "31", "32"} or port not in {
         8784,
         8786,
         8788,
@@ -253,6 +347,7 @@ def main() -> None:
         8796,
         8798,
         8800,
+        8802,
     }:
         raise ValueError("Unsupported isolated preview")
     admin_url = Path(os.environ["PROJECT28_TEST_ADMIN_URL_FILE"]).read_text().strip()
@@ -400,6 +495,9 @@ def main() -> None:
             step30_seed(session, tenant, users)
         if step == "31":
             step30_seed(session, tenant, users, actions=True)
+        named: dict[str, str] = {}
+        if step == "32":
+            named = step32_seed(session, tenant, users)
     now = int(time.time())
     tokens = {
         role: jwt.encode(
@@ -411,7 +509,14 @@ def main() -> None:
     }
     Path(f".local/step{step}-ui-context.json").write_text(
         json.dumps(
-            dict(tokens=tokens, call_ids=ids, job_id=job_id, source=str(source), tenant=tenant)
+            dict(
+                tokens=tokens,
+                call_ids=ids,
+                job_id=job_id,
+                source=str(source),
+                tenant=tenant,
+                named=named,
+            )
         ),
         encoding="utf-8",
     )
