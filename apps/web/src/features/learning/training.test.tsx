@@ -43,6 +43,7 @@ const slice = (
 const page = {
     limit: 20,
     offset: 0,
+    provenance: { recorded: 5, required: 5, percent: 100 },
     items: [
         {
             id: "11111111-1111-4111-8111-111111111111",
@@ -50,6 +51,22 @@ const page = {
             version: "pilot-abc",
             status: "completed",
             recorded_at: "2026-12-16T10:00:00Z",
+            registry: {
+                schema_version: "registry-entry-v1",
+                experiment: "asr-fine-tuning",
+                run_id: "d".repeat(32),
+                registered_model: "pilot",
+                registered_version: 2,
+                alias: "candidate",
+                model_sha256: "b".repeat(64),
+                artifact_bytes: 967_000_000,
+                artifact_verified_at: "2026-12-17T10:00:00Z",
+                dataset_sha256: "c".repeat(64),
+                config_sha256: "e".repeat(64),
+                source_sha256: "f".repeat(64),
+                code_commit: "9".repeat(40),
+                logged_metrics: 32,
+            },
             summary: {
                 schema_version: "training-summary-v1",
                 name: "pilot",
@@ -122,4 +139,30 @@ it("has an honest empty state and stays hidden from agents", () => {
     const { container } = render(<TrainingRuns />);
     expect(container).toBeEmptyDOMElement();
     expect(state.requested).toBe(0);
+});
+
+it("shows the registered candidate as verified but not deployed", () => {
+    render(<TrainingRuns />);
+    const entry = screen.getByTestId("registry-entry");
+    expect(entry).toHaveTextContent("pilot, version 2");
+    expect(entry).toHaveTextContent("Candidate: registered, not deployed");
+    expect(entry).toHaveTextContent("967 MB");
+    const table = screen.getByTestId("experiments");
+    expect(table).toHaveTextContent("Provenance 100%: 5 of 5");
+    expect(table).toHaveTextContent("50.0%");
+    expect(table).toHaveTextContent("40.0%");
+});
+
+it("does not invent a registry entry", () => {
+    state.data = {
+        ...page,
+        provenance: { recorded: 0, required: 5, percent: 0 },
+        items: [{ ...page.items[0], registry: null }],
+    };
+    render(<TrainingRuns />);
+    expect(screen.queryByTestId("registry-entry")).toBeNull();
+    expect(screen.getByText(/Not in the model registry/)).toBeVisible();
+    expect(screen.getByTestId("experiments")).toHaveTextContent(
+        "Not registered",
+    );
 });

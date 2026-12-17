@@ -300,3 +300,16 @@
         color: #56645d;
     }
 }
+
+/* STEP_35 experiment table. */
+.experiments {
+    margin: 12px 0 16px;
+}
+.experiments > .muted {
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+.experiments th:first-child {
+    width: 28%;
+    overflow-wrap: normal;
+}

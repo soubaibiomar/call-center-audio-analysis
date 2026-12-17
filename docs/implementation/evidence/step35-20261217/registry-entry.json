@@ -1,0 +1,16 @@
+{
+  "schema_version": "registry-entry-v1",
+  "experiment": "asr-fine-tuning",
+  "run_id": "d17be0a3b3f545c58b5df3b2dc8a6303",
+  "registered_model": "whisper-small-fr-pilot",
+  "registered_version": 1,
+  "alias": "candidate",
+  "model_sha256": "29eed65baeaee6a8e5729371cdee5e24ecc93c36836ea7c1b8c69b732a77b174",
+  "artifact_bytes": 966995080,
+  "artifact_verified_at": "2026-12-17T15:52:02.986689Z",
+  "dataset_sha256": "64b238171a5475d5b4fcf0e5c54c4c9021203005aaa9b3db2c1bc9306916c63f",
+  "config_sha256": "1e5c953775cd20856761a133a0c62f6a0cd60e7df4d7099156a758335f649f25",
+  "source_sha256": "6080f27b94da6dd829cda7e4864050184fda62e081506f9ba395a8518c0b0751",
+  "code_commit": "dae24feed089c55495a1516818ff2ecfa6b9093c",
+  "logged_metrics": 32
+}

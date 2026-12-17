@@ -1,0 +1,41 @@
+ apps/web/src/features/learning/TrainingRuns.tsx    |  112 ++
+ apps/web/src/features/learning/learning.css        |   13 +
+ apps/web/src/features/learning/training.test.tsx   |   43 +
+ apps/web/src/lib/api/generated.ts                  |   27 +-
+ apps/web/src/lib/api/schema.generated.json         |  144 +++
+ apps/web/src/lib/api/validators.generated.mjs      |    2 +-
+ docs/api/openapi.json                              |  144 +++
+ docs/implementation/CURRENT_LIMITATIONS.md         |    8 +
+ docs/implementation/PROGRESS.md                    |   11 +
+ ...ck_experiments_and_models_with_mlflow_REPORT.md |  258 ++++
+ .../evidence/step35-20261217/backend-tests.txt     |  109 ++
+ .../evidence/step35-20261217/browser-results.json  |   45 +
+ .../evidence/step35-20261217/experiments-1024.png  |  Bin 0 -> 219107 bytes
+ .../evidence/step35-20261217/experiments-1440.png  |  Bin 0 -> 233503 bytes
+ .../evidence/step35-20261217/experiments-390.png   |  Bin 0 -> 200210 bytes
+ .../step35-20261217/frontend-api-check.txt         |    4 +
+ .../evidence/step35-20261217/frontend-build.txt    |  224 ++++
+ .../evidence/step35-20261217/frontend-lint.txt     |    4 +
+ .../evidence/step35-20261217/frontend-tests.txt    |    9 +
+ .../step35-20261217/frontend-typecheck.txt         |    3 +
+ .../evidence/step35-20261217/mlflow-checks.txt     |   19 +
+ .../evidence/step35-20261217/mlflow-tests.txt      |    8 +
+ .../evidence/step35-20261217/mypy.txt              |    1 +
+ .../evidence/step35-20261217/registry-entry.json   |   16 +
+ .../evidence/step35-20261217/ruff-format.txt       |    1 +
+ .../evidence/step35-20261217/ruff.txt              |    1 +
+ docs/mlops/EXPERIMENT_TRACKING.md                  |   66 ++
+ infrastructure/compose/mlflow.local.yml            |   44 +
+ infrastructure/mlflow/Dockerfile                   |   18 +
+ ml/registry/__init__.py                            |    1 +
+ ml/registry/entry.py                               |   57 +
+ ml/registry/tracking.py                            |  176 +++
+ scripts/preview_workspace.py                       | 1248 ++++++++++----------
+ scripts/record_training_run.py                     |    9 +-
+ services/api/training/service.py                   |   58 +-
+ tests/frontend/experiments.mjs                     |  183 +++
+ tests/ml/test_training_runs.py                     |   27 +-
+ tests/mlops/__init__.py                            |    0
+ tests/mlops/receipts.py                            |   56 +
+ tests/mlops/test_tracking.py                       |   82 ++
+ 40 files changed, 2598 insertions(+), 633 deletions(-)

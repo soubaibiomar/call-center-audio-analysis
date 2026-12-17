@@ -9,8 +9,9 @@ from sqlalchemy.exc import DBAPIError
 from sqlalchemy.orm import Session
 
 from ml.datasets.snapshot import card
+from ml.registry.entry import RegistryEntry
 from ml.training.summary import TrainingSummary, summarize
-from services.api.training.service import record_run
+from services.api.training.service import record_entry, record_run
 from src.database.connection import session_scope
 from tests.dataset_versions.test_snapshot import TODAY, made
 
@@ -90,12 +91,36 @@ def test_runs_are_recorded_by_the_owner_and_read_by_operators(api, tmp_path):
     with Session(admin) as session, session.begin():
         run_id = record_run(session, tenant, users["admin"], summary)
 
+    page = client.get("/api/v1/training-runs", headers=token("admin")).json()
+    assert page["items"][0]["registry"] is None
+    assert page["provenance"] == {"recorded": 0, "required": 5, "percent": 0}
+    entry = RegistryEntry(
+        experiment="asr-fine-tuning", run_id="a" * 32, registered_model="pilot",
+        registered_version=3, model_sha256="b" * 64, artifact_bytes=10,
+        artifact_verified_at="2026-12-17T10:00:00Z", dataset_sha256=SNAPSHOT.sha256(),
+        config_sha256="1" * 64, source_sha256="2" * 64, code_commit="3" * 40, logged_metrics=9,
+    )  # fmt: skip
+    for change, reason in (
+        ({"model_sha256": "e" * 64}, "no recorded training run"),
+        ({"dataset_sha256": "e" * 64}, "another dataset"),
+    ):
+        with Session(admin) as session, pytest.raises(ValueError, match=reason):
+            record_entry(session, tenant, entry.model_copy(update=change))
+    with Session(admin) as session, pytest.raises(ValueError, match="no recorded training run"):
+        record_entry(session, other, entry)
+    with Session(admin) as session, session.begin():
+        record_entry(session, tenant, entry)
+    with Session(admin) as session, pytest.raises(ValueError, match="already linked"):
+        record_entry(session, tenant, entry)
+
     for role in ("supervisor", "admin"):
         page = client.get("/api/v1/training-runs", headers=token(role))
         assert page.status_code == 200, page.text
         item = page.json()["items"][0]
         assert item["id"] == run_id and item["version"] == "pilot-bbbbbbbbbbbb"
         assert item["summary"]["recommendation"] == "do_not_promote"
+        assert item["registry"]["registered_version"] == 3
+        assert page.json()["provenance"]["percent"] == 100
     assert client.get("/api/v1/training-runs", headers=token("agent")).status_code == 403
 
     # The web application's own role can neither write runs nor see another tenant's.

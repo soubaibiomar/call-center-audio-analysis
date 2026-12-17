@@ -55,6 +55,115 @@ function change(score: SliceScore): string {
     return delta < 0 ? `${-delta} fewer errors` : `${delta} more errors`;
 }
 
+/** One row per run, so several experiments can be compared on the same test. */
+function Experiments({ page }: { page: TrainingRunPage }) {
+    const { recorded, required, percent: share } = page.provenance;
+    return (
+        <section
+            className="panel learning-table experiments"
+            data-testid="experiments"
+        >
+            <h3>Experiments</h3>
+            <p className="muted">
+                Provenance{" "}
+                {share == null ? "not measured" : `${share.toFixed(0)}%`}:{" "}
+                {recorded} of {required} required facts recorded (dataset,
+                settings, training code, commit and verified weights).
+            </p>
+            <table>
+                <caption className="sr-only">
+                    Training experiments with their frozen test result and
+                    registry entry
+                </caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Run</th>
+                        <th scope="col">Dataset</th>
+                        <th scope="col">Code</th>
+                        <th scope="col">Baseline WER</th>
+                        <th scope="col">Candidate WER</th>
+                        <th scope="col">Registry</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {page.items.map(({ id, summary: s, registry }) => {
+                        const test = s.slices.find(
+                            (x) => x.slice === s.test_slice,
+                        );
+                        return (
+                            <tr key={id}>
+                                <th scope="row" data-label="Run">
+                                    {s.name}
+                                </th>
+                                <td data-label="Dataset">
+                                    {s.dataset_name}{" "}
+                                    {s.dataset_sha256.slice(0, 12)}
+                                </td>
+                                <td data-label="Code">
+                                    {registry
+                                        ? registry.code_commit.slice(0, 8)
+                                        : "Not recorded"}
+                                </td>
+                                <td data-label="Baseline WER">
+                                    {test ? percent(test.baseline_wer) : "-"}
+                                </td>
+                                <td data-label="Candidate WER">
+                                    {test ? percent(test.candidate_wer) : "-"}
+                                </td>
+                                <td data-label="Registry">
+                                    {registry
+                                        ? `Version ${registry.registered_version}, ${registry.alias}`
+                                        : "Not registered"}
+                                </td>
+                            </tr>
+                        );
+                    })}
+                </tbody>
+            </table>
+        </section>
+    );
+}
+
+function Registry({ entry }: { entry: TrainingRunView["registry"] }) {
+    if (!entry)
+        return (
+            <p className="muted">
+                Not in the model registry. Its stored weights have not been
+                verified.
+            </p>
+        );
+    const facts: [string, string][] = [
+        [
+            "Registered model",
+            `${entry.registered_model}, version ${entry.registered_version}`,
+        ],
+        ["Role", "Candidate: registered, not deployed"],
+        [
+            "Stored weights",
+            `${entry.model_sha256.slice(0, 12)} \u00b7 ${(entry.artifact_bytes / 1e6).toFixed(0)} MB`,
+        ],
+        [
+            "Integrity",
+            `Downloaded again and matched on ${new Date(entry.artifact_verified_at).toLocaleDateString()}`,
+        ],
+        ["Tracking run", entry.run_id.slice(0, 12)],
+        [
+            "Code",
+            `${entry.code_commit.slice(0, 8)} \u00b7 training source ${entry.source_sha256.slice(0, 12)}`,
+        ],
+    ];
+    return (
+        <dl className="training-facts" data-testid="registry-entry">
+            {facts.map(([label, value]) => (
+                <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                </div>
+            ))}
+        </dl>
+    );
+}
+
 function Run({ run }: { run: TrainingRunView }) {
     const s = run.summary;
     const points = lossPoints(s);
@@ -144,6 +253,8 @@ function Run({ run }: { run: TrainingRunView }) {
                     ))}
                 </tbody>
             </table>
+            <h4>Model registry</h4>
+            <Registry entry={run.registry} />
             <h4>Validation loss by epoch</h4>
             <figure
                 className="chart-frame training-loss"
@@ -243,6 +354,7 @@ export function TrainingRuns() {
                 Recorded results of finished runs. A run never changes the model
                 in use.
             </p>
+            <Experiments page={runs.data} />
             {runs.data.items.map((run) => (
                 <Run key={run.id} run={run} />
             ))}

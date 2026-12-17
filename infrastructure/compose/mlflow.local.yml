@@ -1,0 +1,44 @@
+# Local experiment tracking (STEP_35). Loopback only, and every request needs a login.
+# Start: docker compose -f infrastructure/compose/mlflow.local.yml up -d
+# Create the two secret files first: see docs/mlops/EXPERIMENT_TRACKING.md.
+name: project28-mlops
+services:
+  mlflow:
+    image: project28-mlflow:3.17.2
+    command:
+      - sh
+      - -c
+      - >-
+        MLFLOW_FLASK_SERVER_SECRET_KEY="$$(cat /run/secrets/mlflow_secret_key)"
+        exec mlflow server --app-name basic-auth --host 0.0.0.0 --port 5000 --workers 1
+        --backend-store-uri sqlite:////data/mlflow.db
+        --artifacts-destination /data/artifacts --serve-artifacts
+        --allowed-hosts localhost:15500,127.0.0.1:15500,mlflow:5000,localhost:5000
+    environment:
+      MLFLOW_AUTH_CONFIG_PATH: /run/secrets/mlflow_auth
+      # Background GenAI jobs are not used here and cost several hundred MiB.
+      MLFLOW_SERVER_ENABLE_JOB_EXECUTION: "false"
+    secrets: [mlflow_secret_key, mlflow_auth]
+    ports: ["127.0.0.1:15500:5000"]
+    volumes: [mlflow_data:/data]
+    tmpfs: ["/tmp:mode=1777,size=512m"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 1536m
+    pids_limit: 256
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:5000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+    restart: unless-stopped
+
+volumes:
+  mlflow_data:
+
+secrets:
+  mlflow_secret_key:
+    file: ../../.local/mlflow/secret_key
+  mlflow_auth:
+    file: ../../.local/mlflow/basic_auth.ini

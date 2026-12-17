@@ -387,6 +387,16 @@ def step34_seed(session: Session, tenant: str, users: dict[str, str]) -> None:
     record_run(session, tenant, users["admin"], summary)
 
 
+def step35_seed(session: Session, tenant: str, users: dict[str, str]) -> None:
+    """The real run with its real, verified MLflow registry entry."""
+    from ml.registry.entry import RegistryEntry
+    from services.api.training.service import record_entry
+
+    step34_seed(session, tenant, users)
+    path = Path("docs/implementation/evidence/step35-20261217/registry-entry.json")
+    record_entry(session, tenant, RegistryEntry.model_validate_json(path.read_bytes()))
+
+
 def main() -> None:
     step = os.getenv("PROJECT28_PREVIEW_STEP", "23")
     port = int(os.getenv("PROJECT28_PREVIEW_PORT", "8784"))
@@ -403,6 +413,7 @@ def main() -> None:
         "32",
         "33",
         "34",
+        "35",
     } or port not in {
         8784,
         8786,
@@ -416,6 +427,7 @@ def main() -> None:
         8802,
         8804,
         8806,
+        8807,
     }:
         raise ValueError("Unsupported isolated preview")
     admin_url = Path(os.environ["PROJECT28_TEST_ADMIN_URL_FILE"]).read_text().strip()
@@ -570,6 +582,8 @@ def main() -> None:
             step33_seed(session, tenant, users)
         if step == "34":
             step34_seed(session, tenant, users)
+        if step == "35":
+            step35_seed(session, tenant, users)
     now = int(time.time())
     tokens = {
         role: jwt.encode(

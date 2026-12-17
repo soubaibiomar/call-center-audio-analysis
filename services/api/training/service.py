@@ -14,6 +14,7 @@ from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from ml.registry.entry import Provenance, RegistryEntry, provenance
 from ml.training.summary import TrainingSummary
 from services.api.auth import Principal
 from services.api.db.models import DatasetVersion, ModelVersion, TrainingRun
@@ -26,11 +27,13 @@ class TrainingRunView(Strict):
     version: str
     status: Literal["completed"]
     summary: TrainingSummary
+    registry: RegistryEntry | None
     recorded_at: datetime
 
 
 class TrainingRunPage(Strict):
     items: list[TrainingRunView]
+    provenance: Provenance  # of the runs on this page
     limit: int
     offset: int
 
@@ -68,6 +71,36 @@ def record_run(session: Session, tenant: str, user: str, summary: TrainingSummar
     return run.id
 
 
+def record_entry(session: Session, tenant: str, entry: RegistryEntry) -> str:
+    """Owner connection only. Link a recorded run to its verified MLflow version, once."""
+    row = session.execute(
+        select(ModelVersion, TrainingRun)
+        .join(TrainingRun, TrainingRun.model_version_id == ModelVersion.id)
+        .where(
+            ModelVersion.tenant_id == tenant,
+            TrainingRun.tenant_id == tenant,
+            ModelVersion.checksum_sha256 == entry.model_sha256,
+        )
+        .with_for_update(of=ModelVersion)
+    ).first()
+    if row is None:
+        raise ValueError("no recorded training run has these weights")
+    model, run = row
+    if TrainingSummary.model_validate(run.metrics).dataset_sha256 != entry.dataset_sha256:
+        raise ValueError("the registry entry names another dataset version")
+    if model.artifact_uri is not None:
+        raise ValueError("this model is already linked to a registry version")
+    model.artifact_uri = entry.uri
+    model.metrics = {**model.metrics, "registry": entry.model_dump(mode="json")}
+    session.flush()
+    return str(model.id)
+
+
+def _entry(model: ModelVersion) -> RegistryEntry | None:
+    stored = model.metrics.get("registry")
+    return RegistryEntry.model_validate(stored) if stored else None
+
+
 def training_runs(
     session: Session, identity: Principal, limit: int, offset: int
 ) -> TrainingRunPage:
@@ -85,18 +118,21 @@ def training_runs(
         .limit(limit)
         .offset(offset)
     ).all()
+    items = [
+        TrainingRunView(
+            id=UUID(run.id),
+            family=model.family,
+            version=model.version,
+            status="completed",
+            summary=TrainingSummary.model_validate(run.metrics),
+            registry=_entry(model),
+            recorded_at=run.created_at,
+        )
+        for run, model in rows
+    ]
     return TrainingRunPage(
-        items=[
-            TrainingRunView(
-                id=UUID(run.id),
-                family=model.family,
-                version=model.version,
-                status="completed",
-                summary=TrainingSummary.model_validate(run.metrics),
-                recorded_at=run.created_at,
-            )
-            for run, model in rows
-        ],
+        items=items,
+        provenance=provenance([item.registry for item in items]),
         limit=limit,
         offset=offset,
     )

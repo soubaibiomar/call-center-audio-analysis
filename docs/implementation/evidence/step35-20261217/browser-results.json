@@ -1,0 +1,45 @@
+{
+  "fixture": "The recorded real training run, in a synthetic preview tenant",
+  "assertions": [
+    "every displayed score equals the recorded measurement, with dataset hash and recommendation",
+    "the loss chart answers to hover; exact values are also in a table",
+    "no audio player and no sample name",
+    "registry card equals the verified MLflow entry; no artifact location or server address is shown",
+    "agents see no training run and the API answers 403"
+  ],
+  "screenshots": [
+    {
+      "name": "experiments-1440",
+      "width": 1440,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "experiments-1024",
+      "width": 1024,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "experiments-390",
+      "width": 390,
+      "horizontalOverflow": false
+    }
+  ],
+  "axe": [
+    {
+      "name": "experiments-1440",
+      "violations": []
+    },
+    {
+      "name": "experiments-1024",
+      "violations": []
+    },
+    {
+      "name": "experiments-390",
+      "violations": []
+    }
+  ],
+  "httpErrors": [
+    "agent 403 /api/v1/training-runs"
+  ],
+  "pageErrors": []
+}

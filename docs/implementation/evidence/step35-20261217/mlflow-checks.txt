@@ -1,0 +1,19 @@
+# restart, then query
+experiment asr-fine-tuning runs found 1 | all runs 1
+status FINISHED params 17 metrics 20 tags 13
+{'common-voice-22-fr:test.baseline.wer': 0.1562, 'common-voice-22-fr:test.candidate.wer': 0.1562, 'synthetic-call-phrases:en.baseline.wer': 0.0, 'synthetic-call-phrases:en.candidate.wer': 0.0, 'synthetic-call-phrases:fr.baseline.wer': 0.0127, 'synthetic-call-phrases:fr.candidate.wer': 0.0127}
+loss history [(0, 1.609), (1, 1.566), (2, 1.426), (3, 1.329), (4, 1.247), (5, 1.211), (6, 1.192)]
+aliases {'candidate': '1'}
+stored weights verified, bytes 966995080
+champion alias: none
+# access
+port: 5000/tcp -> 127.0.0.1:15500
+anonymous /health -> 200
+anonymous / -> 401
+anonymous /api/2.0/mlflow/experiments/search?max_results=5 -> 401
+anonymous /api/2.0/mlflow-artifacts/artifacts -> 401
+anonymous /api/2.0/mlflow/registered-models/search -> 401
+anonymous /ajax-api/2.0/mlflow/experiments/search?max_results=5 -> 401
+anonymous /graphql -> 401
+wrong password -> 401
+foreign Host header -> 403

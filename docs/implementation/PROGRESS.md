@@ -936,3 +936,14 @@ bit-identical weights. A full disk had truncated a checkpoint, so training now c
 and skips incomplete checkpoints. Training runs are listed in Model lab (GET /training-runs).
 Tests: training and evaluation 18 on GPU image; full Linux backend 661 passed with the same
 environmental failures as STEP_33; frontend 77; Chrome 4 views, 0 axe violations. STEP_35 next.
+
+## STEP_35 execution — 2026-12-17
+
+DONE — PASS WITH LIMITATIONS. Added a private MLflow 3.17.2 server (loopback, login required on
+every route except /health, non-root, read-only container) and a registration command that checks
+the evaluated hash, refuses unsafe file formats, uploads, downloads again and verifies before
+setting the candidate alias. The real STEP_34 run is logged (17 settings, 32 measurements, 967 MB
+of weights verified) and linked to the platform; Model lab shows an experiment table and a
+registry card. Provenance 5 of 5 facts; evaluation completeness 3 of 5 slices. Tests: MLflow 5;
+full Linux backend 661 passed with the same environmental failures; frontend 79; Chrome 4 views,
+0 axe violations. Nothing is deployed. STEP_36 next.

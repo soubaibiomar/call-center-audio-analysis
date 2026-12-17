@@ -374,3 +374,11 @@ clips are past their retention date, although the base model is a Darija model. 
 in Transformers format and the production engine (faster-whisper) has not loaded it. Training
 runs are recorded by an operator command, not started from the interface. Training needs about 7
 GB of free disk and stops other GPU work on this 4 GB card.
+
+## Experiment tracking (STEP_35) — 2026-12-17
+
+MLflow runs on one computer with one shared account, HTTP on the loopback address, SQLite and
+no automatic backup. Its login feature is marked experimental by MLflow. Only one real run is
+logged. The platform keeps a verified copy of the registry facts and does not notice if the
+MLflow files change later, until someone verifies them again. Evaluation covers 3 of 5 planned
+slices: Darija and Arabic are missing.
