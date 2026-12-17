@@ -1,0 +1,94 @@
+{
+  "schema_version": "training-summary-v1",
+  "name": "whisper-small-fr-pilot",
+  "base_model": "Anass-Srk/fine-tuned-whisper-small-darija",
+  "base_revision": "d3c4fd5048c5f182dea49e4af8670037a699cfe6",
+  "model_sha256": "29eed65baeaee6a8e5729371cdee5e24ecc93c36836ea7c1b8c69b732a77b174",
+  "dataset_name": "cv22-fr",
+  "dataset_sha256": "64b238171a5475d5b4fcf0e5c54c4c9021203005aaa9b3db2c1bc9306916c63f",
+  "train_samples": 4,
+  "validation_samples": 2,
+  "trainable_parameters": 37802496,
+  "total_parameters": 241734912,
+  "optimizer_steps": 12,
+  "epochs": 6.0,
+  "train_seconds": 332.53,
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "peak_vram_mib": 1628,
+  "training_loss_before": 3.014055013656616,
+  "validation_loss_before": 1.6087613105773926,
+  "losses": [
+    {
+      "epoch": 1.0,
+      "training_loss": 2.753249168395996,
+      "validation_loss": 1.566167950630188
+    },
+    {
+      "epoch": 2.0,
+      "training_loss": 1.8717666864395142,
+      "validation_loss": 1.4261877536773682
+    },
+    {
+      "epoch": 3.0,
+      "training_loss": 1.3146841526031494,
+      "validation_loss": 1.328508734703064
+    },
+    {
+      "epoch": 4.0,
+      "training_loss": 1.011509895324707,
+      "validation_loss": 1.2469351291656494
+    },
+    {
+      "epoch": 5.0,
+      "training_loss": 0.8604872226715088,
+      "validation_loss": 1.2109270095825195
+    },
+    {
+      "epoch": 6.0,
+      "training_loss": 0.7956750392913818,
+      "validation_loss": 1.1915696859359741
+    }
+  ],
+  "test_slice": "common-voice-22-fr:test",
+  "slices": [
+    {
+      "slice": "common-voice-22-fr:test",
+      "language": "fr",
+      "clips": 3,
+      "reference_words": 32,
+      "baseline_word_errors": 5,
+      "candidate_word_errors": 5,
+      "baseline_wer": 0.1562,
+      "candidate_wer": 0.1562,
+      "baseline_cer": 0.104,
+      "candidate_cer": 0.104
+    },
+    {
+      "slice": "synthetic-call-phrases:en",
+      "language": "en",
+      "clips": 8,
+      "reference_words": 82,
+      "baseline_word_errors": 0,
+      "candidate_word_errors": 0,
+      "baseline_wer": 0.0,
+      "candidate_wer": 0.0,
+      "baseline_cer": 0.0,
+      "candidate_cer": 0.0
+    },
+    {
+      "slice": "synthetic-call-phrases:fr",
+      "language": "fr",
+      "clips": 8,
+      "reference_words": 79,
+      "baseline_word_errors": 1,
+      "candidate_word_errors": 1,
+      "baseline_wer": 0.0127,
+      "candidate_wer": 0.0127,
+      "baseline_cer": 0.0022,
+      "candidate_cer": 0.0022
+    }
+  ],
+  "verdict": "no_difference",
+  "recommendation": "do_not_promote",
+  "sufficient_evidence": false
+}

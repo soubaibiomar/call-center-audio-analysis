@@ -1,0 +1,49 @@
+{
+  "schema_version": "dataset-card-v1",
+  "name": "cv22-fr",
+  "dataset_sha256": "64b238171a5475d5b4fcf0e5c54c4c9021203005aaa9b3db2c1bc9306916c63f",
+  "parent_sha256": null,
+  "as_of": "2026-12-16",
+  "valid_until": "2027-01-31",
+  "origins": {
+    "public": 9
+  },
+  "rights_bases": {
+    "license": 9
+  },
+  "candidates": 9,
+  "candidates_by_language": {
+    "fr": 9
+  },
+  "included": 9,
+  "excluded": {
+    "rights_not_approved": 0,
+    "purpose_not_permitted": 0,
+    "retention_expired": 0,
+    "revoked": 0,
+    "label_not_verified": 0,
+    "held_out_group": 0,
+    "removed_at_source": 0
+  },
+  "counts": [
+    {
+      "language": "fr",
+      "split": "test",
+      "samples": 3,
+      "seconds": 16.224
+    },
+    {
+      "language": "fr",
+      "split": "train",
+      "samples": 4,
+      "seconds": 11.76
+    },
+    {
+      "language": "fr",
+      "split": "validation",
+      "samples": 2,
+      "seconds": 8.424
+    }
+  ],
+  "leakage_count": 0
+}

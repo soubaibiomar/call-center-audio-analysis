@@ -114,12 +114,14 @@ python -m ml.datasets impact --revoked ids.txt data/datasets/versions/*
 
 | Source | Samples | Permitted today | Why |
 |---|---:|---:|---|
-| Common Voice 22 French | 9 | **0** | Approved retention ended on 2026-11-28 |
+| Common Voice 22 French | 9 | **9**, STEP_34 pilot only | First retention ended on 2026-11-28; renewed on 2026-12-16 until 2027-01-31 |
 | LibriSpeech | 3 | **0** | Rights and labels never reviewed |
 | FLEURS, Casablanca, UniData, CREMA-D, MDER-MA | — | **0** | Evaluation only |
 
-**No real sample may be used for training today.** The clips are still on disk: retention
-deletion is not automatic. Renewing or ending that retention is the data owner's decision.
+The owner answered "the best option" when asked about training data; the implementer chose the
+renewal and recorded that delegation in the private renewal note. FLEURS, Casablanca, CREMA-D
+and MDER-MA also passed 2026-11-28 and were **not** renewed: they may not be used, not even for
+evaluation. Those clips are still on disk, because retention deletion is not automatic.
 
 DVC gives versions, reproducibility and traceability. It does not grant rights, control access
 or encrypt the store.

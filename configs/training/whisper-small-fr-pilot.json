@@ -1,0 +1,19 @@
+{
+  "name": "whisper-small-fr-pilot",
+  "base_repo": "Anass-Srk/fine-tuned-whisper-small-darija",
+  "base_revision": "d3c4fd5048c5f182dea49e4af8670037a699cfe6",
+  "weights_sha256": "1e015c7f6dba2ceeb12da5f5ab23d480caba557f919d956d382c37a78144d4ba",
+  "trainable": "last_4_layers",
+  "epochs": 6,
+  "learning_rate": 1e-05,
+  "weight_decay": 0.01,
+  "batch_size": 1,
+  "gradient_accumulation_steps": 2,
+  "warmup_steps": 2,
+  "max_grad_norm": 1.0,
+  "max_label_tokens": 128,
+  "precision": "bf16",
+  "gradient_checkpointing": true,
+  "seed": 34,
+  "max_vram_mib": 3600
+}

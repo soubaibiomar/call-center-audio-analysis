@@ -1,0 +1,23 @@
+{
+  "purpose": "Evaluation only: synthetic speech to detect forgetting. Never a training input.",
+  "en": [
+    "Thank you for calling, how can I help you today?",
+    "My internet connection has been down since yesterday morning.",
+    "I would like to cancel my order and receive a refund.",
+    "Could you please confirm the delivery address on your account?",
+    "The technician will visit you on Thursday between nine and eleven.",
+    "I was charged twice for the same invoice last month.",
+    "Please hold the line while I check your contract.",
+    "Is there anything else I can do for you before we finish?"
+  ],
+  "fr": [
+    "Merci de votre appel, comment puis-je vous aider aujourd'hui ?",
+    "Ma connexion internet ne fonctionne plus depuis hier matin.",
+    "Je voudrais annuler ma commande et obtenir un remboursement.",
+    "Pouvez-vous confirmer l'adresse de livraison de votre compte ?",
+    "Le technicien passera chez vous jeudi entre neuf heures et onze heures.",
+    "J'ai été facturé deux fois pour le même abonnement.",
+    "Veuillez patienter pendant que je vérifie votre contrat.",
+    "Puis-je faire autre chose pour vous avant de terminer ?"
+  ]
+}

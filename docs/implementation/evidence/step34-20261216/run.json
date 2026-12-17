@@ -1,0 +1,90 @@
+{
+  "schema_version": "asr-training-run-v1",
+  "status": "completed",
+  "config": {
+    "name": "whisper-small-fr-pilot",
+    "base_repo": "Anass-Srk/fine-tuned-whisper-small-darija",
+    "base_revision": "d3c4fd5048c5f182dea49e4af8670037a699cfe6",
+    "weights_sha256": "1e015c7f6dba2ceeb12da5f5ab23d480caba557f919d956d382c37a78144d4ba",
+    "trainable": "last_4_layers",
+    "epochs": 6,
+    "learning_rate": 1e-05,
+    "weight_decay": 0.01,
+    "batch_size": 1,
+    "gradient_accumulation_steps": 2,
+    "warmup_steps": 2,
+    "max_grad_norm": 1.0,
+    "max_label_tokens": 128,
+    "precision": "bf16",
+    "gradient_checkpointing": true,
+    "seed": 34,
+    "max_vram_mib": 3600
+  },
+  "config_sha256": "1e5c953775cd20856761a133a0c62f6a0cd60e7df4d7099156a758335f649f25",
+  "dataset": {
+    "name": "cv22-fr",
+    "sha256": "64b238171a5475d5b4fcf0e5c54c4c9021203005aaa9b3db2c1bc9306916c63f",
+    "checked_on": "2026-12-17",
+    "train_samples": 4,
+    "validation_samples": 2
+  },
+  "parameters": {
+    "total": 241734912,
+    "trainable": 37802496,
+    "trainable_tensors": 98,
+    "frozen_unchanged": true,
+    "trainable_changed": true,
+    "update_l2_norm": 0.25518946274751414,
+    "trained_sha256": "36bdad09a69746b34e4d6f927a73164ef5b7b7eb6f26cf4dd462fd2291cb4b7c"
+  },
+  "optimizer_steps": 12,
+  "epochs": 6.0,
+  "resumed": false,
+  "training_loss_before": 3.014055013656616,
+  "validation_loss_before": 1.6087613105773926,
+  "best_validation_loss": 1.1915696859359741,
+  "best_checkpoint": "checkpoint-12",
+  "validation_improved": true,
+  "history": [
+    {
+      "epoch": 1.0,
+      "training_loss": 2.753249168395996,
+      "validation_loss": 1.566167950630188
+    },
+    {
+      "epoch": 2.0,
+      "training_loss": 1.8717666864395142,
+      "validation_loss": 1.4261877536773682
+    },
+    {
+      "epoch": 3.0,
+      "training_loss": 1.3146841526031494,
+      "validation_loss": 1.328508734703064
+    },
+    {
+      "epoch": 4.0,
+      "training_loss": 1.011509895324707,
+      "validation_loss": 1.2469351291656494
+    },
+    {
+      "epoch": 5.0,
+      "training_loss": 0.8604872226715088,
+      "validation_loss": 1.2109270095825195
+    },
+    {
+      "epoch": 6.0,
+      "training_loss": 0.7956750392913818,
+      "validation_loss": 1.1915696859359741
+    }
+  ],
+  "train_seconds": 332.53,
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "peak_vram_mib": 1628,
+  "source_sha256": "6080f27b94da6dd829cda7e4864050184fda62e081506f9ba395a8518c0b0751",
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.14.1+cu126",
+    "transformers": "5.27.1"
+  },
+  "model_sha256": "29eed65baeaee6a8e5729371cdee5e24ecc93c36836ea7c1b8c69b732a77b174"
+}

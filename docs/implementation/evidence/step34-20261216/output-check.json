@@ -1,0 +1,7 @@
+{
+  "question": "Do the two models really decode differently? (checked because all test and replay scores were equal)",
+  "greedy_outputs_changed": {"train": "4 of 4", "validation": "0 of 2", "synthetic_replay": "0 of 16", "frozen_test_and_replay_combined_hash": "identical"},
+  "train_word_errors": {"baseline": 10, "candidate": 8, "reference_words": 22},
+  "visible_changes_on_train": "initial capital on 3 of 4 clips, final punctuation on 1 of 4",
+  "conclusion": "The evaluation loads two different models. The candidate changed only on clips it was trained on."
+}

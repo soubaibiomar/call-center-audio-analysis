@@ -364,6 +364,29 @@ def step33_seed(session: Session, tenant: str, users: dict[str, str]) -> None:
     session.flush()
 
 
+def step34_seed(session: Session, tenant: str, users: dict[str, str]) -> None:
+    """The recorded result of the real STEP_34 training run, exactly as measured."""
+    from ml.datasets.snapshot import Card
+    from ml.training.summary import TrainingSummary
+    from services.api.training.service import record_run
+
+    card = Card.model_validate_json(Path("docs/data/cards/cv22-fr-v1.json").read_bytes())
+    session.add(
+        DatasetVersion(
+            tenant_id=tenant,
+            name=card.name,
+            dataset_sha256=card.dataset_sha256,
+            parent_sha256=None,
+            card_json=card.model_dump_json(),
+            registered_by=users["admin"],
+        )
+    )
+    session.flush()
+    path = Path("docs/implementation/evidence/step34-20261216/training-summary.json")
+    summary = TrainingSummary.model_validate_json(path.read_bytes())
+    record_run(session, tenant, users["admin"], summary)
+
+
 def main() -> None:
     step = os.getenv("PROJECT28_PREVIEW_STEP", "23")
     port = int(os.getenv("PROJECT28_PREVIEW_PORT", "8784"))
@@ -379,6 +402,7 @@ def main() -> None:
         "31",
         "32",
         "33",
+        "34",
     } or port not in {
         8784,
         8786,
@@ -391,6 +415,7 @@ def main() -> None:
         8800,
         8802,
         8804,
+        8806,
     }:
         raise ValueError("Unsupported isolated preview")
     admin_url = Path(os.environ["PROJECT28_TEST_ADMIN_URL_FILE"]).read_text().strip()
@@ -543,6 +568,8 @@ def main() -> None:
             named = step32_seed(session, tenant, users)
         if step == "33":
             step33_seed(session, tenant, users)
+        if step == "34":
+            step34_seed(session, tenant, users)
     now = int(time.time())
     tokens = {
         role: jwt.encode(

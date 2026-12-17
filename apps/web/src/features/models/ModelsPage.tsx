@@ -3,6 +3,7 @@ import { useSession } from "../../app/auth";
 import type { ModelVersionPage } from "../../lib/api/generated";
 import { useApiQuery } from "../../lib/api/queries";
 import { DatasetVersions } from "../learning/DatasetVersions";
+import { TrainingRuns } from "../learning/TrainingRuns";
 import { ReportWorkspace } from "../workspace/ReportWorkspace";
 import {
     Empty,
@@ -93,6 +94,7 @@ export function ModelsPage() {
                 </Empty>
             )}
             <DatasetVersions />
+            <TrainingRuns />
             <ReportWorkspace kind="receipts" />
         </>
     );

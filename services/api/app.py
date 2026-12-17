@@ -55,6 +55,7 @@ from services.api.schemas import (
     Report,
 )
 from services.api.settings import ApiSettings
+from services.api.training.router import training_router
 from services.coaching.router import coaching_router
 from services.streaming.asr import ASRPort, LocalWhisper
 from services.streaming.assistant import AssistFactory, assist_factory_from_env
@@ -508,6 +509,7 @@ def create_app(
     )
     router.include_router(review_queue_router(db), dependencies=[Depends(principal)])
     router.include_router(datasets_router(db), dependencies=[Depends(principal)])
+    router.include_router(training_router(db), dependencies=[Depends(principal)])
     app.include_router(router)
     review_assets = Path(__file__).resolve().parents[2] / "apps/web/dist"
     if review_assets.is_dir():

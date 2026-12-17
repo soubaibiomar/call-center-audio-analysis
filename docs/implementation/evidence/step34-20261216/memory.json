@@ -1,0 +1,31 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "total_mib": 4095,
+  "limit_mib": 3600,
+  "options": [
+    {
+      "trainable": "last_2_layers",
+      "batch_size": 1,
+      "trainable_parameters": 18902016,
+      "peak_reserved_mib": 1470,
+      "peak_allocated_mib": 1288,
+      "within_limit": true
+    },
+    {
+      "trainable": "last_4_layers",
+      "batch_size": 1,
+      "trainable_parameters": 37802496,
+      "peak_reserved_mib": 1810,
+      "peak_allocated_mib": 1565,
+      "within_limit": true
+    },
+    {
+      "trainable": "decoder",
+      "batch_size": 1,
+      "trainable_parameters": 113404416,
+      "peak_reserved_mib": 3022,
+      "peak_allocated_mib": 2718,
+      "within_limit": true
+    }
+  ]
+}

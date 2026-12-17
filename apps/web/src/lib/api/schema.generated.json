@@ -2000,6 +2000,33 @@
         "title": "DatasetVersionPage",
         "type": "object"
       },
+      "TrainingRunPage": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TrainingRunView"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "limit",
+          "offset"
+        ],
+        "title": "TrainingRunPage",
+        "type": "object"
+      },
       "PermissionRequest": {
         "additionalProperties": false,
         "properties": {
@@ -4629,6 +4656,47 @@
         "title": "DatasetVersionView",
         "type": "object"
       },
+      "TrainingRunView": {
+        "additionalProperties": false,
+        "properties": {
+          "family": {
+            "title": "Family",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "recorded_at": {
+            "format": "date-time",
+            "title": "Recorded At",
+            "type": "string"
+          },
+          "status": {
+            "const": "completed",
+            "title": "Status",
+            "type": "string"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/TrainingSummary"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "family",
+          "version",
+          "status",
+          "summary",
+          "recorded_at"
+        ],
+        "title": "TrainingRunView",
+        "type": "object"
+      },
       "ReviewSnapshot": {
         "additionalProperties": false,
         "properties": {
@@ -5427,6 +5495,176 @@
         "title": "Card",
         "type": "object"
       },
+      "TrainingSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "base_model": {
+            "maxLength": 200,
+            "title": "Base Model",
+            "type": "string"
+          },
+          "base_revision": {
+            "pattern": "^[a-f0-9]{40}$",
+            "title": "Base Revision",
+            "type": "string"
+          },
+          "dataset_name": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+            "title": "Dataset Name",
+            "type": "string"
+          },
+          "dataset_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Dataset Sha256",
+            "type": "string"
+          },
+          "device": {
+            "maxLength": 100,
+            "title": "Device",
+            "type": "string"
+          },
+          "epochs": {
+            "exclusiveMinimum": 0,
+            "title": "Epochs",
+            "type": "number"
+          },
+          "losses": {
+            "items": {
+              "$ref": "#/components/schemas/EpochLoss"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Losses",
+            "type": "array"
+          },
+          "model_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Model Sha256",
+            "type": "string"
+          },
+          "name": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+            "title": "Name",
+            "type": "string"
+          },
+          "optimizer_steps": {
+            "minimum": 1,
+            "title": "Optimizer Steps",
+            "type": "integer"
+          },
+          "peak_vram_mib": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Peak Vram Mib"
+          },
+          "recommendation": {
+            "enum": [
+              "eligible_for_review",
+              "do_not_promote"
+            ],
+            "title": "Recommendation",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": "training-summary-v1",
+            "default": "training-summary-v1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "slices": {
+            "items": {
+              "$ref": "#/components/schemas/SliceScore"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Slices",
+            "type": "array"
+          },
+          "sufficient_evidence": {
+            "title": "Sufficient Evidence",
+            "type": "boolean"
+          },
+          "test_slice": {
+            "title": "Test Slice",
+            "type": "string"
+          },
+          "total_parameters": {
+            "minimum": 1,
+            "title": "Total Parameters",
+            "type": "integer"
+          },
+          "train_samples": {
+            "minimum": 1,
+            "title": "Train Samples",
+            "type": "integer"
+          },
+          "train_seconds": {
+            "minimum": 0,
+            "title": "Train Seconds",
+            "type": "number"
+          },
+          "trainable_parameters": {
+            "minimum": 1,
+            "title": "Trainable Parameters",
+            "type": "integer"
+          },
+          "training_loss_before": {
+            "title": "Training Loss Before",
+            "type": "number"
+          },
+          "validation_loss_before": {
+            "title": "Validation Loss Before",
+            "type": "number"
+          },
+          "validation_samples": {
+            "minimum": 1,
+            "title": "Validation Samples",
+            "type": "integer"
+          },
+          "verdict": {
+            "enum": [
+              "better_on_test",
+              "no_difference",
+              "worse_on_test"
+            ],
+            "title": "Verdict",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "base_model",
+          "base_revision",
+          "model_sha256",
+          "dataset_name",
+          "dataset_sha256",
+          "train_samples",
+          "validation_samples",
+          "trainable_parameters",
+          "total_parameters",
+          "optimizer_steps",
+          "epochs",
+          "train_seconds",
+          "device",
+          "training_loss_before",
+          "validation_loss_before",
+          "losses",
+          "test_slice",
+          "slices",
+          "verdict",
+          "recommendation",
+          "sufficient_evidence"
+        ],
+        "title": "TrainingSummary",
+        "type": "object"
+      },
       "PolicyEvidence": {
         "properties": {
           "effective_date": {
@@ -5525,6 +5763,101 @@
           "seconds"
         ],
         "title": "SplitCount",
+        "type": "object"
+      },
+      "EpochLoss": {
+        "additionalProperties": false,
+        "properties": {
+          "epoch": {
+            "minimum": 0,
+            "title": "Epoch",
+            "type": "number"
+          },
+          "training_loss": {
+            "title": "Training Loss",
+            "type": "number"
+          },
+          "validation_loss": {
+            "title": "Validation Loss",
+            "type": "number"
+          }
+        },
+        "required": [
+          "epoch",
+          "training_loss",
+          "validation_loss"
+        ],
+        "title": "EpochLoss",
+        "type": "object"
+      },
+      "SliceScore": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline_cer": {
+            "minimum": 0,
+            "title": "Baseline Cer",
+            "type": "number"
+          },
+          "baseline_wer": {
+            "minimum": 0,
+            "title": "Baseline Wer",
+            "type": "number"
+          },
+          "baseline_word_errors": {
+            "minimum": 0,
+            "title": "Baseline Word Errors",
+            "type": "integer"
+          },
+          "candidate_cer": {
+            "minimum": 0,
+            "title": "Candidate Cer",
+            "type": "number"
+          },
+          "candidate_wer": {
+            "minimum": 0,
+            "title": "Candidate Wer",
+            "type": "number"
+          },
+          "candidate_word_errors": {
+            "minimum": 0,
+            "title": "Candidate Word Errors",
+            "type": "integer"
+          },
+          "clips": {
+            "minimum": 1,
+            "title": "Clips",
+            "type": "integer"
+          },
+          "language": {
+            "pattern": "^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$",
+            "title": "Language",
+            "type": "string"
+          },
+          "reference_words": {
+            "minimum": 1,
+            "title": "Reference Words",
+            "type": "integer"
+          },
+          "slice": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Slice",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slice",
+          "language",
+          "clips",
+          "reference_words",
+          "baseline_word_errors",
+          "candidate_word_errors",
+          "baseline_wer",
+          "candidate_wer",
+          "baseline_cer",
+          "candidate_cer"
+        ],
+        "title": "SliceScore",
         "type": "object"
       }
     }

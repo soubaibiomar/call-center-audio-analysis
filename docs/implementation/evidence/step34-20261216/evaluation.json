@@ -1,0 +1,115 @@
+{
+  "schema_version": "asr-evaluation-v1",
+  "dataset_sha256": "64b238171a5475d5b4fcf0e5c54c4c9021203005aaa9b3db2c1bc9306916c63f",
+  "evaluated_on": "2026-12-17",
+  "decoding": "greedy, language given, 16 kHz mono, one clip at a time",
+  "models": {
+    "baseline": {
+      "weights_sha256": "1e015c7f6dba2ceeb12da5f5ab23d480caba557f919d956d382c37a78144d4ba",
+      "inference_seconds": 12.653,
+      "peak_vram_mib": 1190
+    },
+    "candidate": {
+      "weights_sha256": "29eed65baeaee6a8e5729371cdee5e24ecc93c36836ea7c1b8c69b732a77b174",
+      "inference_seconds": 11.833,
+      "peak_vram_mib": 1190
+    }
+  },
+  "baseline": [
+    {
+      "slice": "common-voice-22-fr:test",
+      "language": "fr",
+      "clips": 3,
+      "audio_seconds": 16.224,
+      "reference_words": 32,
+      "word_errors": 5,
+      "reference_chars": 202,
+      "char_errors": 21,
+      "strict_word_errors": 7,
+      "strict_reference_words": 29,
+      "wer": 0.1562,
+      "cer": 0.104
+    },
+    {
+      "slice": "synthetic-call-phrases:en",
+      "language": "en",
+      "clips": 8,
+      "audio_seconds": 29.91,
+      "reference_words": 82,
+      "word_errors": 0,
+      "reference_chars": 439,
+      "char_errors": 0,
+      "strict_word_errors": 7,
+      "strict_reference_words": 82,
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "slice": "synthetic-call-phrases:fr",
+      "language": "fr",
+      "clips": 8,
+      "audio_seconds": 32.43,
+      "reference_words": 79,
+      "word_errors": 1,
+      "reference_chars": 464,
+      "char_errors": 1,
+      "strict_word_errors": 4,
+      "strict_reference_words": 76,
+      "wer": 0.0127,
+      "cer": 0.0022
+    }
+  ],
+  "candidate": [
+    {
+      "slice": "common-voice-22-fr:test",
+      "language": "fr",
+      "clips": 3,
+      "audio_seconds": 16.224,
+      "reference_words": 32,
+      "word_errors": 5,
+      "reference_chars": 202,
+      "char_errors": 21,
+      "strict_word_errors": 7,
+      "strict_reference_words": 29,
+      "wer": 0.1562,
+      "cer": 0.104
+    },
+    {
+      "slice": "synthetic-call-phrases:en",
+      "language": "en",
+      "clips": 8,
+      "audio_seconds": 29.91,
+      "reference_words": 82,
+      "word_errors": 0,
+      "reference_chars": 439,
+      "char_errors": 0,
+      "strict_word_errors": 7,
+      "strict_reference_words": 82,
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "slice": "synthetic-call-phrases:fr",
+      "language": "fr",
+      "clips": 8,
+      "audio_seconds": 32.43,
+      "reference_words": 79,
+      "word_errors": 1,
+      "reference_chars": 464,
+      "char_errors": 1,
+      "strict_word_errors": 4,
+      "strict_reference_words": 76,
+      "wer": 0.0127,
+      "cer": 0.0022
+    }
+  ],
+  "comparison": {
+    "test_slice": "common-voice-22-fr:test",
+    "verdict": "no_difference",
+    "test_word_error_change": 0,
+    "regressed_slices": [],
+    "sufficient_evidence": false,
+    "minimum_reference_words": 1000,
+    "recommendation": "do_not_promote"
+  }
+}

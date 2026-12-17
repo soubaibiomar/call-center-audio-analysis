@@ -1,0 +1,61 @@
+ apps/web/scripts/generate-api.mjs                  |   2 +
+ apps/web/src/features/learning/TrainingRuns.tsx    | 251 ++++++++++
+ apps/web/src/features/learning/learning.css        |  63 +++
+ apps/web/src/features/learning/training.test.tsx   | 125 +++++
+ apps/web/src/features/models/ModelsPage.tsx        |   2 +
+ apps/web/src/lib/api/client.ts                     |   2 +-
+ apps/web/src/lib/api/generated.ts                  |  63 ++-
+ apps/web/src/lib/api/schema.generated.json         | 333 ++++++++++++++
+ apps/web/src/lib/api/validators.generated.d.mts    |   1 +
+ apps/web/src/lib/api/validators.generated.mjs      |   2 +-
+ configs/training/replay-sentences.json             |  23 +
+ configs/training/whisper-small-fr-pilot.json       |  19 +
+ docs/api/openapi.json                              | 512 +++++++++++++++++++++
+ docs/benchmarks/ASR_FINE_TUNE.md                   |  40 ++
+ docs/data/DATASET_CATALOG.md                       |  19 +-
+ docs/data/DATA_LINEAGE.md                          |   8 +-
+ docs/data/cards/cv22-fr-v1.json                    |  49 ++
+ docs/implementation/CURRENT_LIMITATIONS.md         |  11 +
+ docs/implementation/PROGRESS.md                    |  13 +
+ ..._candidate_using_pytorch_and_evaluate_REPORT.md | 319 +++++++++++++
+ .../evidence/step34-20261216/backend-tests.txt     | 109 +++++
+ .../evidence/step34-20261216/browser-results.json  |  44 ++
+ .../evidence/step34-20261216/evaluation.json       | 115 +++++
+ .../step34-20261216/frontend-api-check.txt         |   4 +
+ .../evidence/step34-20261216/frontend-lint.txt     |   4 +
+ .../evidence/step34-20261216/frontend-tests.txt    |   9 +
+ .../step34-20261216/frontend-typecheck.txt         |   3 +
+ .../evidence/step34-20261216/memory.json           |  31 ++
+ .../evidence/step34-20261216/mypy.txt              |   1 +
+ .../evidence/step34-20261216/output-check.json     |   7 +
+ .../evidence/step34-20261216/recovery.json         |  18 +
+ .../evidence/step34-20261216/ruff-format.txt       |   1 +
+ .../evidence/step34-20261216/ruff.txt              |   1 +
+ .../evidence/step34-20261216/run.json              |  90 ++++
+ .../evidence/step34-20261216/training-1024.png     | Bin 0 -> 189685 bytes
+ .../evidence/step34-20261216/training-1440.png     | Bin 0 -> 204367 bytes
+ .../evidence/step34-20261216/training-390.png      | Bin 0 -> 170017 bytes
+ .../evidence/step34-20261216/training-summary.json |  94 ++++
+ .../evidence/step34-20261216/training-tests.txt    |  32 ++
+ infrastructure/training-runner/Dockerfile          |  20 +
+ ml/evaluation/evaluate_asr.py                      | 188 ++++++++
+ ml/training/__init__.py                            |   1 +
+ ml/training/clips.py                               |  90 ++++
+ ml/training/summary.py                             | 133 ++++++
+ ml/training/train_asr.py                           | 461 +++++++++++++++++++
+ pyproject.toml                                     | 171 +++----
+ scripts/make_replay_speech.ps1                     |  31 ++
+ scripts/preview_workspace.py                       |  27 ++
+ scripts/record_training_run.py                     |  32 ++
+ services/api/app.py                                |   2 +
+ services/api/training/__init__.py                  |   1 +
+ services/api/training/router.py                    |  27 ++
+ services/api/training/service.py                   | 102 ++++
+ tests/api/test_api.py                              |   2 +-
+ tests/frontend/training_runs.mjs                   | 159 +++++++
+ tests/ml/__init__.py                               |   0
+ tests/ml/conftest.py                               |   4 +
+ tests/ml/test_evaluation.py                        |  70 +++
+ tests/ml/test_training.py                          | 245 ++++++++++
+ tests/ml/test_training_runs.py                     | 105 +++++
+ 60 files changed, 4199 insertions(+), 92 deletions(-)

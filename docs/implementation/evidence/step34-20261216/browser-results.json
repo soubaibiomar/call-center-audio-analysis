@@ -1,0 +1,44 @@
+{
+  "fixture": "The recorded real training run, in a synthetic preview tenant",
+  "assertions": [
+    "every displayed score equals the recorded measurement, with dataset hash and recommendation",
+    "the loss chart answers to hover; exact values are also in a table",
+    "no audio player and no sample name",
+    "agents see no training run and the API answers 403"
+  ],
+  "screenshots": [
+    {
+      "name": "training-1440",
+      "width": 1440,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "training-1024",
+      "width": 1024,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "training-390",
+      "width": 390,
+      "horizontalOverflow": false
+    }
+  ],
+  "axe": [
+    {
+      "name": "training-1440",
+      "violations": []
+    },
+    {
+      "name": "training-1024",
+      "violations": []
+    },
+    {
+      "name": "training-390",
+      "violations": []
+    }
+  ],
+  "httpErrors": [
+    "agent 403 /api/v1/training-runs"
+  ],
+  "pageErrors": []
+}

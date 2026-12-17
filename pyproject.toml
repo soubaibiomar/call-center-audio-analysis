@@ -36,6 +36,8 @@ dependencies = [
 [project.optional-dependencies]
 emotion-evaluation = ["scikit-learn==1.9.1"]
 datasets = ["dvc==3.67.1", "pyarrow==26.0.1"]
+# CUDA build: see infrastructure/training-runner/Dockerfile.
+training = ["torch==2.14.1", "transformers==5.27.1", "accelerate==1.16.0"]
 dev = [
     "pytest==8.3.5",
     "pytest-asyncio==0.25.3",
@@ -71,8 +73,13 @@ warn_return_any = true
 disallow_untyped_defs = true
 
 [[tool.mypy.overrides]]
-module = ["pyarrow.*"]
+module = ["pyarrow.*", "torch.*", "transformers.*", "safetensors.*", "mlflow.*", "faster_whisper.*"]
 ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# PyTorch is only in the training image, so its base classes are unknown to mypy here.
+module = ["ml.training.train_asr"]
+disallow_subclassing_any = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -923,3 +923,16 @@ revoking 3, leakage 0. Real data: 0 permitted samples, because the Common Voice 
 ended on 2026-11-28. The native TypeScript compiler is missing on this host (probably
 quarantined by Norton, not confirmed); types were checked with TypeScript 6.0.3. STEP_34 next
 eligible; it needs the owner's decision on training data and on installing PyTorch.
+
+## STEP_34 execution — 2026-12-17
+
+DONE — PASS WITH LIMITATIONS. First real neural training in the project: a Whisper small
+(Darija) checkpoint fine-tuned with PyTorch 2.14.1 on an RTX 3050 (4 GB). Memory measured first
+(1,470 / 1,810 / 3,022 MiB for 2 layers, 4 layers, whole decoder); 12 optimizer steps on 4
+permitted French clips; peak 1,628 MiB; loss 1.609 to 1.192 on validation. Frozen test
+unchanged: 5 errors on 32 words before and after (WER 15.6%), no change on synthetic French and
+English replay. Recommendation recorded: do not promote. An interrupted and resumed run gave
+bit-identical weights. A full disk had truncated a checkpoint, so training now checks free space
+and skips incomplete checkpoints. Training runs are listed in Model lab (GET /training-runs).
+Tests: training and evaluation 18 on GPU image; full Linux backend 661 passed with the same
+environmental failures as STEP_33; frontend 77; Chrome 4 views, 0 axe violations. STEP_35 next.

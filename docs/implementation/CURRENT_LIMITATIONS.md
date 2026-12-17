@@ -363,3 +363,14 @@ detected. The registry trusts the administrator's card and cannot compare it wit
 snapshot. The DVC store is local, unencrypted and not backed up. `npm run typecheck` and
 `npm run build` do not run on the development host while the native TypeScript compiler is
 missing.
+
+## ASR fine-tuning pilot (STEP_34) — 2026-12-17
+
+The pilot used 4 training clips from a public French dataset. It changed real weights but gave
+no better transcript outside training, and is not to be promoted. The frozen test has 3 clips and
+32 words, far below the 1,000 words required for a quality claim. Forgetting is checked only on
+synthetic French and English voices; Darija and Arabic are not measured because their evaluation
+clips are past their retention date, although the base model is a Darija model. The candidate is
+in Transformers format and the production engine (faster-whisper) has not loaded it. Training
+runs are recorded by an operator command, not started from the interface. Training needs about 7
+GB of free disk and stops other GPU work on this 4 GB card.

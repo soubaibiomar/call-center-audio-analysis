@@ -1,0 +1,18 @@
+{
+  "whole": {
+    "model_sha256": "29eed65baeaee6a8e5729371cdee5e24ecc93c36836ea7c1b8c69b732a77b174",
+    "optimizer_steps": 12,
+    "best_validation_loss": 1.1915696859359741,
+    "train_seconds": 332.53
+  },
+  "interrupted_after_epoch": 3,
+  "resumed": {
+    "model_sha256": "29eed65baeaee6a8e5729371cdee5e24ecc93c36836ea7c1b8c69b732a77b174",
+    "optimizer_steps": 12,
+    "best_validation_loss": 1.1915696859359741,
+    "train_seconds": 251.93,
+    "resumed": true
+  },
+  "same_weights": true,
+  "same_history": true
+}

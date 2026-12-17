@@ -67,3 +67,16 @@ Each chosen source row has at least two published positive community votes and n
 ## STEP_20 emotion evaluation sources — 2026-10-29
 
 See [source review](EMOTION_SOURCE_REVIEW.md). A bounded evaluation-only intake contains 16 CREMA-D acted-English clips (ODbL/DbCL) and 16 MDER-MA Darija media clips (original Mendeley v1 CC BY 4.0; acquired via a pinned mirror). Human label provenance is source-published; no independent project relabeling, training or telephone-domain authorization is inferred. Selection used four classes, adult-age metadata for MDER-MA, and an existing project retention review deadline of 2026-11-28. These are not real Moroccan telephone calls. Source hashes, labels and record-purpose notes live in the ignored local manifest; public metrics must retain this scope.
+
+## Renewal for the STEP_34 pilot — 2026-12-16
+
+The nine Common Voice 22.0 French clips (CC0-1.0) may be used until **2027-01-31**, only for the
+STEP_34 fine-tuning pilot and its evaluation. Clips, transcripts and splits are unchanged, so
+the October test lock still applies. The choice was made by the implementer after the owner
+delegated it. The evaluation-only sources that expired on 2026-11-28 were not renewed.
+
+## Synthetic call phrases — 2026-12-16
+
+Sixteen sentences written for this project (8 English, 8 French), read by the Windows voices
+Zira and Hortense with `scripts/make_replay_speech.ps1`. Evaluation only: they check that a
+fine-tuned model still handles older languages. Synthetic voices are easier than real calls.
