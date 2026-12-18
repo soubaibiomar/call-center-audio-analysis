@@ -62,7 +62,14 @@ export function CallDetailPage() {
             </section>
         );
     if (report.isError)
-        return <QueryProblem error={report.error} retry={report.refetch} />;
+        return (
+            <>
+                <Heading title="Call analysis">
+                    Calls are shown only to the people allowed to see them.
+                </Heading>
+                <QueryProblem error={report.error} retry={report.refetch} />
+            </>
+        );
     if (!report.data) return <Pending />;
     const data = report.data;
     return (

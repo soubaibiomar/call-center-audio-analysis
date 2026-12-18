@@ -58,7 +58,7 @@ export async function getResource<T>(
     signal?: AbortSignal,
 ): Promise<T> {
     if (
-        !/^\/api\/v1\/(?:dashboard(?:\/activity)?|workspace-context|model-versions|calls(?:\/[0-9a-f-]{36}\/(?:report|review))?|call-reviews\/[0-9a-f-]{36}\/history|call-review-dataset|jobs\/[0-9a-f-]{36}|live\/(?:config|peers|sessions|latency)|analytics\/(?:summary|calls)|active-learning\/queue|dataset-versions|training-runs|model-deployments|model-families|coaching\/(?:metrics|evaluations\/(?:queue|report)|plans(?:\/[0-9a-f-]{36}(?:\/history)?)?))(?:\?[^#]*)?$/i.test(
+        !/^\/api\/v1\/(?:dashboard(?:\/activity)?|workspace-context|model-versions|calls(?:\/[0-9a-f-]{36}\/(?:report|review))?|call-reviews\/[0-9a-f-]{36}\/history|call-review-dataset|jobs\/[0-9a-f-]{36}|live\/(?:config|peers|sessions|latency)|analytics\/(?:summary|calls)|active-learning\/queue|dataset-versions|training-runs|model-deployments|model-families|security\/summary|coaching\/(?:metrics|evaluations\/(?:queue|report)|plans(?:\/[0-9a-f-]{36}(?:\/history)?)?))(?:\?[^#]*)?$/i.test(
             path,
         ) ||
         !token

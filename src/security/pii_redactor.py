@@ -34,6 +34,19 @@ PII_PATTERNS: list[tuple[str, str, str]] = [
         r"(?<!\d)(?:\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}(?!\d)",
         "PHONE",
         "[REDACTED_PHONE]",
+    ),  # IBAN (STEP_38): country code, check digits, then 11 to 30 letters or digits.
+    (
+        r"\b[A-Z]{2}\d{2}(?:[ ]?[A-Z0-9]{4}){2,7}(?:[ ]?[A-Z0-9]{1,4})?\b",
+        "IBAN",
+        "[REDACTED_IBAN]",
+    ),
+    # National identity card number (STEP_38), only when the words around it say so: alone,
+    # "AB123456" looks like an order or product code. Only the named group is redacted.
+    (
+        r"(?i:\bCIN\b|carte\s+(?:nationale|d['’]identit[ée])|بطاقة\s+التعريف)"
+        r"[^\w\n]{0,3}(?:\w+[^\w\n]{1,3}){0,4}?(?P<pii>[A-Z]{1,2}\s?\d{5,6})\b",
+        "NATIONAL_ID",
+        "[REDACTED_NATIONAL_ID]",
     ),
 ]
 
@@ -52,7 +65,9 @@ def _matches(text: str) -> list[tuple[int, int, str, str]]:
 
     for pattern, pii_type, replacement in PII_PATTERNS:
         for match in re.finditer(pattern, searchable):
-            all_matches.append((match.start(), match.end(), pii_type, replacement))
+            # A named group "pii" marks the part to hide; the rest is context.
+            start, end = match.span("pii") if "pii" in match.re.groupindex else match.span()
+            all_matches.append((start, end, pii_type, replacement))
     return all_matches
 
 

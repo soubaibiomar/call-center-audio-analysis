@@ -56,6 +56,9 @@ from services.api.schemas import (
     JobStatus,
     Report,
 )
+from services.api.security.ratelimit import Limiter
+from services.api.security.redaction import install_log_redaction
+from services.api.security.router import security_router
 from services.api.settings import ApiSettings
 from services.api.training.router import training_router
 from services.coaching.router import coaching_router
@@ -93,13 +96,13 @@ ERROR_MESSAGES = {
 }
 
 
-def error_response(status: int, request_id: str) -> JSONResponse:
+def error_response(status: int, request_id: str, retry_after: int = 1) -> JSONResponse:
     code, message = ERROR_MESSAGES.get(status, ERROR_MESSAGES[500])
     headers = {"Cache-Control": "no-store", "X-Request-ID": request_id}
     if status == 401:
         headers["WWW-Authenticate"] = "Bearer"
     if status in {429, 503}:
-        headers["Retry-After"] = "1"
+        headers["Retry-After"] = str(retry_after)
     return JSONResponse(
         {
             "error": {
@@ -114,11 +117,17 @@ def error_response(status: int, request_id: str) -> JSONResponse:
     )
 
 
+class RateLimitError(Exception):
+    def __init__(self, wait: int) -> None:
+        super().__init__(wait)
+        self.wait = wait
+
+
 class Boundary:
     """Authenticate before multipart parsing; cap even chunked request bodies."""
 
-    def __init__(self, app: ASGIApp, auth: Authenticator, max_body: int) -> None:
-        self.app, self.auth, self.max_body = app, auth, max_body
+    def __init__(self, app: ASGIApp, auth: Authenticator, max_body: int, limiter: Limiter) -> None:
+        self.app, self.auth, self.max_body, self.limiter = app, auth, max_body, limiter
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] != "http":
@@ -158,9 +167,22 @@ class Boundary:
         try:
             if scope["path"] == "/api/v1" or scope["path"].startswith("/api/v1/"):
                 request = Request(scope)
-                state["principal"] = await run_in_threadpool(
-                    self.auth.authenticate, request.headers.get("authorization", "")
-                )
+                address = str((scope.get("client") or ("unknown",))[0])
+                if wait := self.limiter.blocked_address(address):
+                    raise RateLimitError(wait)
+                try:
+                    identity = await run_in_threadpool(
+                        self.auth.authenticate, request.headers.get("authorization", "")
+                    )
+                except StarletteHTTPException as exc:
+                    if exc.status_code == 401:
+                        self.limiter.failed_auth(address)
+                    raise
+                if wait := self.limiter.request(
+                    identity.tenant_id, identity.user_id, scope["method"]
+                ):
+                    raise RateLimitError(wait)
+                state["principal"] = identity
                 length = request.headers.get("content-length")
                 if length is not None:
                     try:
@@ -172,6 +194,8 @@ class Boundary:
                     if size > self.max_body:
                         raise HTTPException(413)
             await self.app(scope, checked_receive, checked_send)
+        except RateLimitError as exc:
+            await error_response(429, state["request_id"], exc.wait)(scope, receive, send)
         except StarletteHTTPException as exc:
             if started:
                 raise
@@ -255,7 +279,13 @@ def create_app(
         redoc_url=None,
         lifespan=lifespan,
     )
-    app.add_middleware(Boundary, auth=auth, max_body=settings.max_upload_bytes + 65536)
+    install_log_redaction()
+    app.add_middleware(
+        Boundary,
+        auth=auth,
+        max_body=settings.max_upload_bytes + 65536,
+        limiter=Limiter(settings.rate_limits),
+    )
     app.state.live_broker = live
 
     @app.exception_handler(StarletteHTTPException)
@@ -514,6 +544,7 @@ def create_app(
     router.include_router(training_router(db), dependencies=[Depends(principal)])
     router.include_router(model_deploy_router(db), dependencies=[Depends(principal)])
     router.include_router(model_families_router(db), dependencies=[Depends(principal)])
+    router.include_router(security_router(db, settings), dependencies=[Depends(principal)])
     app.include_router(router)
     review_assets = Path(__file__).resolve().parents[2] / "apps/web/dist"
     if review_assets.is_dir():

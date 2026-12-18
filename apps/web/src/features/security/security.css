@@ -1,0 +1,98 @@
+.security-page .panel {
+    margin-bottom: 16px;
+    padding: 20px 24px;
+}
+.security-page h2 {
+    margin: 0 0 12px;
+    font-size: 1.05rem;
+}
+.security-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 16px;
+}
+.security-page dl {
+    margin: 0 0 12px;
+    display: grid;
+    gap: 10px;
+}
+.security-fact {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 12px;
+    font-size: 14px;
+}
+.security-fact dt {
+    color: #56645d;
+    font-size: 13px;
+}
+.security-fact dd {
+    margin: 0;
+}
+.security-page .pill.uncertain {
+    background: #fff4e0;
+    color: #6f4513;
+}
+.security-roles {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+.security-roles th,
+.security-roles td {
+    white-space: normal;
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid #e6e9e3;
+    vertical-align: top;
+}
+.security-roles thead th {
+    background: #f6f6f3;
+    font-size: 13px;
+    color: #56645d;
+}
+.security-roles .mine {
+    background: #eef6f0;
+    font-weight: 600;
+}
+@media (max-width: 760px) {
+    .security-page .panel {
+        padding: 16px;
+    }
+    .security-fact {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+    .security-roles,
+    .security-roles tbody {
+        display: block;
+        width: 100%;
+    }
+    .security-roles thead {
+        display: none;
+    }
+    .security-roles tr {
+        display: block;
+        padding: 8px 0;
+        border-bottom: 1px solid #e6e9e3;
+    }
+    .security-roles th,
+    .security-roles td {
+        display: flex;
+        gap: 12px;
+        white-space: normal;
+        min-width: 0;
+        justify-content: space-between;
+        border: 0;
+        padding: 4px 0;
+    }
+    .security-roles td::before {
+        content: attr(data-label);
+        color: #56645d;
+    }
+}
+.security-page,
+.security-page .panel {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}

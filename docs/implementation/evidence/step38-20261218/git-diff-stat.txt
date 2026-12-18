@@ -1,0 +1,60 @@
+ apps/web/package.json                              |   2 +-
+ apps/web/scripts/generate-api.mjs                  |   2 +
+ apps/web/src/app/App.tsx                           |   9 +-
+ apps/web/src/features/calls/CallDetailPage.tsx     |   9 +-
+ apps/web/src/features/security/SecurityPage.tsx    | 192 +++++++++++++
+ apps/web/src/features/security/security.css        |  98 +++++++
+ apps/web/src/features/security/security.test.tsx   |  78 +++++
+ apps/web/src/lib/api/client.ts                     |   2 +-
+ apps/web/src/lib/api/generated.ts                  |  36 ++-
+ apps/web/src/lib/api/schema.generated.json         | 160 +++++++++++
+ apps/web/src/lib/api/validators.generated.d.mts    |   1 +
+ apps/web/src/lib/api/validators.generated.mjs      |   2 +-
+ apps/web/tsconfig.workspace.json                   |   1 +
+ docs/api/openapi.json                              | 313 +++++++++++++++++++++
+ docs/implementation/CURRENT_LIMITATIONS.md         |   9 +
+ docs/implementation/PROGRESS.md                    |  12 +
+ ...ation_privacy_and_security_threat_mod_REPORT.md |   0
+ .../evidence/step38-20261218/backend-tests.txt     | 110 ++++++++
+ .../evidence/step38-20261218/browser-results.json  |  48 ++++
+ .../evidence/step38-20261218/detection-after.json  | 109 +++++++
+ .../step38-20261218/detection-baseline.json        |  65 +++++
+ .../step38-20261218/frontend-api-check.txt         |   4 +
+ .../evidence/step38-20261218/frontend-build.txt    | 226 +++++++++++++++
+ .../evidence/step38-20261218/frontend-lint.txt     |   4 +
+ .../evidence/step38-20261218/frontend-tests.txt    |   9 +
+ .../step38-20261218/frontend-typecheck.txt         |   3 +
+ .../evidence/step38-20261218/git-diff-stat.txt     |  57 ++++
+ .../evidence/step38-20261218/git-name-status.txt   |  56 ++++
+ .../evidence/step38-20261218/git-status.txt        |  60 ++++
+ .../evidence/step38-20261218/mypy.txt              |   1 +
+ .../step38-20261218/protected-call-agent-1440.png  | Bin 0 -> 66424 bytes
+ .../evidence/step38-20261218/ruff-format.txt       |   1 +
+ .../evidence/step38-20261218/ruff.txt              |   1 +
+ .../step38-20261218/security-admin-1440.png        | Bin 0 -> 177754 bytes
+ .../step38-20261218/security-agent-390.png         | Bin 0 -> 158745 bytes
+ .../step38-20261218/security-supervisor-1024.png   | Bin 0 -> 183682 bytes
+ docs/security/RETENTION_AND_BACKUP.md              |  40 +++
+ docs/security/THREAT_MODEL.md                      |  75 +++++
+ scripts/preview_workspace.py                       |   2 +
+ scripts/security_metrics.py                        |  86 ++++++
+ services/api/app.py                                |  47 +++-
+ services/api/security/__init__.py                  |   0
+ services/api/security/ratelimit.py                 |  92 ++++++
+ services/api/security/redaction.py                 |  72 +++++
+ services/api/security/router.py                    | 124 ++++++++
+ services/api/settings.py                           |   7 +
+ src/security/backup_crypto.py                      | 118 ++++++++
+ src/security/injection_detector.py                 |  11 +
+ src/security/pii_redactor.py                       |  17 +-
+ tests/api/test_api.py                              |   2 +-
+ tests/frontend/security_page.mjs                   | 124 ++++++++
+ tests/security/conftest.py                         |   4 +
+ tests/security/fixtures/injection_labeled.json     |  41 +++
+ tests/security/fixtures/pii_labeled.json           | 311 ++++++++++++++++++++
+ tests/security/test_access.py                      |  91 ++++++
+ tests/security/test_backup_crypto.py               |  74 +++++
+ tests/security/test_detection_metrics.py           |  19 ++
+ tests/security/test_log_redaction.py               |  55 ++++
+ tests/security/test_ratelimit.py                   |  47 ++++
+ 59 files changed, 3123 insertions(+), 16 deletions(-)

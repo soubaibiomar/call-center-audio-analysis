@@ -972,3 +972,15 @@ per family: ASR "Trained: 1 real run", the three others "Not trained: no trainer
 validated". No non-ASR experiment: the emotion data expired and speaker boundaries are not
 verified. Tests: 42 targeted; full backend 674 passed with the same environmental failures;
 frontend 84; Chrome 3 widths, 0 axe violations. STEP_38 next.
+
+## STEP_38 execution — 2026-12-18
+
+DONE — PASS WITH LIMITATIONS. Threat model with 20 STRIDE threats over every flow; request rate
+limits (600 reads and 120 writes per person per minute, 30 failed sign-ins per address); log
+redaction for tokens, credentials and personal data in every logger; AES-256-GCM encrypted
+backups; IBAN, ID card and French injection patterns; an Access and privacy page. Measured:
+210/210 unauthenticated requests refused over 70 operations; structured PII recall 21/21 (64 %
+→ 84 % over all values; names and addresses 0/4); injection 16/16 known but 0/6 held out. Two high
+risks stay open (names and addresses not redacted; audio at rest not encrypted by the
+application). Tests: security 62; full backend 692 passed with the same environmental failures;
+frontend 86; Chrome 4 views, 0 axe violations. STEP_39 next.

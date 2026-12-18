@@ -1,0 +1,48 @@
+{
+  "checks": [
+    "disconnect forgets the token; protected pages ask to connect again",
+    "an agent opening a call that is not theirs sees 'unavailable', not the call",
+    "token absent from the URL, localStorage and sessionStorage"
+  ],
+  "screenshots": [
+    {
+      "name": "security-admin-1440",
+      "width": 1440,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "security-supervisor-1024",
+      "width": 1024,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "security-agent-390",
+      "width": 390,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "protected-call-agent-1440",
+      "width": 1440,
+      "horizontalOverflow": false
+    }
+  ],
+  "axe": [
+    {
+      "name": "security-admin-1440",
+      "violations": []
+    },
+    {
+      "name": "security-supervisor-1024",
+      "violations": []
+    },
+    {
+      "name": "security-agent-390",
+      "violations": []
+    },
+    {
+      "name": "protected-call-agent-1440",
+      "violations": []
+    }
+  ],
+  "pageErrors": []
+}

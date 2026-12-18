@@ -5053,6 +5053,38 @@
         "title": "ModelVersionPage",
         "type": "object"
       },
+      "Permission": {
+        "additionalProperties": false,
+        "properties": {
+          "capability": {
+            "title": "Capability",
+            "type": "string"
+          },
+          "example": {
+            "title": "Example",
+            "type": "string"
+          },
+          "roles": {
+            "items": {
+              "enum": [
+                "agent",
+                "supervisor",
+                "admin"
+              ],
+              "type": "string"
+            },
+            "title": "Roles",
+            "type": "array"
+          }
+        },
+        "required": [
+          "capability",
+          "roles",
+          "example"
+        ],
+        "title": "Permission",
+        "type": "object"
+      },
       "PermissionRequest": {
         "additionalProperties": false,
         "properties": {
@@ -5485,6 +5517,60 @@
           "low_confidence_share"
         ],
         "title": "PriorityItem",
+        "type": "object"
+      },
+      "Protection": {
+        "additionalProperties": false,
+        "properties": {
+          "backup_encryption": {
+            "title": "Backup Encryption",
+            "type": "string"
+          },
+          "backup_key_configured": {
+            "title": "Backup Key Configured",
+            "type": "boolean"
+          },
+          "failed_sign_ins_per_minute": {
+            "title": "Failed Sign Ins Per Minute",
+            "type": "integer"
+          },
+          "logs_redacted": {
+            "title": "Logs Redacted",
+            "type": "boolean"
+          },
+          "reads_per_minute": {
+            "title": "Reads Per Minute",
+            "type": "integer"
+          },
+          "retention_days": {
+            "title": "Retention Days",
+            "type": "integer"
+          },
+          "training_needs_separate_permission": {
+            "title": "Training Needs Separate Permission",
+            "type": "boolean"
+          },
+          "upload_limit_mb": {
+            "title": "Upload Limit Mb",
+            "type": "integer"
+          },
+          "writes_per_minute": {
+            "title": "Writes Per Minute",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "retention_days",
+          "upload_limit_mb",
+          "reads_per_minute",
+          "writes_per_minute",
+          "failed_sign_ins_per_minute",
+          "logs_redacted",
+          "training_needs_separate_permission",
+          "backup_encryption",
+          "backup_key_configured"
+        ],
+        "title": "Protection",
         "type": "object"
       },
       "Provenance": {
@@ -6332,6 +6418,51 @@
         "title": "SampleResult",
         "type": "object"
       },
+      "SecuritySummary": {
+        "additionalProperties": false,
+        "properties": {
+          "permissions": {
+            "items": {
+              "$ref": "#/components/schemas/Permission"
+            },
+            "title": "Permissions",
+            "type": "array"
+          },
+          "protection": {
+            "$ref": "#/components/schemas/Protection"
+          },
+          "role": {
+            "enum": [
+              "agent",
+              "supervisor",
+              "admin"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "sign_in": {
+            "$ref": "#/components/schemas/SignIn"
+          },
+          "tenant_id": {
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "user_id": {
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "role",
+          "user_id",
+          "tenant_id",
+          "sign_in",
+          "protection",
+          "permissions"
+        ],
+        "title": "SecuritySummary",
+        "type": "object"
+      },
       "SegmentCorrection": {
         "additionalProperties": false,
         "properties": {
@@ -6367,6 +6498,35 @@
           "uncertain"
         ],
         "title": "SegmentCorrection",
+        "type": "object"
+      },
+      "SignIn": {
+        "additionalProperties": false,
+        "properties": {
+          "issuer_host": {
+            "title": "Issuer Host",
+            "type": "string"
+          },
+          "max_token_minutes": {
+            "title": "Max Token Minutes",
+            "type": "integer"
+          },
+          "method": {
+            "title": "Method",
+            "type": "string"
+          },
+          "passwords_stored_here": {
+            "title": "Passwords Stored Here",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "method",
+          "issuer_host",
+          "max_token_minutes",
+          "passwords_stored_here"
+        ],
+        "title": "SignIn",
         "type": "object"
       },
       "SliceScore": {
@@ -18863,6 +19023,159 @@
           }
         ],
         "summary": "Decide"
+      }
+    },
+    "/api/v1/security/summary": {
+      "get": {
+        "operationId": "summary_api_v1_security_summary_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SecuritySummary"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Method Not Allowed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unsupported Media Type"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Gateway"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Summary"
       }
     },
     "/api/v1/training-records": {

@@ -1,0 +1,91 @@
+"""Every API route refuses missing and invalid tokens; roles get exactly their permissions."""
+
+import re
+from dataclasses import replace
+from uuid import uuid4
+
+from fastapi.testclient import TestClient
+
+from services.api.app import create_app
+from services.api.security.ratelimit import Limiter, RateLimits
+from services.api.security.router import PERMISSIONS
+from services.api.settings import ApiSettings
+
+
+def routes(client):
+    for path, methods in client.app.openapi()["paths"].items():
+        if path.startswith("/api/v1"):
+            for method in methods:
+                yield method, path, re.sub(r"\{[^}]+\}", str(uuid4()), path)
+
+
+def test_every_route_refuses_missing_and_invalid_tokens(api, monkeypatch):
+    # Counting failed sign-ins would turn later answers into 429; that is tested separately.
+    monkeypatch.setattr(Limiter, "failed_auth", lambda *args: None)
+    client, token = api[0], api[1]
+    expired = token("admin", exp=1, iat=0)
+    attempts = denied = 0
+    for method, path, url in routes(client):
+        for headers in ({}, {"Authorization": "Bearer not.a.token"}, expired):
+            attempts += 1
+            status = client.request(method, url, headers=headers).status_code
+            denied += status == 401
+            assert status == 401, (method, path, headers.keys(), status)
+    assert attempts == denied == 3 * 70
+
+
+def test_permission_table_matches_what_the_api_does(api):
+    client, token = api[0], api[1]
+    for permission in PERMISSIONS:
+        method, path = permission.example.split(" ")
+        url = path.replace("{id}", str(uuid4()))
+        body = (
+            {"action": "evaluate", "expected_sha256": "0" * 64, "reason": "Permission check only."}
+            if method == "POST"
+            else None
+        )
+        for role in ("agent", "supervisor", "admin"):
+            status = client.request(method, url, headers=token(role), json=body).status_code
+            if role in permission.roles:
+                assert status not in {401, 403}, (permission.example, role, status)
+            else:
+                assert status == 403, (permission.example, role, status)
+
+
+def test_disabled_and_unknown_people_are_refused(api):
+    client, token = api[0], api[1]
+    assert client.get("/api/v1/me", headers=token("disabled")).status_code == 403
+    assert client.get("/api/v1/me", headers=token("nobody-registered")).status_code == 403
+
+
+def test_security_summary_is_true_to_the_configuration(api):
+    client, token = api[0], api[1]
+    data = client.get("/api/v1/security/summary", headers=token("agent")).json()
+    assert data["role"] == "agent" and data["tenant_id"] == api[5]
+    assert data["sign_in"]["passwords_stored_here"] is False
+    assert data["sign_in"]["issuer_host"] == "identity.example.test"
+    protection = data["protection"]
+    assert protection["retention_days"] == 90 and protection["upload_limit_mb"] == 50
+    assert (protection["reads_per_minute"], protection["writes_per_minute"]) == (600, 120)
+    assert protection["backup_key_configured"] is False
+    assert len(data["permissions"]) == len(PERMISSIONS)
+
+
+def test_rate_limits_answer_429_with_a_wait(api, keys):
+    limits = RateLimits(reads_per_minute=3, writes_per_minute=1, auth_failures_per_minute=2)
+    settings = replace(
+        ApiSettings(issuer="https://identity.example.test", audience="project28-api",
+                    public_key=keys[1]),
+        rate_limits=limits,
+    )  # fmt: skip
+    client, token = TestClient(create_app(settings, api[7])), api[1]
+    reads = [client.get("/api/v1/me", headers=token("agent")) for _ in range(4)]
+    assert [r.status_code for r in reads] == [200, 200, 200, 429]
+    assert int(reads[-1].headers["retry-after"]) >= 1
+    assert reads[-1].json()["error"]["retryable"] is True
+    # Another person is not slowed down by the first one.
+    assert client.get("/api/v1/me", headers=token("supervisor")).status_code == 200
+    # Failed sign-ins from one address are capped, then even valid tokens wait.
+    bad = [client.get("/api/v1/me", headers={"Authorization": "Bearer x.y.z"}) for _ in range(3)]
+    assert [r.status_code for r in bad] == [401, 401, 429]
+    assert client.get("/api/v1/me", headers=token("admin")).status_code == 429

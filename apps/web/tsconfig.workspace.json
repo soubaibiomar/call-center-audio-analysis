@@ -17,6 +17,7 @@
     "src/features/models",
     "src/features/workspace",
     "src/features/reviews",
+    "src/features/security",
     "workspace"
   ]
 }

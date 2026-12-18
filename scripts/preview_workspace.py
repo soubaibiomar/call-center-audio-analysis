@@ -462,6 +462,7 @@ def main() -> None:
         "35",
         "36",
         "37",
+        "38",
     } or port not in {
         8784,
         8786,
@@ -478,6 +479,7 @@ def main() -> None:
         8807,
         8808,
         8809,
+        8810,
     }:
         raise ValueError("Unsupported isolated preview")
     admin_url = Path(os.environ["PROJECT28_TEST_ADMIN_URL_FILE"]).read_text().strip()

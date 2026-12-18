@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from services.api.db.settings import database_url
+from services.api.security.ratelimit import RateLimits
 
 
 @dataclass(frozen=True)
@@ -18,6 +19,7 @@ class ApiSettings:
     public_key: str = field(default="", repr=False)
     tenant_claim: str = "tenant_id"
     max_upload_bytes: int = 50 * 1024 * 1024
+    rate_limits: RateLimits = field(default_factory=RateLimits)
 
     def __post_init__(self) -> None:
         if self.max_upload_bytes < 1 or self.max_upload_bytes > 50 * 1024 * 1024:
@@ -57,4 +59,9 @@ class ApiSettings:
             jwks_url=os.getenv("OIDC_JWKS_URL", ""),
             public_key=Path(path).read_text(encoding="utf-8") if path else "",
             tenant_claim=os.getenv("OIDC_TENANT_CLAIM", "tenant_id"),
+            rate_limits=RateLimits(
+                reads_per_minute=int(os.getenv("API_READS_PER_MINUTE", "600")),
+                writes_per_minute=int(os.getenv("API_WRITES_PER_MINUTE", "120")),
+                auth_failures_per_minute=int(os.getenv("API_AUTH_FAILURES_PER_MINUTE", "30")),
+            ),
         )

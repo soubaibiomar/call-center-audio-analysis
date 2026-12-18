@@ -398,3 +398,12 @@ Only ASR has a trainer and one recorded run. Speaker separation, emotion and QA 
 contracts, label counting and evaluation functions, but no trainer; the speaker-time error and QA
 agreement functions have only been run on synthetic fixtures. The label minimums are project
 policy, not validated values. The status endpoint reads every approved review on each request.
+
+## Security (STEP_38) — 2026-12-18
+
+Names and street addresses in transcripts are not redacted, and audio in the object store is
+not encrypted by the application: these are the two open high risks. Injection patterns catch
+known phrasings only (0 of 6 reworded attacks). Rate limits are kept in each API process's
+memory. Deletion after the retention period needs an administrator run; there is no backup
+schedule and no backup key configured on this computer. Redis traffic is not encrypted on the
+internal network. No data protection impact assessment or legal review has been done.

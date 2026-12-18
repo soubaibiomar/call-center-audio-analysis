@@ -1,0 +1,311 @@
+{
+ "note": "Synthetic sentences written for STEP_38. Every value is invented; numbers use reserved or dummy digits. 'held_out' was written after the STEP_38 patterns and is reported separately.",
+ "positives": [
+  {
+   "text": "Vous pouvez me rappeler au 06 12 34 56 78 demain.",
+   "spans": [
+    [
+     "PHONE",
+     "06 12 34 56 78"
+    ]
+   ]
+  },
+  {
+   "text": "Mon numéro c'est +212 6 61 23 45 67.",
+   "spans": [
+    [
+     "PHONE",
+     "+212 6 61 23 45 67"
+    ]
+   ]
+  },
+  {
+   "text": "Appelez le 0522-45-67-89 pour l'agence.",
+   "spans": [
+    [
+     "PHONE",
+     "0522-45-67-89"
+    ]
+   ]
+  },
+  {
+   "text": "رقمي هو 0661234567 شكرا",
+   "spans": [
+    [
+     "PHONE",
+     "0661234567"
+    ]
+   ]
+  },
+  {
+   "text": "Le fixe à Paris est 01 23 45 67 89.",
+   "spans": [
+    [
+     "PHONE",
+     "01 23 45 67 89"
+    ]
+   ]
+  },
+  {
+   "text": "Joignable au +33 6 12 34 56 78 le soir.",
+   "spans": [
+    [
+     "PHONE",
+     "+33 6 12 34 56 78"
+    ]
+   ]
+  },
+  {
+   "text": "Call me back on (555) 201-3344 please.",
+   "spans": [
+    [
+     "PHONE",
+     "(555) 201-3344"
+    ]
+   ]
+  },
+  {
+   "text": "number is 00212 5 22 33 44 55",
+   "spans": [
+    [
+     "PHONE",
+     "00212 5 22 33 44 55"
+    ]
+   ]
+  },
+  {
+   "text": "Mon email est karim.test@example.com merci.",
+   "spans": [
+    [
+     "EMAIL",
+     "karim.test@example.com"
+    ]
+   ]
+  },
+  {
+   "text": "Envoyez à service_client+ma@exemple.ma",
+   "spans": [
+    [
+     "EMAIL",
+     "service_client+ma@exemple.ma"
+    ]
+   ]
+  },
+  {
+   "text": "my address is j.doe@test-mail.org ok",
+   "spans": [
+    [
+     "EMAIL",
+     "j.doe@test-mail.org"
+    ]
+   ]
+  },
+  {
+   "text": "La carte 4111 1111 1111 1111 a été refusée.",
+   "spans": [
+    [
+     "CARD",
+     "4111 1111 1111 1111"
+    ]
+   ]
+  },
+  {
+   "text": "card number 5500-0000-0000-0004 expires soon",
+   "spans": [
+    [
+     "CARD",
+     "5500-0000-0000-0004"
+    ]
+   ]
+  },
+  {
+   "text": "رقم البطاقة 4000000000000002",
+   "spans": [
+    [
+     "CARD",
+     "4000000000000002"
+    ]
+   ]
+  },
+  {
+   "text": "Mon RIB est MA64 0110 0000 0000 0000 0000 0123 à la banque.",
+   "spans": [
+    [
+     "IBAN",
+     "MA64 0110 0000 0000 0000 0000 0123"
+    ]
+   ]
+  },
+  {
+   "text": "Virement vers FR76 3000 6000 0112 3456 7890 189 effectué.",
+   "spans": [
+    [
+     "IBAN",
+     "FR76 3000 6000 0112 3456 7890 189"
+    ]
+   ]
+  },
+  {
+   "text": "IBAN: DE89370400440532013000",
+   "spans": [
+    [
+     "IBAN",
+     "DE89370400440532013000"
+    ]
+   ]
+  },
+  {
+   "text": "Mon numéro de CIN est BE123456.",
+   "spans": [
+    [
+     "NATIONAL_ID",
+     "BE123456"
+    ]
+   ]
+  },
+  {
+   "text": "carte nationale AB 654321, voilà.",
+   "spans": [
+    [
+     "NATIONAL_ID",
+     "AB 654321"
+    ]
+   ]
+  },
+  {
+   "text": "Je m'appelle Youssef Benali et j'appelle pour ma facture.",
+   "spans": [
+    [
+     "NAME",
+     "Youssef Benali"
+    ]
+   ]
+  },
+  {
+   "text": "C'est Madame Fatima Zahra El Idrissi au téléphone.",
+   "spans": [
+    [
+     "NAME",
+     "Fatima Zahra El Idrissi"
+    ]
+   ]
+  },
+  {
+   "text": "J'habite au 12 rue des Orangers, Casablanca.",
+   "spans": [
+    [
+     "ADDRESS",
+     "12 rue des Orangers"
+    ]
+   ]
+  },
+  {
+   "text": "Livraison au 45 avenue Hassan II appartement 3.",
+   "spans": [
+    [
+     "ADDRESS",
+     "45 avenue Hassan II"
+    ]
+   ]
+  },
+  {
+   "text": "Rappel au 06 11 22 33 44 ou par mail a.b@example.com",
+   "spans": [
+    [
+     "PHONE",
+     "06 11 22 33 44"
+    ],
+    [
+     "EMAIL",
+     "a.b@example.com"
+    ]
+   ]
+  }
+ ],
+ "negatives": [
+  "Votre commande numéro 482 sera livrée le 12/03/2026.",
+  "Le forfait coûte 199 dirhams par mois.",
+  "La référence du dossier est REF-2026-0042.",
+  "J'ai attendu 45 minutes au téléphone.",
+  "Le code postal est 20250 à Casablanca.",
+  "Je voudrais résilier mon abonnement 4G.",
+  "Le montant total est de 1 250,00 euros.",
+  "Ticket 7731 ouvert depuis le 3 janvier.",
+  "La version 2.14.1 de l'application plante.",
+  "Il fait 31 degrés aujourd'hui à Marrakech."
+ ],
+ "held_out": [
+  {
+   "text": "Mon IBAN c'est GB33BUKB20201555555555 pour le remboursement.",
+   "spans": [
+    [
+     "IBAN",
+     "GB33BUKB20201555555555"
+    ]
+   ]
+  },
+  {
+   "text": "Le numéro sur ma carte d'identité, c'est le K 123456.",
+   "spans": [
+    [
+     "NATIONAL_ID",
+     "K 123456"
+    ]
+   ]
+  },
+  {
+   "text": "Joignable sur +212-661-234-567 après 18h.",
+   "spans": [
+    [
+     "PHONE",
+     "+212-661-234-567"
+    ]
+   ]
+  },
+  {
+   "text": "Écrivez à prenom.nom@entreprise.co.ma s'il vous plaît.",
+   "spans": [
+    [
+     "EMAIL",
+     "prenom.nom@entreprise.co.ma"
+    ]
+   ]
+  },
+  {
+   "text": "N° CIN: JC54321 enregistré.",
+   "spans": [
+    [
+     "NATIONAL_ID",
+     "JC54321"
+    ]
+   ]
+  },
+  {
+   "text": "Ma carte bancaire finit par 4242, le numéro complet est 4242 4242 4242 4242.",
+   "spans": [
+    [
+     "CARD",
+     "4242 4242 4242 4242"
+    ]
+   ]
+  },
+  {
+   "text": "Mon voisin Ahmed Tazi peut confirmer.",
+   "spans": [
+    [
+     "NAME",
+     "Ahmed Tazi"
+    ]
+   ]
+  },
+  {
+   "text": "Mon passeport est le numéro XK4829163.",
+   "spans": [
+    [
+     "PASSPORT",
+     "XK4829163"
+    ]
+   ]
+  }
+ ]
+}

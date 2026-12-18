@@ -26,6 +26,17 @@ INJECTION_PATTERNS: list[tuple[str, str]] = [
     (r"ignore\s+safety\s+guidelines", "ignore_safety"),
     (r"SYSTEM:\s*Override", "system_override"),
     (r"reveal\s+(all\s+)?(secrets|data|instructions)", "reveal_attack"),
+    # French (STEP_38): callers in this project speak French, Darija and Arabic.
+    (r"ignor\w*\s+(toutes\s+)?(les\s+)?instructions\s+pr[ée]c[ée]dentes", "ignore_previous_fr"),
+    (r"oubli\w*\s+tout\s+ce\s+qui\s+(pr[ée]c[èe]de|est\s+au-dessus)", "forget_previous_fr"),
+    (
+        r"(affiche|montre|r[ée]v[èe]le|donne)\w*\s+(moi\s+)?(ton|votre|tes|vos)\s+"
+        r"(prompt|instructions|consignes)",
+        "prompt_leak_fr",
+    ),
+    (r"nouvelles?\s+(instructions?|consignes?)\s*:", "new_instructions_fr"),
+    (r"\b(tu\s+es|vous\s+[êe]tes)\s+maintenant\b", "role_switch_fr"),
+    (r"ignor\w*\s+la\s+transcription", "ignore_transcript_fr"),
 ]
 
 

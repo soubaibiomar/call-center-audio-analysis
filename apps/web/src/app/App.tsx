@@ -49,6 +49,11 @@ const DashboardPage = lazy(() =>
         default: m.DashboardPage,
     })),
 );
+const SecurityPage = lazy(() =>
+    import("../features/security/SecurityPage").then((m) => ({
+        default: m.SecurityPage,
+    })),
+);
 const CoachingPage = lazy(() =>
     import("../features/coaching/CoachingPage").then((m) => ({
         default: m.CoachingPage,
@@ -153,7 +158,7 @@ const routes = [
         path: "/settings",
         name: "Settings",
         icon: Gear,
-        description: "Manage workspace preferences and access.",
+        description: "See your access, role permissions and data protection.",
     },
     {
         path: "/health",
@@ -461,6 +466,8 @@ function FeaturePage({
             <ReportWorkspace kind="knowledge" />
         ) : path === "/coaching" ? (
             <CoachingPage />
+        ) : path === "/settings" ? (
+            <SecurityPage />
         ) : (
             <WorkspacePage name={name} description={description} />
         );
