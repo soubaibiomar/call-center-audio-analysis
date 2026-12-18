@@ -313,3 +313,55 @@
     width: 28%;
     overflow-wrap: normal;
 }
+
+/* STEP_36 approval and deployment. */
+.deployment {
+    margin-bottom: 16px;
+}
+.deployment .muted {
+    font-size: 12px;
+}
+.decision-confirm {
+    border: 1px solid #d9dfd6;
+    border-radius: 12px;
+    background: #f6f6f3;
+    padding: 12px 14px;
+    margin: 12px 0;
+    display: grid;
+    gap: 10px;
+}
+.decision-confirm legend {
+    font-weight: 600;
+    padding: 0 4px;
+}
+.decision-confirm label {
+    display: grid;
+    gap: 4px;
+    font-size: 13px;
+}
+.decision-confirm textarea {
+    min-height: 64px;
+}
+.decision-confirm input {
+    max-width: 120px;
+}
+.blocked-actions {
+    margin: 10px 0 0;
+    padding-left: 18px;
+    font-size: 13px;
+    color: #56645d;
+}
+.audit-trail {
+    font-size: 13px;
+    padding-left: 18px;
+    display: grid;
+    gap: 6px;
+}
+.deployment .pill.uncertain {
+    background: #fff4e0;
+    color: #6f4513;
+}
+.deployment .pill.failed {
+    background: #fbe9e4;
+    color: #8a2f1c;
+}

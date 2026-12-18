@@ -1,0 +1,53 @@
+ apps/web/scripts/generate-api.mjs                  |   6 +
+ .../web/src/features/learning/ModelDeployments.tsx | 323 +++++++++
+ apps/web/src/features/learning/deployment.test.tsx | 149 +++++
+ apps/web/src/features/learning/learning.css        |  52 ++
+ apps/web/src/features/models/ModelsPage.tsx        |   8 +-
+ apps/web/src/lib/api/client.ts                     |   4 +-
+ apps/web/src/lib/api/generated.ts                  |  55 +-
+ apps/web/src/lib/api/schema.generated.json         | 362 +++++++++++
+ apps/web/src/lib/api/validators.generated.d.mts    |   3 +
+ apps/web/src/lib/api/validators.generated.mjs      |   2 +-
+ configs/registry/asr-gates.json                    |  10 +
+ docs/api/openapi.json                              | 720 ++++++++++++++++++++-
+ docs/implementation/CURRENT_LIMITATIONS.md         |   9 +
+ docs/implementation/PROGRESS.md                    |  13 +
+ ...ve_canary_deploy_and_rollback_a_model_REPORT.md | 269 ++++++++
+ .../evidence/step36-20261217/backend-tests.txt     | 109 ++++
+ .../evidence/step36-20261217/browser-results.json  |  76 +++
+ .../evidence/step36-20261217/deploy-admin-390.png  | Bin 0 -> 429740 bytes
+ .../step36-20261217/deploy-after-rollback-1440.png | Bin 0 -> 486548 bytes
+ .../step36-20261217/deploy-canary-1440.png         | Bin 0 -> 451466 bytes
+ .../step36-20261217/deploy-real-refused-1440.png   | Bin 0 -> 410501 bytes
+ .../step36-20261217/deploy-supervisor-1024.png     | Bin 0 -> 425620 bytes
+ .../step36-20261217/deploy-supervisor-390.png      | Bin 0 -> 424678 bytes
+ .../step36-20261217/frontend-api-check.txt         |   4 +
+ .../evidence/step36-20261217/frontend-build.txt    | 229 +++++++
+ .../evidence/step36-20261217/frontend-lint.txt     |   4 +
+ .../evidence/step36-20261217/frontend-tests.txt    |   9 +
+ .../step36-20261217/frontend-typecheck.txt         |   3 +
+ .../evidence/step36-20261217/mypy.txt              |   1 +
+ .../evidence/step36-20261217/ruff-format.txt       |   1 +
+ .../evidence/step36-20261217/ruff.txt              |   1 +
+ .../evidence/step36-20261217/serving.json          |  37 ++
+ docs/mlops/MODEL_DEPLOYMENT.md                     |  78 +++
+ migrations/versions/0011_model_decisions.py        |  68 ++
+ ml/evaluation/check_serving.py                     | 153 +++++
+ ml/registry/gates.py                               | 177 +++++
+ ml/registry/serving.py                             | 140 ++++
+ scripts/preview_workspace.py                       |  48 ++
+ services/api/app.py                                |   2 +
+ services/api/db/admin.py                           |   1 +
+ services/api/db/models.py                          |  30 +
+ services/api/db/settings.py                        |   2 +-
+ services/api/model_deploy/__init__.py              |   1 +
+ services/api/model_deploy/contracts.py             |  95 +++
+ services/api/model_deploy/router.py                |  34 +
+ services/api/model_deploy/service.py               | 317 +++++++++
+ tests/api/test_api.py                              |   2 +-
+ tests/frontend/model_deployment.mjs                | 263 ++++++++
+ tests/mlops/conftest.py                            |   4 +
+ tests/mlops/test_deployment.py                     | 208 ++++++
+ tests/mlops/test_gates.py                          | 105 +++
+ tests/mlops/test_serving.py                        | 103 +++
+ 52 files changed, 4266 insertions(+), 24 deletions(-)

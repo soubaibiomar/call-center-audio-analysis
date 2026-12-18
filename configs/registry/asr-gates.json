@@ -1,0 +1,10 @@
+{
+  "schema_version": "asr-gates-v1",
+  "min_reference_words": 1000,
+  "max_word_error_regression": 0,
+  "required_languages": ["ar", "ary", "en", "fr"],
+  "max_latency_ratio": 1.1,
+  "max_p95_real_time_factor": 0.5,
+  "max_peak_vram_mib": 3600,
+  "min_serving_clips": 16
+}

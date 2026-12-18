@@ -1,0 +1,76 @@
+{
+  "assertions": [
+    "real candidate: 2 criteria failed and 1 not measured, approval impossible, rejected",
+    "synthetic candidate: evaluate, approve, shadow, canary 10%, deploy, rollback; current model restored and both steps audited",
+    "supervisors see states, criteria and history without any action button",
+    "agents get 403 on the deployment list"
+  ],
+  "screenshots": [
+    {
+      "name": "deploy-real-refused-1440",
+      "width": 1440,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "deploy-canary-1440",
+      "width": 1440,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "deploy-after-rollback-1440",
+      "width": 1440,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "deploy-supervisor-1024",
+      "width": 1024,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "deploy-supervisor-390",
+      "width": 390,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "deploy-admin-390",
+      "width": 390,
+      "horizontalOverflow": false
+    }
+  ],
+  "axe": [
+    {
+      "name": "deploy-real-refused-1440",
+      "violations": []
+    },
+    {
+      "name": "deploy-canary-1440",
+      "violations": []
+    },
+    {
+      "name": "deploy-after-rollback-1440",
+      "violations": []
+    },
+    {
+      "name": "deploy-supervisor-1024",
+      "violations": []
+    },
+    {
+      "name": "deploy-supervisor-390",
+      "violations": []
+    },
+    {
+      "name": "deploy-admin-390",
+      "violations": []
+    }
+  ],
+  "httpErrors": [],
+  "pageErrors": [],
+  "uiDecisionMilliseconds": {
+    "evaluate": 339,
+    "approve": 359,
+    "shadow": 248,
+    "canary": 237,
+    "deploy": 223,
+    "rollback": 235
+  }
+}

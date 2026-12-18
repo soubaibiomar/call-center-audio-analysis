@@ -1365,6 +1365,34 @@
         "title": "AudioReceipt",
         "type": "object"
       },
+      "Blocked": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "evaluate",
+              "approve",
+              "reject",
+              "shadow",
+              "canary",
+              "deploy",
+              "rollback"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "reason"
+        ],
+        "title": "Blocked",
+        "type": "object"
+      },
       "Body_analyze_api_v1_calls_analyze_post": {
         "properties": {
           "audio": {
@@ -2731,6 +2759,145 @@
         "title": "DecisionInput",
         "type": "object"
       },
+      "DecisionRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "evaluate",
+              "approve",
+              "reject",
+              "shadow",
+              "canary",
+              "deploy",
+              "rollback"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "expected_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Expected Sha256",
+            "type": "string"
+          },
+          "percent": {
+            "anyOf": [
+              {
+                "maximum": 50.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Percent"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 10,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "expected_sha256",
+          "reason"
+        ],
+        "title": "DecisionRequest",
+        "type": "object"
+      },
+      "DecisionView": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "evaluate",
+              "approve",
+              "reject",
+              "shadow",
+              "canary",
+              "deploy",
+              "rollback",
+              "install",
+              "replace",
+              "restore"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "actor_user_id": {
+            "format": "uuid",
+            "title": "Actor User Id",
+            "type": "string"
+          },
+          "checksum_sha256": {
+            "title": "Checksum Sha256",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "from_state": {
+            "enum": [
+              "candidate",
+              "evaluated",
+              "approved",
+              "shadow",
+              "canary",
+              "deployed",
+              "retired",
+              "rejected"
+            ],
+            "title": "From State",
+            "type": "string"
+          },
+          "percent": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Percent"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "to_state": {
+            "enum": [
+              "candidate",
+              "evaluated",
+              "approved",
+              "shadow",
+              "canary",
+              "deployed",
+              "retired",
+              "rejected"
+            ],
+            "title": "To State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "from_state",
+          "to_state",
+          "reason",
+          "percent",
+          "actor_user_id",
+          "checksum_sha256",
+          "created_at"
+        ],
+        "title": "DecisionView",
+        "type": "object"
+      },
       "DegradationView": {
         "additionalProperties": false,
         "properties": {
@@ -2785,6 +2952,124 @@
           "gpu_oom_events"
         ],
         "title": "DegradationView",
+        "type": "object"
+      },
+      "DeploymentPage": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/DeploymentView"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "DeploymentPage",
+        "type": "object"
+      },
+      "DeploymentView": {
+        "additionalProperties": false,
+        "properties": {
+          "allowed": {
+            "items": {
+              "enum": [
+                "evaluate",
+                "approve",
+                "reject",
+                "shadow",
+                "canary",
+                "deploy",
+                "rollback"
+              ],
+              "type": "string"
+            },
+            "title": "Allowed",
+            "type": "array"
+          },
+          "blocked": {
+            "items": {
+              "$ref": "#/components/schemas/Blocked"
+            },
+            "title": "Blocked",
+            "type": "array"
+          },
+          "checksum_sha256": {
+            "title": "Checksum Sha256",
+            "type": "string"
+          },
+          "family": {
+            "title": "Family",
+            "type": "string"
+          },
+          "gates": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GateReport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/DecisionView"
+            },
+            "title": "History",
+            "type": "array"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "percent": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Percent"
+          },
+          "state": {
+            "enum": [
+              "candidate",
+              "evaluated",
+              "approved",
+              "shadow",
+              "canary",
+              "deployed",
+              "retired",
+              "rejected"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "family",
+          "version",
+          "checksum_sha256",
+          "state",
+          "percent",
+          "gates",
+          "allowed",
+          "blocked",
+          "history"
+        ],
+        "title": "DeploymentView",
         "type": "object"
       },
       "EmotionResult": {
@@ -3264,6 +3549,83 @@
           "scheduled_windows"
         ],
         "title": "FlushReceipt",
+        "type": "object"
+      },
+      "Gate": {
+        "additionalProperties": false,
+        "properties": {
+          "measured": {
+            "maxLength": 300,
+            "title": "Measured",
+            "type": "string"
+          },
+          "name": {
+            "enum": [
+              "artifact_integrity",
+              "test_improvement",
+              "no_slice_regression",
+              "language_coverage",
+              "sufficient_evidence",
+              "serving_health",
+              "latency",
+              "gpu_memory"
+            ],
+            "title": "Name",
+            "type": "string"
+          },
+          "required": {
+            "maxLength": 300,
+            "title": "Required",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "passed",
+              "failed",
+              "not_measured"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "status",
+          "measured",
+          "required"
+        ],
+        "title": "Gate",
+        "type": "object"
+      },
+      "GateReport": {
+        "additionalProperties": false,
+        "properties": {
+          "gates": {
+            "items": {
+              "$ref": "#/components/schemas/Gate"
+            },
+            "maxItems": 8,
+            "minItems": 8,
+            "title": "Gates",
+            "type": "array"
+          },
+          "model_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Model Sha256",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": "gate-report-v1",
+            "default": "gate-report-v1",
+            "title": "Schema Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "model_sha256",
+          "gates"
+        ],
+        "title": "GateReport",
         "type": "object"
       },
       "GpuSnapshot": {
@@ -17643,6 +18005,159 @@
         "summary": "Me"
       }
     },
+    "/api/v1/model-deployments": {
+      "get": {
+        "operationId": "deployments_api_v1_model_deployments_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeploymentPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Method Not Allowed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unsupported Media Type"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Gateway"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Deployments"
+      }
+    },
     "/api/v1/model-versions": {
       "get": {
         "operationId": "models_api_v1_model_versions_get",
@@ -17820,6 +18335,181 @@
           }
         ],
         "summary": "Models"
+      }
+    },
+    "/api/v1/model-versions/{model_id}/decisions": {
+      "post": {
+        "operationId": "decide_api_v1_model_versions__model_id__decisions_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Model Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeploymentView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Method Not Allowed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unsupported Media Type"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Gateway"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Decide"
       }
     },
     "/api/v1/training-records": {

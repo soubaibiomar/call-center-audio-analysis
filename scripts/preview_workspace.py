@@ -397,6 +397,50 @@ def step35_seed(session: Session, tenant: str, users: dict[str, str]) -> None:
     record_entry(session, tenant, RegistryEntry.model_validate_json(path.read_bytes()))
 
 
+def step36_seed(session: Session, tenant: str, users: dict[str, str]) -> None:
+    """The real run and its measured serving check, the current model as champion, and one
+    synthetic candidate that passes every criterion, to walk the whole path in the browser."""
+    import tempfile
+
+    from ml.registry.entry import RegistryEntry
+    from ml.registry.gates import ServingCheck
+    from ml.training.summary import TrainingSummary, summarize
+    from services.api.model_deploy.service import install_champion, record_serving
+    from services.api.training.service import record_entry, record_run
+    from tests.mlops.receipts import SHA, write
+    from tests.mlops.test_gates import complete, entry, serving
+
+    step35_seed(session, tenant, users)
+    real = json.loads(Path("docs/implementation/evidence/step36-20261217/serving.json").read_text())
+    record_serving(session, tenant, ServingCheck.model_validate(real["check"]))
+    install_champion(
+        session, tenant, users["admin"], family="asr", version="darija-small-current",
+        sha256=real["check"]["baseline"]["model_sha256"],
+        reason="Model in use before STEP_36, recorded so it can be restored.",
+    )  # fmt: skip
+    with tempfile.TemporaryDirectory() as folder:
+        run, evaluation, _ = write(Path(folder), name="synthetic-demo", words=2000)
+        demo: TrainingSummary = complete(summarize(run, evaluation))
+    from ml.datasets.snapshot import Card
+
+    # A labelled copy of the real card, so the list shows what this synthetic version is.
+    real_card = Card.model_validate_json(Path("docs/data/cards/cv22-fr-v1.json").read_bytes())
+    demo_card = Card.model_validate(
+        real_card.model_dump(mode="json")
+        | {"name": "synthetic-demo", "dataset_sha256": SHA["dataset"]}
+    )
+    session.add(
+        DatasetVersion(
+            tenant_id=tenant, name=demo_card.name, dataset_sha256=demo_card.dataset_sha256,
+            parent_sha256=None, card_json=demo_card.model_dump_json(), registered_by=users["admin"],
+        )
+    )  # fmt: skip
+    session.flush()
+    record_run(session, tenant, users["supervisor"], demo)
+    record_entry(session, tenant, RegistryEntry.model_validate(entry(demo).model_dump()))
+    record_serving(session, tenant, serving(demo))
+
+
 def main() -> None:
     step = os.getenv("PROJECT28_PREVIEW_STEP", "23")
     port = int(os.getenv("PROJECT28_PREVIEW_PORT", "8784"))
@@ -414,6 +458,7 @@ def main() -> None:
         "33",
         "34",
         "35",
+        "36",
     } or port not in {
         8784,
         8786,
@@ -428,6 +473,7 @@ def main() -> None:
         8804,
         8806,
         8807,
+        8808,
     }:
         raise ValueError("Unsupported isolated preview")
     admin_url = Path(os.environ["PROJECT28_TEST_ADMIN_URL_FILE"]).read_text().strip()
@@ -584,6 +630,8 @@ def main() -> None:
             step34_seed(session, tenant, users)
         if step == "35":
             step35_seed(session, tenant, users)
+        if step == "36":
+            step36_seed(session, tenant, users)
     now = int(time.time())
     tokens = {
         role: jwt.encode(

@@ -1,0 +1,37 @@
+{
+  "check": {
+    "schema_version": "serving-check-v1",
+    "baseline": {
+      "model_sha256": "1e015c7f6dba2ceeb12da5f5ab23d480caba557f919d956d382c37a78144d4ba",
+      "clips": 19,
+      "errors": 0,
+      "load_seconds": 70.134,
+      "p50_seconds": 0.5361,
+      "p95_seconds": 0.7575,
+      "p95_real_time_factor": 0.1925,
+      "peak_vram_mib": 1190,
+      "device": "NVIDIA GeForce RTX 3050 Laptop GPU"
+    },
+    "candidate": {
+      "model_sha256": "29eed65baeaee6a8e5729371cdee5e24ecc93c36836ea7c1b8c69b732a77b174",
+      "clips": 19,
+      "errors": 0,
+      "load_seconds": 52.565,
+      "p50_seconds": 0.629,
+      "p95_seconds": 0.8149,
+      "p95_real_time_factor": 0.2024,
+      "peak_vram_mib": 1190,
+      "device": "NVIDIA GeForce RTX 3050 Laptop GPU"
+    }
+  },
+  "rehearsal": {
+    "activate_seconds": 128.615,
+    "rollback_seconds": 38.609,
+    "restored_sha256": "1e015c7f6dba2ceeb12da5f5ab23d480caba557f919d956d382c37a78144d4ba",
+    "restored_is_previous": true,
+    "answers_identical_after_rollback": true,
+    "candidate_answers_differed": false,
+    "wrong_hash_refused": true,
+    "clips": 19
+  }
+}

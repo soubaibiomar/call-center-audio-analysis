@@ -947,3 +947,16 @@ of weights verified) and linked to the platform; Model lab shows an experiment t
 registry card. Provenance 5 of 5 facts; evaluation completeness 3 of 5 slices. Tests: MLflow 5;
 full Linux backend 661 passed with the same environmental failures; frontend 79; Chrome 4 views,
 0 axe violations. Nothing is deployed. STEP_36 next.
+
+## STEP_36 execution — 2026-12-18
+
+DONE — PASS WITH LIMITATIONS. Added eight release criteria, a decision state machine
+(candidate, evaluated, approved, shadow, canary, deployed, retired, rejected) with an
+administrator approval that the training requester cannot give, an append-only
+`model_decisions` table (migration 0011), and serving rules (hash check, health check, shadow,
+canary with fallback, rollback). Real GPU check: 0 errors on 19 clips for both models, p95 0.76
+vs 0.81 s, 1,190 MiB, rollback 38.6 s restoring the exact previous hash. The real STEP_34
+candidate fails 2 criteria with 1 not measured and was rejected; the full path was shown with a
+labelled synthetic candidate. Tests: deployment 8 on PostgreSQL, criteria and serving 17; full
+backend 669 passed with the same environmental failures; frontend 82; Chrome 6 views, 0 axe
+violations. The faster-whisper worker is not connected yet. STEP_37 next.

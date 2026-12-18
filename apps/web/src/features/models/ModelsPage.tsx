@@ -3,6 +3,7 @@ import { useSession } from "../../app/auth";
 import type { ModelVersionPage } from "../../lib/api/generated";
 import { useApiQuery } from "../../lib/api/queries";
 import { DatasetVersions } from "../learning/DatasetVersions";
+import { ModelDeployments } from "../learning/ModelDeployments";
 import { TrainingRuns } from "../learning/TrainingRuns";
 import { ReportWorkspace } from "../workspace/ReportWorkspace";
 import {
@@ -31,10 +32,10 @@ export function ModelsPage() {
                 <Link to="/models/active-learning">Annotation priorities</Link>
             </p>
             <div className="data-notice">
-                <strong>Training and promotion controls are unavailable</strong>
+                <strong>Training cannot be started here</strong>
                 <span>
-                    This page does not start training, change defaults or claim
-                    that a candidate improved.
+                    A model changes only through the recorded approval steps
+                    below. Nothing here claims that a candidate improved.
                 </span>
             </div>
             {!admin ? (
@@ -95,6 +96,7 @@ export function ModelsPage() {
             )}
             <DatasetVersions />
             <TrainingRuns />
+            <ModelDeployments />
             <ReportWorkspace kind="receipts" />
         </>
     );

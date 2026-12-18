@@ -2031,6 +2031,173 @@
         "title": "TrainingRunPage",
         "type": "object"
       },
+      "DeploymentPage": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/DeploymentView"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "DeploymentPage",
+        "type": "object"
+      },
+      "DeploymentView": {
+        "additionalProperties": false,
+        "properties": {
+          "allowed": {
+            "items": {
+              "enum": [
+                "evaluate",
+                "approve",
+                "reject",
+                "shadow",
+                "canary",
+                "deploy",
+                "rollback"
+              ],
+              "type": "string"
+            },
+            "title": "Allowed",
+            "type": "array"
+          },
+          "blocked": {
+            "items": {
+              "$ref": "#/components/schemas/Blocked"
+            },
+            "title": "Blocked",
+            "type": "array"
+          },
+          "checksum_sha256": {
+            "title": "Checksum Sha256",
+            "type": "string"
+          },
+          "family": {
+            "title": "Family",
+            "type": "string"
+          },
+          "gates": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GateReport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/DecisionView"
+            },
+            "title": "History",
+            "type": "array"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "percent": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Percent"
+          },
+          "state": {
+            "enum": [
+              "candidate",
+              "evaluated",
+              "approved",
+              "shadow",
+              "canary",
+              "deployed",
+              "retired",
+              "rejected"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "family",
+          "version",
+          "checksum_sha256",
+          "state",
+          "percent",
+          "gates",
+          "allowed",
+          "blocked",
+          "history"
+        ],
+        "title": "DeploymentView",
+        "type": "object"
+      },
+      "DecisionRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "evaluate",
+              "approve",
+              "reject",
+              "shadow",
+              "canary",
+              "deploy",
+              "rollback"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "expected_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Expected Sha256",
+            "type": "string"
+          },
+          "percent": {
+            "anyOf": [
+              {
+                "maximum": 50,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Percent"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 10,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "expected_sha256",
+          "reason"
+        ],
+        "title": "DecisionRequest",
+        "type": "object"
+      },
       "PermissionRequest": {
         "additionalProperties": false,
         "properties": {
@@ -4747,6 +4914,155 @@
         "title": "Provenance",
         "type": "object"
       },
+      "Blocked": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "evaluate",
+              "approve",
+              "reject",
+              "shadow",
+              "canary",
+              "deploy",
+              "rollback"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "reason"
+        ],
+        "title": "Blocked",
+        "type": "object"
+      },
+      "GateReport": {
+        "additionalProperties": false,
+        "properties": {
+          "gates": {
+            "items": {
+              "$ref": "#/components/schemas/Gate"
+            },
+            "maxItems": 8,
+            "minItems": 8,
+            "title": "Gates",
+            "type": "array"
+          },
+          "model_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Model Sha256",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": "gate-report-v1",
+            "default": "gate-report-v1",
+            "title": "Schema Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "model_sha256",
+          "gates"
+        ],
+        "title": "GateReport",
+        "type": "object"
+      },
+      "DecisionView": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "evaluate",
+              "approve",
+              "reject",
+              "shadow",
+              "canary",
+              "deploy",
+              "rollback",
+              "install",
+              "replace",
+              "restore"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "actor_user_id": {
+            "format": "uuid",
+            "title": "Actor User Id",
+            "type": "string"
+          },
+          "checksum_sha256": {
+            "title": "Checksum Sha256",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "from_state": {
+            "enum": [
+              "candidate",
+              "evaluated",
+              "approved",
+              "shadow",
+              "canary",
+              "deployed",
+              "retired",
+              "rejected"
+            ],
+            "title": "From State",
+            "type": "string"
+          },
+          "percent": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Percent"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "to_state": {
+            "enum": [
+              "candidate",
+              "evaluated",
+              "approved",
+              "shadow",
+              "canary",
+              "deployed",
+              "retired",
+              "rejected"
+            ],
+            "title": "To State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "from_state",
+          "to_state",
+          "reason",
+          "percent",
+          "actor_user_id",
+          "checksum_sha256",
+          "created_at"
+        ],
+        "title": "DecisionView",
+        "type": "object"
+      },
       "ReviewSnapshot": {
         "additionalProperties": false,
         "properties": {
@@ -5807,6 +6123,52 @@
           "sufficient_evidence"
         ],
         "title": "TrainingSummary",
+        "type": "object"
+      },
+      "Gate": {
+        "additionalProperties": false,
+        "properties": {
+          "measured": {
+            "maxLength": 300,
+            "title": "Measured",
+            "type": "string"
+          },
+          "name": {
+            "enum": [
+              "artifact_integrity",
+              "test_improvement",
+              "no_slice_regression",
+              "language_coverage",
+              "sufficient_evidence",
+              "serving_health",
+              "latency",
+              "gpu_memory"
+            ],
+            "title": "Name",
+            "type": "string"
+          },
+          "required": {
+            "maxLength": 300,
+            "title": "Required",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "passed",
+              "failed",
+              "not_measured"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "status",
+          "measured",
+          "required"
+        ],
+        "title": "Gate",
         "type": "object"
       },
       "PolicyEvidence": {

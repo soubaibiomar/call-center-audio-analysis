@@ -592,3 +592,33 @@ class DatasetVersion(OwnedRecord):
     card_json: Mapped[str] = mapped_column(Text)
     registered_by: Mapped[str] = mapped_column(String(36))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class ModelDecision(OwnedRecord):
+    """Append-only: who moved a model version from one state to another, and why (STEP_36)."""
+
+    __tablename__ = "model_decisions"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["tenant_id", "model_version_id"], ["model_versions.tenant_id", "model_versions.id"]
+        ),
+        ForeignKeyConstraint(
+            ["tenant_id", "related_version_id"], ["model_versions.tenant_id", "model_versions.id"]
+        ),
+        ForeignKeyConstraint(["tenant_id", "actor_user_id"], ["users.tenant_id", "users.id"]),
+        UniqueConstraint(
+            "tenant_id", "model_version_id", "sequence", name="uq_model_decision_sequence"
+        ),
+    )
+    model_version_id: Mapped[str] = mapped_column(String(36))
+    sequence: Mapped[int] = mapped_column(Integer)
+    action: Mapped[str] = mapped_column(String(20))
+    from_state: Mapped[str] = mapped_column(String(20))
+    to_state: Mapped[str] = mapped_column(String(20))
+    checksum_sha256: Mapped[str] = mapped_column(String(64))
+    reason: Mapped[str] = mapped_column(String(500))
+    percent: Mapped[int | None] = mapped_column(Integer)
+    related_version_id: Mapped[str | None] = mapped_column(String(36))
+    gate_report: Mapped[str | None] = mapped_column(Text)
+    actor_user_id: Mapped[str] = mapped_column(String(36))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

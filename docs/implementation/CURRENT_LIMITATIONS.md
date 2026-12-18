@@ -382,3 +382,12 @@ no automatic backup. Its login feature is marked experimental by MLflow. Only on
 logged. The platform keeps a verified copy of the registry facts and does not notice if the
 MLflow files change later, until someone verifies them again. Evaluation covers 3 of 5 planned
 slices: Darija and Arabic are missing.
+
+## Model approval and rollback (STEP_36) — 2026-12-18
+
+The decisions and serving rules work, but the production transcription worker (faster-whisper)
+does not read the serving plan yet, and the STEP_34 candidate is in Transformers format, which
+that worker cannot load. No real candidate has passed the criteria; the full path was shown with
+a synthetic candidate. Rollback was timed once (38.6 s, machine under memory pressure). There is
+no automatic rollback on live error rates. Reasons are free text and are not checked for
+customer details.
