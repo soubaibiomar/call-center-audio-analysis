@@ -40,6 +40,7 @@ from services.api.auth import Authenticator, Principal
 from services.api.datasets.router import datasets_router
 from services.api.db.models import Call, Job
 from services.api.model_deploy.router import model_deploy_router
+from services.api.model_families.router import model_families_router
 from services.api.review_queue.router import review_queue_router
 from services.api.routes.call_reviews import call_reviews_router
 from services.api.routes.jobs import jobs_router
@@ -512,6 +513,7 @@ def create_app(
     router.include_router(datasets_router(db), dependencies=[Depends(principal)])
     router.include_router(training_router(db), dependencies=[Depends(principal)])
     router.include_router(model_deploy_router(db), dependencies=[Depends(principal)])
+    router.include_router(model_families_router(db), dependencies=[Depends(principal)])
     app.include_router(router)
     review_assets = Path(__file__).resolve().parents[2] / "apps/web/dist"
     if review_assets.is_dir():

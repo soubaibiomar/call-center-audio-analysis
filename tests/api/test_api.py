@@ -59,7 +59,7 @@ def test_default_is_fail_closed_and_schema_is_public():
     assert client.get("/ready").status_code == 503
     assert client.get("/api/v1/calls").status_code == 503
     schema = client.get("/openapi.json").json()
-    assert len(schema["paths"]) == 65
+    assert len(schema["paths"]) == 66
     assert schema["paths"]["/api/v1/calls"]["get"]["security"] == [{"HTTPBearer": []}]
     assert "ErrorResponse" in schema["components"]["schemas"]
     assert client.get("/docs").status_code == 404

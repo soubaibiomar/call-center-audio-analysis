@@ -365,3 +365,47 @@
     background: #fbe9e4;
     color: #8a2f1c;
 }
+
+/* STEP_37 learning status per family. */
+.family-task {
+    display: block;
+    font-weight: 400;
+    font-size: 12px;
+    margin-top: 2px;
+}
+.families-table th,
+.families-table td {
+    overflow-wrap: normal;
+    word-break: normal;
+    vertical-align: top;
+}
+/* Seven columns: fixed shares, so labels wrap inside their column instead of overlapping. */
+.families-table thead th:nth-child(1) {
+    width: 15%;
+}
+.families-table thead th:nth-child(2) {
+    width: 13%;
+}
+.families-table thead th:nth-child(3) {
+    width: 11%;
+}
+.families-table thead th:nth-child(4) {
+    width: 14%;
+}
+.families-table thead th:nth-child(5) {
+    width: 14%;
+}
+.families-table thead th:nth-child(6) {
+    width: 11%;
+}
+.families-table thead th:nth-child(7) {
+    width: 22%;
+}
+.families-table .pill {
+    white-space: normal;
+    max-width: 100%;
+}
+.families-table .pill.uncertain {
+    background: #fff4e0;
+    color: #6f4513;
+}

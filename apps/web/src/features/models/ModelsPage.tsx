@@ -4,6 +4,7 @@ import type { ModelVersionPage } from "../../lib/api/generated";
 import { useApiQuery } from "../../lib/api/queries";
 import { DatasetVersions } from "../learning/DatasetVersions";
 import { ModelDeployments } from "../learning/ModelDeployments";
+import { ModelFamilies } from "../learning/ModelFamilies";
 import { TrainingRuns } from "../learning/TrainingRuns";
 import { ReportWorkspace } from "../workspace/ReportWorkspace";
 import {
@@ -97,6 +98,7 @@ export function ModelsPage() {
             <DatasetVersions />
             <TrainingRuns />
             <ModelDeployments />
+            <ModelFamilies />
             <ReportWorkspace kind="receipts" />
         </>
     );

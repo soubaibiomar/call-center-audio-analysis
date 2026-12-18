@@ -1,0 +1,42 @@
+ apps/web/scripts/generate-api.mjs                  |   2 +
+ apps/web/src/features/learning/ModelFamilies.tsx   | 123 +++++++
+ apps/web/src/features/learning/families.test.tsx   |  97 ++++++
+ apps/web/src/features/learning/learning.css        |  44 +++
+ apps/web/src/features/models/ModelsPage.tsx        |   2 +
+ apps/web/src/lib/api/client.ts                     |   2 +-
+ apps/web/src/lib/api/generated.ts                  |  37 ++-
+ apps/web/src/lib/api/schema.generated.json         | 200 ++++++++++++
+ apps/web/src/lib/api/validators.generated.d.mts    |   1 +
+ apps/web/src/lib/api/validators.generated.mjs      |   2 +-
+ docs/api/openapi.json                              | 353 +++++++++++++++++++++
+ docs/implementation/CURRENT_LIMITATIONS.md         |   7 +
+ docs/implementation/PROGRESS.md                    |  12 +
+ ..._interfaces_for_other_neural_networks_REPORT.md | 236 ++++++++++++++
+ .../evidence/step37-20261218/backend-tests.txt     | 109 +++++++
+ .../evidence/step37-20261218/browser-results.json  |  38 +++
+ .../evidence/step37-20261218/families-1024.png     | Bin 0 -> 116164 bytes
+ .../evidence/step37-20261218/families-1440.png     | Bin 0 -> 106144 bytes
+ .../evidence/step37-20261218/families-390.png      | Bin 0 -> 96903 bytes
+ .../step37-20261218/family-status-preview.txt      |   4 +
+ .../step37-20261218/frontend-api-check.txt         |   4 +
+ .../evidence/step37-20261218/frontend-build.txt    | 224 +++++++++++++
+ .../evidence/step37-20261218/frontend-lint.txt     |   4 +
+ .../evidence/step37-20261218/frontend-tests.txt    |   9 +
+ .../step37-20261218/frontend-typecheck.txt         |   3 +
+ .../evidence/step37-20261218/mypy.txt              |   1 +
+ .../evidence/step37-20261218/ruff-format.txt       |   1 +
+ .../evidence/step37-20261218/ruff.txt              |   1 +
+ docs/mlops/MODEL_FAMILIES.md                       |  57 ++++
+ ml/evaluation/diarization.py                       |  28 ++
+ ml/evaluation/qa_agreement.py                      |  30 ++
+ ml/families.py                                     | 160 ++++++++++
+ ml/training/labels.py                              |  88 +++++
+ scripts/preview_workspace.py                       |  10 +-
+ services/api/app.py                                |   2 +
+ services/api/model_families/__init__.py            |   0
+ services/api/model_families/router.py              |  26 ++
+ services/api/model_families/service.py             | 110 +++++++
+ tests/api/test_api.py                              |   2 +-
+ tests/frontend/model_families.mjs                  |  99 ++++++
+ tests/ml/test_families.py                          | 171 ++++++++++
+ 41 files changed, 2292 insertions(+), 7 deletions(-)

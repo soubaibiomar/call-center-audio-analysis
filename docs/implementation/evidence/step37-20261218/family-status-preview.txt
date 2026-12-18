@@ -1,0 +1,4 @@
+asr trained not_validated {'train': 0, 'evaluation': 0, 'unusable': 0} 1 darija-small-current 2
+diarization no_trainer not_validated {'train': 0, 'evaluation': 0, 'unusable': 0} 0 None 4
+emotion no_trainer not_validated {'train': 0, 'evaluation': 0, 'unusable': 0} 0 None 4
+qa no_trainer not_validated {'train': 0, 'evaluation': 0, 'unusable': 0} 0 None 3

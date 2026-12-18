@@ -397,7 +397,7 @@ def step35_seed(session: Session, tenant: str, users: dict[str, str]) -> None:
     record_entry(session, tenant, RegistryEntry.model_validate_json(path.read_bytes()))
 
 
-def step36_seed(session: Session, tenant: str, users: dict[str, str]) -> None:
+def step36_seed(session: Session, tenant: str, users: dict[str, str], *, demo: bool = True) -> None:
     """The real run and its measured serving check, the current model as champion, and one
     synthetic candidate that passes every criterion, to walk the whole path in the browser."""
     import tempfile
@@ -418,6 +418,8 @@ def step36_seed(session: Session, tenant: str, users: dict[str, str]) -> None:
         sha256=real["check"]["baseline"]["model_sha256"],
         reason="Model in use before STEP_36, recorded so it can be restored.",
     )  # fmt: skip
+    if not demo:  # STEP_37 shows real runs only
+        return
     with tempfile.TemporaryDirectory() as folder:
         run, evaluation, _ = write(Path(folder), name="synthetic-demo", words=2000)
         demo: TrainingSummary = complete(summarize(run, evaluation))
@@ -459,6 +461,7 @@ def main() -> None:
         "34",
         "35",
         "36",
+        "37",
     } or port not in {
         8784,
         8786,
@@ -474,6 +477,7 @@ def main() -> None:
         8806,
         8807,
         8808,
+        8809,
     }:
         raise ValueError("Unsupported isolated preview")
     admin_url = Path(os.environ["PROJECT28_TEST_ADMIN_URL_FILE"]).read_text().strip()
@@ -630,8 +634,8 @@ def main() -> None:
             step34_seed(session, tenant, users)
         if step == "35":
             step35_seed(session, tenant, users)
-        if step == "36":
-            step36_seed(session, tenant, users)
+        if step in {"36", "37"}:
+            step36_seed(session, tenant, users, demo=step == "36")
     now = int(time.time())
     tokens = {
         role: jwt.encode(

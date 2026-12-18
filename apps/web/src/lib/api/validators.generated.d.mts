@@ -35,6 +35,7 @@ export declare function ActiveLearningQueue(data: unknown): boolean;
 export declare function DatasetVersionPage(data: unknown): boolean;
 export declare function TrainingRunPage(data: unknown): boolean;
 export declare function DeploymentPage(data: unknown): boolean;
+export declare function FamilyPage(data: unknown): boolean;
 export declare function DeploymentView(data: unknown): boolean;
 export declare function DecisionRequest(data: unknown): boolean;
 export declare function PermissionRequest(data: unknown): boolean;

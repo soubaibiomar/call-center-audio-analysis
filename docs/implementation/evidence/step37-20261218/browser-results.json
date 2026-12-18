@@ -1,0 +1,38 @@
+{
+  "families": {
+    "asr": "Trained: 1 real run",
+    "diarization": "Not trained: no trainer",
+    "emotion": "Not trained: no trainer",
+    "qa": "Not trained: no trainer"
+  },
+  "screenshots": [
+    {
+      "width": 1440,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 1024,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 390,
+      "horizontalOverflow": false
+    }
+  ],
+  "axe": [
+    {
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "violations": []
+    },
+    {
+      "width": 390,
+      "violations": []
+    }
+  ],
+  "httpErrors": [],
+  "pageErrors": []
+}

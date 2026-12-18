@@ -391,3 +391,10 @@ that worker cannot load. No real candidate has passed the criteria; the full pat
 a synthetic candidate. Rollback was timed once (38.6 s, machine under memory pressure). There is
 no automatic rollback on live error rates. Reasons are free text and are not checked for
 customer details.
+
+## Model families (STEP_37) — 2026-12-18
+
+Only ASR has a trainer and one recorded run. Speaker separation, emotion and QA scoring have
+contracts, label counting and evaluation functions, but no trainer; the speaker-time error and QA
+agreement functions have only been run on synthetic fixtures. The label minimums are project
+policy, not validated values. The status endpoint reads every approved review on each request.

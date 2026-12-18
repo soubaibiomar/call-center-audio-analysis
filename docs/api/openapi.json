@@ -3535,6 +3535,176 @@
         "title": "EvidenceCallView",
         "type": "object"
       },
+      "FamilyContract": {
+        "additionalProperties": false,
+        "properties": {
+          "evaluation": {
+            "description": "Python function that computes the metric",
+            "title": "Evaluation",
+            "type": "string"
+          },
+          "family": {
+            "enum": [
+              "asr",
+              "diarization",
+              "emotion",
+              "qa"
+            ],
+            "title": "Family",
+            "type": "string"
+          },
+          "fixed_blockers": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Fixed Blockers",
+            "type": "array"
+          },
+          "label_source": {
+            "description": "Where verified labels are kept",
+            "title": "Label Source",
+            "type": "string"
+          },
+          "label_unit": {
+            "title": "Label Unit",
+            "type": "string"
+          },
+          "lower_is_better": {
+            "title": "Lower Is Better",
+            "type": "boolean"
+          },
+          "metric": {
+            "title": "Metric",
+            "type": "string"
+          },
+          "min_eval_labels": {
+            "minimum": 1.0,
+            "title": "Min Eval Labels",
+            "type": "integer"
+          },
+          "min_train_labels": {
+            "minimum": 1.0,
+            "title": "Min Train Labels",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "task": {
+            "title": "Task",
+            "type": "string"
+          },
+          "trainer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Python module that trains, or None if none exists",
+            "title": "Trainer"
+          }
+        },
+        "required": [
+          "family",
+          "name",
+          "task",
+          "label_source",
+          "label_unit",
+          "metric",
+          "lower_is_better",
+          "evaluation",
+          "trainer",
+          "min_train_labels",
+          "min_eval_labels"
+        ],
+        "title": "FamilyContract",
+        "type": "object"
+      },
+      "FamilyPage": {
+        "additionalProperties": false,
+        "properties": {
+          "families": {
+            "items": {
+              "$ref": "#/components/schemas/FamilyStatus"
+            },
+            "title": "Families",
+            "type": "array"
+          }
+        },
+        "required": [
+          "families"
+        ],
+        "title": "FamilyPage",
+        "type": "object"
+      },
+      "FamilyStatus": {
+        "additionalProperties": false,
+        "properties": {
+          "blockers": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Blockers",
+            "type": "array"
+          },
+          "completed_runs": {
+            "minimum": 0.0,
+            "title": "Completed Runs",
+            "type": "integer"
+          },
+          "contract": {
+            "$ref": "#/components/schemas/FamilyContract"
+          },
+          "in_use_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "In Use Version"
+          },
+          "labels": {
+            "$ref": "#/components/schemas/LabelCounts"
+          },
+          "status": {
+            "enum": [
+              "trained",
+              "ready_to_train",
+              "collecting_labels",
+              "no_trainer"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "validation": {
+            "enum": [
+              "validated",
+              "not_validated"
+            ],
+            "title": "Validation",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contract",
+          "labels",
+          "completed_runs",
+          "in_use_version",
+          "status",
+          "validation",
+          "blockers"
+        ],
+        "title": "FamilyStatus",
+        "type": "object"
+      },
       "FlushReceipt": {
         "additionalProperties": false,
         "properties": {
@@ -3953,6 +4123,36 @@
           "attempts"
         ],
         "title": "JobStatus",
+        "type": "object"
+      },
+      "LabelCounts": {
+        "additionalProperties": false,
+        "properties": {
+          "evaluation": {
+            "description": "Verified labels kept for evaluation only",
+            "minimum": 0.0,
+            "title": "Evaluation",
+            "type": "integer"
+          },
+          "train": {
+            "description": "Verified labels allowed for training",
+            "minimum": 0.0,
+            "title": "Train",
+            "type": "integer"
+          },
+          "unusable": {
+            "description": "Kept, but uncertain or without training consent",
+            "minimum": 0.0,
+            "title": "Unusable",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "train",
+          "evaluation",
+          "unusable"
+        ],
+        "title": "LabelCounts",
         "type": "object"
       },
       "LanguageCount": {
@@ -18156,6 +18356,159 @@
           }
         ],
         "summary": "Deployments"
+      }
+    },
+    "/api/v1/model-families": {
+      "get": {
+        "operationId": "families_api_v1_model_families_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FamilyPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Method Not Allowed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unsupported Media Type"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Gateway"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Families"
       }
     },
     "/api/v1/model-versions": {

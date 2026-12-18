@@ -960,3 +960,15 @@ candidate fails 2 criteria with 1 not measured and was rejected; the full path w
 labelled synthetic candidate. Tests: deployment 8 on PostgreSQL, criteria and serving 17; full
 backend 669 passed with the same environmental failures; frontend 82; Chrome 6 views, 0 axe
 violations. The faster-whisper worker is not connected yet. STEP_37 next.
+
+## STEP_37 execution — 2026-12-18
+
+DONE — PASS WITH LIMITATIONS. One contract per model family (speech recognition, speaker
+separation, emotion, QA scoring) with label source, metric, evaluation code, trainer and label
+minimums; status computed from facts (a recorded training run, an existing trainer, label
+counts). Typed extraction keeps speaker turns, QA overrides and emotion labels, marking uncertain
+ones unusable. New evaluations: speaker-time error and QA agreement. Model lab shows the status
+per family: ASR "Trained: 1 real run", the three others "Not trained: no trainer", all "Not
+validated". No non-ASR experiment: the emotion data expired and speaker boundaries are not
+verified. Tests: 42 targeted; full backend 674 passed with the same environmental failures;
+frontend 84; Chrome 3 widths, 0 axe violations. STEP_38 next.
