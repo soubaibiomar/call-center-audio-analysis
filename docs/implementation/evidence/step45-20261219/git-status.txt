@@ -1,0 +1,17 @@
+ M docs/implementation/CURRENT_LIMITATIONS.md
+ M docs/implementation/PROGRESS.md
+M  docs/implementation/STEP_12_inventory_datasets_and_build_permission_aware_splits_REPORT.md
+M  docs/implementation/STEP_38_complete_authentication_privacy_and_security_threat_mod_REPORT.md
+ M docs/reports/FINAL_BENCHMARKS.md
+ M docs/reports/benchmarks/final-benchmarks.json
+ M ml/evaluation/final_benchmarks.py
+ M scripts/preview_workspace.py
+?? .serena/
+?? docs/demo/
+?? docs/implementation/STEP_44_demonstrate_both_live_intelligence_and_neural_improveme_REPORT.md
+?? docs/implementation/evidence/step44-20261219/
+?? docs/implementation/evidence/step45-20261219/
+?? scripts/demo_scenario_b.py
+?? scripts/generate_demo_speech.ps1
+?? scripts/measure_decoder_startup.py
+?? tests/demo/
