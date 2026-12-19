@@ -1,0 +1,1 @@
+{"python_empty": {"p50_ms": 19.7, "max_ms": 35.7, "runs": 7}, "python_import_probe_module": {"p50_ms": 1208.9, "max_ms": 2398.8, "runs": 7}, "python_import_av": {"p50_ms": 226.9, "max_ms": 244.3, "runs": 7}}

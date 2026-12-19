@@ -1057,3 +1057,22 @@ local Bitnami image, because the quay.io image returns 401. STEP_42 next.
 
 Not done: six uncovered paths are listed (two-browser call, real LLM, GPU worker image,
 Redis/MinIO republish, real identity provider, clicking a coaching approval). STEP_43 next.
+
+## STEP_43 execution — 2026-12-19
+
+**DONE — PASS WITH LIMITATIONS.** Benchmarks published, generated from evidence
+([report](STEP_43_publish_reproducible_technical_and_ml_benchmarks_REPORT.md),
+[benchmarks](../reports/FINAL_BENCHMARKS.md)).
+
+* 13 evidence files compiled by `ml.evaluation.final_benchmarks`. Every value names its source
+  and command; 7 metrics are "Not available" with reasons.
+* Confidence limits: speaker-clustered bootstrap for emotion macro-F1 (acted 0.264 [0.175,
+  0.341], media 0.448 [0.287, 0.582]; equal to the stored values); Wilson intervals for WER and
+  job failure (9/9, [0.70, 1.00]).
+* Intake profiled: 99.8 % is the isolated decoder process, and about 1 s of it is unrelated
+  imports (knowledge store, psycopg). Fix recorded in the backlog.
+* Negative findings stated: fine-tuning gave no gain (15.6 % WER both); no LLM, so every job
+  fails at summary/QA; 8 live streams saturate the 4 GB GPU.
+
+Not done: no new accuracy run (the Common Voice renewal is scoped to STEP_34; Darija clips
+expired). STEP_44 next.

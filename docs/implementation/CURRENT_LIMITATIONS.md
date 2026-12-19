@@ -457,3 +457,20 @@ has been agreed.
 * **Visual baselines** must be re-approved (`--update`) after an intended UI change.
 * `tests/frontend/dashboards.mjs` was not re-run (it writes into the STEP_23 evidence folder).
   Only a button name changed in it.
+
+## Benchmarks (STEP_43) — 2026-12-19
+
+* **No production-representative accuracy figure.**
+  * WER: 3 French clips (32 words) and 5 unreviewed telephone calls.
+  * DER: 2 clean media clips.
+  * Emotion: 64 acted/media records.
+* **Not available:**
+  * Darija/Arabic WER;
+  * real-call DER, role accuracy and emotion F1;
+  * LLM output quality and groundedness;
+  * model-vs-human QA agreement;
+  * job completion with an LLM;
+  * GPU co-residency.
+* **Intake** spends about 1 s per upload importing modules the decoder never uses. The fix is
+  recorded, not applied.
+* **Live latency** comes from synthetic TTS speech; p99 equals the maximum (n < 100).

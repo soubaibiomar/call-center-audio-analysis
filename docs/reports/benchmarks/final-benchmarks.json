@@ -1,0 +1,658 @@
+{
+  "head": "d5b3a30",
+  "sources": {
+    "asr_step13_whisper": "docs/implementation/evidence/step13-unidata-20261028/whisper-aggregate.json",
+    "asr_step13_qwen": "docs/implementation/evidence/step13-unidata-20261028/qwen-aggregate.json",
+    "asr_step34": "docs/implementation/evidence/step34-20261216/evaluation.json",
+    "diarization_step14": "docs/implementation/evidence/step14-real-gpu-20261028/benchmark.json",
+    "diarization_step14_stereo": "docs/implementation/evidence/step14-real-gpu-20261028/controlled-stereo-result.json",
+    "emotion_step20": "docs/implementation/evidence/step20-20261029/benchmark.json",
+    "emotion_step20_baselines": "docs/implementation/evidence/step20-20261029/descriptive-baselines.json",
+    "rag_step18": "docs/implementation/evidence/step18-20261029/benchmark.json",
+    "live_step28": "docs/implementation/evidence/step28-20261118/latency-benchmark.json",
+    "pipeline_step39": "docs/implementation/evidence/step39-20261218/pipeline-measure.json",
+    "compose_step41": "docs/implementation/evidence/step41-20261219/compose-drill.json",
+    "intake_step43": "docs/reports/benchmarks/intake-profile.json",
+    "intake_startup_step43": "docs/reports/benchmarks/intake-startup.json"
+  },
+  "asr": {
+    "rows": [
+      {
+        "set": "5 telephone calls, 3,781.6 s, unreviewed source references",
+        "language": "unverified (non-commercial sample)",
+        "model": "faster-whisper tiny, CPU int8 (upstream default family)",
+        "wer": 0.3651,
+        "cer": 0.2628,
+        "n": "5/5 calls",
+        "ci": "Not available (5 calls; word counts not stored)",
+        "p50_s": 13.66,
+        "p95_s": 29.07,
+        "rtf": 0.0218,
+        "source": "asr_step13_whisper"
+      },
+      {
+        "set": "5 telephone calls, 3,781.6 s, unreviewed source references",
+        "language": "unverified (non-commercial sample)",
+        "model": "Qwen3-ASR 0.6B, GPU FP16 (candidate)",
+        "wer": 0.2617,
+        "cer": 0.1794,
+        "n": "5/5 calls",
+        "ci": "Not available (5 calls; word counts not stored)",
+        "p50_s": 53.15,
+        "p95_s": 126.23,
+        "rtf": 0.0794,
+        "source": "asr_step13_qwen"
+      },
+      {
+        "set": "common-voice-22-fr:test",
+        "language": "fr",
+        "model": "Whisper small Darija base, baseline",
+        "wer": 0.1562,
+        "cer": 0.104,
+        "n": "3 clips, 32 words",
+        "ci": "[0.069, 0.318] (Wilson, words treated as independent: optimistic)",
+        "p50_s": null,
+        "p95_s": null,
+        "rtf": null,
+        "source": "asr_step34"
+      },
+      {
+        "set": "synthetic-call-phrases:en",
+        "language": "en",
+        "model": "Whisper small Darija base, baseline",
+        "wer": 0.0,
+        "cer": 0.0,
+        "n": "8 clips, 82 words",
+        "ci": "[0.000, 0.045] (Wilson, words treated as independent: optimistic)",
+        "p50_s": null,
+        "p95_s": null,
+        "rtf": null,
+        "source": "asr_step34"
+      },
+      {
+        "set": "synthetic-call-phrases:fr",
+        "language": "fr",
+        "model": "Whisper small Darija base, baseline",
+        "wer": 0.0127,
+        "cer": 0.0022,
+        "n": "8 clips, 79 words",
+        "ci": "[0.002, 0.068] (Wilson, words treated as independent: optimistic)",
+        "p50_s": null,
+        "p95_s": null,
+        "rtf": null,
+        "source": "asr_step34"
+      },
+      {
+        "set": "common-voice-22-fr:test",
+        "language": "fr",
+        "model": "Whisper small Darija base, candidate (fine-tuned, STEP_34)",
+        "wer": 0.1562,
+        "cer": 0.104,
+        "n": "3 clips, 32 words",
+        "ci": "[0.069, 0.318] (Wilson, words treated as independent: optimistic)",
+        "p50_s": null,
+        "p95_s": null,
+        "rtf": null,
+        "source": "asr_step34"
+      },
+      {
+        "set": "synthetic-call-phrases:en",
+        "language": "en",
+        "model": "Whisper small Darija base, candidate (fine-tuned, STEP_34)",
+        "wer": 0.0,
+        "cer": 0.0,
+        "n": "8 clips, 82 words",
+        "ci": "[0.000, 0.045] (Wilson, words treated as independent: optimistic)",
+        "p50_s": null,
+        "p95_s": null,
+        "rtf": null,
+        "source": "asr_step34"
+      },
+      {
+        "set": "synthetic-call-phrases:fr",
+        "language": "fr",
+        "model": "Whisper small Darija base, candidate (fine-tuned, STEP_34)",
+        "wer": 0.0127,
+        "cer": 0.0022,
+        "n": "8 clips, 79 words",
+        "ci": "[0.002, 0.068] (Wilson, words treated as independent: optimistic)",
+        "p50_s": null,
+        "p95_s": null,
+        "rtf": null,
+        "source": "asr_step34"
+      }
+    ],
+    "verdict_step34": {
+      "test_slice": "common-voice-22-fr:test",
+      "verdict": "no_difference",
+      "test_word_error_change": 0,
+      "regressed_slices": [],
+      "sufficient_evidence": false,
+      "minimum_reference_words": 1000,
+      "recommendation": "do_not_promote"
+    }
+  },
+  "diarization": {
+    "per_clip": [
+      {
+        "sample": "wdvva",
+        "der": 0.0509,
+        "reference_speaker_seconds": 75.8,
+        "latency_s": 7.26
+      },
+      {
+        "sample": "lubpm",
+        "der": 0.0351,
+        "reference_speaker_seconds": 54.37,
+        "latency_s": 3.29
+      }
+    ],
+    "weighted_der": 0.0443,
+    "reference_speaker_seconds": 130.17,
+    "clips": 2,
+    "peak_torch_mib": 1629,
+    "stereo": {
+      "fixture": "controlled stereo mix of two annotated media recordings; role assignments are experimental channel labels, not actual call-center roles",
+      "duration_seconds": 82.112,
+      "reference_speaker_count": 4,
+      "latency_seconds": 6.9900954710001315,
+      "metrics": {
+        "der": 0.055479613198125284,
+        "reference_speaker_seconds": 130.17,
+        "overlap_reference_seconds": 41.89,
+        "overlap_missed_seconds": 0.6830624999999912,
+        "overlap_false_alarm_seconds": 1.8411874999999958,
+        "role_reference_seconds": 36.260000000000005,
+        "role_covered_seconds": 34.524437500000005,
+        "role_correct_seconds": 34.524437500000005
+      },
+      "role_accuracy": 0.9521356177606177,
+      "role_coverage": 0.9521356177606177
+    }
+  },
+  "emotion": {
+    "acted": {
+      "n_records": 32,
+      "speakers": 5,
+      "raw_macro_f1": 0.2641,
+      "raw_ci": [
+        0.1746,
+        0.3413
+      ],
+      "operational_macro_f1": 0.1834,
+      "operational_ci": [
+        0.125,
+        0.2621
+      ],
+      "stored_macro_f1": 0.2641,
+      "stored_operational_macro_f1": 0.1834,
+      "coverage": 0.78125,
+      "uniform_baseline_macro_f1": 0.1,
+      "ece": 0.4795
+    },
+    "media": {
+      "n_records": 32,
+      "speakers": 15,
+      "raw_macro_f1": 0.4479,
+      "raw_ci": [
+        0.2868,
+        0.5823
+      ],
+      "operational_macro_f1": 0.0,
+      "operational_ci": [
+        0.0,
+        0.0
+      ],
+      "stored_macro_f1": 0.4479,
+      "stored_operational_macro_f1": 0.0,
+      "coverage": 0.0,
+      "uniform_baseline_macro_f1": 0.1,
+      "ece": 0.3088
+    }
+  },
+  "rag": {
+    "fixture": "four synthetic retrieval outcomes; deterministic extractive answers; not neural retrieval benchmark",
+    "answers": [
+      {
+        "status": "supported",
+        "answer": "Approval is required.",
+        "sources": [
+          {
+            "source_id": "abba52b1-1c6f-4fb3-9b41-4a8bceb08fbe:v1:0:0d4e11ecacd4120d",
+            "passage": "Approval is required.",
+            "effective_date": "2026-10-28T09:11:13.529484Z"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "status": "abstain",
+        "answer": null,
+        "sources": [],
+        "reason": "Missing or conflicting policy evidence"
+      },
+      {
+        "status": "abstain",
+        "answer": null,
+        "sources": [],
+        "reason": "Missing or conflicting policy evidence"
+      },
+      {
+        "status": "abstain",
+        "answer": null,
+        "sources": [],
+        "reason": "Suspicious policy requires review"
+      }
+    ],
+    "citation_exact_support_percent": 100,
+    "supported_answers": 1,
+    "unsupported_emitted_passages": 0,
+    "retrieval_recall_at_k": null,
+    "baseline": null
+  },
+  "live": {
+    "rows": [
+      {
+        "scenario": "seq-small-cpu",
+        "streams": 1,
+        "model": "small",
+        "device": "cpu",
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "suggestion_p95": null,
+        "rtf": 0.7323,
+        "frames": "24/32",
+        "rejected": 1,
+        "oom": 0
+      },
+      {
+        "scenario": "conc2-small-cpu",
+        "streams": 2,
+        "model": "small",
+        "device": "cpu",
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "suggestion_p95": null,
+        "rtf": 0.5002,
+        "frames": "37/64",
+        "rejected": 2,
+        "oom": 0
+      },
+      {
+        "scenario": "conc4-small-cpu",
+        "streams": 4,
+        "model": "small",
+        "device": "cpu",
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "suggestion_p95": null,
+        "rtf": 0.2514,
+        "frames": "53/128",
+        "rejected": 4,
+        "oom": 0
+      },
+      {
+        "scenario": "conc4-tiny-cpu",
+        "streams": 4,
+        "model": "tiny",
+        "device": "cpu",
+        "n": 6,
+        "p50": 30417.731,
+        "p95": 31186.192,
+        "p99": 31186.192,
+        "suggestion_p95": 31200.422,
+        "rtf": 0.4652,
+        "frames": "61/128",
+        "rejected": 3,
+        "oom": 0
+      },
+      {
+        "scenario": "seq-tiny-cpu",
+        "streams": 1,
+        "model": "tiny",
+        "device": "cpu",
+        "n": 6,
+        "p50": 8832.232,
+        "p95": 11458.108,
+        "p99": 11458.108,
+        "suggestion_p95": 11468.136,
+        "rtf": 1.2196,
+        "frames": "32/32",
+        "rejected": 0,
+        "oom": 0
+      },
+      {
+        "scenario": "seq-small-cuda",
+        "streams": 1,
+        "model": "small",
+        "device": "cuda",
+        "n": 6,
+        "p50": 959.933,
+        "p95": 5029.213,
+        "p99": 5029.213,
+        "suggestion_p95": 5034.105,
+        "rtf": 0.4238,
+        "frames": "32/32",
+        "rejected": 0,
+        "oom": 0
+      },
+      {
+        "scenario": "seq-small-cuda-fr",
+        "streams": 1,
+        "model": "small",
+        "device": "cuda",
+        "n": 4,
+        "p50": 1081.588,
+        "p95": 1537.528,
+        "p99": 1537.528,
+        "suggestion_p95": 1558.955,
+        "rtf": 0.3045,
+        "frames": "19/19",
+        "rejected": 0,
+        "oom": 0
+      },
+      {
+        "scenario": "conc2-small-cuda",
+        "streams": 2,
+        "model": "small",
+        "device": "cuda",
+        "n": 12,
+        "p50": 1743.554,
+        "p95": 8225.203,
+        "p99": 8225.203,
+        "suggestion_p95": 8234.647,
+        "rtf": 0.3741,
+        "frames": "64/64",
+        "rejected": 0,
+        "oom": 0
+      },
+      {
+        "scenario": "conc4-small-cuda",
+        "streams": 4,
+        "model": "small",
+        "device": "cuda",
+        "n": 9,
+        "p50": 3883.769,
+        "p95": 14375.301,
+        "p99": 14375.301,
+        "suggestion_p95": 14389.089,
+        "rtf": 0.2066,
+        "frames": "76/128",
+        "rejected": 3,
+        "oom": 0
+      },
+      {
+        "scenario": "conc6-small-cuda",
+        "streams": 6,
+        "model": "small",
+        "device": "cuda",
+        "n": 9,
+        "p50": 1884.954,
+        "p95": 10521.194,
+        "p99": 10521.194,
+        "suggestion_p95": 10534.328,
+        "rtf": 0.1152,
+        "frames": "82/192",
+        "rejected": 5,
+        "oom": 0
+      },
+      {
+        "scenario": "conc8-small-cuda",
+        "streams": 8,
+        "model": "small",
+        "device": "cuda",
+        "n": 6,
+        "p50": 9682.1,
+        "p95": 18932.865,
+        "p99": 18932.865,
+        "suggestion_p95": 18939.943,
+        "rtf": 0.1208,
+        "frames": "69/256",
+        "rejected": 7,
+        "oom": 0
+      },
+      {
+        "scenario": "seq-small-cuda-en-pinned",
+        "streams": 1,
+        "model": "small",
+        "device": "cuda",
+        "n": 6,
+        "p50": 833.24,
+        "p95": 1410.49,
+        "p99": 1410.49,
+        "suggestion_p95": 1425.497,
+        "rtf": 0.2203,
+        "frames": "32/32",
+        "rejected": 0,
+        "oom": 0
+      },
+      {
+        "scenario": "conc2-small-cuda-en-pinned",
+        "streams": 2,
+        "model": "small",
+        "device": "cuda",
+        "n": 12,
+        "p50": 874.08,
+        "p95": 1531.057,
+        "p99": 1531.057,
+        "suggestion_p95": 1545.495,
+        "rtf": 0.1898,
+        "frames": "64/64",
+        "rejected": 0,
+        "oom": 0
+      },
+      {
+        "scenario": "conc4-small-cuda-en-pinned",
+        "streams": 4,
+        "model": "small",
+        "device": "cuda",
+        "n": 24,
+        "p50": 1556.219,
+        "p95": 3004.91,
+        "p99": 3141.815,
+        "suggestion_p95": 3013.578,
+        "rtf": 0.1981,
+        "frames": "128/128",
+        "rejected": 0,
+        "oom": 0
+      },
+      {
+        "scenario": "oom-small-cuda",
+        "streams": 1,
+        "model": "small",
+        "device": "cuda",
+        "n": 6,
+        "p50": 111200.786,
+        "p95": 147880.956,
+        "p99": 147880.956,
+        "suggestion_p95": 6505.211,
+        "rtf": 5.3976,
+        "frames": "32/32",
+        "rejected": 0,
+        "oom": 1
+      },
+      {
+        "scenario": "seq-tiny-cpu-en-pinned",
+        "streams": 1,
+        "model": "tiny",
+        "device": "cpu",
+        "n": 6,
+        "p50": 3367.382,
+        "p95": 7618.977,
+        "p99": 7618.977,
+        "suggestion_p95": 7630.556,
+        "rtf": 0.8521,
+        "frames": "32/32",
+        "rejected": 0,
+        "oom": 0
+      }
+    ],
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "total_mb": 4096
+    }
+  },
+  "jobs": {
+    "pipeline_runs": 9,
+    "pipeline_failed": 9,
+    "pipeline_failed_ci": [
+      0.701,
+      1.0
+    ],
+    "run_p50_ms": 1586.8,
+    "run_p95_ms": 15547.9,
+    "stages": {
+      "asr": {
+        "p50": 69.8,
+        "p95": 13851.0,
+        "n": 9
+      },
+      "audio": {
+        "p50": 1435.9,
+        "p95": 1611.1,
+        "n": 9
+      },
+      "graph": {
+        "p50": 0.0,
+        "p95": 10.9,
+        "n": 81
+      },
+      "rag": {
+        "p50": 0.0,
+        "p95": 0.1,
+        "n": 9
+      },
+      "request": {
+        "p50": 1586.8,
+        "p95": 15547.9,
+        "n": 9
+      }
+    },
+    "gpu_peak_mb": 748,
+    "rss_peak_mb": 784.2,
+    "drill": {}
+  },
+  "intake": {
+    "clips": {
+      "step28-speech-fr.wav": {
+        "sha256": "ed117bf56ab773b8f3dc7414ac9846aab9302fe406ba64f6e2ec3f244857bccf",
+        "runs": 5,
+        "p50_ms": 703.0,
+        "p95_ms": 1615.8,
+        "max_ms": 1615.8
+      },
+      "step33-synthetic.wav": {
+        "sha256": "f751fd7094be088dc785125e4a1a0222a17c2bd20469aa31728ca5e515ed5809",
+        "runs": 5,
+        "p50_ms": 641.3,
+        "p95_ms": 807.6,
+        "max_ms": 807.6
+      },
+      "step34-synthetic.wav": {
+        "sha256": "f751fd7094be088dc785125e4a1a0222a17c2bd20469aa31728ca5e515ed5809",
+        "runs": 5,
+        "p50_ms": 816.3,
+        "p95_ms": 1012.3,
+        "max_ms": 1012.3
+      }
+    },
+    "profiled_calls": 15,
+    "top_cumulative": [
+      {
+        "function": "intake.py:83:run_intake",
+        "calls": 15,
+        "cumulative_ms": 12286.0,
+        "per_call_ms": 819.1
+      },
+      {
+        "function": "audio_probe.py:57:verify_decode",
+        "calls": 15,
+        "cumulative_ms": 12271.7,
+        "per_call_ms": 818.1
+      },
+      {
+        "function": "subprocess.py:506:run",
+        "calls": 15,
+        "cumulative_ms": 12120.0,
+        "per_call_ms": 808.0
+      },
+      {
+        "function": "subprocess.py:1165:communicate",
+        "calls": 15,
+        "cumulative_ms": 12111.6,
+        "per_call_ms": 807.4
+      },
+      {
+        "function": "subprocess.py:2062:_communicate",
+        "calls": 15,
+        "cumulative_ms": 12111.4,
+        "per_call_ms": 807.4
+      },
+      {
+        "function": "selectors.py:402:select",
+        "calls": 1095,
+        "cumulative_ms": 12092.9,
+        "per_call_ms": 806.2
+      },
+      {
+        "function": "~:0:<method 'poll' of 'select.poll' objects>",
+        "calls": 1095,
+        "cumulative_ms": 12088.9,
+        "per_call_ms": 805.9
+      },
+      {
+        "function": "pathlib.py:981:resolve",
+        "calls": 15,
+        "cumulative_ms": 149.5,
+        "per_call_ms": 10.0
+      },
+      {
+        "function": "<frozen posixpath>:409:realpath",
+        "calls": 15,
+        "cumulative_ms": 115.0,
+        "per_call_ms": 7.7
+      },
+      {
+        "function": "<frozen posixpath>:418:_joinrealpath",
+        "calls": 15,
+        "cumulative_ms": 114.6,
+        "per_call_ms": 7.6
+      },
+      {
+        "function": "~:0:<built-in method posix.lstat>",
+        "calls": 60,
+        "cumulative_ms": 113.5,
+        "per_call_ms": 7.6
+      },
+      {
+        "function": "pathlib.py:1008:stat",
+        "calls": 15,
+        "cumulative_ms": 34.0,
+        "per_call_ms": 2.3
+      }
+    ]
+  },
+  "intake_startup": {
+    "python_empty": {
+      "p50_ms": 19.7,
+      "max_ms": 35.7,
+      "runs": 7
+    },
+    "python_import_probe_module": {
+      "p50_ms": 1208.9,
+      "max_ms": 2398.8,
+      "runs": 7
+    },
+    "python_import_av": {
+      "p50_ms": 226.9,
+      "max_ms": 244.3,
+      "runs": 7
+    }
+  }
+}

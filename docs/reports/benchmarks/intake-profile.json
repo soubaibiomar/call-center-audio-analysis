@@ -1,0 +1,100 @@
+{
+  "clips": {
+    "step28-speech-fr.wav": {
+      "sha256": "ed117bf56ab773b8f3dc7414ac9846aab9302fe406ba64f6e2ec3f244857bccf",
+      "runs": 5,
+      "p50_ms": 703.0,
+      "p95_ms": 1615.8,
+      "max_ms": 1615.8
+    },
+    "step33-synthetic.wav": {
+      "sha256": "f751fd7094be088dc785125e4a1a0222a17c2bd20469aa31728ca5e515ed5809",
+      "runs": 5,
+      "p50_ms": 641.3,
+      "p95_ms": 807.6,
+      "max_ms": 807.6
+    },
+    "step34-synthetic.wav": {
+      "sha256": "f751fd7094be088dc785125e4a1a0222a17c2bd20469aa31728ca5e515ed5809",
+      "runs": 5,
+      "p50_ms": 816.3,
+      "p95_ms": 1012.3,
+      "max_ms": 1012.3
+    }
+  },
+  "profiled_calls": 15,
+  "top_cumulative": [
+    {
+      "function": "intake.py:83:run_intake",
+      "calls": 15,
+      "cumulative_ms": 12286.0,
+      "per_call_ms": 819.1
+    },
+    {
+      "function": "audio_probe.py:57:verify_decode",
+      "calls": 15,
+      "cumulative_ms": 12271.7,
+      "per_call_ms": 818.1
+    },
+    {
+      "function": "subprocess.py:506:run",
+      "calls": 15,
+      "cumulative_ms": 12120.0,
+      "per_call_ms": 808.0
+    },
+    {
+      "function": "subprocess.py:1165:communicate",
+      "calls": 15,
+      "cumulative_ms": 12111.6,
+      "per_call_ms": 807.4
+    },
+    {
+      "function": "subprocess.py:2062:_communicate",
+      "calls": 15,
+      "cumulative_ms": 12111.4,
+      "per_call_ms": 807.4
+    },
+    {
+      "function": "selectors.py:402:select",
+      "calls": 1095,
+      "cumulative_ms": 12092.9,
+      "per_call_ms": 806.2
+    },
+    {
+      "function": "~:0:<method 'poll' of 'select.poll' objects>",
+      "calls": 1095,
+      "cumulative_ms": 12088.9,
+      "per_call_ms": 805.9
+    },
+    {
+      "function": "pathlib.py:981:resolve",
+      "calls": 15,
+      "cumulative_ms": 149.5,
+      "per_call_ms": 10.0
+    },
+    {
+      "function": "<frozen posixpath>:409:realpath",
+      "calls": 15,
+      "cumulative_ms": 115.0,
+      "per_call_ms": 7.7
+    },
+    {
+      "function": "<frozen posixpath>:418:_joinrealpath",
+      "calls": 15,
+      "cumulative_ms": 114.6,
+      "per_call_ms": 7.6
+    },
+    {
+      "function": "~:0:<built-in method posix.lstat>",
+      "calls": 60,
+      "cumulative_ms": 113.5,
+      "per_call_ms": 7.6
+    },
+    {
+      "function": "pathlib.py:1008:stat",
+      "calls": 15,
+      "cumulative_ms": 34.0,
+      "per_call_ms": 2.3
+    }
+  ]
+}

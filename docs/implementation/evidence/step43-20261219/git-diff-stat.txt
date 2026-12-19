@@ -1,0 +1,16 @@
+ docs/implementation/CURRENT_LIMITATIONS.md         |  17 +
+ docs/implementation/PROGRESS.md                    |  19 +
+ ...roducible_technical_and_ml_benchmarks_REPORT.md | 269 +++++++++
+ .../evidence/step43-20261219/benchmark-tests.txt   |   6 +
+ .../evidence/step43-20261219/mypy.txt              |   1 +
+ .../evidence/step43-20261219/ruff-format.txt       |   1 +
+ .../evidence/step43-20261219/ruff.txt              |   1 +
+ docs/reports/FINAL_BENCHMARKS.md                   | 119 ++++
+ docs/reports/benchmarks/final-benchmarks.json      | 658 +++++++++++++++++++++
+ docs/reports/benchmarks/intake-profile.json        | 100 ++++
+ docs/reports/benchmarks/intake-startup.json        |   1 +
+ ml/evaluation/final_benchmarks.py                  | 475 +++++++++++++++
+ ml/evaluation/profile_intake.py                    |  89 +++
+ tests/benchmarks/__init__.py                       |   0
+ tests/benchmarks/test_final_statistics.py          |  60 ++
+ 15 files changed, 1816 insertions(+)
