@@ -1036,3 +1036,24 @@ same-origin requests, with 0 axe violations. The existing Ollama was untouched.
 
 Not done: the GPU worker image was not built (1.3 GB CUDA download). MinIO now comes from the
 local Bitnami image, because the quay.io image returns 401. STEP_42 next.
+
+## STEP_42 execution — 2026-12-19
+
+**DONE — PASS WITH LIMITATIONS.** End-to-end and security tests for the release
+([report](STEP_42_run_full_end_to_end_functional_security_tests_REPORT.md),
+[results](../reports/E2E_RESULTS.md)).
+
+* 8 critical flows, 25 named tests on the real API and PostgreSQL: 25 passed, 0 skipped, 0 failed.
+* Two new vertical slices through the public API only:
+  * upload → report → review → permission → dataset version;
+  * durable job → worker → report, scoped to its owner.
+* `tests/security` + `tests/e2e`: 64 passed.
+* Browser release suite: 11 routes × 3 roles, UI call counts equal to the API's for each token,
+  colour audit, axe, keyboard, 390 px, and 6 visual baselines (0-pixel noise, self-test catches
+  a pink theme leak).
+* Two product bugs found and fixed:
+  * the skip link left the page under the hash router;
+  * transcript time buttons broke WCAG 2.5.3.
+
+Not done: six uncovered paths are listed (two-browser call, real LLM, GPU worker image,
+Redis/MinIO republish, real identity provider, clicking a coaching approval). STEP_43 next.

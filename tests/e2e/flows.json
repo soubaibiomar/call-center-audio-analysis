@@ -1,0 +1,43 @@
+{
+  "batch upload to report": [
+    "tests/e2e/test_release_slices.py::test_upload_report_review_and_dataset_version",
+    "tests/e2e/test_release_slices.py::test_durable_job_result_is_served_to_its_owner_only",
+    "tests/api/test_api.py::test_upload_executes_shared_pipeline_and_persists_current_owner",
+    "tests/observability/test_trace_api.py::test_upload_to_result_is_one_trace_with_every_stage"
+  ],
+  "review to training dataset": [
+    "tests/e2e/test_release_slices.py::test_upload_report_review_and_dataset_version",
+    "tests/reviews/test_call_reviews.py::test_word_speaker_score_original_and_audit",
+    "tests/dataset_versions/test_registry.py::test_reviewed_calls_become_a_version_and_a_revocation_removes_them"
+  ],
+  "live call to suggestions": [
+    "tests/streaming/test_transport.py::test_authorized_audio_reaches_asr_and_disconnect_clears",
+    "tests/live_assist/test_assistant.py::test_only_final_customer_turns_trigger_private_suggestions",
+    "tests/live_assist/test_graph.py::test_supported_suggestion_cites_the_actual_policy"
+  ],
+  "knowledge retrieval and citations": [
+    "tests/rag/test_grounding.py::test_grounded_store_path",
+    "tests/rag/test_ingestion.py::test_version_changes_citation",
+    "tests/live_assist/test_graph.py::test_missing_policy_abstains_and_requests_escalation"
+  ],
+  "emotion result": [
+    "tests/emotion/test_baseline.py::test_probabilities_timestamps_and_pilot_label"
+  ],
+  "coaching approval": [
+    "tests/coaching/test_workflow.py::test_supervisor_edit_approve_and_append_only_audit",
+    "tests/coaching/test_workflow.py::test_abstention_cannot_be_approved_and_metrics",
+    "tests/coaching/test_evaluation.py::test_reviewer_confirmed_unsupported_claim_blocks_plan_approval"
+  ],
+  "model rollback": [
+    "tests/mlops/test_deployment.py::test_full_path_and_rollback_to_the_exact_previous_version",
+    "tests/mlops/test_serving.py::test_rollback_restores_the_exact_previous_version",
+    "tests/mlops/test_serving.py::test_a_failing_canary_loses_no_call_and_is_stopped"
+  ],
+  "security permissions": [
+    "tests/security/test_access.py::test_every_route_refuses_missing_and_invalid_tokens",
+    "tests/security/test_access.py::test_permission_table_matches_what_the_api_does",
+    "tests/security/test_access.py::test_disabled_and_unknown_people_are_refused",
+    "tests/api/test_api.py::test_ownership_tenant_and_database_role",
+    "tests/reviews/test_call_reviews.py::test_agent_cannot_review"
+  ]
+}

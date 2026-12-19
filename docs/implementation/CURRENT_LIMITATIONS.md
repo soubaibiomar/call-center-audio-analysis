@@ -442,3 +442,18 @@ has been agreed.
   root certificate at build time.
 * **Local identities** come from a local key pair, for this computer only.
 * **No TLS** between containers; every port is on loopback.
+
+## End-to-end tests (STEP_42) — 2026-12-19
+
+* **Six paths not covered end to end:**
+  * a two-browser WebRTC call (STEP_44);
+  * analysis with a real language model;
+  * the GPU worker image;
+  * Redis/MinIO restart and republish;
+  * a real identity provider (JWKS);
+  * clicking a coaching approval in the browser (proven through the API).
+* **The preview has no model deployment or pending plan,** so Roll back and Approve plan are not
+  clicked in the browser; both are proven through the API.
+* **Visual baselines** must be re-approved (`--update`) after an intended UI change.
+* `tests/frontend/dashboards.mjs` was not re-run (it writes into the STEP_23 evidence folder).
+  Only a button name changed in it.

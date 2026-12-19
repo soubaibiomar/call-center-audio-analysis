@@ -150,7 +150,8 @@ export function CallDetailPage() {
                                 className="timestamp"
                                 disabled={!ready}
                                 onClick={() => seek(segment.start_time)}
-                                aria-label={`Seek to ${segment.start_time} seconds`}
+                                // The visible time starts the name (WCAG 2.5.3, label in name).
+                                aria-label={`${timeLabel(segment.start_time)}, seek recording`}
                             >
                                 {timeLabel(segment.start_time)}
                             </button>

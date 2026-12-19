@@ -226,7 +226,9 @@ try {
             }
             assert.equal(await page.evaluate(() => document.activeElement?.textContent), "Skip to content");
             await capture("keyboard-focus-1440");
+            const routeBefore = await page.evaluate(() => location.hash);
             await page.keyboard.press("Enter");
+            assert.equal(await page.evaluate(() => location.hash), routeBefore);
             assert.equal(
                 await page.evaluate(() => document.activeElement?.id),
                 "main",

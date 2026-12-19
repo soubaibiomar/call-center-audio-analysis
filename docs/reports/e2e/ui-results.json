@@ -1,0 +1,392 @@
+{
+  "checks": [
+    {
+      "name": "routes agent",
+      "ok": true,
+      "detail": "11 routes"
+    },
+    {
+      "name": "routes supervisor",
+      "ok": true,
+      "detail": "11 routes"
+    },
+    {
+      "name": "routes admin",
+      "ok": true,
+      "detail": "11 routes"
+    },
+    {
+      "name": "role scoping",
+      "ok": true,
+      "detail": "agent denied model registry; supervisor and admin see calls"
+    },
+    {
+      "name": "role-scoped calls",
+      "ok": true,
+      "detail": "{\"agent\":{\"api\":3,\"rows\":3},\"empty\":{\"api\":0,\"rows\":0},\"supervisor\":{\"api\":3,\"rows\":3},\"admin\":{\"api\":3,\"rows\":3}}"
+    },
+    {
+      "name": "features",
+      "ok": true,
+      "detail": "{\"rollbackButtons\":0,\"approvePlanButtons\":0,\"generatePlan\":0,\"agentRollbackButtons\":0,\"agentApproveButtons\":0}"
+    },
+    {
+      "name": "mobile and keyboard",
+      "ok": true,
+      "detail": "skip link, 8/8 focus rings, menu by keyboard"
+    },
+    {
+      "name": "visual self-test",
+      "ok": true,
+      "detail": "injected pink change detected: 0.10% pixels"
+    }
+  ],
+  "failures": [],
+  "matrix": {
+    "agent": {
+      "overview": {
+        "h1": "Overview",
+        "denied": false,
+        "alerts": []
+      },
+      "calls": {
+        "h1": "Calls",
+        "denied": false,
+        "alerts": []
+      },
+      "analytics": {
+        "h1": "Operations analytics",
+        "denied": false,
+        "alerts": []
+      },
+      "qa": {
+        "h1": "Operations analytics",
+        "denied": false,
+        "alerts": []
+      },
+      "emotion": {
+        "h1": "Emotion review",
+        "denied": false,
+        "alerts": []
+      },
+      "coaching": {
+        "h1": "Coaching",
+        "denied": false,
+        "alerts": []
+      },
+      "live": {
+        "h1": "Live monitoring",
+        "denied": false,
+        "alerts": []
+      },
+      "knowledge": {
+        "h1": "Knowledge base",
+        "denied": false,
+        "alerts": []
+      },
+      "models": {
+        "h1": "Model lab",
+        "denied": true,
+        "alerts": []
+      },
+      "settings": {
+        "h1": "Access and privacy",
+        "denied": false,
+        "alerts": []
+      },
+      "health": {
+        "h1": "A clear view of your workspace.",
+        "denied": false,
+        "alerts": []
+      }
+    },
+    "supervisor": {
+      "overview": {
+        "h1": "Overview",
+        "denied": false,
+        "alerts": []
+      },
+      "calls": {
+        "h1": "Calls",
+        "denied": false,
+        "alerts": []
+      },
+      "analytics": {
+        "h1": "Operations analytics",
+        "denied": false,
+        "alerts": []
+      },
+      "qa": {
+        "h1": "QA & compliance",
+        "denied": false,
+        "alerts": []
+      },
+      "emotion": {
+        "h1": "Emotion review",
+        "denied": false,
+        "alerts": []
+      },
+      "coaching": {
+        "h1": "Coaching",
+        "denied": false,
+        "alerts": []
+      },
+      "live": {
+        "h1": "Live monitoring",
+        "denied": false,
+        "alerts": []
+      },
+      "knowledge": {
+        "h1": "Knowledge base",
+        "denied": false,
+        "alerts": []
+      },
+      "models": {
+        "h1": "Model lab",
+        "denied": true,
+        "alerts": []
+      },
+      "settings": {
+        "h1": "Access and privacy",
+        "denied": false,
+        "alerts": []
+      },
+      "health": {
+        "h1": "A clear view of your workspace.",
+        "denied": false,
+        "alerts": []
+      }
+    },
+    "admin": {
+      "overview": {
+        "h1": "Overview",
+        "denied": false,
+        "alerts": []
+      },
+      "calls": {
+        "h1": "Calls",
+        "denied": false,
+        "alerts": []
+      },
+      "analytics": {
+        "h1": "Operations analytics",
+        "denied": false,
+        "alerts": []
+      },
+      "qa": {
+        "h1": "QA & compliance",
+        "denied": false,
+        "alerts": []
+      },
+      "emotion": {
+        "h1": "Emotion review",
+        "denied": false,
+        "alerts": []
+      },
+      "coaching": {
+        "h1": "Coaching",
+        "denied": false,
+        "alerts": []
+      },
+      "live": {
+        "h1": "Live monitoring",
+        "denied": false,
+        "alerts": []
+      },
+      "knowledge": {
+        "h1": "Knowledge base",
+        "denied": false,
+        "alerts": []
+      },
+      "models": {
+        "h1": "Model lab",
+        "denied": false,
+        "alerts": []
+      },
+      "settings": {
+        "h1": "Access and privacy",
+        "denied": false,
+        "alerts": []
+      },
+      "health": {
+        "h1": "A clear view of your workspace.",
+        "denied": false,
+        "alerts": []
+      }
+    }
+  },
+  "colour": [
+    {
+      "where": "admin overview",
+      "offenders": []
+    },
+    {
+      "where": "admin calls",
+      "offenders": []
+    },
+    {
+      "where": "admin analytics",
+      "offenders": []
+    },
+    {
+      "where": "admin qa",
+      "offenders": []
+    },
+    {
+      "where": "admin emotion",
+      "offenders": []
+    },
+    {
+      "where": "admin coaching",
+      "offenders": []
+    },
+    {
+      "where": "admin live",
+      "offenders": []
+    },
+    {
+      "where": "admin knowledge",
+      "offenders": []
+    },
+    {
+      "where": "admin models",
+      "offenders": []
+    },
+    {
+      "where": "admin settings",
+      "offenders": []
+    },
+    {
+      "where": "admin health",
+      "offenders": []
+    }
+  ],
+  "axe": [
+    {
+      "where": "admin call detail",
+      "violations": [],
+      "overflow": false
+    },
+    {
+      "where": "admin emotion",
+      "violations": [],
+      "overflow": false
+    },
+    {
+      "where": "admin models",
+      "violations": [],
+      "overflow": false
+    },
+    {
+      "where": "supervisor coaching",
+      "violations": [],
+      "overflow": false
+    },
+    {
+      "where": "supervisor overview 390",
+      "violations": [],
+      "overflow": false
+    },
+    {
+      "where": "supervisor calls 390",
+      "violations": [],
+      "overflow": false
+    },
+    {
+      "where": "supervisor emotion 390",
+      "violations": [],
+      "overflow": false
+    },
+    {
+      "where": "supervisor coaching 390",
+      "violations": [],
+      "overflow": false
+    }
+  ],
+  "visual": [
+    {
+      "name": "admin-call-detail-1440",
+      "status": "match",
+      "ratio": 0,
+      "size": "1440x1803"
+    },
+    {
+      "name": "admin-emotion-1440",
+      "status": "match",
+      "ratio": 0,
+      "size": "1440x1042"
+    },
+    {
+      "name": "admin-models-1440",
+      "status": "match",
+      "ratio": 0,
+      "size": "1440x3247"
+    },
+    {
+      "name": "admin-overview-1440",
+      "status": "match",
+      "ratio": 0,
+      "size": "1440x1491"
+    },
+    {
+      "name": "supervisor-coaching-1440",
+      "status": "match",
+      "ratio": 0,
+      "size": "1440x1042"
+    },
+    {
+      "name": "supervisor-calls-390",
+      "status": "match",
+      "ratio": 0,
+      "size": "390x1215"
+    }
+  ],
+  "durations": {
+    "routes agent": 7.242,
+    "routes supervisor": 6.214,
+    "routes admin": 6.633,
+    "role scoping": 0,
+    "role-scoped calls": 11.465,
+    "features": 19.563,
+    "mobile and keyboard": 6.948,
+    "visual self-test": 4.167
+  },
+  "scope": {
+    "agent": {
+      "api": 3,
+      "rows": 3
+    },
+    "empty": {
+      "api": 0,
+      "rows": 0
+    },
+    "supervisor": {
+      "api": 3,
+      "rows": 3
+    },
+    "admin": {
+      "api": 3,
+      "rows": 3
+    }
+  },
+  "features": {
+    "rollbackButtons": 0,
+    "approvePlanButtons": 0,
+    "generatePlan": 0,
+    "agentRollbackButtons": 0,
+    "agentApproveButtons": 0
+  },
+  "visualSelfTest": 0.00097,
+  "summary": {
+    "checks": 8,
+    "failed": 0,
+    "visual": [
+      "admin-call-detail-1440:match",
+      "admin-emotion-1440:match",
+      "admin-models-1440:match",
+      "admin-overview-1440:match",
+      "supervisor-coaching-1440:match",
+      "supervisor-calls-390:match"
+    ]
+  }
+}

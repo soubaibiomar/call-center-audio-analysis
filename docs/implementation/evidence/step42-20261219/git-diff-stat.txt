@@ -1,0 +1,42 @@
+ apps/web/src/app/App.tsx                           |  10 +-
+ apps/web/src/features/calls/CallDetailPage.tsx     |   3 +-
+ docs/implementation/CURRENT_LIMITATIONS.md         |  15 +
+ docs/implementation/PROGRESS.md                    |  21 ++
+ ..._end_to_end_functional_security_tests_REPORT.md | 288 +++++++++++++++
+ .../step42-20261219/frontend-api-check.txt         |   4 +
+ .../evidence/step42-20261219/frontend-build.txt    | 228 ++++++++++++
+ .../evidence/step42-20261219/frontend-lint.txt     |   4 +
+ .../evidence/step42-20261219/frontend-tests.txt    |  13 +
+ .../step42-20261219/frontend-typecheck.txt         |   3 +
+ .../evidence/step42-20261219/git-diff-stat.txt     |  42 +++
+ .../evidence/step42-20261219/git-name-status.txt   |  41 +++
+ .../evidence/step42-20261219/git-status.txt        |  42 +++
+ .../evidence/step42-20261219/mypy.txt              |   1 +
+ .../evidence/step42-20261219/ruff-format.txt       |   1 +
+ .../evidence/step42-20261219/ruff.txt              |   1 +
+ .../step42-20261219/security-e2e-pytest.txt        |   1 +
+ docs/reports/E2E_RESULTS.md                        | 109 ++++++
+ docs/reports/e2e/admin-call-detail-1440.png        | Bin 0 -> 139105 bytes
+ docs/reports/e2e/admin-emotion-1440.png            | Bin 0 -> 97092 bytes
+ docs/reports/e2e/admin-models-1440.png             | Bin 0 -> 252037 bytes
+ docs/reports/e2e/admin-overview-1440.png           | Bin 0 -> 115117 bytes
+ docs/reports/e2e/pytest.xml                        |   1 +
+ docs/reports/e2e/supervisor-calls-390.png          | Bin 0 -> 50211 bytes
+ docs/reports/e2e/supervisor-coaching-1440.png      | Bin 0 -> 86920 bytes
+ docs/reports/e2e/ui-results.json                   | 392 +++++++++++++++++++++
+ scripts/e2e_report.py                              | 209 +++++++++++
+ scripts/preview_workspace.py                       |   2 +
+ tests/e2e/__init__.py                              |   0
+ tests/e2e/conftest.py                              |   5 +
+ tests/e2e/flows.json                               |  43 +++
+ tests/e2e/test_release_slices.py                   |  77 ++++
+ tests/e2e/ui_release.mjs                           | 342 ++++++++++++++++++
+ .../e2e/visual-baseline/admin-call-detail-1440.png | Bin 0 -> 139105 bytes
+ tests/e2e/visual-baseline/admin-emotion-1440.png   | Bin 0 -> 97092 bytes
+ tests/e2e/visual-baseline/admin-models-1440.png    | Bin 0 -> 252037 bytes
+ tests/e2e/visual-baseline/admin-overview-1440.png  | Bin 0 -> 115049 bytes
+ tests/e2e/visual-baseline/supervisor-calls-390.png | Bin 0 -> 50211 bytes
+ .../visual-baseline/supervisor-coaching-1440.png   | Bin 0 -> 86920 bytes
+ tests/frontend/dashboards.mjs                      |   8 +-
+ tests/frontend/workspace.mjs                       |   2 +
+ 41 files changed, 1902 insertions(+), 6 deletions(-)

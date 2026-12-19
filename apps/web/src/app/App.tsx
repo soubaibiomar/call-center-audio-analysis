@@ -281,7 +281,15 @@ function AppShell() {
     }, [open]);
     return (
         <div className="workspace">
-            <a className="skip-link" href="#main">
+            <a
+                className="skip-link"
+                href="#main"
+                onClick={(event) => {
+                    // The router owns the hash: following "#main" would leave the page.
+                    event.preventDefault();
+                    heading.current?.focus();
+                }}
+            >
                 Skip to content
             </a>
             <header className="topbar">

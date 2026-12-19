@@ -147,7 +147,7 @@ try {
             assert.equal(
                 await page
                     .getByRole("button", {
-                        name: "Seek to 1.25 seconds",
+                        name: "0:01.3, seek recording",
                         exact: true,
                     })
                     .isDisabled(),
@@ -158,19 +158,19 @@ try {
                 .setInputFiles(root + fixture.source);
             await page
                 .getByRole("button", {
-                    name: "Seek to 1.25 seconds",
+                    name: "0:01.3, seek recording",
                     exact: true,
                 })
                 .waitFor({ state: "visible" });
             await page.waitForFunction(
                 () =>
                     !document.querySelector(
-                        'button[aria-label="Seek to 1.25 seconds"]',
+                        'button[aria-label="0:01.3, seek recording"]',
                     ).disabled,
             );
             await page
                 .getByRole("button", {
-                    name: "Seek to 1.25 seconds",
+                    name: "0:01.3, seek recording",
                     exact: true,
                 })
                 .click();
