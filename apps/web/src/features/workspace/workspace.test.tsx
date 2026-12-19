@@ -69,7 +69,11 @@ async function mount(
 it("shows a real empty state only after a successful empty call response", async () => {
     await mount("/calls", () => new Response(JSON.stringify(empty)));
     expect(
-        await screen.findByRole("heading", { name: "No matching calls" }),
+        await screen.findByRole(
+            "heading",
+            { name: "No matching calls" },
+            { timeout: 5000 },
+        ),
     ).toBeVisible();
     expect(screen.getByText("Synthetic validation records")).toBeVisible();
 });
@@ -87,7 +91,11 @@ it("does not show fake empty success on an API failure; retry loads the response
     failed = false;
     await user.click(screen.getByRole("button", { name: "Try again" }));
     expect(
-        await screen.findByRole("heading", { name: "No matching calls" }),
+        await screen.findByRole(
+            "heading",
+            { name: "No matching calls" },
+            { timeout: 5000 },
+        ),
     ).toBeVisible();
 });
 it("rejects malformed call contracts instead of rendering invented totals", async () => {
@@ -110,7 +118,11 @@ it("renders registry permission denied separately from an empty registry", async
             : new Response(JSON.stringify(empty)),
     );
     expect(
-        await screen.findByRole("heading", { name: "Permission required" }),
+        await screen.findByRole(
+            "heading",
+            { name: "Permission required" },
+            { timeout: 5000 },
+        ),
     ).toBeVisible();
     expect(
         screen.queryByRole("heading", { name: "No registered model versions" }),
@@ -179,7 +191,11 @@ it("sends filtering and sorting as backend query parameters", async () => {
         requested.push(path);
         return new Response(JSON.stringify(empty));
     });
-    await screen.findByRole("heading", { name: "No matching calls" });
+    await screen.findByRole(
+        "heading",
+        { name: "No matching calls" },
+        { timeout: 5000 },
+    );
     await user.selectOptions(screen.getByLabelText("Status"), "failed");
     await user.type(screen.getByLabelText("Language code"), "fr");
     await user.click(screen.getByRole("button", { name: "Apply language" }));

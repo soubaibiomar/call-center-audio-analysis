@@ -1,0 +1,152 @@
+{
+  "clips": [
+    "step28-speech-fr.wav",
+    "step33-synthetic.wav",
+    "step34-synthetic.wav"
+  ],
+  "runs": 9,
+  "outcomes": {
+    "failed": 9
+  },
+  "failed_share": 1.0,
+  "run_ms": {
+    "count": 9,
+    "p50_ms": 1586.8,
+    "p95_ms": 15547.9,
+    "max_ms": 15547.9
+  },
+  "stages": {
+    "asr": {
+      "count": 9,
+      "p50_ms": 69.8,
+      "p95_ms": 13851.0,
+      "max_ms": 13851.0
+    },
+    "audio": {
+      "count": 9,
+      "p50_ms": 1435.9,
+      "p95_ms": 1611.1,
+      "max_ms": 1611.1
+    },
+    "graph": {
+      "count": 81,
+      "p50_ms": 0.0,
+      "p95_ms": 10.9,
+      "max_ms": 231.5
+    },
+    "rag": {
+      "count": 9,
+      "p50_ms": 0.0,
+      "p95_ms": 0.1,
+      "max_ms": 0.1
+    },
+    "request": {
+      "count": 9,
+      "p50_ms": 1586.8,
+      "p95_ms": 15547.9,
+      "max_ms": 15547.9
+    }
+  },
+  "nodes": {
+    "emotion_step": {
+      "count": 9,
+      "p50_ms": 0.0,
+      "p95_ms": 0.1,
+      "max_ms": 0.1,
+      "errors": 0
+    },
+    "error_step": {
+      "count": 9,
+      "p50_ms": 0.1,
+      "p95_ms": 0.1,
+      "max_ms": 0.1,
+      "errors": 0
+    },
+    "evidence_step": {
+      "count": 9,
+      "p50_ms": 0.0,
+      "p95_ms": 0.1,
+      "max_ms": 0.1,
+      "errors": 0
+    },
+    "injection_check_step": {
+      "count": 9,
+      "p50_ms": 0.1,
+      "p95_ms": 2.0,
+      "max_ms": 2.0,
+      "errors": 0
+    },
+    "intake_step": {
+      "count": 9,
+      "p50_ms": 1435.9,
+      "p95_ms": 1611.1,
+      "max_ms": 1611.1,
+      "errors": 0
+    },
+    "intent_step": {
+      "count": 9,
+      "p50_ms": 0.1,
+      "p95_ms": 0.3,
+      "max_ms": 0.3,
+      "errors": 0
+    },
+    "knowledge_step": {
+      "count": 9,
+      "p50_ms": 0.0,
+      "p95_ms": 0.1,
+      "max_ms": 0.1,
+      "errors": 0
+    },
+    "pii_redact_step": {
+      "count": 9,
+      "p50_ms": 0.1,
+      "p95_ms": 1.1,
+      "max_ms": 1.1,
+      "errors": 0
+    },
+    "resolution_step": {
+      "count": 9,
+      "p50_ms": 0.0,
+      "p95_ms": 0.3,
+      "max_ms": 0.3,
+      "errors": 0
+    },
+    "review_policy_step": {
+      "count": 9,
+      "p50_ms": 0.0,
+      "p95_ms": 0.0,
+      "max_ms": 0.0,
+      "errors": 0
+    },
+    "summarize_and_qa_step": {
+      "count": 9,
+      "p50_ms": 10.9,
+      "p95_ms": 231.5,
+      "max_ms": 231.5,
+      "errors": 0
+    },
+    "transcribe_step": {
+      "count": 9,
+      "p50_ms": 69.8,
+      "p95_ms": 13851.0,
+      "max_ms": 13851.0,
+      "errors": 0
+    }
+  },
+  "gpu": {
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "samples": 88,
+    "baseline_used_mb": 0,
+    "total_mb": 4096,
+    "peak_used_mb": 748,
+    "peak_increment_mb": 748,
+    "peak_utilization_percent": 100,
+    "process_rss_peak_mb": 784.2,
+    "process_rss_samples": 88,
+    "method": "nvidia-smi device-wide polling every 0.25 s"
+  },
+  "traces": 9,
+  "transcript_segments_checked": 12,
+  "transcript_text_in_spans": 0,
+  "python": "3.11.18"
+}

@@ -31,7 +31,7 @@ def test_every_route_refuses_missing_and_invalid_tokens(api, monkeypatch):
             status = client.request(method, url, headers=headers).status_code
             denied += status == 401
             assert status == 401, (method, path, headers.keys(), status)
-    assert attempts == denied == 3 * 70
+    assert attempts == denied == 3 * 72
 
 
 def test_permission_table_matches_what_the_api_does(api):

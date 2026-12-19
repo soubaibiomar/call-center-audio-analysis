@@ -984,3 +984,14 @@ backups; IBAN, ID card and French injection patterns; an Access and privacy page
 risks stay open (names and addresses not redacted; audio at rest not encrypted by the
 application). Tests: security 62; full backend 692 passed with the same environmental failures;
 frontend 86; Chrome 4 views, 0 axe violations. STEP_39 next.
+
+## STEP_39 execution — 2026-12-19
+
+DONE — PASS WITH LIMITATIONS. Content-free spans with one correlation ID from upload to
+result (API request, audio, ASR, graph, RAG; the job ID continues the trace in the worker;
+training writes `trace.jsonl`); Prometheus scrape (admin) and a supervisor summary; measured WER
+from approved corrections kept apart from drift indicators; alarms with minimum samples; a
+monitoring panel on System health. Real GPU run of the analysis graph: cold ASR 13.85 s, warm
+0.87–0.98 s, intake 1.2–1.6 s; all 9 runs failed at summary/QA because no language model is
+running; 0 of 12 transcript segments found in telemetry. Job p95, measured WER and drift: not
+measured (no queue services, labels or call history). STEP_40 next.

@@ -443,6 +443,23 @@ def step36_seed(session: Session, tenant: str, users: dict[str, str], *, demo: b
     record_serving(session, tenant, serving(demo))
 
 
+def step39_import_measured_spans(tenant: str) -> None:
+    """Load the spans of the real GPU pipeline run (STEP_39 evidence) into this workspace.
+
+    They are measurements of the actual analysis graph, recorded by
+    ``scripts/observability_measure.py``; only the workspace tag is added so the
+    tenant-scoped dashboard can show them. Their original timestamps are kept.
+    """
+    from services.observability.tracing import STORE, SpanRecord
+
+    source = Path("docs/implementation/evidence/step39-20261218/pipeline-measure.spans.jsonl")
+    STORE.retention_seconds = 7 * 86400  # preview only: keep the evidence run visible
+    for line in source.read_text(encoding="utf-8").splitlines():
+        row = json.loads(line)
+        row["attributes"] = {**row["attributes"], "tenant_id": tenant}
+        STORE.add(SpanRecord(**row))
+
+
 def main() -> None:
     step = os.getenv("PROJECT28_PREVIEW_STEP", "23")
     port = int(os.getenv("PROJECT28_PREVIEW_PORT", "8784"))
@@ -463,6 +480,7 @@ def main() -> None:
         "36",
         "37",
         "38",
+        "39",
     } or port not in {
         8784,
         8786,
@@ -480,6 +498,7 @@ def main() -> None:
         8808,
         8809,
         8810,
+        8811,
     }:
         raise ValueError("Unsupported isolated preview")
     admin_url = Path(os.environ["PROJECT28_TEST_ADMIN_URL_FILE"]).read_text().strip()
@@ -638,6 +657,8 @@ def main() -> None:
             step35_seed(session, tenant, users)
         if step in {"36", "37"}:
             step36_seed(session, tenant, users, demo=step == "36")
+    if step == "39":
+        step39_import_measured_spans(tenant)
     now = int(time.time())
     tokens = {
         role: jwt.encode(

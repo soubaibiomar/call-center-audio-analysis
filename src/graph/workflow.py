@@ -16,6 +16,7 @@ logger = logging.getLogger(__name__)
 from ml.emotion.contracts import EmotionResult, EmotionTurn
 from ml.emotion.service import EmotionService
 from services.knowledge.grounding import GroundedPolicyService, PolicyAnswer
+from services.observability.tracing import span
 from src.agents.diarization import Role
 from src.agents.intake import run_intake
 from src.agents.qa_scoring import QAScoringError, run_qa_scoring
@@ -276,6 +277,23 @@ def emotion_node(state: PipelineState, service: EmotionService | None) -> Pipeli
     return {"acoustic_emotion": result}
 
 
+NODE_STAGES = {"intake_step": "audio", "transcribe_step": "asr", "knowledge_step": "rag"}
+
+
+def node_span(name: str, node: Any) -> Any:
+    """STEP_39: one content-free span per node, inside the caller's correlation scope.
+
+    The wrapper keeps the single ``state`` parameter so LangGraph injects nothing extra.
+    """
+    stage = NODE_STAGES.get(name, "graph")
+
+    def run(state: PipelineState) -> Any:
+        with span(stage, name, node=name):
+            return node(state)
+
+    return run
+
+
 def build_workflow(
     config: Config,
     db_engine: Engine | None = None,
@@ -287,20 +305,24 @@ def build_workflow(
     workflow = StateGraph(PipelineState)
 
     # Node names must NOT clash with PipelineState keys
-    workflow.add_node("intake_step", intake_node)
-    workflow.add_node("transcribe_step", lambda s: transcription_node(s, config, db_engine))
-    workflow.add_node("injection_check_step", injection_check_node)
-    workflow.add_node("pii_redact_step", pii_redaction_node)
-    workflow.add_node("emotion_step", lambda s: emotion_node(s, emotion))
-    workflow.add_node("evidence_step", evidence_node)
-    workflow.add_node("intent_step", intent_node)
-    workflow.add_node("resolution_step", resolution_node)
-    workflow.add_node("review_policy_step", review_policy_node)
-    workflow.add_node("knowledge_step", lambda s: policy_evidence_node(s, knowledge))
-    workflow.add_node("summarize_and_qa_step", lambda s: summarize_and_qa_node(s, config))
-    workflow.add_node("report_step", report_node)
-    workflow.add_node("error_step", error_node)
-    workflow.add_node("supervisor_step", supervisor_review_node)
+    nodes = {
+        "intake_step": intake_node,
+        "transcribe_step": lambda s: transcription_node(s, config, db_engine),
+        "injection_check_step": injection_check_node,
+        "pii_redact_step": pii_redaction_node,
+        "emotion_step": lambda s: emotion_node(s, emotion),
+        "evidence_step": evidence_node,
+        "intent_step": intent_node,
+        "resolution_step": resolution_node,
+        "review_policy_step": review_policy_node,
+        "knowledge_step": lambda s: policy_evidence_node(s, knowledge),
+        "summarize_and_qa_step": lambda s: summarize_and_qa_node(s, config),
+        "report_step": report_node,
+        "error_step": error_node,
+        "supervisor_step": supervisor_review_node,
+    }
+    for name, node in nodes.items():
+        workflow.add_node(name, node_span(name, node))
 
     # Set entry point
     workflow.set_entry_point("intake_step")

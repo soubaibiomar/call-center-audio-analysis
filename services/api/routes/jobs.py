@@ -1,5 +1,6 @@
 """Authenticated durable upload and cooperative cancellation routes."""
 
+import time
 from collections.abc import Callable
 from typing import Annotated, Literal, cast
 from uuid import UUID
@@ -11,6 +12,7 @@ from starlette.concurrency import run_in_threadpool
 
 from services.api.auth import Principal
 from services.api.schemas import JobStatus
+from services.observability.tracing import adopt, record
 from services.workers.jobs import owned_job, submit
 from services.workers.settings import QueueSettings
 from services.workers.storage import AudioStore, IntegrityError
@@ -51,7 +53,8 @@ def jobs_router(
                 raise HTTPException(415)
             if storage is None:
                 storage = AudioStore(settings)
-            return await run_in_threadpool(
+            started = time.perf_counter()
+            status = await run_in_threadpool(
                 submit,
                 engine(),
                 storage,
@@ -63,6 +66,10 @@ def jobs_router(
                 caller_id,
                 department,
             )
+            # STEP_39: the job ID names the journey from here on; the worker knows only it.
+            adopt(str(status.id))
+            record("audio", "upload_store", (time.perf_counter() - started) * 1000, queue=queue)
+            return status
         except (BotoCoreError, ClientError, IntegrityError) as exc:
             raise HTTPException(503) from exc
         finally:

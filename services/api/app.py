@@ -4,6 +4,7 @@ Run: uvicorn services.api.app:create_app --factory --host 127.0.0.1 --port 8000
 """
 
 import os
+import time
 from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -62,6 +63,8 @@ from services.api.security.router import security_router
 from services.api.settings import ApiSettings
 from services.api.training.router import training_router
 from services.coaching.router import coaching_router
+from services.observability.router import observability_router
+from services.observability.tracing import bind_tenant, correlation, record
 from services.streaming.asr import ASRPort, LocalWhisper
 from services.streaming.assistant import AssistFactory, assist_factory_from_env
 from services.streaming.broker import LiveBroker
@@ -135,6 +138,39 @@ class Boundary:
             return
         state = scope.setdefault("state", {})
         state["request_id"] = str(uuid4())
+        if not (scope["path"] == "/api/v1" or scope["path"].startswith("/api/v1/")):
+            await self._handle(scope, receive, send, state)
+            return
+        # STEP_39: one content-free request span; the correlation ID is the request ID unless
+        # the handler adopts a durable job ID so the worker continues the same trace.
+        seen = {"code": 500}
+
+        async def observed_send(message: Message) -> None:
+            if message["type"] == "http.response.start":
+                seen["code"] = int(message["status"])
+            await send(message)
+
+        started_wall, started_clock = time.time(), time.perf_counter()
+        with correlation(state["request_id"]):
+            try:
+                await self._handle(scope, receive, observed_send, state)
+            finally:
+                route = getattr(scope.get("route"), "path", None)
+                record(
+                    "request",
+                    "http",
+                    (time.perf_counter() - started_clock) * 1000,
+                    status="error" if seen["code"] >= 500 else "ok",
+                    started_at=started_wall,
+                    route=route if isinstance(route, str) else "unmatched",
+                    method=scope["method"],
+                    http_status=seen["code"],
+                    request_id=state["request_id"],
+                )
+
+    async def _handle(
+        self, scope: Scope, receive: Receive, send: Send, state: dict[str, Any]
+    ) -> None:
         started = False
 
         async def checked_send(message: Message) -> None:
@@ -183,6 +219,7 @@ class Boundary:
                 ):
                     raise RateLimitError(wait)
                 state["principal"] = identity
+                bind_tenant(identity.tenant_id)
                 length = request.headers.get("content-length")
                 if length is not None:
                     try:
@@ -545,6 +582,7 @@ def create_app(
     router.include_router(model_deploy_router(db), dependencies=[Depends(principal)])
     router.include_router(model_families_router(db), dependencies=[Depends(principal)])
     router.include_router(security_router(db, settings), dependencies=[Depends(principal)])
+    router.include_router(observability_router(db), dependencies=[Depends(principal)])
     app.include_router(router)
     review_assets = Path(__file__).resolve().parents[2] / "apps/web/dist"
     if review_assets.is_dir():

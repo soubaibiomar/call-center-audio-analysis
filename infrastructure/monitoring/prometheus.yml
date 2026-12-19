@@ -1,0 +1,16 @@
+# Optional Prometheus scrape of the Project 28 API (STEP_39). Not started by default.
+# The endpoint needs an administrator token; keep it in a secret file, never in this file.
+global:
+  scrape_interval: 30s
+  evaluation_interval: 30s
+rule_files:
+  - alerts.yml
+scrape_configs:
+  - job_name: project28-api
+    metrics_path: /api/v1/observability/metrics
+    scheme: http # loopback only; put TLS in front for anything else
+    authorization:
+      type: Bearer
+      credentials_file: /run/secrets/project28_metrics_token
+    static_configs:
+      - targets: ["host.docker.internal:8000"]

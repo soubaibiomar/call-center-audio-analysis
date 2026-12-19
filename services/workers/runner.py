@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 
 from services.api.analysis import analyze_call
 from services.api.db.models import AnalysisJob, User
+from services.observability.tracing import correlation, record, span
 from services.workers.jobs import TERMINAL, lock_key, now, record_failure
 from services.workers.settings import QueueSettings
 from services.workers.storage import AudioStore, IntegrityError
@@ -55,7 +56,12 @@ class JobRunner:
             if not acquired:
                 return
             try:
-                self._run_locked(tenant, job_id)
+                # STEP_39: the job ID is the correlation ID the upload request adopted.
+                with (
+                    correlation(job_id, tenant=tenant),
+                    span("queue", "execute", queue=self.queue, job_id=job_id),
+                ):
+                    self._run_locked(tenant, job_id)
             finally:
                 lock_connection.execute(text("SELECT pg_advisory_unlock(:key)"), {"key": key})
                 lock_connection.commit()
@@ -86,6 +92,7 @@ class JobRunner:
             job.status, job.started_at = "running", now()
             job.attempts += 1
             owner, digest, size = job.owner_user_id, job.audio_sha256, job.audio_size
+            attempt = job.attempts
             caller, department = job.caller_id, job.department
             wait_ms = (now() - job.created_at).total_seconds() * 1000
             wait_ms = job.metrics.get("queue_wait_ms", wait_ms)
@@ -95,6 +102,7 @@ class JobRunner:
                 "attempts": float(job.attempts),
                 "retries": float(max(0, job.attempts - 1)),
             }
+        record("queue", "wait", wait_ms, queue=self.queue, attempt=attempt)
         start = perf_counter()
 
         def commit(session: Session, report: CallReport) -> None:
@@ -122,7 +130,8 @@ class JobRunner:
             }
 
         try:
-            data = self.storage.get(tenant, job_id, digest, size)
+            with span("audio", "fetch"):
+                data = self.storage.get(tenant, job_id, digest, size)
             with (
                 TemporaryDirectory(prefix="project28-worker-") as folder,
                 database_identity(tenant, owner),

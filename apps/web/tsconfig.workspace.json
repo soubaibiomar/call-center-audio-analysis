@@ -18,6 +18,7 @@
     "src/features/workspace",
     "src/features/reviews",
     "src/features/security",
+        "src/features/observability",
     "workspace"
   ]
 }

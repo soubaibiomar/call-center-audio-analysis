@@ -1,0 +1,27 @@
+# Alert rules mirroring infrastructure/monitoring/thresholds.json (checked by tests/observability).
+groups:
+  - name: project28
+    rules:
+      - alert: Project28JobP95High
+        expr: histogram_quantile(0.95, sum by (le) (rate(project28_stage_duration_seconds_bucket{stage="queue"}[15m]))) > 300
+        for: 15m
+        labels: {severity: warning}
+        annotations:
+          summary: Batch jobs take longer than the 300 s p95 objective.
+      - alert: Project28ServerErrorsHigh
+        expr: sum(rate(project28_stage_total{stage="request",status="error"}[5m])) / sum(rate(project28_stage_total{stage="request"}[5m])) > 0.05
+        for: 10m
+        labels: {severity: critical}
+        annotations:
+          summary: More than 5 % of API requests fail with a server error.
+      - alert: Project28GpuMemoryHigh
+        expr: project28_gpu_memory_used_bytes / project28_gpu_memory_total_bytes > 0.95
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: GPU memory above 95 %; the next model load may run out of memory.
+      - alert: Project28TelemetryContentRefused
+        expr: increase(project28_telemetry_dropped_attributes_total[1h]) > 0
+        labels: {severity: info}
+        annotations:
+          summary: Code tried to attach a refused attribute to a span; review the caller.

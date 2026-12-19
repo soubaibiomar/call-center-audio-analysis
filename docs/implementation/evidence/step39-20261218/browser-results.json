@@ -1,0 +1,40 @@
+{
+  "checks": [
+    "admin: 5 traces shown, stage table and alarms present",
+    "supervisor: 5 traces shown, stage table and alarms present",
+    "agent: no monitoring panel (supervisor and admin only)"
+  ],
+  "screenshots": [
+    {
+      "name": "monitor-admin-1440",
+      "width": 1440,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "monitor-supervisor-1024",
+      "width": 1024,
+      "horizontalOverflow": false
+    },
+    {
+      "name": "health-agent-390",
+      "width": 390,
+      "horizontalOverflow": false
+    }
+  ],
+  "axe": [
+    {
+      "name": "monitor-admin-1440",
+      "violations": []
+    },
+    {
+      "name": "monitor-supervisor-1024",
+      "violations": []
+    },
+    {
+      "name": "health-agent-390",
+      "violations": []
+    }
+  ],
+  "pageErrors": [],
+  "panelText": "OPERATIONS MONITORING\n\nWhat this service measured\n\nTimings and outcomes from this API process, kept for 7 days. No audio, transcript or customer field is recorded.\n\nRefresh\n\nJob duration (p95)\n\nNot measured\n\n0 finished jobs; window of 0\n\nFailed jobs\n\nNot measured\n\n0 failed · 0 queued · 0 running\n\nAPI server errors\n\n0.0 %\n\n12 requests traced\n\nGPU\n\nNot available\n\nNo NVIDIA device visible to this process\n\nTime per stage\nDuration per traced stage, 50th and 95th percentile\nStage\tSpans\tErrors\tp50\tp95\nAPI request\t12\t0\t1.42 s\t\n15.55 s\nQueue\t0\t0\t—\t\n—\nAudio\t9\t0\t1.44 s\t\n1.61 s\nTranscription\t9\t0\t70 ms\t\n13.85 s\nAnalysis graph\t81\t0\t0 ms\t\n11 ms\nPolicy retrieval\t9\t0\t0 ms\t\n0 ms\nTraining\t0\t0\t—\t\n—\nLive calls\t0\t0\t—\t\n—\nAlarms\nJob duration (p95)\nno value · limit 300 · 0 samples\nNot enough data\nFailed jobs\nno value · limit 0.05 · 0 samples\nNot enough data\nAPI server errors\n0 · limit 0.05 · 12 samples\nNot enough data\nGPU memory\nno value · limit 0.95 · 0 samples\nNot enough data\nMeasured word error rate\nno value · limit 0.35 · 0 samples\nNot enough data\nRecent traces\ne731e271\n23:50:38\n82 ms\nOK\nAPI request\nhttp\n82 ms\nb9bd6910\n23:50:38\n103 ms\nOK\nAPI request\nhttp\n103 ms\n30096146\n23:50:38\n117 ms\nOK\nAPI request\nhttp\n117 ms\n1fda61c5\n23:44:49\n1.52 s\nFailed\nAPI request\nmeasure\n1.52 s\nAudio\nintake_step\n1.44 s\nTranscription\ntranscribe_step\n70 ms\nAnalysis graph\ninjection_check_step\n0 ms\nAnalysis graph\npii_redact_step\n0 ms\nAnalysis graph\nemotion_step\n0 ms\nAnalysis graph\nevidence_step\n0 ms\nAnalysis graph\nintent_step\n0 ms\nAnalysis graph\nresolution_step\n0 ms\nPolicy retrieval\nknowledge_step\n0 ms\nAnalysis graph\nsummarize_and_qa_step\n11 ms\nAnalysis graph\nreview_policy_step\n0 ms\nAnalysis graph\nerror_step\n0 ms\n0fd81d7d\n23:44:47\n1.65 s\nFailed\nAPI request\nmeasure\n1.65 s\nAudio\nintake_step\n1.57 s\nTranscription\ntranscribe_step\n68 ms\nAnalysis graph\ninjection_check_step\n0 ms\nAnalysis graph\npii_redact_step\n0 ms\nAnalysis graph\nemotion_step\n0 ms\nAnalysis graph\nevidence_step\n0 ms\nAnalysis graph\nintent_step\n0 ms\nAnalysis graph\nresolution_step\n0 ms\nPolicy retrieval\nknowledge_step\n0 ms\nAnalysis graph\nsummarize_and_qa_step\n9 ms\nAnalysis graph\nreview_policy_step\n0 ms\nAnalysis graph\nerror_step\n0 ms\nMeasured error (verified labels)\n\nNo approved transcript correction yet, so word error rate is not measured.\n\nDrift indicators (not proof of error)\nTranscription confidence drop\nno value · limit 0.1 · 3 vs 0 calls\nNot enough data\nLanguage mix change (PSI)\nno value · limit 0.25 · 3 vs 0 calls\nNot enough data\nMore calls sent to review\nno value · limit 0.15 · 3 vs 0 calls\nNot enough data"
+}

@@ -2110,6 +2110,84 @@
         "title": "SecuritySummary",
         "type": "object"
       },
+      "ObservabilitySummary": {
+        "additionalProperties": false,
+        "properties": {
+          "alarms": {
+            "items": {
+              "$ref": "#/components/schemas/Alarm"
+            },
+            "title": "Alarms",
+            "type": "array"
+          },
+          "indicators": {
+            "items": {
+              "$ref": "#/components/schemas/Indicator"
+            },
+            "title": "Indicators",
+            "type": "array"
+          },
+          "jobs": {
+            "$ref": "#/components/schemas/JobStats"
+          },
+          "measured_wer": {
+            "items": {
+              "$ref": "#/components/schemas/MeasuredWer"
+            },
+            "title": "Measured Wer",
+            "type": "array"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/TelemetryPolicy"
+          },
+          "request_error_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request Error Rate"
+          },
+          "requests": {
+            "title": "Requests",
+            "type": "integer"
+          },
+          "resources": {
+            "$ref": "#/components/schemas/Resources"
+          },
+          "stages": {
+            "items": {
+              "$ref": "#/components/schemas/StageStat"
+            },
+            "title": "Stages",
+            "type": "array"
+          },
+          "traces": {
+            "items": {
+              "$ref": "#/components/schemas/TraceView"
+            },
+            "title": "Traces",
+            "type": "array"
+          }
+        },
+        "required": [
+          "stages",
+          "requests",
+          "request_error_rate",
+          "jobs",
+          "resources",
+          "traces",
+          "measured_wer",
+          "indicators",
+          "alarms",
+          "policy"
+        ],
+        "title": "ObservabilitySummary",
+        "type": "object"
+      },
       "DeploymentView": {
         "additionalProperties": false,
         "properties": {
@@ -5154,6 +5232,465 @@
         "title": "SignIn",
         "type": "object"
       },
+      "Alarm": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "samples": {
+            "title": "Samples",
+            "type": "integer"
+          },
+          "state": {
+            "enum": [
+              "firing",
+              "normal",
+              "insufficient_data"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "threshold": {
+            "title": "Threshold",
+            "type": "number"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "name",
+          "value",
+          "threshold",
+          "samples",
+          "state"
+        ],
+        "title": "Alarm",
+        "type": "object"
+      },
+      "Indicator": {
+        "additionalProperties": false,
+        "properties": {
+          "flagged": {
+            "title": "Flagged",
+            "type": "boolean"
+          },
+          "kind": {
+            "const": "indicator",
+            "default": "indicator",
+            "title": "Kind",
+            "type": "string"
+          },
+          "name": {
+            "enum": [
+              "confidence_drop",
+              "language_psi",
+              "review_share_increase"
+            ],
+            "title": "Name",
+            "type": "string"
+          },
+          "recent_calls": {
+            "title": "Recent Calls",
+            "type": "integer"
+          },
+          "reference_calls": {
+            "title": "Reference Calls",
+            "type": "integer"
+          },
+          "state": {
+            "enum": [
+              "flagged",
+              "normal",
+              "insufficient_data"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "threshold": {
+            "title": "Threshold",
+            "type": "number"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "name",
+          "value",
+          "threshold",
+          "recent_calls",
+          "reference_calls",
+          "flagged",
+          "state"
+        ],
+        "title": "Indicator",
+        "type": "object"
+      },
+      "JobStats": {
+        "additionalProperties": false,
+        "properties": {
+          "error_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Rate"
+          },
+          "failed": {
+            "title": "Failed",
+            "type": "integer"
+          },
+          "finished": {
+            "title": "Finished",
+            "type": "integer"
+          },
+          "p50_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P50 Seconds"
+          },
+          "p95_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P95 Seconds"
+          },
+          "queue_wait_p95_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Queue Wait P95 Seconds"
+          },
+          "queued": {
+            "title": "Queued",
+            "type": "integer"
+          },
+          "running": {
+            "title": "Running",
+            "type": "integer"
+          },
+          "sample": {
+            "title": "Sample",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "queued",
+          "running",
+          "finished",
+          "failed",
+          "sample",
+          "error_rate",
+          "p50_seconds",
+          "p95_seconds",
+          "queue_wait_p95_seconds"
+        ],
+        "title": "JobStats",
+        "type": "object"
+      },
+      "MeasuredWer": {
+        "additionalProperties": false,
+        "properties": {
+          "model_version_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Version Id"
+          },
+          "reference_words": {
+            "title": "Reference Words",
+            "type": "integer"
+          },
+          "reviewed_calls": {
+            "title": "Reviewed Calls",
+            "type": "integer"
+          },
+          "wer": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wer"
+          },
+          "word_errors": {
+            "title": "Word Errors",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "model_version_id",
+          "reviewed_calls",
+          "reference_words",
+          "word_errors",
+          "wer"
+        ],
+        "title": "MeasuredWer",
+        "type": "object"
+      },
+      "TelemetryPolicy": {
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "title": "Content",
+            "type": "string"
+          },
+          "dropped_attributes": {
+            "title": "Dropped Attributes",
+            "type": "integer"
+          },
+          "exporter": {
+            "title": "Exporter",
+            "type": "string"
+          },
+          "kept_spans": {
+            "title": "Kept Spans",
+            "type": "integer"
+          },
+          "max_traces": {
+            "title": "Max Traces",
+            "type": "integer"
+          },
+          "retention_seconds": {
+            "title": "Retention Seconds",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "retention_seconds",
+          "max_traces",
+          "kept_spans",
+          "dropped_attributes",
+          "exporter",
+          "content"
+        ],
+        "title": "TelemetryPolicy",
+        "type": "object"
+      },
+      "Resources": {
+        "additionalProperties": false,
+        "properties": {
+          "gpu_memory_total_mb": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gpu Memory Total Mb"
+          },
+          "gpu_memory_used_mb": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gpu Memory Used Mb"
+          },
+          "gpu_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gpu Name"
+          },
+          "gpu_utilization_percent": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gpu Utilization Percent"
+          },
+          "measured_at": {
+            "format": "date-time",
+            "title": "Measured At",
+            "type": "string"
+          },
+          "process_memory_mb": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Process Memory Mb"
+          }
+        },
+        "required": [
+          "gpu_name",
+          "gpu_utilization_percent",
+          "gpu_memory_used_mb",
+          "gpu_memory_total_mb",
+          "process_memory_mb",
+          "measured_at"
+        ],
+        "title": "Resources",
+        "type": "object"
+      },
+      "StageStat": {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "errors": {
+            "title": "Errors",
+            "type": "integer"
+          },
+          "p50_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P50 Ms"
+          },
+          "p95_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P95 Ms"
+          },
+          "stage": {
+            "title": "Stage",
+            "type": "string"
+          }
+        },
+        "required": [
+          "stage",
+          "count",
+          "errors",
+          "p50_ms",
+          "p95_ms"
+        ],
+        "title": "StageStat",
+        "type": "object"
+      },
+      "TraceView": {
+        "additionalProperties": false,
+        "properties": {
+          "correlation_id": {
+            "title": "Correlation Id",
+            "type": "string"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
+          "spans": {
+            "items": {
+              "$ref": "#/components/schemas/TraceSpan"
+            },
+            "title": "Spans",
+            "type": "array"
+          },
+          "started_at": {
+            "format": "date-time",
+            "title": "Started At",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "error"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "total_ms": {
+            "title": "Total Ms",
+            "type": "number"
+          }
+        },
+        "required": [
+          "correlation_id",
+          "started_at",
+          "total_ms",
+          "status",
+          "outcome",
+          "spans"
+        ],
+        "title": "TraceView",
+        "type": "object"
+      },
       "Blocked": {
         "additionalProperties": false,
         "properties": {
@@ -6483,6 +7020,44 @@
           "unusable"
         ],
         "title": "LabelCounts",
+        "type": "object"
+      },
+      "TraceSpan": {
+        "additionalProperties": false,
+        "properties": {
+          "duration_ms": {
+            "title": "Duration Ms",
+            "type": "number"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "offset_ms": {
+            "title": "Offset Ms",
+            "type": "number"
+          },
+          "stage": {
+            "title": "Stage",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "error"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "stage",
+          "name",
+          "offset_ms",
+          "duration_ms",
+          "status"
+        ],
+        "title": "TraceSpan",
         "type": "object"
       },
       "Gate": {

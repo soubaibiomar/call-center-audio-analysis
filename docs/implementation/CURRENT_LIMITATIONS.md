@@ -407,3 +407,11 @@ known phrasings only (0 of 6 reworded attacks). Rate limits are kept in each API
 memory. Deletion after the retention period needs an administrator run; there is no backup
 schedule and no backup key configured on this computer. Redis traffic is not encrypted on the
 internal network. No data protection impact assessment or legal review has been done.
+
+## Monitoring (STEP_39) — 2026-12-19
+
+Traces stay in each API process's memory (1 hour, 500 traces); no OpenTelemetry exporter is
+installed and Grafana is not shipped. The Prometheus scrape mixes all workspaces' stage counts
+(admin only). Job p95 and failed-job % need Redis and MinIO running; measured WER needs
+approved transcript corrections; drift indicators need 40 calls. Summary/QA timing is not
+measured because no language model was running.

@@ -1,0 +1,58 @@
+ apps/web/package.json                              |   2 +-
+ apps/web/scripts/generate-api.mjs                  |   2 +
+ apps/web/src/app/App.tsx                           |  15 +-
+ .../features/observability/OperationsMonitor.tsx   | 331 ++++++++
+ .../src/features/observability/observability.css   | 169 ++++
+ .../features/observability/observability.test.tsx  | 144 ++++
+ apps/web/src/features/workspace/workspace.test.tsx |  24 +-
+ apps/web/src/lib/api/client.ts                     |   2 +-
+ apps/web/src/lib/api/generated.ts                  |  97 ++-
+ apps/web/src/lib/api/schema.generated.json         | 575 +++++++++++++
+ apps/web/src/lib/api/validators.generated.d.mts    |   1 +
+ apps/web/src/lib/api/validators.generated.mjs      |   2 +-
+ apps/web/tsconfig.workspace.json                   |   1 +
+ docs/api/openapi.json                              | 907 ++++++++++++++++++++-
+ docs/implementation/CURRENT_LIMITATIONS.md         |   8 +
+ docs/implementation/PROGRESS.md                    |  11 +
+ ...s_metrics_and_privacy_safe_monitoring_REPORT.md | 316 +++++++
+ .../evidence/step39-20261218/backend-tests.txt     | 110 +++
+ .../evidence/step39-20261218/browser-results.json  |  40 +
+ .../step39-20261218/frontend-api-check.txt         |   4 +
+ .../evidence/step39-20261218/frontend-build.txt    | 228 ++++++
+ .../evidence/step39-20261218/frontend-lint.txt     |   4 +
+ .../evidence/step39-20261218/frontend-tests.txt    | 700 ++++++++++++++++
+ .../step39-20261218/frontend-typecheck.txt         |   3 +
+ .../evidence/step39-20261218/health-agent-390.png  | Bin 0 -> 84902 bytes
+ .../step39-20261218/monitor-admin-1440.png         | Bin 0 -> 291316 bytes
+ .../step39-20261218/monitor-supervisor-1024.png    | Bin 0 -> 229175 bytes
+ .../evidence/step39-20261218/mypy.txt              |   1 +
+ .../evidence/step39-20261218/pipeline-measure.json | 152 ++++
+ .../step39-20261218/pipeline-measure.spans.jsonl   | 117 +++
+ .../evidence/step39-20261218/ruff-format.txt       |   1 +
+ .../evidence/step39-20261218/ruff.txt              |   1 +
+ docs/operations/SLO.md                             |  61 ++
+ infrastructure/monitoring/alerts.yml               |  27 +
+ infrastructure/monitoring/prometheus.yml           |  16 +
+ infrastructure/monitoring/thresholds.json          |  12 +
+ ml/training/train_asr.py                           |  32 +-
+ scripts/observability_measure.py                   |  90 ++
+ scripts/preview_workspace.py                       |  21 +
+ services/api/app.py                                |  38 +
+ services/api/routes/jobs.py                        |   9 +-
+ services/observability/__init__.py                 |   1 +
+ services/observability/drift.py                    | 210 +++++
+ services/observability/metrics.py                  | 140 ++++
+ services/observability/router.py                   | 294 +++++++
+ services/observability/tracing.py                  | 263 ++++++
+ services/workers/runner.py                         |  13 +-
+ src/graph/workflow.py                              |  50 +-
+ tests/api/test_api.py                              |   2 +-
+ tests/frontend/observability_page.mjs              |  80 ++
+ tests/observability/__init__.py                    |   0
+ tests/observability/conftest.py                    |   4 +
+ tests/observability/test_drift.py                  |  44 +
+ tests/observability/test_metrics.py                |  60 ++
+ tests/observability/test_trace_api.py              | 152 ++++
+ tests/observability/test_tracing.py                |  93 +++
+ tests/security/test_access.py                      |   2 +-
+ 57 files changed, 5628 insertions(+), 54 deletions(-)

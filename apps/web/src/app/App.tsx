@@ -54,6 +54,11 @@ const SecurityPage = lazy(() =>
         default: m.SecurityPage,
     })),
 );
+const OperationsMonitor = lazy(() =>
+    import("../features/observability/OperationsMonitor").then((m) => ({
+        default: m.OperationsMonitor,
+    })),
+);
 const CoachingPage = lazy(() =>
     import("../features/coaching/CoachingPage").then((m) => ({
         default: m.CoachingPage,
@@ -164,7 +169,8 @@ const routes = [
         path: "/health",
         name: "System health",
         icon: Heartbeat,
-        description: "Check your connection to the local services.",
+        description:
+            "Check the local services and, for supervisors, what they measured.",
     },
 ];
 
@@ -660,6 +666,13 @@ function HealthPage() {
                     pending={false}
                 />
             </div>
+            {identity.data &&
+            !identity.isError &&
+            ["supervisor", "admin"].includes(identity.data.role) ? (
+                <Suspense fallback={<Pending />}>
+                    <OperationsMonitor />
+                </Suspense>
+            ) : null}
             <div className="health-grid">
                 <section className="panel service-panel">
                     <div className="section-title">

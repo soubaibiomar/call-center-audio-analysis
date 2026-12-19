@@ -37,6 +37,7 @@ from transformers import (
 
 from ml.datasets.snapshot import digest
 from ml.training.clips import SAMPLE_RATE, Clip, permitted_snapshot, snapshot_clips
+from services.observability.tracing import STORE, correlation, span
 from src.datasets.manifest import Digest, StrictModel, Token
 
 MIB = 1024 * 1024
@@ -298,10 +299,12 @@ def train(
         trainer.add_callback(StopAfterEpoch(stop_after_epoch))
     if device == "cuda":
         torch.cuda.reset_peak_memory_stats()
-    initial = trainer.evaluate()
+    with span("training", "evaluate_before", family="asr"):
+        initial = trainer.evaluate()
     initial_loss = initial["eval_validation_loss"]
     start = time.perf_counter()
-    trainer.train(resume_from_checkpoint=resume_from)
+    with span("training", "fit", family="asr"):
+        trainer.train(resume_from_checkpoint=resume_from)
     seconds = time.perf_counter() - start
     peak = torch.cuda.max_memory_reserved() // MIB if device == "cuda" else None
     if peak is not None and peak > config.max_vram_mib:
@@ -443,17 +446,20 @@ def main(argv: list[str] | None = None) -> None:
         }
         args.out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     else:
-        result = train(
-            config,
-            checkpoint=args.checkpoint,
-            snapshot_dir=args.snapshot,
-            source=args.source,
-            audio=args.audio,
-            out=args.out,
-            today=date.today(),
-            stop_after_epoch=args.stop_after_epoch,
-            resume=args.resume,
-        )
+        # STEP_39: content-free spans of this run, written next to its outputs.
+        with correlation(), span("training", "run", family="asr"):
+            result = train(
+                config,
+                checkpoint=args.checkpoint,
+                snapshot_dir=args.snapshot,
+                source=args.source,
+                audio=args.audio,
+                out=args.out,
+                today=date.today(),
+                stop_after_epoch=args.stop_after_epoch,
+                resume=args.resume,
+            )
+        STORE.export_jsonl(args.out / "trace.jsonl")
     print(json.dumps(result, indent=2))
 
 
