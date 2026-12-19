@@ -995,3 +995,25 @@ monitoring panel on System health. Real GPU run of the analysis graph: cold ASR 
 0.87–0.98 s, intake 1.2–1.6 s; all 9 runs failed at summary/QA because no language model is
 running; 0 of 12 transcript segments found in telemetry. Job p95, measured WER and drift: not
 measured (no queue services, labels or call history). STEP_40 next.
+
+## STEP_40 execution — 2026-12-19
+
+DONE — PASS WITH LIMITATIONS. 10 new fault-injection tests on real PostgreSQL:
+* GPU out of memory: retried, then recovered in 1.5–1.8 s with the source audio unchanged.
+* LLM timeout: exactly `max_attempts` model runs after 4 deliveries, so no retry storm.
+* Corrupt stored audio: permanent failure; the model never runs.
+* Concurrent duplicate deliveries: one call record.
+* Hostile uploads: 415 or 413.
+* Analysis crash: 502.
+* Database down: 503 with `/ready` 503.
+* Queue or object store down: 503 and no job row.
+
+Encrypted backup and restore drill: 27 tables, 40,697 rows, 0 differences; triggers, policies
+and append-only rules preserved; tampering refused; recovery 28.9 s.
+
+Bug fixed: opening a page while offline blanked the app. It now shows an alert whose Try again
+recovers in place. `docs/operations/RUNBOOK.md` gives 16 failures with actions and proof, and
+9 open risks.
+
+Tests: full backend 717 passed with the same environmental failures; frontend 90; Chrome
+6 failure screens, 0 axe violations. STEP_41 next.

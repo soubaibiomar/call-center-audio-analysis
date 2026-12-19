@@ -1,0 +1,32 @@
+ apps/web/src/app/App.tsx                           |  94 +++---
+ apps/web/src/app/lazyPage.test.tsx                 |  59 ++++
+ apps/web/src/app/lazyPage.tsx                      |  59 ++++
+ docs/implementation/CURRENT_LIMITATIONS.md         |  80 +++--
+ docs/implementation/PROGRESS.md                    | 118 ++++---
+ ..._test_failure_modes_and_data_recovery_REPORT.md | 343 +++++++++++++++++++++
+ .../evidence/step40-20261219/backend-tests.txt     | 110 +++++++
+ .../step40-20261219/backup-restore-drill.json      |  31 ++
+ .../evidence/step40-20261219/browser-results.json  |  39 +++
+ .../evidence/step40-20261219/fail-denied-390.png   | Bin 0 -> 58405 bytes
+ .../step40-20261219/fail-expired-session.png       | Bin 0 -> 80866 bytes
+ .../evidence/step40-20261219/fail-knowledge.png    | Bin 0 -> 86202 bytes
+ .../evidence/step40-20261219/fail-offline.png      | Bin 0 -> 66953 bytes
+ .../evidence/step40-20261219/fail-reconnected.png  | Bin 0 -> 170586 bytes
+ .../failure-streaming-mlops-tests.txt              |  15 +
+ .../step40-20261219/frontend-api-check.txt         |   4 +
+ .../evidence/step40-20261219/frontend-build.txt    | 228 ++++++++++++++
+ .../evidence/step40-20261219/frontend-lint.txt     |   4 +
+ .../evidence/step40-20261219/frontend-tests.txt    |  13 +
+ .../step40-20261219/frontend-typecheck.txt         |   3 +
+ .../evidence/step40-20261219/mypy.txt              |   1 +
+ .../evidence/step40-20261219/ruff-format.txt       |   1 +
+ .../evidence/step40-20261219/ruff.txt              |   1 +
+ docs/operations/RUNBOOK.md                         |  83 +++++
+ scripts/backup_restore_drill.py                    | 173 +++++++++++
+ scripts/preview_workspace.py                       |  10 +
+ tests/failure/__init__.py                          |   0
+ tests/failure/conftest.py                          |  52 ++++
+ tests/failure/test_api_faults.py                   | 130 ++++++++
+ tests/failure/test_worker_faults.py                | 175 +++++++++++
+ tests/frontend/failure_ux.mjs                      |  95 ++++++
+ 31 files changed, 1782 insertions(+), 139 deletions(-)

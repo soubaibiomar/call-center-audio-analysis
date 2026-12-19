@@ -481,6 +481,7 @@ def main() -> None:
         "37",
         "38",
         "39",
+        "40",
     } or port not in {
         8784,
         8786,
@@ -499,6 +500,7 @@ def main() -> None:
         8809,
         8810,
         8811,
+        8812,
     }:
         raise ValueError("Unsupported isolated preview")
     admin_url = Path(os.environ["PROJECT28_TEST_ADMIN_URL_FILE"]).read_text().strip()
@@ -668,6 +670,14 @@ def main() -> None:
         )
         for role in users
     }
+    if step == "40":
+        # STEP_40: a correctly signed token that has already expired, to test the UI.
+        tokens["expired"] = jwt.encode(
+            dict(iss=issuer, aud=audience, sub="admin", tenant_id=tenant, iat=now - 7200,
+                 exp=now - 3600),
+            key,
+            algorithm="RS256",
+        )  # fmt: skip
     Path(f".local/step{step}-ui-context.json").write_text(
         json.dumps(
             dict(

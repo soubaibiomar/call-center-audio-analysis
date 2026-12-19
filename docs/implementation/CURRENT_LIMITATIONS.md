@@ -415,3 +415,17 @@ installed and Grafana is not shipped. The Prometheus scrape mixes all workspaces
 (admin only). Job p95 and failed-job % need Redis and MinIO running; measured WER needs
 approved transcript corrections; drift indicators need 40 calls. Summary/QA timing is not
 measured because no language model was running.
+
+## Failure and recovery (STEP_40) — 2026-12-19
+
+Not tested on this computer, and why:
+* Redis/MinIO restart and job republish: those services are not running here. The refusal
+  during an outage was tested.
+* A real GPU memory exhaustion: the driver's error was injected instead.
+* WebRTC disconnects between two real browsers: tested at the transport layer with a test
+  client only.
+
+Not covered by the backup drill: the audio object store and MLflow artefacts.
+
+No alert on retry rate. Recovery time was measured on a 2.3 MB database only, and no RTO/RPO
+has been agreed.

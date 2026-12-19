@@ -1,0 +1,39 @@
+{
+  "checks": [
+    "expired token refused: \"Your access has expired or is invalid. Connect again.\"",
+    "offline: \"This view could not be loaded\"",
+    "back online: Try again loaded the page without reloading or reconnecting",
+    "agent on model lab: registry hidden, 'visible to administrators', no model actions",
+    "knowledge page rendered: Workspace / Knowledge base | Synthetic validation records | Demonstration fixtures from the local API. These are not operational results. | ",
+    "unknown call: unavailable, no report shown"
+  ],
+  "axe": [
+    {
+      "name": "fail-expired-session",
+      "violations": [],
+      "overflow": false
+    },
+    {
+      "name": "fail-offline",
+      "violations": [],
+      "overflow": false
+    },
+    {
+      "name": "fail-reconnected",
+      "violations": [],
+      "overflow": false
+    },
+    {
+      "name": "fail-denied-390",
+      "violations": [],
+      "overflow": false
+    },
+    {
+      "name": "fail-knowledge",
+      "violations": [],
+      "overflow": false
+    }
+  ],
+  "pageErrors": [],
+  "knowledgeText": "Workspace / Knowledge base\nSynthetic validation records\nDemonstration fixtures from the local API. These are not operational results.\n\nCALL CENTER WORKSPACE\n\nKnowledge base\n\nReview stored evidence for a selected call. Predictions remain subject to human verification.\n\nSelect call (latest 100)\nebbea497 · 19/12/2026 21:07:47\n9891817e · 18/12/2026 21:07:47\na017aa29 · 17/12/2026 21:07:47\nOpen transcri"
+}

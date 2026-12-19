@@ -1,0 +1,13 @@
+
+ RUN  v5.0.5 C:/Users/TIJINI/OneDrive/Documents/Call center audio Analysis/Call center audio Analysis/apps/web
+
+
+ Test Files  19 passed (19)
+      Tests  90 passed (90)
+   Start at  21:22:33
+   Duration  70.95s (environment 52%, import 23%, tests 10%, setup 9%, transform 5%, worker 1%)
+
+Environment  jsdom was created 19 times · 268.23s total, 52% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

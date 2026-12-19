@@ -1,0 +1,31 @@
+{
+  "source": "project28_step36_test_20261217_160716",
+  "dump_bytes": 2336602,
+  "encrypted_bytes": 2336706,
+  "dump_sha256": "0bfecd0b8f2aa1a491379a3d11f75a10c6d356c0aa20aeaa87ab75721408ab00",
+  "restored_sha256_equal": true,
+  "tamper_refused": true,
+  "truncation_refused": true,
+  "tables": 27,
+  "rows": 40697,
+  "tables_mismatched": [],
+  "triggers_equal": true,
+  "policies_equal": true,
+  "forced_rls_tables": "26",
+  "append_only_after_restore": {
+    "call_annotation_events": "update refused",
+    "model_decisions": "update refused",
+    "training_permissions": "update refused",
+    "coaching_plan_events": "update refused"
+  },
+  "timings": {
+    "dump_seconds": 0.744,
+    "encrypt_seconds": 0.014,
+    "decrypt_seconds": 0.025,
+    "restore_seconds": 1.796,
+    "verify_seconds": 27.074,
+    "recovery_seconds": 28.895
+  },
+  "restore_database_dropped": "project28_restore_drill_20261219_002839",
+  "key_bytes": 45
+}

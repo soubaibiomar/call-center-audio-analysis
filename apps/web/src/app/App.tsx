@@ -1,11 +1,4 @@
-import {
-    lazy,
-    Suspense,
-    useEffect,
-    useRef,
-    useState,
-    type FormEvent,
-} from "react";
+import { Suspense, useEffect, useRef, useState, type FormEvent } from "react";
 import {
     Link,
     NavLink,
@@ -37,70 +30,55 @@ import {
 import { getHealth } from "../lib/api/client";
 import { useSession } from "./auth";
 import { DataBoundary, Pending } from "../features/workspace/shared";
+import { lazyPage } from "./lazyPage";
 
-const CallReviewPage = lazy(() =>
-    import("../features/reviews/CallReviewPage").then((m) => ({
-        default: m.CallReviewPage,
-    })),
+const CallReviewPage = lazyPage("Call review", () =>
+    import("../features/reviews/CallReviewPage").then((m) => m.CallReviewPage),
 );
 
-const DashboardPage = lazy(() =>
-    import("../features/analytics/DashboardPage").then((m) => ({
-        default: m.DashboardPage,
-    })),
+const DashboardPage = lazyPage("Dashboard", () =>
+    import("../features/analytics/DashboardPage").then((m) => m.DashboardPage),
 );
-const SecurityPage = lazy(() =>
-    import("../features/security/SecurityPage").then((m) => ({
-        default: m.SecurityPage,
-    })),
+const SecurityPage = lazyPage("Security", () =>
+    import("../features/security/SecurityPage").then((m) => m.SecurityPage),
 );
-const OperationsMonitor = lazy(() =>
-    import("../features/observability/OperationsMonitor").then((m) => ({
-        default: m.OperationsMonitor,
-    })),
+const OperationsMonitor = lazyPage("Operations monitor", () =>
+    import("../features/observability/OperationsMonitor").then(
+        (m) => m.OperationsMonitor,
+    ),
 );
-const CoachingPage = lazy(() =>
-    import("../features/coaching/CoachingPage").then((m) => ({
-        default: m.CoachingPage,
-    })),
+const CoachingPage = lazyPage("Coaching", () =>
+    import("../features/coaching/CoachingPage").then((m) => m.CoachingPage),
 );
-const EvaluationPage = lazy(() =>
-    import("../features/coaching/EvaluationPage").then((m) => ({
-        default: m.EvaluationPage,
-    })),
+const EvaluationPage = lazyPage("Evaluation", () =>
+    import("../features/coaching/EvaluationPage").then((m) => m.EvaluationPage),
 );
-const ActiveLearningPage = lazy(() =>
-    import("../features/learning/ActiveLearningPage").then((m) => ({
-        default: m.ActiveLearningPage,
-    })),
+const ActiveLearningPage = lazyPage("Active learning", () =>
+    import("../features/learning/ActiveLearningPage").then(
+        (m) => m.ActiveLearningPage,
+    ),
 );
-const OperationsPage = lazy(() =>
-    import("../features/analytics/OperationsPage").then((m) => ({
-        default: m.OperationsPage,
-    })),
+const OperationsPage = lazyPage("Operations", () =>
+    import("../features/analytics/OperationsPage").then(
+        (m) => m.OperationsPage,
+    ),
 );
-const CallsPage = lazy(() =>
-    import("../features/calls/CallsPage").then((m) => ({
-        default: m.CallsPage,
-    })),
+const CallsPage = lazyPage("Calls", () =>
+    import("../features/calls/CallsPage").then((m) => m.CallsPage),
 );
-const CallDetailPage = lazy(() =>
-    import("../features/calls/CallDetailPage").then((m) => ({
-        default: m.CallDetailPage,
-    })),
+const CallDetailPage = lazyPage("Call analysis", () =>
+    import("../features/calls/CallDetailPage").then((m) => m.CallDetailPage),
 );
-const ReportWorkspace = lazy(() =>
-    import("../features/workspace/ReportWorkspace").then((m) => ({
-        default: m.ReportWorkspace,
-    })),
+const ReportWorkspace = lazyPage("Report", () =>
+    import("../features/workspace/ReportWorkspace").then(
+        (m) => m.ReportWorkspace,
+    ),
 );
-const LivePage = lazy(() =>
-    import("../features/live/LivePage").then((m) => ({ default: m.LivePage })),
+const LivePage = lazyPage("Live assistance", () =>
+    import("../features/live/LivePage").then((m) => m.LivePage),
 );
-const ModelsPage = lazy(() =>
-    import("../features/models/ModelsPage").then((m) => ({
-        default: m.ModelsPage,
-    })),
+const ModelsPage = lazyPage("Model lab", () =>
+    import("../features/models/ModelsPage").then((m) => m.ModelsPage),
 );
 
 const routes = [
