@@ -483,6 +483,7 @@ def main() -> None:
         "39",
         "40",
         "42",
+        "44",
     } or port not in {
         8784,
         8786,
@@ -503,6 +504,7 @@ def main() -> None:
         8811,
         8812,
         8813,
+        8814,
     }:
         raise ValueError("Unsupported isolated preview")
     admin_url = Path(os.environ["PROJECT28_TEST_ADMIN_URL_FILE"]).read_text().strip()
@@ -659,7 +661,7 @@ def main() -> None:
             step34_seed(session, tenant, users)
         if step == "35":
             step35_seed(session, tenant, users)
-        if step in {"36", "37"}:
+        if step in {"36", "37", "44"}:  # 44: real runs only, for the STEP_44 demo
             step36_seed(session, tenant, users, demo=step == "36")
     if step == "39":
         step39_import_measured_spans(tenant)
@@ -696,7 +698,7 @@ def main() -> None:
     live: dict[str, object] = {}
     if step == "27":
         live = step27_live(port)
-    if step == "28":
+    if step in {"28", "44"}:  # 44: the STEP_44 demo, real Whisper on the GPU
         live = step28_live(port)
     app = create_app(
         ApiSettings(issuer=issuer, audience=audience, public_key=public, synthetic_data=True),

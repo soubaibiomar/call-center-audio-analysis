@@ -1,0 +1,409 @@
+{
+  "scenario": "A",
+  "fixture": "Two signed synthetic identities (agent, customer); Chrome WebRTC; SAPI fr-FR speech as fake microphone; real faster-whisper small on CUDA, language fr; synthetic policies with lexical retrieval",
+  "model": {
+    "asr": "Systran/faster-whisper-small 536b0662742c02347bc0e980a01041f333bce120 (local copy)",
+    "device": "cuda",
+    "language": "fr"
+  },
+  "audio": {
+    "file": ".local/step44-speech-fr-paced.wav",
+    "sha256": "0d5cbaee067cf1ab1bd57eee800bca67d14f5556b341a5dbb3772c18e1ba7982"
+  },
+  "assertions": [
+    {
+      "name": "both participants join only after their own consent",
+      "seconds": 13.104
+    },
+    {
+      "name": "analysis starts only when both allow it, and the agent opts in to suggestions",
+      "seconds": 5.173
+    },
+    {
+      "name": "real Whisper writes French final rows",
+      "seconds": 26.382
+    },
+    {
+      "name": "the customer's sentence yields a cited, unsent suggestion for the agent only",
+      "seconds": 17.647
+    },
+    {
+      "name": "measured latency is available to a supervisor",
+      "seconds": 0.347
+    },
+    {
+      "name": "ending the call releases the session",
+      "seconds": 0.097
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "scenario-a-agent-suggestion-1440",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "scenario-a-agent-suggestion-1024",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "name": "scenario-a-agent-suggestion-390",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "name": "scenario-a-customer-sees-no-suggestion",
+      "width": 1440,
+      "overflow": false
+    }
+  ],
+  "axe": [
+    {
+      "name": "scenario-a-agent-suggestion-1440",
+      "violations": []
+    },
+    {
+      "name": "scenario-a-agent-suggestion-1024",
+      "violations": []
+    },
+    {
+      "name": "scenario-a-agent-suggestion-390",
+      "violations": []
+    },
+    {
+      "name": "scenario-a-customer-sees-no-suggestion",
+      "violations": []
+    }
+  ],
+  "pageErrors": [],
+  "frames": [
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 64.040283203125
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 66.040283203125
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 54.25
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 58.25
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 142.41796875
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 144.41796875
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 69.79150390625
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 69.79150390625
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 52.08740234375
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 53.08740234375
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 45.2060546875
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 45.2060546875
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 43.97314453125
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 43.97314453125
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 44.875732421875
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 45.875732421875
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 18.273681640625
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 18.273681640625
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 29.88623046875
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 35.88623046875
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 30.556396484375
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 30.556396484375
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 43.930908203125
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 43.930908203125
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 25.77734375
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 25.77734375
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 30.690185546875
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 30.690185546875
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 34.478271484375
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 34.478271484375
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 44.122314453125
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 45.122314453125
+    }
+  ],
+  "assist": [
+    {
+      "participant": 0,
+      "state": "pending",
+      "total_ms": null,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "abstained",
+      "total_ms": 68.195,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "rate_limited",
+      "total_ms": null,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "pending",
+      "total_ms": null,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "abstained",
+      "total_ms": 2.49,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "pending",
+      "total_ms": null,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "abstained",
+      "total_ms": 2.358,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "pending",
+      "total_ms": null,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "ready",
+      "total_ms": 3.548,
+      "auto_send": false
+    }
+  ],
+  "finalRows": 8,
+  "recognised": [
+    "26be19de Final 0:00.6–0:01.4 · revision 1 · Model word timing Sous-titres réalisés",
+    "218ba642 Final 0:00.6–0:01.5 · revision 1 · Model word timing de l'Ontario.",
+    "218ba642 Final 0:06.7–0:09.6 · revision 1 · Model word timing pouvez-vous corriger ce doublon rapidement ?",
+    "26be19de Final 0:06.7–0:09.5 · revision 1 · Model word timing pouvez-vous corriger ce doublon rapidement ?",
+    "218ba642 Final 0:14.7–0:17.7 · revision 2 · Model word timing Merci, ce sera tout pour aujourd'hui.",
+    "26be19de Final 0:14.7–0:17.7 · revision 2 · Model word timing Merci, ce sera tout pour aujourd'hui.",
+    "218ba642 Final 0:22.9–0:27.1 · revision 2 · Model word timing Bonjour, j'ai rehaue une facture en double ce mois-ci.",
+    "26be19de Final 0:22.9–0:27.1 · revision 2 · Model word timing Bonjour, j'ai rehaue une facture en double ce mois-ci."
+  ],
+  "frenchWordsSeen": [
+    "facture",
+    "double",
+    "doublon"
+  ],
+  "assistCard": {
+    "citesPolicy": true,
+    "source": "synthetic-facturation-policy.md",
+    "notSent": true
+  },
+  "serverLatency": {
+    "audio_ingress": {
+      "n": 84,
+      "p50": 85.245,
+      "p95": 336.577,
+      "p99": 669.873
+    },
+    "vad": {
+      "n": 84,
+      "p50": 0.194,
+      "p95": 0.686,
+      "p99": 1.295
+    },
+    "queue_wait": {
+      "n": 17,
+      "p50": 0.688,
+      "p95": 2245.641,
+      "p99": 2245.641
+    },
+    "partial_asr": {
+      "n": 7,
+      "p50": 484.452,
+      "p95": 581.573,
+      "p99": 581.573
+    },
+    "stable_asr": {
+      "n": 10,
+      "p50": 230.255,
+      "p95": 2245.296,
+      "p99": 2245.296
+    },
+    "asr_ready_to_event": {
+      "n": 16,
+      "p50": 485.884,
+      "p95": 4300.048,
+      "p99": 4300.048
+    },
+    "final_ready_to_event": {
+      "n": 10,
+      "p50": 393.172,
+      "p95": 4300.048,
+      "p99": 4300.048
+    },
+    "retrieval": {
+      "n": 4,
+      "p50": 0.399,
+      "p95": 0.574,
+      "p99": 0.574
+    },
+    "generation": {
+      "n": 1,
+      "p50": 0.053,
+      "p95": 0.053,
+      "p99": 0.053
+    },
+    "suggestion_total": {
+      "n": 4,
+      "p50": 4.617,
+      "p95": 70.135,
+      "p99": 70.135
+    },
+    "event_delivery": {
+      "n": 41,
+      "p50": 0.976,
+      "p95": 4.675,
+      "p99": 6.219
+    }
+  },
+  "degradation": {
+    "mode": "full",
+    "reason": null,
+    "since_unix": 1797721081.8967588,
+    "gpu_oom_events": 0,
+    "asr_device": "cuda"
+  },
+  "summary": {
+    "finalDeliveryToBrowser": {
+      "n": 20,
+      "p50": 44.875732421875,
+      "p95": 142.41796875,
+      "p99": 144.41796875
+    },
+    "assistTotal": {
+      "n": 4,
+      "p50": 2.49,
+      "p95": 68.195
+    }
+  },
+  "outcome": "passed",
+  "durationSeconds": 65.978
+}

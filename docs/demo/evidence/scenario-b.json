@@ -1,0 +1,309 @@
+{
+  "started_at": "2026-12-19T23:00:42+00:00",
+  "upload": {
+    "audio_sha256": "ed117bf56ab773b8f3dc7414ac9846aab9302fe406ba64f6e2ec3f244857bccf",
+    "status": 502,
+    "error": {
+      "code": "analysis_failed",
+      "message": "Analysis could not be completed",
+      "request_id": "43db60e3-7cc6-4708-add2-d007509b0113",
+      "retryable": true
+    }
+  },
+  "reviews": [
+    {
+      "call_id": "39df8c2e-d8c7-4be6-a80a-9d22e9453e9d",
+      "state": "approved",
+      "eligible_for_training": true,
+      "segment_changed": true
+    },
+    {
+      "call_id": "2ac2ce62-39e1-4669-855c-e07e69dd76c3",
+      "state": "approved",
+      "eligible_for_training": true,
+      "segment_changed": true
+    },
+    {
+      "call_id": "a30274c9-695b-4139-a93a-8c6975f6f40e",
+      "state": "approved",
+      "eligible_for_training": true,
+      "segment_changed": true
+    }
+  ],
+  "snapshot": {
+    "records_exported": 3,
+    "demo_records": 3,
+    "items": 3,
+    "splits": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "dataset_sha256": "025b4b066ef5b702c1f55469e59b82146b2aec63bf5c27210f82baeaa7298b76",
+    "agent_status": 403,
+    "permitted_percent": 100.0
+  },
+  "training_runs": [
+    {
+      "id": "aeb8bb91-1cd5-4a48-8fd7-d5ecf72f6edf",
+      "status": "completed"
+    }
+  ],
+  "decision": {
+    "model": {
+      "family": "asr",
+      "version": "whisper-small-fr-pilot-29eed65baeae",
+      "checksum_sha256": "29eed65baeaee6a8e5729371cdee5e24ecc93c36836ea7c1b8c69b732a77b174"
+    },
+    "state_after_evaluate": "evaluated",
+    "gates": {
+      "schema_version": "gate-report-v1",
+      "model_sha256": "29eed65baeaee6a8e5729371cdee5e24ecc93c36836ea7c1b8c69b732a77b174",
+      "gates": [
+        {
+          "name": "artifact_integrity",
+          "status": "passed",
+          "measured": "stored weights 29eed65baeae",
+          "required": "evaluated weights 29eed65baeae"
+        },
+        {
+          "name": "test_improvement",
+          "status": "failed",
+          "measured": "+0 word errors on 32 words",
+          "required": "fewer word errors than the current model on the locked test"
+        },
+        {
+          "name": "no_slice_regression",
+          "status": "passed",
+          "measured": "no slice got worse",
+          "required": "at most 0 extra word errors on every slice"
+        },
+        {
+          "name": "language_coverage",
+          "status": "not_measured",
+          "measured": "no result for ar, ary",
+          "required": "results for ar, ary, en, fr"
+        },
+        {
+          "name": "sufficient_evidence",
+          "status": "failed",
+          "measured": "32 reference words",
+          "required": "at least 1000 reference words"
+        },
+        {
+          "name": "serving_health",
+          "status": "passed",
+          "measured": "0 errors on 19 clips",
+          "required": "0 errors on at least 16 clips"
+        },
+        {
+          "name": "latency",
+          "status": "passed",
+          "measured": "p95 0.81 s, ratio 1.08, real-time factor 0.20",
+          "required": "ratio at most 1.1, real-time factor at most 0.5"
+        },
+        {
+          "name": "gpu_memory",
+          "status": "passed",
+          "measured": "1190 MiB",
+          "required": "at most 3600 MiB"
+        }
+      ]
+    },
+    "approve_status": 409,
+    "approve_blocked_reason": "Some criteria failed or were not measured.",
+    "state_after_reject": "rejected",
+    "champion": [
+      {
+        "version": "darija-small-current",
+        "state": "deployed"
+      }
+    ]
+  },
+  "requests": [
+    {
+      "step": "upload",
+      "request": "POST /calls/analyze",
+      "role": "agent",
+      "status": 502,
+      "ms": 31633.1
+    },
+    {
+      "step": "list calls",
+      "request": "GET /calls",
+      "role": "supervisor",
+      "status": 200,
+      "ms": 170.3
+    },
+    {
+      "step": "enrol",
+      "request": "POST /calls/39df8c2e-d8c7-4be6-a80a-9d22e9453e9d/reviews",
+      "role": "admin",
+      "status": 201,
+      "ms": 298.4
+    },
+    {
+      "step": "correct",
+      "request": "PATCH /call-reviews/c7a0a6e8-5088-47c2-b039-2a3746d66beb",
+      "role": "supervisor",
+      "status": 200,
+      "ms": 145.5
+    },
+    {
+      "step": "submit",
+      "request": "POST /call-reviews/c7a0a6e8-5088-47c2-b039-2a3746d66beb/decisions",
+      "role": "supervisor",
+      "status": 200,
+      "ms": 129.3
+    },
+    {
+      "step": "approve",
+      "request": "POST /call-reviews/c7a0a6e8-5088-47c2-b039-2a3746d66beb/decisions",
+      "role": "admin",
+      "status": 200,
+      "ms": 93.4
+    },
+    {
+      "step": "permission",
+      "request": "POST /active-learning/permissions",
+      "role": "admin",
+      "status": 201,
+      "ms": 132.5
+    },
+    {
+      "step": "enrol",
+      "request": "POST /calls/2ac2ce62-39e1-4669-855c-e07e69dd76c3/reviews",
+      "role": "admin",
+      "status": 201,
+      "ms": 202.1
+    },
+    {
+      "step": "correct",
+      "request": "PATCH /call-reviews/21546a64-1bad-4d68-bb61-deb29b88a5b1",
+      "role": "supervisor",
+      "status": 200,
+      "ms": 77.8
+    },
+    {
+      "step": "submit",
+      "request": "POST /call-reviews/21546a64-1bad-4d68-bb61-deb29b88a5b1/decisions",
+      "role": "supervisor",
+      "status": 200,
+      "ms": 90.1
+    },
+    {
+      "step": "approve",
+      "request": "POST /call-reviews/21546a64-1bad-4d68-bb61-deb29b88a5b1/decisions",
+      "role": "admin",
+      "status": 200,
+      "ms": 68.7
+    },
+    {
+      "step": "permission",
+      "request": "POST /active-learning/permissions",
+      "role": "admin",
+      "status": 201,
+      "ms": 82.3
+    },
+    {
+      "step": "enrol",
+      "request": "POST /calls/a30274c9-695b-4139-a93a-8c6975f6f40e/reviews",
+      "role": "admin",
+      "status": 201,
+      "ms": 181.4
+    },
+    {
+      "step": "correct",
+      "request": "PATCH /call-reviews/95389ff1-d014-40aa-accb-0070a6577f66",
+      "role": "supervisor",
+      "status": 200,
+      "ms": 113.3
+    },
+    {
+      "step": "submit",
+      "request": "POST /call-reviews/95389ff1-d014-40aa-accb-0070a6577f66/decisions",
+      "role": "supervisor",
+      "status": 200,
+      "ms": 52.6
+    },
+    {
+      "step": "approve",
+      "request": "POST /call-reviews/95389ff1-d014-40aa-accb-0070a6577f66/decisions",
+      "role": "admin",
+      "status": 200,
+      "ms": 133.1
+    },
+    {
+      "step": "permission",
+      "request": "POST /active-learning/permissions",
+      "role": "admin",
+      "status": 201,
+      "ms": 97.5
+    },
+    {
+      "step": "export records",
+      "request": "GET /training-records",
+      "role": "admin",
+      "status": 200,
+      "ms": 159.0
+    },
+    {
+      "step": "register (agent)",
+      "request": "POST /dataset-versions",
+      "role": "agent",
+      "status": 403,
+      "ms": 99.8
+    },
+    {
+      "step": "register",
+      "request": "POST /dataset-versions",
+      "role": "admin",
+      "status": 201,
+      "ms": 80.7
+    },
+    {
+      "step": "training runs",
+      "request": "GET /training-runs",
+      "role": "admin",
+      "status": 200,
+      "ms": 141.5
+    },
+    {
+      "step": "deployments",
+      "request": "GET /model-deployments",
+      "role": "admin",
+      "status": 200,
+      "ms": 178.8
+    },
+    {
+      "step": "evaluate",
+      "request": "POST /model-versions/bcde5aa2-055d-4f0c-b2f7-2caa2d77b390/decisions",
+      "role": "admin",
+      "status": 201,
+      "ms": 151.0
+    },
+    {
+      "step": "approve (refused)",
+      "request": "POST /model-versions/bcde5aa2-055d-4f0c-b2f7-2caa2d77b390/decisions",
+      "role": "admin",
+      "status": 409,
+      "ms": 101.8
+    },
+    {
+      "step": "deployments",
+      "request": "GET /model-deployments",
+      "role": "admin",
+      "status": 200,
+      "ms": 85.0
+    },
+    {
+      "step": "reject",
+      "request": "POST /model-versions/bcde5aa2-055d-4f0c-b2f7-2caa2d77b390/decisions",
+      "role": "admin",
+      "status": 201,
+      "ms": 167.1
+    }
+  ],
+  "duration_seconds": 34.92,
+  "success": true
+}

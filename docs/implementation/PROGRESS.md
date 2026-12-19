@@ -1076,3 +1076,21 @@ Redis/MinIO republish, real identity provider, clicking a coaching approval). ST
 
 Not done: no new accuracy run (the Common Voice renewal is scoped to STEP_34; Darija clips
 expired). STEP_44 next.
+
+## STEP_44 execution — 2026-12-19
+
+**DONE — PASS WITH LIMITATIONS.** Two scripted demos on the real API and workspace
+([report](STEP_44_demonstrate_both_live_intelligence_and_neural_improveme_REPORT.md),
+[results](../demo/RESULTS.md)).
+
+* Live call: two consenting browsers, real French recognition on the GPU, one cited suggestion
+  (66.0 s). At a natural speaking pace the assistant gave no suggestion.
+* Model decision: 3 corrections, a frozen dataset, then the STEP_34 candidate refused by the gates
+  (409) and rejected; the current model stays in use (34.9 s).
+* Six workspace views: 0 axe violations, no blue or pink.
+
+Not done: Darija (no usable audio), real participants, and one unbroken upload → training chain
+(no language model). STEP_45 next.
+
+**Correction to STEP_38.** Its report was committed as an empty file in `b04c09e`: a failed edit
+erased it just before the commit. The original text was restored during the STEP_45 review.

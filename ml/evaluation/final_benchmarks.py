@@ -39,19 +39,19 @@ SOURCES = {
     "intake_startup_step43": Path("docs/reports/benchmarks/intake-startup.json"),
 }
 COMMANDS = {
-    "asr_step13_whisper": "STEP_13 `python -m scripts.benchmark_asr --backend whisper …` (report §16)",
-    "asr_step13_qwen": "STEP_13 `python -m scripts.benchmark_asr --backend qwen …` (report §16)",
+    "asr_step13_whisper": "STEP_13 `python -m scripts.benchmark_unidata --backend whisper …` (report §16)",
+    "asr_step13_qwen": "STEP_13 `python -m scripts.benchmark_unidata --backend qwen …` (report §16)",
     "asr_step34": "STEP_34 `python -m ml.evaluation.evaluate_asr --baseline … --candidate … --replay …`",
     "diarization_step14": "STEP_14 `two-speaker-experiment.py` (Community-1 on GPU, pyannote.metrics)",
     "diarization_step14_stereo": "STEP_14 `controlled-stereo-experiment.py`",
-    "emotion_step20": "STEP_20 `python -m ml.evaluation.emotion …` (four-class, no tuning)",
+    "emotion_step20": "STEP_20 `python scripts/benchmark_emotion.py --manifest … --model … --output …` (four-class, no tuning)",
     "emotion_step20_baselines": "STEP_20 descriptive baselines (uniform / majority)",
     "rag_step18": "STEP_18 synthetic retrieval fixture benchmark",
     "live_step28": "STEP_28 `python -m scripts.benchmark_live_latency --scenarios tests/performance/scenarios.json`",
-    "pipeline_step39": "STEP_39 pipeline measurement (3 synthetic clips × 3 runs, traced)",
+    "pipeline_step39": "STEP_39 `python -m scripts.observability_measure --clips … --repeat 3` (3 synthetic clips)",
     "compose_step41": "STEP_41 `python -m scripts.compose_drill`",
     "intake_step43": "STEP_43 `python -m ml.evaluation.profile_intake --clip … --repeats 5`",
-    "intake_startup_step43": "STEP_43 interpreter/import timing in the test-runner image",
+    "intake_startup_step43": "STEP_43 `python -m scripts.measure_decoder_startup` in the test-runner image",
 }
 
 
@@ -352,7 +352,7 @@ def markdown(r: dict[str, Any]) -> str:
     lines += [
         "",
         f"* **Weighted DER {pct(d['weighted_der'], 2)}** over {d['clips']} VoxConverse clips ({d['reference_speaker_seconds']} reference speaker-seconds), collar 0, overlap scored; peak PyTorch allocation {d['peak_torch_mib']} MiB. Source: {src('diarization_step14', s)}, {COMMANDS['diarization_step14']}.",
-        f"* A constructed stereo fixture (4 reference speakers): DER 5.548 %, role accuracy 95.2 % ({src('diarization_step14_stereo', s)}). A cut-up sample reached 37.5 % DER (STEP_14 report §17). That is a negative finding.",
+        f"* A constructed stereo fixture (4 reference speakers): DER 5.548 %, role accuracy 95.2 % ({src('diarization_step14_stereo', s)}). A cut-up sample reached 37.5 % DER (STEP_14 report §18). That is a negative finding.",
         "* **Upstream heuristic baseline DER: Not available** (never scored). **Real call-centre DER: Not available.** Confidence limits are not computed for 2 clips.",
         "",
         "## 3. Emotion (macro-F1)",

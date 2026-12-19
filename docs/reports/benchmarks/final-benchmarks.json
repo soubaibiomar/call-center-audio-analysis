@@ -1,5 +1,5 @@
 {
-  "head": "d5b3a30",
+  "head": "5784c0d",
   "sources": {
     "asr_step13_whisper": "docs/implementation/evidence/step13-unidata-20261028/whisper-aggregate.json",
     "asr_step13_qwen": "docs/implementation/evidence/step13-unidata-20261028/qwen-aggregate.json",

@@ -1,0 +1,71 @@
+{
+  "screens": [
+    {
+      "name": "demo-overview-1440",
+      "role": "admin",
+      "hash": "#/overview",
+      "width": 1440,
+      "axe": [],
+      "blueOrPink": 0,
+      "overflow": false,
+      "rejectedShown": false,
+      "h1": "Overview"
+    },
+    {
+      "name": "demo-call-detail-1440",
+      "role": "supervisor",
+      "hash": "#/calls/39df8c2e-d8c7-4be6-a80a-9d22e9453e9d",
+      "width": 1440,
+      "axe": [],
+      "blueOrPink": 0,
+      "overflow": false,
+      "rejectedShown": false,
+      "h1": "Call analysis"
+    },
+    {
+      "name": "demo-coaching-1440",
+      "role": "supervisor",
+      "hash": "#/coaching",
+      "width": 1440,
+      "axe": [],
+      "blueOrPink": 0,
+      "overflow": false,
+      "rejectedShown": false,
+      "h1": "Coaching"
+    },
+    {
+      "name": "demo-knowledge-1440",
+      "role": "agent",
+      "hash": "#/knowledge",
+      "width": 1440,
+      "axe": [],
+      "blueOrPink": 0,
+      "overflow": false,
+      "rejectedShown": false,
+      "h1": "Knowledge base"
+    },
+    {
+      "name": "demo-model-lab-1440",
+      "role": "admin",
+      "hash": "#/models",
+      "width": 1440,
+      "axe": [],
+      "blueOrPink": 0,
+      "overflow": false,
+      "rejectedShown": true,
+      "h1": "Model lab"
+    },
+    {
+      "name": "demo-model-lab-390",
+      "role": "admin",
+      "hash": "#/models",
+      "width": 390,
+      "axe": [],
+      "blueOrPink": 0,
+      "overflow": false,
+      "rejectedShown": true,
+      "h1": "Model lab"
+    }
+  ],
+  "failures": []
+}

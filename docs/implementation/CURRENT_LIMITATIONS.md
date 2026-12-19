@@ -474,3 +474,13 @@ has been agreed.
 * **Intake** spends about 1 s per upload importing modules the decoder never uses. The fix is
   recorded, not applied.
 * **Live latency** comes from synthetic TTS speech; p99 equals the maximum (n < 100).
+
+## Demo (STEP_44) — 2026-12-19
+
+* **Live assistance misses matches at a natural speaking pace.** The search uses the last two
+  customer sentences; an unrelated neighbour hides the relevant one (0 suggestions in 90 s).
+* **Whisper invents short texts** on near-silence ("Sous-titres réalisés").
+* **The demo is scripted:** synthetic voices, placeholder corrections and attestations. The
+  `demo-calls` dataset must not be used for training.
+* **No Darija in the demo,** and no continuous chain from upload to training without a language
+  model.

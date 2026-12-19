@@ -1,0 +1,32 @@
+ docs/demo/RESULTS.md                               |   79 ++
+ docs/demo/SCENARIOS.md                             |   83 ++
+ docs/demo/evidence/demo-call-detail-1440.png       |  Bin 0 -> 139140 bytes
+ docs/demo/evidence/demo-coaching-1440.png          |  Bin 0 -> 86920 bytes
+ docs/demo/evidence/demo-knowledge-1440.png         |  Bin 0 -> 87723 bytes
+ docs/demo/evidence/demo-model-lab-1440.png         |  Bin 0 -> 426224 bytes
+ docs/demo/evidence/demo-model-lab-390.png          |  Bin 0 -> 377266 bytes
+ docs/demo/evidence/demo-overview-1440.png          |  Bin 0 -> 117639 bytes
+ docs/demo/evidence/demo-screens.json               |   71 ++
+ .../evidence/scenario-a-agent-suggestion-1024.png  |  Bin 0 -> 354471 bytes
+ .../evidence/scenario-a-agent-suggestion-1440.png  |  Bin 0 -> 357115 bytes
+ .../evidence/scenario-a-agent-suggestion-390.png   |  Bin 0 -> 303493 bytes
+ .../scenario-a-customer-sees-no-suggestion.png     |  Bin 0 -> 232796 bytes
+ .../evidence/scenario-a-run1-natural-pacing.json   | 1073 ++++++++++++++++++++
+ docs/demo/evidence/scenario-a.json                 |  409 ++++++++
+ docs/demo/evidence/scenario-b.json                 |  309 ++++++
+ docs/implementation/CURRENT_LIMITATIONS.md         |   10 +
+ docs/implementation/PROGRESS.md                    |   18 +
+ ...ive_intelligence_and_neural_improveme_REPORT.md |  231 +++++
+ .../evidence/step44-20261219/mypy.txt              |    1 +
+ .../evidence/step44-20261219/ruff-format.txt       |    1 +
+ .../evidence/step44-20261219/ruff.txt              |    1 +
+ docs/reports/FINAL_BENCHMARKS.md                   |    6 +-
+ docs/reports/benchmarks/final-benchmarks.json      |    2 +-
+ ml/evaluation/final_benchmarks.py                  |   12 +-
+ scripts/demo_scenario_b.py                         |  305 ++++++
+ scripts/generate_demo_speech.ps1                   |   27 +
+ scripts/measure_decoder_startup.py                 |   32 +
+ scripts/preview_workspace.py                       |    6 +-
+ tests/demo/demo_screens.mjs                        |   64 ++
+ tests/demo/scenario_a.mjs                          |  165 +++
+ 31 files changed, 2893 insertions(+), 12 deletions(-)

@@ -1,0 +1,1073 @@
+{
+  "scenario": "A",
+  "fixture": "Two signed synthetic identities (agent, customer); Chrome WebRTC; SAPI fr-FR speech as fake microphone; real faster-whisper small on CUDA, language fr; synthetic policies with lexical retrieval",
+  "model": {
+    "asr": "Systran/faster-whisper-small 536b0662742c02347bc0e980a01041f333bce120 (local copy)",
+    "device": "cuda",
+    "language": "fr"
+  },
+  "assertions": [
+    {
+      "name": "both participants join only after their own consent",
+      "seconds": 11.551
+    },
+    {
+      "name": "analysis starts only when both allow it, and the agent opts in to suggestions",
+      "seconds": 4.431
+    },
+    {
+      "name": "real Whisper writes French final rows",
+      "seconds": 14.16
+    }
+  ],
+  "screenshots": [],
+  "axe": [],
+  "pageErrors": [],
+  "frames": [
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 18.465087890625
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 18.465087890625
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 5.6171875
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 5.6171875
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 7.61328125
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 8.61328125
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 16.193115234375
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 16.193115234375
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 11.162353515625
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 11.162353515625
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 15.41748046875
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 15.41748046875
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 9.291748046875
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 12.291748046875
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 12.908447265625
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 12.908447265625
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 16.34033203125
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 16.34033203125
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 7.8203125
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 7.8203125
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 2.9404296875
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 3.9404296875
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 9.110595703125
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 9.110595703125
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 25.6689453125
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 26.6689453125
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 18.11767578125
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 18.11767578125
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 6.8828125
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 6.8828125
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 10.264404296875
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 25.264404296875
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 21.47802734375
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 21.47802734375
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 5.188720703125
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 6.188720703125
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 4.765869140625
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 5.765869140625
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 15.243896484375
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 15.243896484375
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 13.22314453125
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 17.22314453125
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 13.7353515625
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 13.7353515625
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 18.602783203125
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 18.602783203125
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 13.198974609375
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 13.198974609375
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 12.045166015625
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 12.045166015625
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 33.335693359375
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 34.335693359375
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 10.843017578125
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 26.843017578125
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 25.888427734375
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 25.888427734375
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 5.65478515625
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 5.65478515625
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 14.69970703125
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 14.69970703125
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 11.226318359375
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 11.226318359375
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 5.8515625
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 6.8515625
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 3.740478515625
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 4.740478515625
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 8.885986328125
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 10.885986328125
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 3.795654296875
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 11.795654296875
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 4.35302734375
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 7.35302734375
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 28.478515625
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 28.478515625
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 17.06640625
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 17.06640625
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 23.363037109375
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 23.363037109375
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 4.737060546875
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 4.737060546875
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 3.952392578125
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 3.952392578125
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 25.349853515625
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 25.349853515625
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 10.901123046875
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 10.901123046875
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 21.834716796875
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 22.834716796875
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 17.567626953125
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 18.567626953125
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 17.22509765625
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 17.22509765625
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 12.296630859375
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 17.296630859375
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 46.6650390625
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 46.6650390625
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 21.581298828125
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 21.581298828125
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 6.944580078125
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 6.944580078125
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 8.1025390625
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 9.1025390625
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 9.964599609375
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 9.964599609375
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 7.15234375
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 8.15234375
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 18.787353515625
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 18.787353515625
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 6.427490234375
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 7.427490234375
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 14.651123046875
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 14.651123046875
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 8.323974609375
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 9.323974609375
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 20.856689453125
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 21.856689453125
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 17.098876953125
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 17.098876953125
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 5.644287109375
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 5.644287109375
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 3.368408203125
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 3.368408203125
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 7.624267578125
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 7.624267578125
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 14.95654296875
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 33.95654296875
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 52.84765625
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 52.84765625
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 13.25390625
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 14.25390625
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 17.8701171875
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 17.8701171875
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 32.68994140625
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 37.68994140625
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 14.726318359375
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 14.726318359375
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 9.615966796875
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 10.615966796875
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 15.099853515625
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 15.099853515625
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 19.2509765625
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 28.2509765625
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 38.51611328125
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 38.51611328125
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 8.11962890625
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 9.11962890625
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 9.1640625
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 9.1640625
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 35.328125
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 35.328125
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 14.816650390625
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 14.816650390625
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 5.2978515625
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 5.2978515625
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 32.095703125
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 32.095703125
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 27.65087890625
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 27.65087890625
+    },
+    {
+      "participant": 0,
+      "state": "final",
+      "deliveryMs": 16.10302734375
+    },
+    {
+      "participant": 1,
+      "state": "final",
+      "deliveryMs": 30.10302734375
+    },
+    {
+      "participant": 0,
+      "state": "provisional",
+      "deliveryMs": 21.108642578125
+    },
+    {
+      "participant": 1,
+      "state": "provisional",
+      "deliveryMs": 21.108642578125
+    }
+  ],
+  "assist": [
+    {
+      "participant": 0,
+      "state": "pending",
+      "total_ms": null,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "abstained",
+      "total_ms": 2.988,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "rate_limited",
+      "total_ms": null,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "pending",
+      "total_ms": null,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "abstained",
+      "total_ms": 2.285,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "pending",
+      "total_ms": null,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "abstained",
+      "total_ms": 2.056,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "rate_limited",
+      "total_ms": null,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "pending",
+      "total_ms": null,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "abstained",
+      "total_ms": 2.253,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "pending",
+      "total_ms": null,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "abstained",
+      "total_ms": 2.268,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "pending",
+      "total_ms": null,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "abstained",
+      "total_ms": 2.421,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "rate_limited",
+      "total_ms": null,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "pending",
+      "total_ms": null,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "abstained",
+      "total_ms": 2.149,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "pending",
+      "total_ms": null,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "abstained",
+      "total_ms": 2.006,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "pending",
+      "total_ms": null,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "abstained",
+      "total_ms": 1.845,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "rate_limited",
+      "total_ms": null,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "pending",
+      "total_ms": null,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "abstained",
+      "total_ms": 2.335,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "rate_limited",
+      "total_ms": null,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "pending",
+      "total_ms": null,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "abstained",
+      "total_ms": 2.085,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "rate_limited",
+      "total_ms": null,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "pending",
+      "total_ms": null,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "abstained",
+      "total_ms": 2.884,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "rate_limited",
+      "total_ms": null,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "pending",
+      "total_ms": null,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "abstained",
+      "total_ms": 2.195,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "rate_limited",
+      "total_ms": null,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "pending",
+      "total_ms": null,
+      "auto_send": false
+    },
+    {
+      "participant": 0,
+      "state": "abstained",
+      "total_ms": 2.378,
+      "auto_send": false
+    }
+  ],
+  "finalRows": 6,
+  "recognised": [
+    "54949814 Final 0:00.1–0:01.5 · revision 1 · Model word timing Maman ton.",
+    "b4ef1f82 Final 0:00.4–0:03.2 · revision 2 · Model word timing pouvez-vous corriger ce doublon rapidement ?",
+    "54949814 Final 0:03.1–0:06.0 · revision 2 · Model word timing pouvez-vous corriger ce doublon rapidement ?",
+    "b4ef1f82 Final 0:04.8–0:07.8 · revision 2 · Model word timing Merci, ce sera tout pour aujourd'hui.",
+    "54949814 Final 0:07.5–0:10.6 · revision 2 · Model word timing Merci, ce sera tout pour aujourd'hui.",
+    "b4ef1f82 Final 0:09.4–0:13.6 · revision 2 · Model word timing Bonjour, j'ai rehaue une facture en double ce mois-ci."
+  ],
+  "frenchWordsSeen": [
+    "facture",
+    "double",
+    "doublon"
+  ],
+  "outcome": "failed",
+  "error": "locator.waitFor: Timeout 90000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"assist-card\"][data-state=\"ready\"]').first() to be visible\u001b[22m\n\n    at C:\\Users\\TIJINI\\OneDrive\\Documents\\Call center audio Analysis\\Call center audio Analysis\\tests\\demo\\scenario_a.mjs:118:20\n    at check (C:\\Users\\TIJINI\\OneDrive\\Documents\\Call center audio Analysis\\Call center audio Analysis\\tests\\demo\\scenario_a.mjs:56:64)\n    at C:\\Users\\TIJINI\\OneDrive\\Documents\\Call center audio Analysis\\Call center audio Analysis\\tests\\demo\\scenario_a.mjs:116:11",
+  "durationSeconds": 123.787
+}
