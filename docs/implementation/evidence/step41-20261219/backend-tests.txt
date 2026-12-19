@@ -1,0 +1,111 @@
+/usr/local/lib/python3.11/site-packages/pytest_asyncio/plugin.py:207: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+........................................................................ [  8%]
+........................................................................ [ 17%]
+..............................F......................................... [ 26%]
+.........................FFF....F..............................F........ [ 35%]
+........................................................................ [ 44%]
+........................................................................ [ 53%]
+........................................................................ [ 62%]
+........................................................................ [ 71%]
+...............................................................sssssssss [ 80%]
+sss..................................................................... [ 89%]
+....................EEEEEEEEEE....................................FFFFFF [ 98%]
+FFFFFFFFF                                                                [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_capture_hashes_committed_bytes_and_never_imports_app __
+E   FileNotFoundError: [Errno 2] No such file or directory: 'git'
+______________ ERROR at setup of test_reject_dirty_baseline[True] ______________
+E   FileNotFoundError: [Errno 2] No such file or directory: 'git'
+_____________ ERROR at setup of test_reject_dirty_baseline[False] ______________
+E   FileNotFoundError: [Errno 2] No such file or directory: 'git'
+_______________ ERROR at setup of test_preserve_existing_output ________________
+E   FileNotFoundError: [Errno 2] No such file or directory: 'git'
+_____________ ERROR at setup of test_reject_output_inside_baseline _____________
+E   FileNotFoundError: [Errno 2] No such file or directory: 'git'
+_ ERROR at setup of test_subdirectory_cannot_bypass_baseline_write_protection __
+E   FileNotFoundError: [Errno 2] No such file or directory: 'git'
+__ ERROR at setup of test_capture_from_subdirectory_uses_complete_repository ___
+E   FileNotFoundError: [Errno 2] No such file or directory: 'git'
+_____ ERROR at setup of test_reject_unapproved_remote_without_exporting_it _____
+E   FileNotFoundError: [Errno 2] No such file or directory: 'git'
+________________ ERROR at setup of test_reject_shallow_history _________________
+E   FileNotFoundError: [Errno 2] No such file or directory: 'git'
+_________ ERROR at setup of test_reject_missing_license_before_writing _________
+E   FileNotFoundError: [Errno 2] No such file or directory: 'git'
+=================================== FAILURES ===================================
+/usr/local/lib/python3.11/subprocess.py:1955: FileNotFoundError: [Errno 2] No such file or directory: 'git'
+<frozen importlib._bootstrap>:1140: ModuleNotFoundError: No module named 'sklearn'
+<frozen importlib._bootstrap>:1140: ModuleNotFoundError: No module named 'sklearn'
+<frozen importlib._bootstrap>:1140: ModuleNotFoundError: No module named 'sklearn'
+<frozen importlib._bootstrap>:1140: ModuleNotFoundError: No module named 'sklearn'
+/work/tests/integration/test_postgresql_persistence.py:438: AssertionError: assert False
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:540: botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/4c0a09d7-3b81-40b6-955c-c8c1803377e9/jobs/9365ee19-87c5-4947-a813-b690f317389f/audio"
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:540: botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/8ff711c3-37ba-4d8f-aa3e-41a3f5257690/jobs/19690cc5-94cb-4e77-962a-0a1c5c3c6e24/audio"
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:540: botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/8c1c73ae-45bb-4302-a146-0d5d7acedd23/jobs/8e75ae5d-3525-4d6d-a283-a77e6ac36540/audio"
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:540: botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/715fbe93-6fcc-4f7d-a224-a9c7db65caef/jobs/42ac579e-d443-491b-b929-a2bb4dc406cb/audio"
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:540: botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/160cba65-8819-4724-941c-6d5bda862666/jobs/b21af0ff-b0a6-4abe-887c-d6034de85a8a/audio"
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:540: botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/8f6dff36-2132-4e7a-b890-ad43fd7997cf/jobs/c03f5f86-cae9-4046-ac10-05a9f8ffff1e/audio"
+/work/tests/workers/test_durable_jobs.py:168: AssertionError: {"error":{"code":"unavailable","message":"The required service is not ready","request_id":"87161490-a699-4c1a-bee9-a26b0c924776","retryable":true}}
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:540: botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/00c7a58e-dbb0-443c-95f7-0d54d0049067/jobs/c7be7527-24ae-4b05-b410-b440575284a7/audio"
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:540: botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/ee0e94d2-3222-447a-b492-845cdc3771ab/jobs/a056268e-9d45-43c1-bd15-6ecc2bc86f0a/audio"
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:540: botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/242066e4-6ff3-4e94-af96-95d054f19b34/jobs/2fe58c91-a6f4-4015-ae9c-162c6299e6d7/audio"
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:540: botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/b02afefc-d53e-480f-9638-01ceca054e3d/jobs/eccf96f4-f0ab-4671-8e44-484c4dcbf46b/audio"
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:540: botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/22c3f063-50a8-4425-bf70-eb7f9462a842/jobs/7750bce9-6b83-47e8-a886-ce26739c8933/audio"
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:540: botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/7530022c-a5f3-46e4-b083-67578f524915/jobs/af320a94-eb82-4434-acba-8a4ff764e7cb/audio"
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:540: botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/6675f42c-a215-498f-bfb3-c8432adbad3a/jobs/255f6773-39f7-471a-9a2a-1c73937b9138/audio"
+/usr/local/lib/python3.11/site-packages/botocore/httpsession.py:540: botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:19100/project28-audio/tenants/81f2fe7e-28a6-4414-b6e4-f610d6dd1f79/jobs/bb95f5f3-ccd2-4e1f-9cbf-d29650c6ff02/audio"
+=============================== warnings summary ===============================
+../usr/local/lib/python3.11/site-packages/starlette/testclient.py:45
+  /usr/local/lib/python3.11/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/datasets/test_manifest_and_split.py::test_cli_writes_exclusively_and_git_ignores_sensitive_artifacts
+FAILED tests/emotion/test_evaluation.py::test_perfect_classifier_and_known_calibration_error
+FAILED tests/emotion/test_evaluation.py::test_majority_classifier_imbalance_and_abstention
+FAILED tests/emotion/test_evaluation.py::test_domain_separation_and_missing_slices_are_not_zero_gap
+FAILED tests/emotion/test_evaluation.py::test_noise_gap_and_confidence_one_final_bin
+FAILED tests/integration/test_postgresql_persistence.py::test_runtime_provisioning_rejects_role_memberships
+FAILED tests/workers/test_durable_jobs.py::test_duplicate_and_conflicting_submission_and_admission
+FAILED tests/workers/test_durable_jobs.py::test_retry_then_finish_and_duplicate_delivery_produces_one_report
+FAILED tests/workers/test_durable_jobs.py::test_exhausted_failure_is_terminal_and_persists_sanitized_metrics
+FAILED tests/workers/test_durable_jobs.py::test_cancel_queued_and_inflight_rolls_back_report
+FAILED tests/workers/test_durable_jobs.py::test_integrity_tampering_is_permanent_failure_and_bucket_is_private
+FAILED tests/workers/test_durable_jobs.py::test_cpu_gpu_separation - botocore...
+FAILED tests/workers/test_durable_jobs.py::test_http_upload_returns_owned_job_id_and_cancel_is_scoped
+FAILED tests/workers/test_durable_jobs.py::test_actual_redis_dispatch_and_redelivery
+FAILED tests/workers/test_durable_jobs.py::test_killed_worker_restarts_and_commits_one_logical_result
+FAILED tests/workers/test_durable_jobs.py::test_failure_after_commit_does_not_repeat_analysis
+FAILED tests/workers/test_durable_jobs.py::test_overlapping_duplicate_deliveries_do_not_execute_twice
+FAILED tests/workers/test_durable_jobs.py::test_broker_ack_gap_redelivers_without_duplicate_result
+FAILED tests/workers/test_queue_revalidation.py::test_valid_compact_tenant_allowlist_does_not_strand_job
+FAILED tests/workers/test_queue_revalidation.py::test_completed_job_keeps_current_attempt_metrics[0]
+FAILED tests/workers/test_queue_revalidation.py::test_completed_job_keeps_current_attempt_metrics[1]
+ERROR tests/unit/test_repository_fingerprint.py::test_capture_hashes_committed_bytes_and_never_imports_app
+ERROR tests/unit/test_repository_fingerprint.py::test_reject_dirty_baseline[True]
+ERROR tests/unit/test_repository_fingerprint.py::test_reject_dirty_baseline[False]
+ERROR tests/unit/test_repository_fingerprint.py::test_preserve_existing_output
+ERROR tests/unit/test_repository_fingerprint.py::test_reject_output_inside_baseline
+ERROR tests/unit/test_repository_fingerprint.py::test_subdirectory_cannot_bypass_baseline_write_protection
+ERROR tests/unit/test_repository_fingerprint.py::test_capture_from_subdirectory_uses_complete_repository
+ERROR tests/unit/test_repository_fingerprint.py::test_reject_unapproved_remote_without_exporting_it
+ERROR tests/unit/test_repository_fingerprint.py::test_reject_shallow_history
+ERROR tests/unit/test_repository_fingerprint.py::test_reject_missing_license_before_writing
+SKIPPED [1] tests/ml/test_evaluation.py:7: could not import 'torch': No module named 'torch'
+SKIPPED [1] tests/ml/test_training.py:13: could not import 'torch': No module named 'torch'
+SKIPPED [1] tests/mlops/test_tracking.py:5: could not import 'mlflow': No module named 'mlflow'
+SKIPPED [1] tests/unit/test_environment_diagnostics.py:39: Windows and PowerShell 7.2+ are required
+SKIPPED [1] tests/unit/test_environment_diagnostics.py:45: Windows and PowerShell 7.2+ are required
+SKIPPED [1] tests/unit/test_environment_diagnostics.py:55: Windows and PowerShell 7.2+ are required
+SKIPPED [1] tests/unit/test_environment_diagnostics.py:64: Windows and PowerShell 7.2+ are required
+SKIPPED [1] tests/unit/test_environment_diagnostics.py:74: Windows and PowerShell 7.2+ are required
+SKIPPED [3] tests/unit/test_environment_diagnostics.py:86: Windows and PowerShell 7.2+ are required
+SKIPPED [1] tests/unit/test_environment_diagnostics.py:104: Windows and PowerShell 7.2+ are required
+SKIPPED [1] tests/unit/test_environment_diagnostics.py:112: Windows and PowerShell 7.2+ are required
+SKIPPED [1] tests/unit/test_environment_diagnostics.py:128: Windows and PowerShell 7.2+ are required
+SKIPPED [1] tests/unit/test_environment_diagnostics.py:139: Windows and PowerShell 7.2+ are required
+21 failed, 758 passed, 15 skipped, 1 warning, 10 errors in 430.69s (0:07:10)

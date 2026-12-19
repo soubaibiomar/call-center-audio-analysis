@@ -1,0 +1,75 @@
+{
+  "checks": {
+    "ollama_listening_before": true,
+    "identity_bootstrap": "accounts: admin, supervisor, agent",
+    "ready": 200,
+    "me_admin": [
+      200,
+      "admin"
+    ],
+    "unauthenticated_calls": 401,
+    "workspace_index": 200,
+    "workspace_assets": {
+      "/workspace/assets/index-Cf0PtJEz.js": 200,
+      "/workspace/assets/index-CFLm6DoV.css": 200
+    },
+    "external_urls_in_index_and_css": [
+      "https://tailwindcss.com"
+    ],
+    "review_ui": 200,
+    "job_submitted": [
+      202,
+      "queued"
+    ],
+    "job_after_processing": {
+      "status": "failed",
+      "error_code": "analysis_failed",
+      "attempts": 3
+    },
+    "job_survives_restart": true,
+    "idempotent_resubmit_after_restart": true,
+    "upgraded_images": [
+      "project28-app:0.41.1-drill"
+    ],
+    "job_survives_upgrade": true,
+    "shutdown_output_errors": [],
+    "volumes_after_down": [
+      "project28-drill_audio_data",
+      "project28-drill_postgres_data",
+      "project28-drill_redis_data"
+    ],
+    "job_survives_down_up": true,
+    "ollama_listening_after": true,
+    "ports_bound": [
+      "api 127.0.0.1:18000->8000/tcp",
+      "object-store 9000-9001/tcp",
+      "postgres 127.0.0.1:25432->5432/tcp",
+      "redis 6379/tcp",
+      "worker-cpu 8000/tcp"
+    ]
+  },
+  "timings": {
+    "fresh_boot_seconds": 16.6,
+    "restart_seconds": 9.1,
+    "upgrade_seconds": 12.9,
+    "shutdown_seconds": 2.7,
+    "warm_boot_seconds": 15.7
+  },
+  "footprint_running": {
+    "api-1": "157.9MiB / 1GiB 0.30%",
+    "object-store-1": "260MiB / 512MiB 0.00%",
+    "postgres-1": "46.4MiB / 512MiB 0.22%",
+    "redis-1": "6.426MiB / 192MiB 1.66%",
+    "worker-cpu-1": "249.4MiB / 3GiB 1.15%"
+  },
+  "image_sizes": [
+    "project28-app:0.41.0 1.53GB",
+    "project28-app:0.41.1-drill 1.53GB",
+    "project28-mlflow:3.17.2 1.3GB",
+    "project28-training-runner:py311 12.6GB",
+    "project28-dataset-runner:py311 2.02GB",
+    "project28-test-runner:py311 1.65GB",
+    "postgres:17-alpine 424MB",
+    "public.ecr.aws/docker/library/redis:<none> 57.8MB"
+  ]
+}

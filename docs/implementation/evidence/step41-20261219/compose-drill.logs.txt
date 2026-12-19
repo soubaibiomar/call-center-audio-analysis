@@ -1,0 +1,236 @@
+api-1           | INFO:     Started server process [1]
+api-1           | INFO:     Waiting for application startup.
+api-1           | INFO:     Application startup complete.
+api-1           | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1           | --- Logging error ---
+api-1           | Traceback (most recent call last):
+api-1           |   File "/usr/local/lib/python3.11/logging/__init__.py", line 1110, in emit
+api-1           |     msg = self.format(record)
+api-1           |           ^^^^^^^^^^^^^^^^^^^
+api-1           |   File "/usr/local/lib/python3.11/logging/__init__.py", line 953, in format
+api-1           |     return fmt.format(record)
+api-1           |            ^^^^^^^^^^^^^^^^^^
+api-1           |   File "/usr/local/lib/python3.11/logging/__init__.py", line 690, in format
+api-1           |     s = self.formatMessage(record)
+api-1           |         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1           |   File "/usr/local/lib/python3.11/site-packages/uvicorn/logging.py", line 99, in formatMessage
+api-1           |     (
+api-1           | TypeError: cannot unpack non-iterable NoneType object
+api-1           | Call stack:
+api-1           |   File "<frozen runpy>", line 198, in _run_module_as_main
+api-1           |   File "<frozen runpy>", line 88, in _run_code
+api-1           |   File "/usr/local/lib/python3.11/site-packages/uvicorn/__main__.py", line 4, in <module>
+api-1           |     uvicorn.main()
+api-1           |   File "/usr/local/lib/python3.11/site-packages/click/core.py", line 1653, in __call__
+api-1           |     return self.main(*args, **kwargs)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/click/core.py", line 1560, in main
+api-1           |     rv = self.invoke(ctx)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/click/core.py", line 1414, in invoke
+api-1           |     return ctx.invoke(self.callback, **ctx.params)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/click/core.py", line 911, in invoke
+api-1           |     return callback(*args, **kwargs)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/uvicorn/main.py", line 448, in main
+api-1           |     run(
+api-1           |   File "/usr/local/lib/python3.11/site-packages/uvicorn/main.py", line 632, in run
+api-1           |     server.run()
+api-1           |   File "/usr/local/lib/python3.11/site-packages/uvicorn/server.py", line 86, in run
+api-1           |     return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+api-1           |   File "/usr/local/lib/python3.11/site-packages/uvicorn/_compat.py", line 30, in asyncio_run
+api-1           |     return runner.run(main)
+api-1           |   File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
+api-1           |     return self._loop.run_until_complete(task)
+api-1           |   File "/usr/local/lib/python3.11/asyncio/base_events.py", line 641, in run_until_complete
+api-1           |     self.run_forever()
+api-1           |   File "/usr/local/lib/python3.11/asyncio/base_events.py", line 608, in run_forever
+api-1           |     self._run_once()
+api-1           |   File "/usr/local/lib/python3.11/asyncio/base_events.py", line 1936, in _run_once
+api-1           |     handle._run()
+api-1           |   File "/usr/local/lib/python3.11/asyncio/events.py", line 84, in _run
+api-1           |     self._context.run(self._callback, *self._args)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/uvicorn/protocols/http/h11_impl.py", line 411, in run_asgi
+api-1           |     result = await app(  # type: ignore[func-returns-value]
+api-1           |   File "/usr/local/lib/python3.11/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+api-1           |     return await self.app(scope, receive, send)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/fastapi/applications.py", line 1194, in __call__
+api-1           |     await super().__call__(scope, receive, send)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/starlette/applications.py", line 107, in __call__
+api-1           |     await self.middleware_stack(scope, receive, send)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 164, in __call__
+redis-1         | 1:C 19 Dec 2026 21:46:53.528 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+redis-1         | 1:C 19 Dec 2026 21:46:53.529 * Redis version=7.4.11, bits=64, commit=00000000, modified=0, pid=1, just started
+redis-1         | 1:C 19 Dec 2026 21:46:53.529 * Configuration loaded
+redis-1         | 1:M 19 Dec 2026 21:46:53.529 * monotonic clock: POSIX clock_gettime
+redis-1         | 1:M 19 Dec 2026 21:46:53.530 * Running mode=standalone, port=6379.
+redis-1         | 1:M 19 Dec 2026 21:46:53.530 * Server initialized
+redis-1         | 1:M 19 Dec 2026 21:46:53.530 * Reading RDB base file on AOF loading...
+redis-1         | 1:M 19 Dec 2026 21:46:53.530 * Loading RDB produced by version 7.4.11
+redis-1         | 1:M 19 Dec 2026 21:46:53.530 * RDB age 92 seconds
+redis-1         | 1:M 19 Dec 2026 21:46:53.530 * RDB memory usage when created 0.90 Mb
+redis-1         | 1:M 19 Dec 2026 21:46:53.530 * RDB is base AOF
+redis-1         | 1:M 19 Dec 2026 21:46:53.530 * Done loading RDB, keys loaded: 0, keys expired: 0.
+redis-1         | 1:M 19 Dec 2026 21:46:53.530 * DB loaded from base file appendonly.aof.1.base.rdb: 0.000 seconds
+redis-1         | 1:M 19 Dec 2026 21:46:53.532 * DB loaded from incr file appendonly.aof.1.incr.aof: 0.002 seconds
+redis-1         | 1:M 19 Dec 2026 21:46:53.532 * DB loaded from append only file: 0.002 seconds
+redis-1         | 1:M 19 Dec 2026 21:46:53.532 * Opening AOF incr file appendonly.aof.1.incr.aof on server start
+redis-1         | 1:M 19 Dec 2026 21:46:53.532 * Ready to accept connections tcp
+object-store-1  | MinIO Object Storage Server
+object-store-1  | Copyright: 2015-2026 MinIO, Inc.
+object-store-1  | License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+object-store-1  | Version: DEVELOPMENT.2024-12-18T13-15-44Z (go1.23.5 linux/amd64)
+object-store-1  | 
+object-store-1  | API: http://172.22.0.4:9000  http://127.0.0.1:9000 
+object-store-1  | 
+object-store-1  | Docs: https://docs.min.io
+postgres-1      | 
+postgres-1      | PostgreSQL Database directory appears to contain a database; Skipping initialization
+postgres-1      | 
+postgres-1      | 2026-12-19 21:46:53.254 UTC [1] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+postgres-1      | 2026-12-19 21:46:53.254 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+postgres-1      | 2026-12-19 21:46:53.254 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+postgres-1      | 2026-12-19 21:46:53.256 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+postgres-1      | 2026-12-19 21:46:53.260 UTC [29] LOG:  database system was shut down at 2026-12-19 21:46:50 UTC
+postgres-1      | 2026-12-19 21:46:53.266 UTC [1] LOG:  database system is ready to accept connections
+storage-init-1  | bucket project28-audio and restricted runtime user ready
+migrate-1       | Runtime privileges and legacy ownership provisioned
+api-1           |     await self.app(scope, receive, _send)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/fastapi/telemetry/_asgi.py", line 151, in __call__
+api-1           |     await self.app(scope, receive, send)
+api-1           |   File "/app/services/api/app.py", line 142, in __call__
+api-1           |     await self._handle(scope, receive, send, state)
+api-1           |   File "/app/services/api/app.py", line 233, in _handle
+api-1           |     await self.app(scope, checked_receive, checked_send)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+api-1           |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-1           |     await app(scope, receive, sender)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+api-1           |     await self.app(scope, receive, send)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 716, in __call__
+api-1           |     await self.middleware_stack(scope, receive, send)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 2811, in app
+api-1           |     await route.handle(scope, receive, send)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 1330, in handle
+api-1           |     await super().handle(scope, receive, send)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 290, in handle
+api-1           |     await self.app(scope, receive, send)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 166, in app
+api-1           |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-1           |     await app(scope, receive, sender)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 153, in app
+api-1           |     await response(scope, receive, send)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/starlette/responses.py", line 157, in __call__
+api-1           |     await send(
+api-1           |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 39, in sender
+api-1           |     await send(message)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 39, in sender
+api-1           |     await send(message)
+api-1           |   File "/app/services/api/app.py", line 190, in checked_send
+api-1           |     await send(message)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 161, in _send
+api-1           |     await send(message)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/uvicorn/protocols/http/h11_impl.py", line 477, in send
+api-1           |     self.access_logger.info(
+api-1           | Message: '127.0.0.1:33078 - "GET /ready HTTP/1.1" 200'
+api-1           | Arguments: None
+api-1           | --- Logging error ---
+api-1           | Traceback (most recent call last):
+api-1           |   File "/usr/local/lib/python3.11/logging/__init__.py", line 1110, in emit
+api-1           |     msg = self.format(record)
+api-1           |           ^^^^^^^^^^^^^^^^^^^
+api-1           |   File "/usr/local/lib/python3.11/logging/__init__.py", line 953, in format
+api-1           |     return fmt.format(record)
+api-1           |            ^^^^^^^^^^^^^^^^^^
+api-1           |   File "/usr/local/lib/python3.11/logging/__init__.py", line 690, in format
+api-1           |     s = self.formatMessage(record)
+api-1           |         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1           |   File "/usr/local/lib/python3.11/site-packages/uvicorn/logging.py", line 99, in formatMessage
+api-1           |     (
+api-1           | TypeError: cannot unpack non-iterable NoneType object
+api-1           | Call stack:
+api-1           |   File "<frozen runpy>", line 198, in _run_module_as_main
+api-1           |   File "<frozen runpy>", line 88, in _run_code
+api-1           |   File "/usr/local/lib/python3.11/site-packages/uvicorn/__main__.py", line 4, in <module>
+api-1           |     uvicorn.main()
+api-1           |   File "/usr/local/lib/python3.11/site-packages/click/core.py", line 1653, in __call__
+api-1           |     return self.main(*args, **kwargs)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/click/core.py", line 1560, in main
+api-1           |     rv = self.invoke(ctx)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/click/core.py", line 1414, in invoke
+api-1           |     return ctx.invoke(self.callback, **ctx.params)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/click/core.py", line 911, in invoke
+api-1           |     return callback(*args, **kwargs)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/uvicorn/main.py", line 448, in main
+api-1           |     run(
+api-1           |   File "/usr/local/lib/python3.11/site-packages/uvicorn/main.py", line 632, in run
+api-1           |     server.run()
+api-1           |   File "/usr/local/lib/python3.11/site-packages/uvicorn/server.py", line 86, in run
+api-1           |     return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+api-1           |   File "/usr/local/lib/python3.11/site-packages/uvicorn/_compat.py", line 30, in asyncio_run
+api-1           |     return runner.run(main)
+api-1           |   File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
+api-1           |     return self._loop.run_until_complete(task)
+api-1           |   File "/usr/local/lib/python3.11/asyncio/base_events.py", line 641, in run_until_complete
+api-1           |     self.run_forever()
+api-1           |   File "/usr/local/lib/python3.11/asyncio/base_events.py", line 608, in run_forever
+api-1           |     self._run_once()
+api-1           |   File "/usr/local/lib/python3.11/asyncio/base_events.py", line 1936, in _run_once
+api-1           |     handle._run()
+api-1           |   File "/usr/local/lib/python3.11/asyncio/events.py", line 84, in _run
+api-1           |     self._context.run(self._callback, *self._args)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/uvicorn/protocols/http/h11_impl.py", line 411, in run_asgi
+api-1           |     result = await app(  # type: ignore[func-returns-value]
+api-1           |   File "/usr/local/lib/python3.11/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+api-1           |     return await self.app(scope, receive, send)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/fastapi/applications.py", line 1194, in __call__
+api-1           |     await super().__call__(scope, receive, send)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/starlette/applications.py", line 107, in __call__
+api-1           |     await self.middleware_stack(scope, receive, send)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 164, in __call__
+api-1           |     await self.app(scope, receive, _send)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/fastapi/telemetry/_asgi.py", line 151, in __call__
+api-1           |     await self.app(scope, receive, send)
+api-1           |   File "/app/services/api/app.py", line 156, in __call__
+api-1           |     await self._handle(scope, receive, observed_send, state)
+api-1           |   File "/app/services/api/app.py", line 233, in _handle
+api-1           |     await self.app(scope, checked_receive, checked_send)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+api-1           |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-1           |     await app(scope, receive, sender)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+api-1           |     await self.app(scope, receive, send)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 716, in __call__
+api-1           |     await self.middleware_stack(scope, receive, send)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 2811, in app
+api-1           |     await route.handle(scope, receive, send)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 1839, in handle
+api-1           |     await self.original_router.handle(scope, receive, send)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 2894, in handle
+api-1           |     await included_router._handle_selected(scope, receive, send)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 1865, in _handle_selected
+api-1           |     await original_route.handle(scope, receive, send)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 1328, in handle
+api-1           |     await effective_context.app(scope, receive, send)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 166, in app
+api-1           |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-1           |     await app(scope, receive, sender)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 153, in app
+api-1           |     await response(scope, receive, send)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/starlette/responses.py", line 157, in __call__
+api-1           |     await send(
+api-1           |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 39, in sender
+api-1           |     await send(message)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 39, in sender
+api-1           |     await send(message)
+api-1           |   File "/app/services/api/app.py", line 190, in checked_send
+api-1           |     await send(message)
+api-1           |   File "/app/services/api/app.py", line 151, in observed_send
+api-1           |     await send(message)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 161, in _send
+api-1           |     await send(message)
+api-1           |   File "/usr/local/lib/python3.11/site-packages/uvicorn/protocols/http/h11_impl.py", line 477, in send
+api-1           |     self.access_logger.info(
+api-1           | Message: '172.22.0.1:33644 - "GET /api/v1/jobs/9e935026-95cf-43e1-8340-cbf12e10978d HTTP/1.1" 200'
+api-1           | Arguments: None

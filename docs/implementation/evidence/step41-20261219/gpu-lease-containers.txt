@@ -1,0 +1,24 @@
+# holder (plays live inference) in the trainer image, on the GPU
+ Volume project28-drill_gpu_lease Creating 
+ Volume project28-drill_gpu_lease Creating 
+ Volume project28-drill_gpu_lease Created 
+ Volume project28-drill_gpu_lease Created 
+ Container project28-drill-gpu-lease-init-1 Creating 
+ Container project28-drill-gpu-lease-init-1 Created 
+ Container project28-drill-gpu-lease-init-1 Starting 
+ Container project28-drill-gpu-lease-init-1 Started 
+ Container project28-drill-gpu-lease-init-1 Waiting 
+ Container project28-drill-gpu-lease-init-1 Exited 
+ Container project28-drill-lease-holder Creating 
+ Container project28-drill-lease-holder Created 
+4ccb9a6dd62ef06519c2c2a467cdbc8014e285c17aea1445660d5d2c19bc4272
+holder cuda True
+# trainer while the lease is held
+ Container project28-drill-trainer-run-91a293e40219 Created 
+GPU busy: held by live since 1797716942; refusing to start training
+
+trainer exit code: 75 after 3 s
+# trainer after the holder stopped
+usage: train_asr.py [-h] {memory,train} ...
+  -h, --help      show this help message and exit
+trainer exit code: 0

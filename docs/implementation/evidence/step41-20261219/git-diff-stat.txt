@@ -1,0 +1,38 @@
+ .dockerignore                                      |   14 +
+ .env.example                                       |   17 +
+ .gitattributes                                     |    2 +
+ compose.yaml                                       |  318 ++++++
+ docs/deployment/LOCAL.md                           |  136 +++
+ docs/implementation/CURRENT_LIMITATIONS.md         |   13 +
+ docs/implementation/PROGRESS.md                    |   19 +
+ ...producible_docker_compose_environment_REPORT.md |  338 +++++++
+ .../evidence/step41-20261219/backend-tests.txt     |  111 +++
+ .../evidence/step41-20261219/build-app.txt         | 1018 ++++++++++++++++++++
+ .../evidence/step41-20261219/compose-browser.json  |   27 +
+ .../step41-20261219/compose-config-profiles.txt    |    4 +
+ .../evidence/step41-20261219/compose-drill.json    |   75 ++
+ .../step41-20261219/compose-drill.logs.txt         |  236 +++++
+ .../step41-20261219/compose-workspace-1280.png     |  Bin 0 -> 81683 bytes
+ .../step41-20261219/compose-workspace-390.png      |  Bin 0 -> 48720 bytes
+ .../evidence/step41-20261219/git-diff-stat.txt     |   39 +
+ .../evidence/step41-20261219/git-name-status.txt   |   38 +
+ .../evidence/step41-20261219/git-status.txt        |   42 +
+ .../step41-20261219/gpu-lease-containers.txt       |   24 +
+ .../evidence/step41-20261219/mypy.txt              |    1 +
+ .../evidence/step41-20261219/ruff-format.txt       |    1 +
+ .../evidence/step41-20261219/ruff.txt              |    1 +
+ infrastructure/docker/app.Dockerfile               |   53 +
+ infrastructure/docker/certs/README.md              |    6 +
+ infrastructure/docker/gpu-worker.Dockerfile        |   15 +
+ infrastructure/docker/storage-init.sh              |   19 +
+ scripts/compose_drill.py                           |  270 ++++++
+ scripts/compose_secrets.py                         |  109 +++
+ scripts/local_identity.py                          |   86 ++
+ scripts/stage_build_context.py                     |   46 +
+ services/gpu_lease.py                              |   96 ++
+ services/workers/health.py                         |   87 ++
+ tests/deployment/__init__.py                       |    0
+ tests/deployment/test_compose.py                   |   91 ++
+ tests/deployment/test_gpu_lease.py                 |   70 ++
+ tests/frontend/compose_workspace.mjs               |   44 +
+ 37 files changed, 3466 insertions(+)

@@ -1017,3 +1017,22 @@ recovers in place. `docs/operations/RUNBOOK.md` gives 16 failures with actions a
 
 Tests: full backend 717 passed with the same environmental failures; frontend 90; Chrome
 6 failure screens, 0 axe violations. STEP_41 next.
+
+## STEP_41 execution — 2026-12-19
+
+DONE — PASS WITH LIMITATIONS. One `compose.yaml` (12 services; profiles default, `live`,
+`training`, `mlops`) and one application image (API, workers and the built web workspace,
+1.53 GB, no model or secret inside).
+
+Drill from empty volumes:
+* fresh boot to healthy in 16.6 s;
+* the same job survives restart (9.1 s), an image upgrade (12.9 s) and down/up (2.7 s + 15.7 s);
+* idempotent re-upload returns the same job;
+* footprint about 720 MiB.
+
+A GPU lease stops training while live inference holds the GPU: tested between two GPU
+containers, refused with code 75 in 3 s. The workspace served by the stack makes only
+same-origin requests, with 0 axe violations. The existing Ollama was untouched.
+
+Not done: the GPU worker image was not built (1.3 GB CUDA download). MinIO now comes from the
+local Bitnami image, because the quay.io image returns 401. STEP_42 next.

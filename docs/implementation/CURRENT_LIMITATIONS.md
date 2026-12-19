@@ -429,3 +429,16 @@ Not covered by the backup drill: the audio object store and MLflow artefacts.
 
 No alert on retry rate. Recovery time was measured on a 2.3 MB database only, and no RTO/RPO
 has been agreed.
+
+## Docker Compose (STEP_41) — 2026-12-19
+
+* **GPU worker image** (`--profile live`) not built or booted here. Its configuration is valid,
+  and its lease was tested with the training image.
+* **MinIO** uses `bitnamilegacy/minio` 2024-12-18 pinned by digest, because MinIO no longer
+  serves public quay.io images. It will receive no updates.
+* **Language model:** with the default settings no language model is reachable, so analyses end
+  `failed` at summary/QA until `OLLAMA_BASE_URL` is set.
+* **Building on this computer** needs the staged build context (OneDrive) and the antivirus
+  root certificate at build time.
+* **Local identities** come from a local key pair, for this computer only.
+* **No TLS** between containers; every port is on loopback.

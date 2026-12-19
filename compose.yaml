@@ -1,0 +1,318 @@
+# Project 28 local stack (STEP_41). Start: see docs/deployment/LOCAL.md.
+#
+#   docker compose up -d                       API + web workspace, CPU worker, PostgreSQL,
+#                                              Redis, object store
+#   docker compose --profile live up -d        + GPU worker for live/near-real-time inference
+#   docker compose --profile training run ...  GPU training (refused while live holds the GPU)
+#   docker compose --profile mlops up -d       + MLflow tracking server
+#
+# Every port is bound to 127.0.0.1. Secrets are files in .local/compose/ (git-ignored),
+# mounted under /run/secrets; no image contains a credential. Nothing here starts, stops or
+# reconfigures an existing Ollama: no service is named ollama and port 11434 is not used.
+name: project28-stack
+
+x-hardening: &hardening
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+
+x-app: &app
+  <<: *hardening
+  image: project28-app:${PROJECT28_VERSION:-0.41.0}
+  build:
+    # "." normally; on a OneDrive folder use a staged copy (scripts/stage_build_context.py).
+    context: ${PROJECT28_BUILD_CONTEXT:-.}
+    dockerfile: infrastructure/docker/app.Dockerfile
+    additional_contexts:
+      certs: ${PROJECT28_EXTRA_CA_DIR:-./infrastructure/docker/certs}
+  environment: &app-env
+    DATABASE_URL_FILE: /run/secrets/app_database_url
+    QUEUE_CONFIG_FILE: /run/secrets/queue_config
+    OIDC_ISSUER: ${PROJECT28_OIDC_ISSUER:-https://identity.project28.localhost}
+    OIDC_AUDIENCE: ${PROJECT28_OIDC_AUDIENCE:-project28-api}
+    OIDC_PUBLIC_KEY_FILE: /run/secrets/oidc_public_key
+    LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
+    # Default is the container's own loopback: unreachable, so analyses end "failed" cleanly
+    # instead of loading a model into someone's Ollama. Opt in with
+    # OLLAMA_BASE_URL=http://host.docker.internal:11434/v1 in .env.
+    OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://127.0.0.1:11434/v1}
+    OLLAMA_MODEL: ${OLLAMA_MODEL:-}
+    LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-60}
+    MAX_RETRIES_PER_NODE: ${MAX_RETRIES_PER_NODE:-1}
+    WHISPER_MODEL_SIZE: /models/${PROJECT28_WHISPER_MODEL:-faster-whisper-tiny}
+  secrets: [app_database_url, queue_config, oidc_public_key]
+  volumes:
+    - type: bind
+      source: ${PROJECT28_MODELS_DIR:-./.local/models}
+      target: /models
+      read_only: true
+  tmpfs: ["/tmp:mode=1777,size=512m"]
+  read_only: true
+  extra_hosts: ["host.docker.internal:host-gateway"]
+  restart: unless-stopped
+
+services:
+  postgres:
+    <<: *hardening
+    image: postgres:17-alpine
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+    environment:
+      POSTGRES_DB: project28
+      POSTGRES_USER: project28
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    secrets: [postgres_password]
+    ports: ["127.0.0.1:${PROJECT28_POSTGRES_PORT:-15432}:5432"]
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U project28 -d project28"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    mem_limit: 512m
+    cpus: 1.0
+    restart: unless-stopped
+
+  redis:
+    <<: *hardening
+    image: public.ecr.aws/docker/library/redis@sha256:57e4255cc971b1c8d6f8a6ca283ac01bc3ecdd914273ef6bfaede87aaecd6541
+    user: "999:1000"
+    command: [redis-server, /run/secrets/redis_config]
+    secrets: [redis_config]
+    volumes: [redis_data:/data]
+    healthcheck:
+      test: [CMD-SHELL, "REDISCLI_AUTH=$$(sed -n 's/^requirepass //p' /run/secrets/redis_config) redis-cli ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    mem_limit: 192m
+    cpus: 0.5
+    restart: unless-stopped
+
+  # MinIO 2024-12-18 pinned by digest. MinIO stopped serving its public quay.io images (401 on
+  # 2026-12-19); the binaries are called directly, bypassing the image's own scripts.
+  storage-permissions:
+    <<: *hardening
+    image: bitnamilegacy/minio@sha256:c0ede65eb88e47138470202c517bacf55ab3c27df848030b7b46e69d34b7d192
+    user: "0:0"
+    cap_add: [CHOWN]
+    entrypoint: [/bin/sh, -c, "chown 1001:0 /data"]
+    volumes: [audio_data:/data]
+    restart: "no"
+
+  object-store:
+    <<: *hardening
+    image: bitnamilegacy/minio@sha256:c0ede65eb88e47138470202c517bacf55ab3c27df848030b7b46e69d34b7d192
+    user: "1001:0"
+    entrypoint: [/opt/bitnami/minio/bin/minio]
+    command: [server, /data, --address, ":9000"]
+    environment:
+      MINIO_ROOT_USER_FILE: /run/secrets/s3_root_user
+      MINIO_ROOT_PASSWORD_FILE: /run/secrets/s3_root_password
+      MINIO_BROWSER: "off"
+    secrets: [s3_root_user, s3_root_password]
+    volumes: [audio_data:/data]
+    tmpfs: ["/tmp:mode=1777,size=64m"]
+    depends_on:
+      storage-permissions: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, curl, -fsS, http://127.0.0.1:9000/minio/health/live]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    mem_limit: 512m
+    cpus: 1.0
+    restart: unless-stopped
+
+  storage-init:
+    <<: *hardening
+    image: bitnamilegacy/minio@sha256:c0ede65eb88e47138470202c517bacf55ab3c27df848030b7b46e69d34b7d192
+    user: "1001:0"
+    entrypoint: [/bin/sh, /storage-init.sh]
+    environment:
+      MC: /opt/bitnami/minio-client/bin/mc
+      HOME: /tmp
+    secrets: [s3_root_user, s3_root_password, s3_access_key, s3_secret_key]
+    volumes:
+      - {type: bind, source: ./infrastructure/docker/storage-init.sh, target: /storage-init.sh, read_only: true}
+    tmpfs: ["/tmp:mode=1777,size=16m"]
+    depends_on:
+      object-store: {condition: service_healthy}
+    restart: "no"
+
+  migrate:
+    <<: *app
+    command: [sh, -c, "alembic upgrade head && python -m services.api.db.admin"]
+    environment:
+      <<: *app-env
+      DATABASE_URL_FILE: /run/secrets/admin_database_url
+      APP_DATABASE_PASSWORD_FILE: /run/secrets/app_db_password
+    secrets: [admin_database_url, app_db_password, tenant_id]
+    depends_on:
+      postgres: {condition: service_healthy}
+    restart: "no"
+
+  api:
+    <<: *app
+    ports: ["127.0.0.1:${PROJECT28_API_PORT:-8000}:8000"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      storage-init: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    healthcheck:
+      # Readiness, not liveness: 200 only when the database answers and keys are loaded.
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 6
+    mem_limit: 1g
+    cpus: 1.0
+    pids_limit: 256
+
+  worker-cpu:
+    <<: *app
+    command: [python, -m, services.workers.runtime, cpu]
+    environment:
+      <<: *app-env
+      CUDA_VISIBLE_DEVICES: ""
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      storage-init: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -m, services.workers.health]
+      interval: 30s
+      timeout: 15s
+      start_period: 20s
+      retries: 3
+    mem_limit: 3g
+    cpus: 2.0
+    pids_limit: 256
+
+  gpu-lease-init:
+    <<: *hardening
+    image: project28-app:${PROJECT28_VERSION:-0.41.0}
+    user: "0:0"
+    command: [sh, -c, "chmod 1777 /run/project28-gpu"]
+    volumes: [gpu_lease:/run/project28-gpu]
+    profiles: [live, training]
+    restart: "no"
+
+  worker-gpu:
+    <<: *app
+    image: project28-gpu-worker:${PROJECT28_VERSION:-0.41.0}
+    build:
+      context: ${PROJECT28_BUILD_CONTEXT:-.}
+      dockerfile: infrastructure/docker/gpu-worker.Dockerfile
+      additional_contexts:
+        certs: ${PROJECT28_EXTRA_CA_DIR:-./infrastructure/docker/certs}
+      args: {APP_IMAGE: "project28-app:${PROJECT28_VERSION:-0.41.0}"}
+    profiles: [live]
+    command: [python, -m, services.gpu_lease, live, --, python, -m, services.workers.runtime, gpu]
+    environment:
+      <<: *app-env
+      CUDA_VISIBLE_DEVICES: "0"
+      PROJECT28_GPU_LEASE: /run/project28-gpu/lease
+    volumes:
+      - {type: bind, source: "${PROJECT28_MODELS_DIR:-./.local/models}", target: /models, read_only: true}
+      - gpu_lease:/run/project28-gpu
+    depends_on:
+      gpu-lease-init: {condition: service_completed_successfully}
+      migrate: {condition: service_completed_successfully}
+      storage-init: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -m, services.workers.health]
+      interval: 30s
+      timeout: 15s
+      start_period: 60s
+      retries: 3
+    deploy:
+      resources:
+        reservations:
+          devices: [{driver: nvidia, count: 1, capabilities: [gpu]}]
+    mem_limit: 4g
+    cpus: 2.0
+
+  trainer:
+    <<: *hardening
+    image: project28-training-runner:py311
+    profiles: [training]
+    user: "1000:1000"
+    working_dir: /work
+    # The training image's entry point is python. The lease refuses to start (exit 75) while
+    # the live worker holds the GPU. Replace "--help" with the experiment's arguments.
+    command: [-m, services.gpu_lease, training, --, python, -m, ml.training.train_asr, --help]
+    environment:
+      PYTHONPATH: /work
+      HOME: /tmp
+      PROJECT28_GPU_LEASE: /run/project28-gpu/lease
+      HF_HUB_OFFLINE: "1"
+      LD_LIBRARY_PATH: /usr/local/lib/python3.11/site-packages/nvidia/cublas/lib:/usr/local/lib/python3.11/site-packages/nvidia/cudnn/lib:/usr/local/lib/python3.11/site-packages/nvidia/cuda_runtime/lib:/usr/local/lib/python3.11/site-packages/nvidia/cuda_nvrtc/lib
+    volumes:
+      - .:/work
+      - gpu_lease:/run/project28-gpu
+    tmpfs: ["/tmp:mode=1777,size=1g"]
+    network_mode: none
+    depends_on:
+      gpu-lease-init: {condition: service_completed_successfully}
+    deploy:
+      resources:
+        reservations:
+          devices: [{driver: nvidia, count: 1, capabilities: [gpu]}]
+    mem_limit: 8g
+    restart: "no"
+
+  mlflow:
+    <<: *hardening
+    image: project28-mlflow:3.17.2
+    build: {context: infrastructure/mlflow}
+    profiles: [mlops]
+    command:
+      - sh
+      - -c
+      - >-
+        MLFLOW_FLASK_SERVER_SECRET_KEY="$$(cat /run/secrets/mlflow_secret_key)"
+        exec mlflow server --app-name basic-auth --host 0.0.0.0 --port 5000 --workers 1
+        --backend-store-uri sqlite:////data/mlflow.db
+        --artifacts-destination /data/artifacts --serve-artifacts
+        --allowed-hosts localhost:15500,127.0.0.1:15500,mlflow:5000,localhost:5000
+    environment:
+      MLFLOW_AUTH_CONFIG_PATH: /run/secrets/mlflow_auth
+      MLFLOW_SERVER_ENABLE_JOB_EXECUTION: "false"
+    secrets: [mlflow_secret_key, mlflow_auth]
+    ports: ["127.0.0.1:${PROJECT28_MLFLOW_PORT:-15500}:5000"]
+    volumes: [mlflow_data:/data]
+    tmpfs: ["/tmp:mode=1777,size=512m"]
+    read_only: true
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:5000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+    mem_limit: 1536m
+    pids_limit: 256
+    restart: unless-stopped
+
+secrets:
+  postgres_password: {file: ./.local/compose/postgres_password}
+  app_db_password: {file: ./.local/compose/app_db_password}
+  admin_database_url: {file: ./.local/compose/admin_database_url}
+  app_database_url: {file: ./.local/compose/app_database_url}
+  redis_config: {file: ./.local/compose/redis.conf}
+  s3_root_user: {file: ./.local/compose/s3_root_user}
+  s3_root_password: {file: ./.local/compose/s3_root_password}
+  s3_access_key: {file: ./.local/compose/s3_access_key}
+  s3_secret_key: {file: ./.local/compose/s3_secret_key}
+  queue_config: {file: ./.local/compose/queue_config.json}
+  oidc_public_key: {file: ./.local/compose/oidc_public_key.pem}
+  tenant_id: {file: ./.local/compose/tenant_id}
+  mlflow_secret_key: {file: ./.local/mlflow/secret_key}
+  mlflow_auth: {file: ./.local/mlflow/basic_auth.ini}
+
+volumes:
+  postgres_data:
+  redis_data:
+  audio_data:
+  gpu_lease:
+  mlflow_data:

@@ -4,3 +4,5 @@ dvc.yaml text eol=lf
 dvc.lock text eol=lf
 params.yaml text eol=lf
 docs/data/cards/*.json text eol=lf
+# Shell scripts run inside Linux containers (bind-mounted): CRLF would break them.
+infrastructure/**/*.sh text eol=lf
