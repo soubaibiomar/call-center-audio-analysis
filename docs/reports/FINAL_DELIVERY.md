@@ -98,7 +98,7 @@ closed later in the same report; they were left as written.
 | Silent assistant | ML | Main live feature looks broken | [Failed run](../demo/evidence/scenario-a-run1-natural-pacing.json) | Score each sentence alone, on a labelled set |
 | Invented text on silence | ML | False transcript lines | [Demo results](../demo/RESULTS.md) | Measure on silent clips, add a no-speech filter |
 | Approved model not loaded | Platform | Approval has no effect on the worker | [Architecture](../architecture/overview.md) | Make the worker read the serving plan |
-| GPU worker image | Platform | Unknown build problems | [Step 41](../implementation/STEP_41_create_reproducible_docker_compose_deployment_profile_REPORT.md) | Build and test it |
+| GPU worker image | Platform | Unknown build problems | [Step 41](../implementation/STEP_41_package_a_reproducible_docker_compose_environment_REPORT.md) | Build and test it |
 | Object store version | Platform | No security updates: a frozen legacy image | `compose.yaml` | Choose a maintained replacement |
 | Real identity provider | Platform | Local tokens are for development | [API guide](../api/README.md) | Connect one and test key rotation |
 | Upload speed | Platform | About 1 s lost per upload | [Step 43](../implementation/STEP_43_publish_reproducible_technical_and_ml_benchmarks_REPORT.md) | Remove unused imports from the audio check |
