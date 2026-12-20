@@ -1,0 +1,35 @@
+/usr/local/lib/python3.11/site-packages/pytest_asyncio/plugin.py:207: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+............s............s                                               [100%]
+=============================== warnings summary ===============================
+../usr/local/lib/python3.11/site-packages/starlette/testclient.py:45
+  /usr/local/lib/python3.11/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+tests/ml/test_training.py::test_training_updates_only_the_chosen_layers
+tests/ml/test_training.py::test_an_interrupted_run_resumes_to_the_same_weights
+tests/ml/test_training.py::test_an_interrupted_run_resumes_to_the_same_weights
+tests/ml/test_training.py::test_an_interrupted_run_resumes_to_the_same_weights
+tests/ml/test_training.py::test_a_truncated_checkpoint_is_skipped_on_resume
+tests/ml/test_training.py::test_a_truncated_checkpoint_is_skipped_on_resume
+tests/ml/test_training.py::test_a_truncated_checkpoint_is_skipped_on_resume
+  /usr/local/lib/python3.11/site-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+    warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+
+tests/ml/test_training.py::test_training_updates_only_the_chosen_layers
+tests/ml/test_training.py::test_an_interrupted_run_resumes_to_the_same_weights
+tests/ml/test_training.py::test_an_interrupted_run_resumes_to_the_same_weights
+tests/ml/test_training.py::test_an_interrupted_run_resumes_to_the_same_weights
+tests/ml/test_training.py::test_a_truncated_checkpoint_is_skipped_on_resume
+tests/ml/test_training.py::test_a_truncated_checkpoint_is_skipped_on_resume
+tests/ml/test_training.py::test_a_truncated_checkpoint_is_skipped_on_resume
+  /usr/local/lib/python3.11/site-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing_kwargs` is deprecated and will be removed in v6. Use `activation_checkpointing_kwargs` instead.
+    warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/ml/test_families.py:117: Set private isolated PostgreSQL test URL files
+SKIPPED [1] tests/ml/test_training_runs.py:81: Set private isolated PostgreSQL test URL files
+24 passed, 2 skipped, 15 warnings in 82.93s (0:01:22)

@@ -465,7 +465,7 @@ has been agreed.
   * DER: 2 clean media clips.
   * Emotion: 64 acted/media records.
 * **Not available:**
-  * Darija/Arabic WER;
+  * WER on real telephone calls in Darija, Arabic or mixed speech;
   * real-call DER, role accuracy and emotion F1;
   * LLM output quality and groundedness;
   * model-vs-human QA agreement;
@@ -484,3 +484,19 @@ has been agreed.
   `demo-calls` dataset must not be used for training.
 * **No Darija in the demo,** and no continuous chain from upload to training without a language
   model.
+
+## Final delivery (STEP_45) — 2026-12-20
+
+The full list, with owners and next actions, is in
+[FINAL_DELIVERY.md](../reports/FINAL_DELIVERY.md).
+
+* **Darija is not usable:** 94.3 % word errors with the current model, 53.9 % with the best model
+  tested.
+* **No language model is included,** so an uploaded call ends in a clean error and stores no report.
+* **Two high security risks are open:** names and addresses stay in transcripts; stored audio is not
+  encrypted by the application.
+* **Frontend tests are sensitive to load.** With parallel runs on battery and little free memory,
+  1 to 9 of 90 exceeded their time limits. One process: 90 of 90.
+* **The killed-worker test** needs the code on a fast disk: from the OneDrive folder the worker took
+  23–25 s to start, above its 15 s limit.
+* **Not checked again in STEP_45:** live call with GPU, alarms, backup restore, GPU worker image.

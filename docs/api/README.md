@@ -1,5 +1,7 @@
 # Version 1 API
 
+The generated [OpenAPI schema](openapi.json) lists all 74 operations.
+
 This API wraps the same analysis service as Gradio. STEP10 adds durable queued
 jobs alongside synchronous routes; see `docs/development/background-jobs.md`.
 It adds no training, login page or identity provider. The existing local Gradio interface remains on
@@ -22,8 +24,9 @@ load `.env` or instantiate Whisper/LangGraph. The analysis service loads existin
 provider configuration only on the first authenticated analysis request.
 
 With no OIDC configuration, `/health` returns 200, `/ready` and protected routes
-return 503. This is the intended default for the current project: the user has no
-identity provider. A public schema does not grant access to any call data.
+return 503. A public schema does not grant access to any call data. The
+[local Docker stack](../deployment/LOCAL.md) generates its own development signing key and
+tokens, so it works without a provider. Production needs a real one, which is not connected.
 
 ## Configure externally verifiable identity
 

@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Project 28 (45 steps, no release tagged)
+
+Added:
+
+- PostgreSQL with tenant isolation, 11 migrations, typed API with signed identities and roles.
+- Durable background jobs with Redis and an object store.
+- Web workspace for agents, supervisors and administrators.
+- Two-browser calls with consent, incremental transcript and cited private suggestions.
+- Optional speaker separation and emotion pilot, both off by default.
+- Policy documents with citations; transcript and QA review; coaching plans with evidence.
+- Permission-checked dataset versions, one real speech training run, MLflow tracking, release
+  criteria, approval and rollback.
+- Rate limits, log redaction, encrypted backups, traces, alarms and failure tests.
+- One Docker Compose stack, end-to-end tests, benchmarks and a scripted demo.
+
+Corrected at delivery (STEP_45):
+
+- The benchmarks said that no Darija or Arabic result existed. Results from October 2026 are now
+  published, including a 94.3 % word error rate on Darija for the current model.
+- The STEP_38 report had been committed empty; its text is restored.
+- The installation guide missed steps that a fresh clone needs.
+
 ### Added
 
 - `LICENSE` file (MIT) at the repo root.

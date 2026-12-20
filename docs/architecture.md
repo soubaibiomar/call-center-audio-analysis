@@ -1,5 +1,9 @@
 # Architecture
 
+**For the delivered Project 28 system, read the
+[architecture overview](architecture/overview.md).** This page describes the original upstream
+application.
+
 Current STEP_08 database design and recovery are documented in
 [PostgreSQL schema and ownership](database/schema.md). Original diagrams below
 remain the upstream baseline where marked.

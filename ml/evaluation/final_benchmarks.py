@@ -22,7 +22,11 @@ from pathlib import Path
 from typing import Any
 
 EVIDENCE = Path("docs/implementation/evidence")
+HISTORICAL = Path("docs/benchmarks/evidence")
 SOURCES = {
+    "asr_darija_october": HISTORICAL / "darija-specialist-20261029/summary.json",
+    "asr_languages_october": HISTORICAL / "multilingual-20261029/summary.json",
+    "models_october": HISTORICAL / "upgrade-20261029/summary.json",
     "asr_step13_whisper": EVIDENCE / "step13-unidata-20261028/whisper-aggregate.json",
     "asr_step13_qwen": EVIDENCE / "step13-unidata-20261028/qwen-aggregate.json",
     "asr_step34": EVIDENCE / "step34-20261216/evaluation.json",
@@ -39,6 +43,9 @@ SOURCES = {
     "intake_startup_step43": Path("docs/reports/benchmarks/intake-startup.json"),
 }
 COMMANDS = {
+    "asr_darija_october": "October study `scripts/run_darija_specialist_benchmarks.ps1` (docs/benchmarks/DARIJA_SPECIALIST_COMPARISON_20261029.md)",
+    "asr_languages_october": "October study `scripts/run_multilingual_asr_benchmarks.ps1` (docs/benchmarks/MULTILINGUAL_ASR_COMPARISON_20261029.md)",
+    "models_october": "October study `scripts/run_upgrade_asr_benchmarks.ps1` and `scripts/benchmark_upgrade_*.py` (docs/benchmarks/MODEL_UPGRADE_COMPARISON_20261029.md)",
     "asr_step13_whisper": "STEP_13 `python -m scripts.benchmark_unidata --backend whisper …` (report §16)",
     "asr_step13_qwen": "STEP_13 `python -m scripts.benchmark_unidata --backend qwen …` (report §16)",
     "asr_step34": "STEP_34 `python -m ml.evaluation.evaluate_asr --baseline … --candidate … --replay …`",
@@ -163,6 +170,40 @@ def asr() -> dict[str, Any]:
     return {"rows": rows, "verdict_step34": step34["comparison"]}
 
 
+def historical() -> dict[str, Any]:
+    """Stored October 2026 studies. Their audio has expired, so they cannot be repeated here."""
+    languages = {"fr": "French, read speech", "ar": "Standard Arabic, read speech"}
+    rows = []
+    for key, label in (("small", "Whisper Small"), ("turbo", "Whisper Turbo"),
+                       ("qwen06", "Qwen3-ASR 0.6B"), ("qwen17", "Qwen3-ASR 1.7B")):  # fmt: skip
+        for code, name in languages.items():
+            m = load("asr_languages_october")["models"][key]["languages"][code]
+            rows.append({"set": name, "model": label, "source": "asr_languages_october", **m})
+    study = load("asr_darija_october")
+    names = {
+        "small-base": "Whisper Small (as used live)",
+        "small-darija": "Whisper Small Darija (current model)",
+        "turbo-base": "Whisper Turbo",
+        "qwen-base": "Qwen3-ASR 1.7B",
+        "moulsot": "MoulSot v0.3",
+    }
+    for key, label in names.items():
+        m = study["models"][key]["metrics"]
+        rows.append(
+            {"set": "Darija, broadcast", "model": label, "source": "asr_darija_october", **m}
+        )
+    return {
+        "rows": rows,
+        "paired": study["paired_comparisons"],
+        "english_calls": {
+            k: {"wer": v["wer"], "cer": v["cer"], "device": v["device"]}
+            for k, v in load("models_october")["asr"].items()
+        },
+        "llm": load("models_october")["llm"],
+        "retrieval": load("models_october")["retrieval"],
+    }
+
+
 def diarization() -> dict[str, Any]:
     data, stereo = load("diarization_step14"), load("diarization_step14_stereo")
     records = data["records"]
@@ -285,6 +326,7 @@ def compile_all() -> dict[str, Any]:
         "head": head,
         "sources": {k: str(v).replace("\\", "/") for k, v in SOURCES.items()},
         "asr": asr(),
+        "historical": historical(),
         "diarization": diarization(),
         "emotion": emotion(),
         "rag": load("rag_step18"),
@@ -308,6 +350,46 @@ def ms(x: float | None) -> str:
 
 def src(name: str, sources: dict[str, str]) -> str:
     return f"[{name}](../../{sources[name]})"
+
+
+def historical_lines(h: dict[str, Any], s: dict[str, str]) -> list[str]:
+    lines = [
+        "## 1b. Earlier study: French, Arabic, Darija and English (October 2026)",
+        "",
+        "Run on another laptop (RTX 4060, 8 GB) with the language given to the model. The audio "
+        "expired on 2026-11-28, so these runs **cannot be repeated now**; the stored counts remain "
+        "valid evidence. None of it is customer telephone audio.",
+        "",
+        "| Set | Model | WER | CER | Clips / words | Source |",
+        "|---|---|---|---|---|---|",
+    ]
+    for row in h["rows"]:
+        lines.append(
+            f"| {row['set']} | {row['model']} | {pct(row['wer'])} | {pct(row['cer'])} "
+            f"| {row['clips']} / {row['reference_words']} | {src(row['source'], s)} |"
+        )
+    small = h["paired"]["small-darija_vs_small-base"]
+    moulsot = h["paired"]["moulsot_vs_qwen-base"]
+    wer = {x["model"]: x["wer"] for x in h["rows"] if x["set"].startswith("Darija")}
+    current = wer["Whisper Small Darija (current model)"]
+    calls = h["english_calls"]
+    lines += [
+        "",
+        f"* **Main negative finding: Darija is not usable.** The current model has a word "
+        f"error rate of {pct(current)} on Darija. Its Darija adaptation changed WER by "
+        f"{small['candidate_minus_baseline_wer_points']:.1f} points, 95 % interval "
+        f"[{small['ci95_points'][0]:.1f}, {small['ci95_points'][1]:.1f}], which includes zero.",
+        f"* **Best Darija model tested:** MoulSot v0.3, {pct(wer['MoulSot v0.3'])} WER, "
+        f"{moulsot['candidate_minus_baseline_wer_points']:.1f} points against Qwen3-ASR 1.7B "
+        f"[{moulsot['ci95_points'][0]:.1f}, {moulsot['ci95_points'][1]:.1f}]. Still more than one "
+        "word in two wrong, and it needed about 4.6 GB of GPU memory, more than this laptop has.",
+        f"* **English call roleplays** (3 calls, 2,217 words): Whisper Small "
+        f"{pct(calls['asr-small-cuda']['wer'])}, Qwen3-ASR 1.7B "
+        f"{pct(calls['asr-qwen17-cuda']['wer'])} WER ({src('models_october', s)}).",
+        "* **Code-switching (mixed Darija and French): Not available.**",
+        "",
+    ]
+    return lines
 
 
 def markdown(r: dict[str, Any]) -> str:
@@ -336,9 +418,10 @@ def markdown(r: dict[str, Any]) -> str:
         "",
         f"* **Baseline vs candidate on the identical frozen test:** {v['test_word_error_change']} word errors changed; verdict `{v['verdict']}`, recommendation `{v['recommendation']}`, "
         f"sufficient evidence `{v['sufficient_evidence']}` (minimum {v['minimum_reference_words']} reference words; the test has 32). **Negative finding:** fine-tuning on 4 clips did not help.",
-        "* **Per language:** French only (Common Voice, read speech) and synthetic English/French phrases. **Darija, Arabic and code-switching WER: Not available.** The evaluation clips expired on 2026-11-28, and no reviewed Darija telephone set exists.",
+        "* **Per language:** this table covers French and synthetic English/French phrases only. Darija and Arabic are in section 1b.",
         "* **Upstream baseline:** the upstream app uses faster-whisper. On the same 5 calls, Qwen3-ASR had a lower WER (26.2 % vs 36.5 %), but was 3.9× slower per call (p50 53.2 s vs 13.7 s) on a different device. It is not hardware-normalised. The default was not changed.",
         "",
+        *historical_lines(r["historical"], s),
         "## 2. Diarization (DER)",
         "",
         "| Clip | DER | Reference speaker-seconds | Latency (after load) |",
@@ -373,7 +456,14 @@ def markdown(r: dict[str, Any]) -> str:
         "## 4. Knowledge grounding (RAG) and QA agreement",
         "",
         f"* **Citation exact support:** {r['rag']['citation_exact_support_percent']} % of emitted answers. Supported answers {r['rag']['supported_answers']}, unsupported passages emitted {r['rag']['unsupported_emitted_passages']}. This is on 4 synthetic retrieval outcomes with deterministic extractive answers ({src('rag_step18', s)}).",
-        "* **Retrieval recall@k and LLM-answer groundedness: Not available.** There is no labelled question set, and no language model runs here.",
+        f"* **Retrieval, earlier study:** recall@5 {pct(r['historical']['retrieval']['recall5'])}, top-1 {pct(r['historical']['retrieval']['dense_top1'])} with BGE-M3, on only 12 synthetic passages and {r['historical']['retrieval']['unique_queries']} questions ({src('models_october', s)}). Too easy to predict real use.",
+        "* **Language model, earlier study:** "
+        + "; ".join(
+            f"{k}: {v['schema_valid']}/{v['observations']} valid outputs, {v['correct_resolution']}/{v['observations']} expected resolutions"
+            for k, v in r["historical"]["llm"].items()
+        )
+        + " (9 synthetic cases, 2 passes). This checks format and one label, not the quality of summaries.",
+        "* **Groundedness of generated answers: Not available.** No language model runs on this computer.",
         "* **QA reviewer agreement (coaching rubric, STEP_31):** 11 pairs, 63.6 % agreement, Cohen's κ 0.31 (bootstrap 95 % CI 0.00–0.74). Both reviewers were scripted by the coding agent, so this demonstrates the pipeline, not human reliability.",
         "* **Model-vs-human QA score agreement (STEP_37 contract): Not available.** No reviewer override has a stored model score yet.",
         "",
@@ -428,10 +518,10 @@ def markdown(r: dict[str, Any]) -> str:
         "",
         "| Metric | Why |",
         "|---|---|",
-        "| WER/CER for Darija, Arabic, code-switching | Evaluation clips expired 2026-11-28; no reviewed Darija telephone set |",
+        "| WER on real telephone calls in Darija, Arabic or mixed speech | No reviewed, permitted recording. Section 1b has broadcast and read speech only |",
         "| Real call-centre DER and role accuracy | No reviewed two-speaker call with agent/customer roles |",
         "| Emotion F1 on real calls / French / Darija | No labelled consented call audio |",
-        "| LLM summary/QA quality, groundedness of generated answers | No language model runs on this computer |",
+        "| Human-judged summary/QA quality, groundedness of generated answers | No language model runs on this computer; the October check covers format and one label |",
         "| Model-vs-human QA agreement | No override with a stored model score |",
         "| Job completion rate with a language model | Same |",
         "| GPU co-residency (ASR + LLM + embeddings + emotion) | Models not installed together (STEP_28) |",

@@ -1,0 +1,31 @@
+
+ RUN  v5.0.5 C:/Users/TIJINI/OneDrive/Documents/Call center audio Analysis/Call center audio Analysis/apps/web
+
+ ❯ src/features/workspace/workspace.test.tsx (10 tests | 1 failed) 13442ms
+   × renders registry permission denied separately from an empty registry 5511ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/workspace/workspace.test.tsx > renders registry permission denied separately from an empty registry
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/features/workspace/workspace.test.tsx:114:1
+    112|     expect(screen.queryByText(/matching records/)).not.toBeInTheDocume…
+    113| });
+    114| it("renders registry permission denied separately from an empty regist…
+       | ^
+    115|     await mount("/models", (path) =>
+    116|         path.startsWith("/api/v1/model-versions")
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 18 passed (19)
+      Tests  1 failed | 89 passed (90)
+   Start at  00:42:40
+   Duration  182.67s (environment 43%, import 29%, tests 13%, setup 8%, transform 6%)
+
+Environment  jsdom was created 19 times · 138.31s total, 43% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

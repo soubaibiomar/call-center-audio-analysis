@@ -39,7 +39,8 @@ assistant gives no suggestion; see [RESULTS.md](RESULTS.md). To repeat that run,
 `PROJECT28_DEMO_AUDIO=.local/step28-speech-fr.wav`.
 
 **Darija is not covered.** There is no local Darija voice, and the recorded Darija clips passed
-their retention date (2026-11-28).
+their retention date (2026-11-28). Darija was measured earlier, outside the demo: the current
+model has a 94.3 % word error rate ([benchmarks, section 1b](../reports/FINAL_BENCHMARKS.md)).
 
 ## Scenario B: upload, correction, dataset, experiment, decision
 

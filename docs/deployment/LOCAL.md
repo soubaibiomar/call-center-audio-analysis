@@ -32,18 +32,34 @@ start through [`services/gpu_lease.py`](../../services/gpu_lease.py):
 
 ## First start
 
-1. Create the secrets (random passwords, a local token-signing key pair, the workspace ID).
+You need Windows with Docker Desktop, Git and Python 3.11. Clone outside OneDrive, because Docker
+on Windows can refuse to read OneDrive files.
+
+1. Create the small Python environment used by the helper scripts:
+
+   ```powershell
+   py -3.11 -m venv .local/venv311
+   ```
+
+   ```powershell
+   .local/venv311/Scripts/python.exe -m pip install "PyJWT[crypto]==2.15.1"
+   ```
+
+   If an antivirus inspects HTTPS, `pip` reports `CERTIFICATE_VERIFY_FAILED`. Add
+   `--use-feature=truststore` to use the Windows certificate store.
+
+2. Create the secrets (random passwords, a local token-signing key pair, the workspace ID).
    Existing files are never overwritten:
 
    ```powershell
    .local/venv311/Scripts/python.exe -m scripts.compose_secrets
    ```
 
-2. Put CTranslate2 Whisper models in `.local/models/` (for example
+3. Put CTranslate2 Whisper models in `.local/models/` (for example
    `faster-whisper-tiny`), or set `PROJECT28_MODELS_DIR`. They are mounted read-only and no
    model is downloaded.
 
-3. Build and start:
+4. Build and start:
 
    ```powershell
    docker compose up -d --build --wait
@@ -61,17 +77,17 @@ start through [`services/gpu_lease.py`](../../services/gpu_lease.py):
    ```
 
    **Intercepted HTTPS** (antivirus web shield). Put the interception root (PEM `*.crt`) in a
-   folder and set `$env:PROJECT28_EXTRA_CA_DIR` to it. It is mounted only while dependencies
+   folder **outside OneDrive** and set `$env:PROJECT28_EXTRA_CA_DIR` to it. It is mounted only while dependencies
    download.
 
-4. Create the three local accounts (admin, supervisor, agent) in the workspace. This is
+5. Create the three local accounts (admin, supervisor, agent) in the workspace. This is
    idempotent:
 
    ```powershell
    docker compose run --rm --no-deps migrate python -m scripts.local_identity bootstrap
    ```
 
-5. Get a token (at most 60 minutes), then open http://127.0.0.1:8000/workspace/ and paste it:
+6. Get a token (at most 60 minutes), then open http://127.0.0.1:8000/workspace/ and paste it:
 
    ```powershell
    .local/venv311/Scripts/python.exe -m scripts.local_identity token --role admin

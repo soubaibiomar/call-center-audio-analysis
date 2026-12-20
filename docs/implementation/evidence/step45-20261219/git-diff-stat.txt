@@ -1,3 +1,40 @@
- ...ets_and_build_permission_aware_splits_REPORT.md |   2 +-
- ...ation_privacy_and_security_threat_mod_REPORT.md | 267 +++++++++++++++++++++
- 2 files changed, 268 insertions(+), 1 deletion(-)
+ CHANGELOG.md                                       |  22 ++
+ README.md                                          |  26 ++
+ docs/api/README.md                                 |   7 +-
+ docs/architecture.md                               |   4 +
+ docs/architecture/overview.md                      |  55 ++++
+ docs/demo/SCENARIOS.md                             |   3 +-
+ docs/deployment/LOCAL.md                           |  28 +-
+ docs/implementation/CURRENT_LIMITATIONS.md         |  18 +-
+ docs/implementation/PROGRESS.md                    |  14 +
+ ...roducible_technical_and_ml_benchmarks_REPORT.md |  17 +-
+ ...ive_intelligence_and_neural_improveme_REPORT.md |   2 +-
+ ...de_reproducibility_and_final_handover_REPORT.md | 159 ++++++++++
+ .../evidence/step45-20261219/backend-tests.txt     | 111 +++++++
+ .../step45-20261219/environment-tests-1.txt        |   6 +
+ .../step45-20261219/environment-tests-2.txt        |  21 ++
+ .../step45-20261219/environment-tests-3.txt        |  19 ++
+ .../step45-20261219/fresh-clone-health.png         | Bin 0 -> 231217 bytes
+ .../step45-20261219/fresh-clone-overview.png       | Bin 0 -> 102105 bytes
+ .../evidence/step45-20261219/fresh-clone-ui.json   |  43 +++
+ .../evidence/step45-20261219/fresh-clone.json      |  27 ++
+ .../step45-20261219/frontend-api-check.txt         |   4 +
+ .../evidence/step45-20261219/frontend-build.txt    | 228 +++++++++++++++
+ .../evidence/step45-20261219/frontend-lint.txt     |   4 +
+ .../step45-20261219/frontend-tests-workers2.txt    |  31 ++
+ .../step45-20261219/frontend-tests-workers4.txt    |  31 ++
+ .../evidence/step45-20261219/frontend-tests.txt    |  13 +
+ .../step45-20261219/frontend-typecheck.txt         |   3 +
+ .../evidence/step45-20261219/ml-tests.txt          |  35 +++
+ .../evidence/step45-20261219/mlflow-tests.txt      |  10 +
+ .../evidence/step45-20261219/mypy.txt              |   1 +
+ .../evidence/step45-20261219/ruff-format.txt       |   1 +
+ .../evidence/step45-20261219/ruff.txt              |   1 +
+ docs/mlops/MODEL_CARDS.md                          |  66 +++++
+ docs/reports/FINAL_BENCHMARKS.md                   |  39 ++-
+ docs/reports/FINAL_DELIVERY.md                     | 115 ++++++++
+ docs/reports/benchmarks/final-benchmarks.json      | 319 ++++++++++++++++++++-
+ docs/security/SECURITY_RUNBOOK.md                  |  28 ++
+ ml/evaluation/final_benchmarks.py                  |  98 ++++++-
+ tests/benchmarks/test_final_statistics.py          |  10 +
+ 39 files changed, 1592 insertions(+), 27 deletions(-)

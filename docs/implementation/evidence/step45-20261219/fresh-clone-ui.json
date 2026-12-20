@@ -1,0 +1,43 @@
+{
+  "source": "fresh clone of HEAD 49d8e5a",
+  "errors": [],
+  "foreign": [],
+  "pages": [
+    {
+      "page": "overview",
+      "title": "Overview",
+      "axe": [],
+      "alerts": []
+    },
+    {
+      "page": "calls",
+      "title": "Calls",
+      "axe": [],
+      "alerts": []
+    },
+    {
+      "page": "live",
+      "title": "Live monitoring",
+      "axe": [],
+      "alerts": []
+    },
+    {
+      "page": "models",
+      "title": "Model lab",
+      "axe": [],
+      "alerts": []
+    },
+    {
+      "page": "settings",
+      "title": "Access and privacy",
+      "axe": [],
+      "alerts": []
+    },
+    {
+      "page": "health",
+      "title": "A clear view of your workspace.",
+      "axe": [],
+      "alerts": []
+    }
+  ]
+}

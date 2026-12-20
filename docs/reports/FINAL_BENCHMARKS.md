@@ -1,6 +1,6 @@
 # Final benchmarks
 
-Compiled by `python -m ml.evaluation.final_benchmarks` at HEAD `5784c0d`. Every value links to the evidence file and the command that produced it. Values nobody measured are written **Not available**. No number here comes from the design mock-ups.
+Compiled by `python -m ml.evaluation.final_benchmarks` at HEAD `49d8e5a`. Every value links to the evidence file and the command that produced it. Values nobody measured are written **Not available**. No number here comes from the design mock-ups.
 
 **Read this first.** All accuracy samples are tiny, unreviewed or synthetic. They test the method, not production quality. No metric below comes from real Moroccan call-centre audio, because no such reviewed, rights-cleared set exists in the project.
 
@@ -18,8 +18,33 @@ Compiled by `python -m ml.evaluation.final_benchmarks` at HEAD `5784c0d`. Every 
 | synthetic-call-phrases:fr | fr | Whisper small Darija base, candidate (fine-tuned, STEP_34) | 1.3 % | 0.2 % | 8 clips, 79 words | [0.002, 0.068] (Wilson, words treated as independent: optimistic) | Not available | Not available | [asr_step34](../../docs/implementation/evidence/step34-20261216/evaluation.json) |
 
 * **Baseline vs candidate on the identical frozen test:** 0 word errors changed; verdict `no_difference`, recommendation `do_not_promote`, sufficient evidence `False` (minimum 1000 reference words; the test has 32). **Negative finding:** fine-tuning on 4 clips did not help.
-* **Per language:** French only (Common Voice, read speech) and synthetic English/French phrases. **Darija, Arabic and code-switching WER: Not available.** The evaluation clips expired on 2026-11-28, and no reviewed Darija telephone set exists.
+* **Per language:** this table covers French and synthetic English/French phrases only. Darija and Arabic are in section 1b.
 * **Upstream baseline:** the upstream app uses faster-whisper. On the same 5 calls, Qwen3-ASR had a lower WER (26.2 % vs 36.5 %), but was 3.9× slower per call (p50 53.2 s vs 13.7 s) on a different device. It is not hardware-normalised. The default was not changed.
+
+## 1b. Earlier study: French, Arabic, Darija and English (October 2026)
+
+Run on another laptop (RTX 4060, 8 GB) with the language given to the model. The audio expired on 2026-11-28, so these runs **cannot be repeated now**; the stored counts remain valid evidence. None of it is customer telephone audio.
+
+| Set | Model | WER | CER | Clips / words | Source |
+|---|---|---|---|---|---|
+| French, read speech | Whisper Small | 9.8 % | 5.2 % | 40 / 389 | [asr_languages_october](../../docs/benchmarks/evidence/multilingual-20261029/summary.json) |
+| Standard Arabic, read speech | Whisper Small | 30.7 % | 9.4 % | 40 / 704 | [asr_languages_october](../../docs/benchmarks/evidence/multilingual-20261029/summary.json) |
+| French, read speech | Whisper Turbo | 6.7 % | 3.9 % | 40 / 389 | [asr_languages_october](../../docs/benchmarks/evidence/multilingual-20261029/summary.json) |
+| Standard Arabic, read speech | Whisper Turbo | 12.5 % | 3.6 % | 40 / 704 | [asr_languages_october](../../docs/benchmarks/evidence/multilingual-20261029/summary.json) |
+| French, read speech | Qwen3-ASR 0.6B | 6.2 % | 2.3 % | 40 / 389 | [asr_languages_october](../../docs/benchmarks/evidence/multilingual-20261029/summary.json) |
+| Standard Arabic, read speech | Qwen3-ASR 0.6B | 16.9 % | 5.7 % | 40 / 704 | [asr_languages_october](../../docs/benchmarks/evidence/multilingual-20261029/summary.json) |
+| French, read speech | Qwen3-ASR 1.7B | 3.1 % | 1.5 % | 40 / 389 | [asr_languages_october](../../docs/benchmarks/evidence/multilingual-20261029/summary.json) |
+| Standard Arabic, read speech | Qwen3-ASR 1.7B | 9.5 % | 3.3 % | 40 / 704 | [asr_languages_october](../../docs/benchmarks/evidence/multilingual-20261029/summary.json) |
+| Darija, broadcast | Whisper Small (as used live) | 99.5 % | 54.8 % | 100 / 1411 | [asr_darija_october](../../docs/benchmarks/evidence/darija-specialist-20261029/summary.json) |
+| Darija, broadcast | Whisper Small Darija (current model) | 94.3 % | 55.6 % | 100 / 1411 | [asr_darija_october](../../docs/benchmarks/evidence/darija-specialist-20261029/summary.json) |
+| Darija, broadcast | Whisper Turbo | 100.4 % | 56.0 % | 100 / 1411 | [asr_darija_october](../../docs/benchmarks/evidence/darija-specialist-20261029/summary.json) |
+| Darija, broadcast | Qwen3-ASR 1.7B | 86.3 % | 39.6 % | 100 / 1411 | [asr_darija_october](../../docs/benchmarks/evidence/darija-specialist-20261029/summary.json) |
+| Darija, broadcast | MoulSot v0.3 | 53.9 % | 20.9 % | 100 / 1411 | [asr_darija_october](../../docs/benchmarks/evidence/darija-specialist-20261029/summary.json) |
+
+* **Main negative finding: Darija is not usable.** The current model has a word error rate of 94.3 % on Darija. Its Darija adaptation changed WER by -5.2 points, 95 % interval [-19.7, 6.1], which includes zero.
+* **Best Darija model tested:** MoulSot v0.3, 53.9 % WER, -32.3 points against Qwen3-ASR 1.7B [-35.6, -29.2]. Still more than one word in two wrong, and it needed about 4.6 GB of GPU memory, more than this laptop has.
+* **English call roleplays** (3 calls, 2,217 words): Whisper Small 26.2 %, Qwen3-ASR 1.7B 23.4 % WER ([models_october](../../docs/benchmarks/evidence/upgrade-20261029/summary.json)).
+* **Code-switching (mixed Darija and French): Not available.**
 
 ## 2. Diarization (DER)
 
@@ -46,7 +71,9 @@ Compiled by `python -m ml.evaluation.final_benchmarks` at HEAD `5784c0d`. Every 
 ## 4. Knowledge grounding (RAG) and QA agreement
 
 * **Citation exact support:** 100 % of emitted answers. Supported answers 1, unsupported passages emitted 0. This is on 4 synthetic retrieval outcomes with deterministic extractive answers ([rag_step18](../../docs/implementation/evidence/step18-20261029/benchmark.json)).
-* **Retrieval recall@k and LLM-answer groundedness: Not available.** There is no labelled question set, and no language model runs here.
+* **Retrieval, earlier study:** recall@5 100.0 %, top-1 100.0 % with BGE-M3, on only 12 synthetic passages and 18 questions ([models_october](../../docs/benchmarks/evidence/upgrade-20261029/summary.json)). Too easy to predict real use.
+* **Language model, earlier study:** qwen2.5-coder:7b: 18/18 valid outputs, 12/18 expected resolutions; qwen3.5:4b-q4_K_M: 18/18 valid outputs, 12/18 expected resolutions; qwen3.5:9b-q4_K_M: 18/18 valid outputs, 13/18 expected resolutions (9 synthetic cases, 2 passes). This checks format and one label, not the quality of summaries.
+* **Groundedness of generated answers: Not available.** No language model runs on this computer.
 * **QA reviewer agreement (coaching rubric, STEP_31):** 11 pairs, 63.6 % agreement, Cohen's κ 0.31 (bootstrap 95 % CI 0.00–0.74). Both reviewers were scripted by the coding agent, so this demonstrates the pipeline, not human reliability.
 * **Model-vs-human QA score agreement (STEP_37 contract): Not available.** No reviewer override has a stored model score yet.
 
@@ -101,10 +128,10 @@ Compiled by `python -m ml.evaluation.final_benchmarks` at HEAD `5784c0d`. Every 
 
 | Metric | Why |
 |---|---|
-| WER/CER for Darija, Arabic, code-switching | Evaluation clips expired 2026-11-28; no reviewed Darija telephone set |
+| WER on real telephone calls in Darija, Arabic or mixed speech | No reviewed, permitted recording. Section 1b has broadcast and read speech only |
 | Real call-centre DER and role accuracy | No reviewed two-speaker call with agent/customer roles |
 | Emotion F1 on real calls / French / Darija | No labelled consented call audio |
-| LLM summary/QA quality, groundedness of generated answers | No language model runs on this computer |
+| Human-judged summary/QA quality, groundedness of generated answers | No language model runs on this computer; the October check covers format and one label |
 | Model-vs-human QA agreement | No override with a stored model score |
 | Job completion rate with a language model | Same |
 | GPU co-residency (ASR + LLM + embeddings + emotion) | Models not installed together (STEP_28) |
@@ -116,4 +143,4 @@ sh .local/ds.sh -m ml.evaluation.profile_intake --clip .local/step28-speech-fr.w
 .local/venv311/Scripts/python.exe -m ml.evaluation.final_benchmarks --out-json docs/reports/benchmarks/final-benchmarks.json --out-md docs/reports/FINAL_BENCHMARKS.md
 ```
 
-Source commands: `asr_step13_whisper`: STEP_13 `python -m scripts.benchmark_unidata --backend whisper …` (report §16); `asr_step13_qwen`: STEP_13 `python -m scripts.benchmark_unidata --backend qwen …` (report §16); `asr_step34`: STEP_34 `python -m ml.evaluation.evaluate_asr --baseline … --candidate … --replay …`; `diarization_step14`: STEP_14 `two-speaker-experiment.py` (Community-1 on GPU, pyannote.metrics); `diarization_step14_stereo`: STEP_14 `controlled-stereo-experiment.py`; `emotion_step20`: STEP_20 `python scripts/benchmark_emotion.py --manifest … --model … --output …` (four-class, no tuning); `emotion_step20_baselines`: STEP_20 descriptive baselines (uniform / majority); `rag_step18`: STEP_18 synthetic retrieval fixture benchmark; `live_step28`: STEP_28 `python -m scripts.benchmark_live_latency --scenarios tests/performance/scenarios.json`; `pipeline_step39`: STEP_39 `python -m scripts.observability_measure --clips … --repeat 3` (3 synthetic clips); `compose_step41`: STEP_41 `python -m scripts.compose_drill`; `intake_step43`: STEP_43 `python -m ml.evaluation.profile_intake --clip … --repeats 5`; `intake_startup_step43`: STEP_43 `python -m scripts.measure_decoder_startup` in the test-runner image.
+Source commands: `asr_darija_october`: October study `scripts/run_darija_specialist_benchmarks.ps1` (docs/benchmarks/DARIJA_SPECIALIST_COMPARISON_20261029.md); `asr_languages_october`: October study `scripts/run_multilingual_asr_benchmarks.ps1` (docs/benchmarks/MULTILINGUAL_ASR_COMPARISON_20261029.md); `models_october`: October study `scripts/run_upgrade_asr_benchmarks.ps1` and `scripts/benchmark_upgrade_*.py` (docs/benchmarks/MODEL_UPGRADE_COMPARISON_20261029.md); `asr_step13_whisper`: STEP_13 `python -m scripts.benchmark_unidata --backend whisper …` (report §16); `asr_step13_qwen`: STEP_13 `python -m scripts.benchmark_unidata --backend qwen …` (report §16); `asr_step34`: STEP_34 `python -m ml.evaluation.evaluate_asr --baseline … --candidate … --replay …`; `diarization_step14`: STEP_14 `two-speaker-experiment.py` (Community-1 on GPU, pyannote.metrics); `diarization_step14_stereo`: STEP_14 `controlled-stereo-experiment.py`; `emotion_step20`: STEP_20 `python scripts/benchmark_emotion.py --manifest … --model … --output …` (four-class, no tuning); `emotion_step20_baselines`: STEP_20 descriptive baselines (uniform / majority); `rag_step18`: STEP_18 synthetic retrieval fixture benchmark; `live_step28`: STEP_28 `python -m scripts.benchmark_live_latency --scenarios tests/performance/scenarios.json`; `pipeline_step39`: STEP_39 `python -m scripts.observability_measure --clips … --repeat 3` (3 synthetic clips); `compose_step41`: STEP_41 `python -m scripts.compose_drill`; `intake_step43`: STEP_43 `python -m ml.evaluation.profile_intake --clip … --repeats 5`; `intake_startup_step43`: STEP_43 `python -m scripts.measure_decoder_startup` in the test-runner image.

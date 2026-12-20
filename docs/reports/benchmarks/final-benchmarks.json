@@ -1,6 +1,9 @@
 {
-  "head": "5784c0d",
+  "head": "49d8e5a",
   "sources": {
+    "asr_darija_october": "docs/benchmarks/evidence/darija-specialist-20261029/summary.json",
+    "asr_languages_october": "docs/benchmarks/evidence/multilingual-20261029/summary.json",
+    "models_october": "docs/benchmarks/evidence/upgrade-20261029/summary.json",
     "asr_step13_whisper": "docs/implementation/evidence/step13-unidata-20261028/whisper-aggregate.json",
     "asr_step13_qwen": "docs/implementation/evidence/step13-unidata-20261028/qwen-aggregate.json",
     "asr_step34": "docs/implementation/evidence/step34-20261216/evaluation.json",
@@ -130,6 +133,320 @@
       "sufficient_evidence": false,
       "minimum_reference_words": 1000,
       "recommendation": "do_not_promote"
+    }
+  },
+  "historical": {
+    "rows": [
+      {
+        "set": "French, read speech",
+        "model": "Whisper Small",
+        "source": "asr_languages_october",
+        "clips": 40,
+        "reference_words": 389,
+        "wer": 0.09768637532133675,
+        "cer": 0.05172413793103448,
+        "strict_wer": 0.2188365650969529,
+        "rtf": 0.03176181078488034,
+        "p50_seconds": 0.15251208600056998,
+        "p95_seconds": 0.22362217199952283,
+        "audio_seconds": 204.36,
+        "empty_transcripts": 0
+      },
+      {
+        "set": "Standard Arabic, read speech",
+        "model": "Whisper Small",
+        "source": "asr_languages_october",
+        "clips": 40,
+        "reference_words": 704,
+        "wer": 0.3068181818181818,
+        "cer": 0.09426941205656164,
+        "strict_wer": 0.3609129814550642,
+        "rtf": 0.031972194314348085,
+        "p50_seconds": 0.2977388589997645,
+        "p95_seconds": 0.5472443979997479,
+        "audio_seconds": 408.22,
+        "empty_transcripts": 0
+      },
+      {
+        "set": "French, read speech",
+        "model": "Whisper Turbo",
+        "source": "asr_languages_october",
+        "clips": 40,
+        "reference_words": 389,
+        "wer": 0.06683804627249357,
+        "cer": 0.03901996370235935,
+        "strict_wer": 0.16620498614958448,
+        "rtf": 0.058382658162062784,
+        "p50_seconds": 0.2938936050004486,
+        "p95_seconds": 0.3415123489994585,
+        "audio_seconds": 204.36,
+        "empty_transcripts": 0
+      },
+      {
+        "set": "Standard Arabic, read speech",
+        "model": "Whisper Turbo",
+        "source": "asr_languages_october",
+        "clips": 40,
+        "reference_words": 704,
+        "wer": 0.125,
+        "cer": 0.03621930042173158,
+        "strict_wer": 0.18972895863052783,
+        "rtf": 0.03865562529516433,
+        "p50_seconds": 0.38304495199918165,
+        "p95_seconds": 0.4715788279991102,
+        "audio_seconds": 408.22,
+        "empty_transcripts": 0
+      },
+      {
+        "set": "French, read speech",
+        "model": "Qwen3-ASR 0.6B",
+        "source": "asr_languages_october",
+        "clips": 40,
+        "reference_words": 389,
+        "wer": 0.061696658097686374,
+        "cer": 0.023139745916515426,
+        "strict_wer": 0.1745152354570637,
+        "rtf": 0.1160327226560816,
+        "p50_seconds": 0.5435631999998805,
+        "p95_seconds": 1.044695653999952,
+        "audio_seconds": 204.36,
+        "empty_transcripts": 0
+      },
+      {
+        "set": "Standard Arabic, read speech",
+        "model": "Qwen3-ASR 0.6B",
+        "source": "asr_languages_october",
+        "clips": 40,
+        "reference_words": 704,
+        "wer": 0.1690340909090909,
+        "cer": 0.05656164723393699,
+        "strict_wer": 0.26961483594864477,
+        "rtf": 0.11359305358630668,
+        "p50_seconds": 1.057147054500092,
+        "p95_seconds": 1.8794383730000845,
+        "audio_seconds": 408.22,
+        "empty_transcripts": 0
+      },
+      {
+        "set": "French, read speech",
+        "model": "Qwen3-ASR 1.7B",
+        "source": "asr_languages_october",
+        "clips": 40,
+        "reference_words": 389,
+        "wer": 0.030848329048843187,
+        "cer": 0.014972776769509982,
+        "strict_wer": 0.13573407202216067,
+        "rtf": 0.1392790677969885,
+        "p50_seconds": 0.6692879294996601,
+        "p95_seconds": 1.2895988750005927,
+        "audio_seconds": 204.36,
+        "empty_transcripts": 0
+      },
+      {
+        "set": "Standard Arabic, read speech",
+        "model": "Qwen3-ASR 1.7B",
+        "source": "asr_languages_october",
+        "clips": 40,
+        "reference_words": 704,
+        "wer": 0.09517045454545454,
+        "cer": 0.03349044902009427,
+        "strict_wer": 0.23109843081312412,
+        "rtf": 0.1251807397334894,
+        "p50_seconds": 1.2467043295000622,
+        "p95_seconds": 2.114861974001542,
+        "audio_seconds": 408.22,
+        "empty_transcripts": 0
+      },
+      {
+        "set": "Darija, broadcast",
+        "model": "Whisper Small (as used live)",
+        "source": "asr_darija_october",
+        "clips": 100,
+        "reference_words": 1411,
+        "wer": 0.9950389794472005,
+        "cer": 0.548234598906781,
+        "strict_wer": 1.0106307583274274,
+        "rtf": 0.061668059110197786,
+        "p50_seconds": 0.22706731449943618,
+        "p95_seconds": 0.38044882500071253,
+        "audio_seconds": 413.9005625,
+        "empty_transcripts": 0
+      },
+      {
+        "set": "Darija, broadcast",
+        "model": "Whisper Small Darija (current model)",
+        "source": "asr_darija_october",
+        "clips": 100,
+        "reference_words": 1411,
+        "wer": 0.9433026222537207,
+        "cer": 0.5562121435958044,
+        "strict_wer": 0.9553508150248051,
+        "rtf": 0.05474508868778476,
+        "p50_seconds": 0.20972708449971833,
+        "p95_seconds": 0.3288920019986108,
+        "audio_seconds": 413.9005625,
+        "empty_transcripts": 0
+      },
+      {
+        "set": "Darija, broadcast",
+        "model": "Whisper Turbo",
+        "source": "asr_darija_october",
+        "clips": 100,
+        "reference_words": 1411,
+        "wer": 1.0035435861091424,
+        "cer": 0.5596099867040922,
+        "strict_wer": 1.0283486888731397,
+        "rtf": 0.08407759047438579,
+        "p50_seconds": 0.32835718100068334,
+        "p95_seconds": 0.42881005800154526,
+        "audio_seconds": 413.9005625,
+        "empty_transcripts": 0
+      },
+      {
+        "set": "Darija, broadcast",
+        "model": "Qwen3-ASR 1.7B",
+        "source": "asr_darija_october",
+        "clips": 100,
+        "reference_words": 1411,
+        "wer": 0.8625088589652729,
+        "cer": 0.39636578519722265,
+        "strict_wer": 0.8809355067328136,
+        "rtf": 0.2290331460760046,
+        "p50_seconds": 0.8585225470005753,
+        "p95_seconds": 1.6702429300003132,
+        "audio_seconds": 413.9005625,
+        "empty_transcripts": 0
+      },
+      {
+        "set": "Darija, broadcast",
+        "model": "MoulSot v0.3",
+        "source": "asr_darija_october",
+        "clips": 100,
+        "reference_words": 1411,
+        "wer": 0.5393338058114813,
+        "cer": 0.20889348500517063,
+        "strict_wer": 0.6094968107725017,
+        "rtf": 0.2504890094296414,
+        "p50_seconds": 0.9344517290001022,
+        "p95_seconds": 1.7879446589995496,
+        "audio_seconds": 413.9005625,
+        "empty_transcripts": 0
+      }
+    ],
+    "paired": {
+      "small-darija_vs_small-base": {
+        "candidate_minus_baseline_wer_points": -5.17363571934798,
+        "ci95_points": [
+          -19.673247106875426,
+          6.113207547169812
+        ],
+        "resampling_groups": 100,
+        "resamples": 5000,
+        "seed": 20261029,
+        "assumption": "source-prefix groups treated as independent; episode/speaker independence is unverified",
+        "candidate_to_baseline_inference_time_ratio": 0.8877381496628259
+      },
+      "moulsot_vs_qwen-base": {
+        "candidate_minus_baseline_wer_points": -32.317505315379165,
+        "ci95_points": [
+          -35.592011412268185,
+          -29.20415224913495
+        ],
+        "resampling_groups": 100,
+        "resamples": 5000,
+        "seed": 20261029,
+        "assumption": "source-prefix groups treated as independent; episode/speaker independence is unverified",
+        "candidate_to_baseline_inference_time_ratio": 1.0936801669157383
+      },
+      "moulsot_vs_turbo-base": {
+        "candidate_minus_baseline_wer_points": -46.420978029766125,
+        "ci95_points": [
+          -82.05329153605015,
+          -28.82999353587589
+        ],
+        "resampling_groups": 100,
+        "resamples": 5000,
+        "seed": 20261029,
+        "assumption": "source-prefix groups treated as independent; episode/speaker independence is unverified",
+        "candidate_to_baseline_inference_time_ratio": 2.9792600860267613
+      }
+    },
+    "english_calls": {
+      "asr-parakeet-cuda": {
+        "wer": 0.2359043752819125,
+        "cer": 0.10487927565392353,
+        "device": "cuda"
+      },
+      "asr-qwen06-cuda": {
+        "wer": 0.2372575552548489,
+        "cer": 0.1045439302481556,
+        "device": "cuda"
+      },
+      "asr-qwen17-cuda": {
+        "wer": 0.23410013531799728,
+        "cer": 0.10236418511066399,
+        "device": "cuda"
+      },
+      "asr-small-cuda": {
+        "wer": 0.2620658547586829,
+        "cer": 0.14956405097250167,
+        "device": "cuda"
+      },
+      "asr-tiny-cpu-container": {
+        "wer": 0.3283716734325665,
+        "cer": 0.1896797451374916,
+        "device": "cpu"
+      },
+      "asr-tiny-cuda": {
+        "wer": 0.3211547135769057,
+        "cer": 0.18188296445338697,
+        "device": "cuda"
+      },
+      "asr-turbo-cuda": {
+        "wer": 0.24402345511953089,
+        "cer": 0.1329644533869886,
+        "device": "cuda"
+      }
+    },
+    "llm": {
+      "qwen2.5-coder:7b": {
+        "complete": true,
+        "observations": 18,
+        "schema_valid": 18,
+        "correct_resolution": 12,
+        "p50_seconds": 1.7543290499997966,
+        "p95_seconds": 3.0554721999997128,
+        "mean_seconds": 1.9847512388891522
+      },
+      "qwen3.5:4b-q4_K_M": {
+        "complete": true,
+        "observations": 18,
+        "schema_valid": 18,
+        "correct_resolution": 12,
+        "p50_seconds": 2.1637908000002426,
+        "p95_seconds": 4.119409500000984,
+        "mean_seconds": 2.459358122222208
+      },
+      "qwen3.5:9b-q4_K_M": {
+        "complete": true,
+        "observations": 18,
+        "schema_valid": 18,
+        "correct_resolution": 13,
+        "p50_seconds": 3.247639550000713,
+        "p95_seconds": 7.497029300000577,
+        "mean_seconds": 3.7182001999998544
+      }
+    },
+    "retrieval": {
+      "complete": true,
+      "unique_queries": 18,
+      "dense_top1": 1,
+      "reranked_top1": 1,
+      "dense_mrr5": 1.0,
+      "reranked_mrr5": 1.0,
+      "recall5": 1,
+      "p50_dense_seconds": 0.0629994999999326,
+      "p50_reranked_total_seconds": 0.44307035000019823
     }
   },
   "diarization": {

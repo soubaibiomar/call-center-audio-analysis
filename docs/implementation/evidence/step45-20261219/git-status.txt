@@ -1,17 +1,43 @@
- M docs/implementation/CURRENT_LIMITATIONS.md
- M docs/implementation/PROGRESS.md
-M  docs/implementation/STEP_12_inventory_datasets_and_build_permission_aware_splits_REPORT.md
-M  docs/implementation/STEP_38_complete_authentication_privacy_and_security_threat_mod_REPORT.md
- M docs/reports/FINAL_BENCHMARKS.md
- M docs/reports/benchmarks/final-benchmarks.json
- M ml/evaluation/final_benchmarks.py
- M scripts/preview_workspace.py
+M  CHANGELOG.md
+M  README.md
+M  docs/api/README.md
+M  docs/architecture.md
+A  docs/architecture/overview.md
+M  docs/demo/SCENARIOS.md
+M  docs/deployment/LOCAL.md
+M  docs/implementation/CURRENT_LIMITATIONS.md
+M  docs/implementation/PROGRESS.md
+M  docs/implementation/STEP_43_publish_reproducible_technical_and_ml_benchmarks_REPORT.md
+M  docs/implementation/STEP_44_demonstrate_both_live_intelligence_and_neural_improveme_REPORT.md
+A  docs/implementation/STEP_45_deliver_code_reproducibility_and_final_handover_REPORT.md
+A  docs/implementation/evidence/step45-20261219/backend-tests.txt
+A  docs/implementation/evidence/step45-20261219/environment-tests-1.txt
+A  docs/implementation/evidence/step45-20261219/environment-tests-2.txt
+A  docs/implementation/evidence/step45-20261219/environment-tests-3.txt
+A  docs/implementation/evidence/step45-20261219/fresh-clone-health.png
+A  docs/implementation/evidence/step45-20261219/fresh-clone-overview.png
+A  docs/implementation/evidence/step45-20261219/fresh-clone-ui.json
+A  docs/implementation/evidence/step45-20261219/fresh-clone.json
+A  docs/implementation/evidence/step45-20261219/frontend-api-check.txt
+A  docs/implementation/evidence/step45-20261219/frontend-build.txt
+A  docs/implementation/evidence/step45-20261219/frontend-lint.txt
+A  docs/implementation/evidence/step45-20261219/frontend-tests-workers2.txt
+A  docs/implementation/evidence/step45-20261219/frontend-tests-workers4.txt
+A  docs/implementation/evidence/step45-20261219/frontend-tests.txt
+A  docs/implementation/evidence/step45-20261219/frontend-typecheck.txt
+ M docs/implementation/evidence/step45-20261219/git-diff-stat.txt
+ M docs/implementation/evidence/step45-20261219/git-name-status.txt
+ M docs/implementation/evidence/step45-20261219/git-status.txt
+A  docs/implementation/evidence/step45-20261219/ml-tests.txt
+A  docs/implementation/evidence/step45-20261219/mlflow-tests.txt
+A  docs/implementation/evidence/step45-20261219/mypy.txt
+A  docs/implementation/evidence/step45-20261219/ruff-format.txt
+A  docs/implementation/evidence/step45-20261219/ruff.txt
+A  docs/mlops/MODEL_CARDS.md
+M  docs/reports/FINAL_BENCHMARKS.md
+A  docs/reports/FINAL_DELIVERY.md
+M  docs/reports/benchmarks/final-benchmarks.json
+A  docs/security/SECURITY_RUNBOOK.md
+M  ml/evaluation/final_benchmarks.py
+M  tests/benchmarks/test_final_statistics.py
 ?? .serena/
-?? docs/demo/
-?? docs/implementation/STEP_44_demonstrate_both_live_intelligence_and_neural_improveme_REPORT.md
-?? docs/implementation/evidence/step44-20261219/
-?? docs/implementation/evidence/step45-20261219/
-?? scripts/demo_scenario_b.py
-?? scripts/generate_demo_speech.ps1
-?? scripts/measure_decoder_startup.py
-?? tests/demo/

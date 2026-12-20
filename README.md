@@ -22,6 +22,32 @@ pinned: false
 
 Built on **LangGraph**, **faster-whisper**, **LangChain structured output**, and **Gradio**. Ships with a 3-tab UI, an audit log, transcription caching, a PII redaction and prompt-injection defense layer, and a deterministic weighted QA rubric.
 
+## Project 28: what this repository adds
+
+This repository extends the original application described below. **It is a research prototype, not
+a production system.** The [final delivery report](docs/reports/FINAL_DELIVERY.md) says what works,
+what does not, and what was measured.
+
+Added: a web workspace for agents, supervisors and administrators; an API with roles and tenant
+isolation; consented two-browser calls with live transcript and cited suggestions; human review;
+coaching plans; dataset versions; one real speech model training run; approval and rollback.
+
+Three limits to know first:
+
+* **Darija is not usable:** the tested Whisper Small models have a word error rate above 94 %.
+* **A language model is required** for summaries and QA scores, and none is included. Without one,
+  an analysis ends in a clean, retryable error.
+* **Two high security risks are open:** names and addresses are not removed from transcripts, and
+  stored audio is not encrypted by the application.
+
+**Start here:** [install and run](docs/deployment/LOCAL.md) ·
+[architecture](docs/architecture/overview.md) · [demo](docs/demo/SCENARIOS.md) ·
+[benchmarks](docs/reports/FINAL_BENCHMARKS.md) · [model cards](docs/mlops/MODEL_CARDS.md) ·
+[security runbook](docs/security/SECURITY_RUNBOOK.md) · [API](docs/api/README.md)
+
+*Everything below is the original upstream README. Its claims about speed, cost and accuracy were
+not re-measured here.*
+
 ## Table of Contents
 
 1. [The Problem](#the-problem)

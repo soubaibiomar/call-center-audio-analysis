@@ -9,7 +9,12 @@
 * **Hypothetical values removed.** Nothing is typed by hand. The design mock-up figures appear
   nowhere.
 * **Unmeasured metrics are written "Not available",** with the reason. There are 7 such rows,
-  including Darija WER, real-call DER and emotion, and LLM groundedness.
+  including real-call DER and emotion, and LLM groundedness.
+
+> **Corrected in STEP_45.** This report first said that Darija and Arabic WER were "Not available".
+> That was wrong: they had been measured in October 2026. The results are now in
+> [section 1b](../reports/FINAL_BENCHMARKS.md) and in section 9 below. The current model has a
+> 94.3 % word error rate on Darija.
 
 New measurements and statistics in this step:
 
@@ -34,7 +39,8 @@ Headline results (all on tiny, synthetic or unreviewed samples):
 Limitations:
 
 * **No production-representative accuracy number exists.** There is no reviewed, rights-cleared
-  Moroccan call-centre audio. Darija evaluation clips expired.
+  Moroccan call-centre audio. The Darija evaluation clips expired, so October's runs cannot be
+  repeated.
 * **Nothing was re-run on the 9 Common Voice clips.** Their renewal is scoped in writing to
   STEP_34 only. ASR numbers come from the STEP_13 and STEP_34 runs.
 * **The intake fix is recorded, not applied** (measurement step).
@@ -183,7 +189,8 @@ Problems found during the step:
 |---|---|---|---|---|---|
 | WER/CER (French) | Darija-small base: 15.6 % / 10.4 % | Fine-tuned: 15.6 % / 10.4 %; Wilson 95 % [6.9 %, 31.8 %] | 3 CV-22 clips, 32 words, greedy, GPU | errors / reference words | No difference; far too small to rank (minimum 1,000 words) |
 | WER/CER (telephone, unverified references) | faster-whisper tiny CPU: 36.5 % / 26.3 % | Qwen3-ASR 0.6B GPU: 26.2 % / 17.9 % | 5 calls, 3,781.6 s | same | Provisional candidate; different devices, not normalised |
-| WER Darija / Arabic | Not available | Not available | Clips expired | — | Biggest gap of the project |
+| WER Darija (added in STEP_45) | Whisper Small: 99.5 % | Darija-small (current): 94.3 %; difference −5.2 points [−19.7, 6.1]; best tested, MoulSot v0.3: 53.9 % | 100 broadcast clips, 1,411 words, October 2026 | errors / reference words | Not usable; biggest gap of the project |
+| WER Arabic (added in STEP_45) | Whisper Small: 30.7 % | Qwen3-ASR 1.7B: 9.5 % | 40 read clips, 704 words, October 2026 | same | Read speech, not telephone |
 | DER | Heuristic: Not available | 4.43 % weighted | 2 VoxConverse clips, 130.17 speaker-s, collar 0 | pyannote.metrics DER | Clean media, not telephone |
 | Emotion macro-F1 | Uniform 0.100 | Acted 0.264 [0.175, 0.341]; media 0.448 [0.287, 0.582]; with abstention 0.183 / 0.000 | 32 + 32 records, 5 + 15 speakers | mean per-class F1, speaker bootstrap | Above chance, poorly calibrated (ECE 0.31–0.48); NO-GO stays |
 | p95 live latency | CPU tiny, 1 stream: 11.5 s | CUDA small pinned: 1.41 s (1 stream), 3.00 s (4 streams) | Synthetic TTS, n = 6–24 finals per scenario | nearest rank | Real-time up to 4 pinned streams on a 4 GB GPU |
@@ -196,8 +203,8 @@ Problems found during the step:
   set. For example, the live auto-detect vs pinned-language runs used the same audio, model and
   GPU; only language identification differed.
 * **Why per-language results?** Aggregate performance can hide severe Darija degradation. That
-  is exactly why Darija is reported as "Not available" instead of being folded into a French
-  average.
+  is exactly why Darija (94.3 % word errors) is shown on its own line instead of being folded into
+  a French average.
 * **Why report failure cases?** They reveal where the system should abstain or escalate. Three
   examples:
   * the 100 % job failure without an LLM;

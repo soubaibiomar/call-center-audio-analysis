@@ -8,6 +8,7 @@ from ml.evaluation.final_benchmarks import (
     cluster_bootstrap,
     compile_all,
     macro_f1,
+    markdown,
     nearest_rank,
     wilson,
 )
@@ -58,3 +59,12 @@ def test_compiled_values_equal_the_stored_evidence():
         assert emotion["raw_ci"][0] <= emotion["raw_macro_f1"] <= emotion["raw_ci"][1]
     assert result["diarization"]["weighted_der"] == pytest.approx(0.0443, abs=1e-4)
     assert result["jobs"]["pipeline_failed"] == result["jobs"]["pipeline_runs"] == 9
+
+
+def test_darija_result_of_the_current_model_is_published():
+    result = compile_all()
+    rows = {(r["set"], r["model"]): r for r in result["historical"]["rows"]}
+    current = rows["Darija, broadcast", "Whisper Small Darija (current model)"]
+    assert current["reference_words"] == 1411
+    assert current["wer"] == pytest.approx(0.9433, abs=1e-4)
+    assert "94.3 %" in markdown(result)

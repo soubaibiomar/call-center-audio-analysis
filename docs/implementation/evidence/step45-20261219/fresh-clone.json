@@ -1,0 +1,27 @@
+{
+  "source_commit": "49d8e5a",
+  "folder": "outside OneDrive",
+  "build_seconds": 305,
+  "first_start_seconds": 23,
+  "healthy_services": [
+    "postgres",
+    "redis",
+    "object-store",
+    "api",
+    "worker-cpu"
+  ],
+  "ready": 200,
+  "no_token": 401,
+  "admin_token": 200,
+  "upload": 202,
+  "job_result": "failed / analysis_failed after 3 attempts: no language model",
+  "job_kept_after_down_and_up": true,
+  "browser_pages": 6,
+  "browser_errors": 0,
+  "foreign_requests": 0,
+  "problems_found": [
+    "helper Python environment not explained",
+    "pip fails behind HTTPS inspection on the host",
+    "certificate folder inside OneDrive refused by Docker"
+  ]
+}

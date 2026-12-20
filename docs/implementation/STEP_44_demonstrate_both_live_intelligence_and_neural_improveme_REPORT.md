@@ -184,7 +184,7 @@ Problems found:
 | Suggestion missed at natural pace | ML | The main live feature looks silent | Score each recent sentence separately, then measure on a labelled set with the production embedding model |
 | Text invented on near-silence | ML | Wrong transcript rows | Measure on silent clips, then add a no-speech filter |
 | No language model | Project owner | No summary, QA or stored call | Choose a model that fits the GPU, or a hosted one |
-| No Darija evidence | Project owner | Main target language unproven | Obtain consented recordings |
+| Darija recognition | Project owner, ML | Main target language unusable: 94.3 % word errors on broadcast speech (row corrected in STEP_45, it said "no evidence") | Obtain consented recordings, then test a stronger model |
 
 STEP_45 writes the final delivery and repeats the installation from a fresh clone.
 
