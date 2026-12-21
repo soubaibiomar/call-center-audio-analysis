@@ -40,6 +40,22 @@ class KnowledgeStore:
                 PRIMARY KEY (tenant_id,document_id,ordinal),
                 FOREIGN KEY (tenant_id,document_id) REFERENCES knowledge_documents(tenant_id,id)
                 ON DELETE CASCADE)""")
+            for table in ("knowledge_documents", "knowledge_chunks"):
+                self.connection.execute(f"ALTER TABLE {table} ENABLE ROW LEVEL SECURITY")
+                self.connection.execute(f"ALTER TABLE {table} FORCE ROW LEVEL SECURITY")
+                self.connection.execute(f"DROP POLICY IF EXISTS tenant_scope ON {table}")
+                self.connection.execute(
+                    f"CREATE POLICY tenant_scope ON {table} "
+                    "USING (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid) "
+                    "WITH CHECK ("
+                    "tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid"
+                    ")"
+                )
+                self.connection.execute(
+                    "DO $$ BEGIN IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='project28_app') "
+                    f"THEN GRANT SELECT, INSERT, UPDATE, DELETE ON {table} TO project28_app; "
+                    "END IF; END $$"
+                )
 
     def replace(
         self, document: Document, chunks: list[Chunk], vectors: list[list[float]], revision: str

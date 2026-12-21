@@ -31,7 +31,7 @@ def test_every_route_refuses_missing_and_invalid_tokens(api, monkeypatch):
             status = client.request(method, url, headers=headers).status_code
             denied += status == 401
             assert status == 401, (method, path, headers.keys(), status)
-    assert attempts == denied == 3 * 72
+    assert attempts == denied == 3 * 73
 
 
 def test_permission_table_matches_what_the_api_does(api):
@@ -89,3 +89,88 @@ def test_rate_limits_answer_429_with_a_wait(api, keys):
     bad = [client.get("/api/v1/me", headers={"Authorization": "Bearer x.y.z"}) for _ in range(3)]
     assert [r.status_code for r in bad] == [401, 401, 429]
     assert client.get("/api/v1/me", headers=token("admin")).status_code == 429
+
+
+def test_security_headers_and_openapi_gating(api, keys):
+    settings = ApiSettings(
+        issuer="https://identity.example.test",
+        audience="project28-api",
+        public_key=keys[1],
+    )
+    plain_client = TestClient(create_app(settings, api[7]))
+    res = plain_client.get("/health")
+    assert res.status_code == 200
+    assert "default-src 'self'" in res.headers["content-security-policy"]
+    assert "frame-ancestors 'none'" in res.headers["content-security-policy"]
+    assert res.headers["x-frame-options"] == "DENY"
+    assert "microphone=(self)" in res.headers["permissions-policy"]
+    assert "strict-transport-security" not in res.headers
+    # OpenAPI schema is hidden when auth is configured and expose_openapi is False.
+    assert plain_client.get("/openapi.json").status_code == 404
+
+    tls_settings = replace(settings, hsts_enabled=True, expose_openapi=True)
+    tls_client = TestClient(create_app(tls_settings, api[7]))
+    tls_res = tls_client.get("/health")
+    assert "max-age=31536000" in tls_res.headers["strict-transport-security"]
+    assert tls_client.get("/openapi.json").status_code == 200
+
+
+def test_platform_operator_gate_on_global_endpoints(api, keys):
+    from services.streaming.settings import LiveSettings
+
+    base = ApiSettings(
+        issuer="https://identity.example.test",
+        audience="project28-api",
+        public_key=keys[1],
+    )
+    origin = "http://127.0.0.1:8788"
+    live_cfg = LiveSettings(enabled=True, origins=(origin,))
+    token = api[1]
+
+    # Single-tenant supervisor and admin are denied on all 3 global endpoints.
+    restricted = TestClient(create_app(base, api[7], live_settings=live_cfg))
+    for role in ("agent", "supervisor", "admin"):
+        hdrs = token(role) | {"Origin": origin}
+        assert restricted.get("/api/v1/live/latency", headers=hdrs).status_code == 403
+        assert restricted.post("/api/v1/live/degradation/restore", headers=hdrs).status_code == 403
+        assert restricted.get("/api/v1/observability/metrics", headers=hdrs).status_code == 403
+
+    # Explicit platform operator allow-list grants access.
+    admin_id = str(api[9]["admin"])
+    op_settings = replace(base, platform_operator_ids=frozenset({admin_id}))
+    op_client = TestClient(create_app(op_settings, api[7], live_settings=live_cfg))
+    op_hdrs = token("admin") | {"Origin": origin}
+    assert op_client.get("/api/v1/live/latency", headers=op_hdrs).status_code == 200
+    assert op_client.post("/api/v1/live/degradation/restore", headers=op_hdrs).status_code == 200
+    assert op_client.get("/api/v1/observability/metrics", headers=op_hdrs).status_code == 200
+
+
+def test_websocket_auth_failures_are_throttled_by_ip(api, keys):
+    from starlette.websockets import WebSocketDisconnect
+
+    from services.streaming.settings import LiveSettings
+
+    origin = "http://127.0.0.1:8788"
+    settings = replace(
+        ApiSettings(
+            issuer="https://identity.example.test",
+            audience="project28-api",
+            public_key=keys[1],
+        ),
+        rate_limits=RateLimits(
+            reads_per_minute=600, writes_per_minute=120, auth_failures_per_minute=2
+        ),
+    )
+    client = TestClient(
+        create_app(settings, api[7], live_settings=LiveSettings(enabled=True, origins=(origin,)))
+    )
+    for _ in range(2):
+        try:
+            with client.websocket_connect(
+                f"/api/v1/live/socket/{uuid4()}", headers={"Origin": "https://evil.example"}
+            ):
+                pass
+        except WebSocketDisconnect:
+            pass
+    # IP is now blocked even for HTTP requests on /api/v1/me.
+    assert client.get("/api/v1/me", headers=api[1]("admin")).status_code == 429

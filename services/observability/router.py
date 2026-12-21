@@ -161,7 +161,10 @@ def _job_counts(session: Session) -> dict[str, int]:
     return {str(status): int(count) for status, count in rows}
 
 
-def observability_router(engine: Callable[[], Engine]) -> APIRouter:
+def observability_router(
+    engine: Callable[[], Engine],
+    platform_operator_ids: frozenset[str] = frozenset(),
+) -> APIRouter:
     install()
     router = APIRouter()
 
@@ -252,7 +255,7 @@ def observability_router(engine: Callable[[], Engine]) -> APIRouter:
 
     @router.get("/observability/metrics", response_class=PlainTextResponse)
     def metrics(identity: Identity) -> PlainTextResponse:
-        if identity.role != "admin":
+        if identity.user_id not in platform_operator_ids:
             raise HTTPException(403)
         with session_scope(engine(), tenant_id=identity.tenant_id) as session:
             counts = _job_counts(session)

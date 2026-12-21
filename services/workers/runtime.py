@@ -10,6 +10,7 @@ from threading import Event
 import dramatiq
 
 from services.api.db.settings import database_url
+from services.api.security.redaction import install_log_redaction
 from services.workers.broker import QueueBroker
 from services.workers.runner import JobRunner
 from services.workers.settings import QueueSettings
@@ -32,6 +33,7 @@ def verify_cuda_runtime() -> None:
 
 
 def main() -> None:
+    install_log_redaction()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("queue", choices=["cpu", "gpu"])
     args = parser.parse_args()

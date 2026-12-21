@@ -139,7 +139,7 @@ def test_cited_private_suggestion_feedback_rate_limit_and_cancel(assisted, monke
 
 
 def test_assistance_routes_cannot_message_customers(assisted):
-    schema = assisted[0].get("/openapi.json").json()
+    schema = assisted[0].app.openapi()
     assist_paths = sorted(p for p in schema["paths"] if "assist" in p)
     assert assist_paths == [
         "/api/v1/live/assist/metrics",

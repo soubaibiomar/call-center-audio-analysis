@@ -88,7 +88,7 @@ def reviews_router(engine: Callable[[], Engine]) -> APIRouter:
             if item.partition == "evaluation" and data.consent_to_train:
                 raise HTTPException(422)
             item.consent_to_train = data.consent_to_train
-            item.consent_evidence = data.consent_evidence
+            item.consent_evidence = redact_pii(data.consent_evidence).redacted_text[:300]
             item.revision += 1
             session.flush()
             return service.view(session, item)

@@ -18,6 +18,7 @@ from starlette.websockets import WebSocketDisconnect
 from services.api.auth import Principal
 from services.api.db.models import User
 from services.api.routes.jobs import get_identity
+from services.api.security.ratelimit import Limiter
 from services.streaming.assistant import LiveAssistant
 from services.streaming.broker import LiveBroker, Room
 from services.streaming.contracts import (
@@ -52,7 +53,12 @@ from src.database.connection import session_scope
 Identity = Annotated[Principal, Depends(get_identity)]
 
 
-def live_routers(broker: LiveBroker, engine: Callable[[], Engine]) -> tuple[APIRouter, APIRouter]:
+def live_routers(
+    broker: LiveBroker,
+    engine: Callable[[], Engine],
+    platform_operator_ids: frozenset[str] = frozenset(),
+    limiter: Limiter | None = None,
+) -> tuple[APIRouter, APIRouter]:
     http, sockets = APIRouter(prefix="/live"), APIRouter()
 
     def available_user(identity: Principal) -> bool:
@@ -278,7 +284,7 @@ def live_routers(broker: LiveBroker, engine: Callable[[], Engine]) -> tuple[APIR
 
     def operator(identity: Principal) -> None:
         broker.enabled()
-        if identity.role not in {"supervisor", "admin"}:
+        if identity.user_id not in platform_operator_ids:
             raise HTTPException(403)
 
     def latency_report() -> LatencyReport:
@@ -315,10 +321,16 @@ def live_routers(broker: LiveBroker, engine: Callable[[], Engine]) -> tuple[APIR
 
     @sockets.websocket("/api/v1/live/socket/{room_id}")
     async def socket(websocket: WebSocket, room_id: UUID) -> None:
+        address = str((websocket.client.host if websocket.client else None) or "unknown")
+        if limiter is not None and limiter.blocked_address(address):
+            await websocket.close(code=1008)
+            return
         if (
             not broker.settings.enabled
             or websocket.headers.get("origin") not in broker.settings.origins
         ):
+            if limiter is not None:
+                limiter.failed_auth(address)
             await websocket.close(code=1008)
             return
         await websocket.accept()
@@ -339,7 +351,12 @@ def live_routers(broker: LiveBroker, engine: Callable[[], Engine]) -> tuple[APIR
             if len(raw) > 512:
                 raise ValueError("Oversized authentication frame")
             auth = SocketAuth.model_validate_json(raw)
-            room, credential, queue = broker.attach(str(room_id), auth.ticket)
+            try:
+                room, credential, queue = broker.attach(str(room_id), auth.ticket)
+            except HTTPException:
+                if limiter is not None:
+                    limiter.failed_auth(address)
+                raise
             if not await run_in_threadpool(available_user, credential.identity):
                 raise HTTPException(403)
 

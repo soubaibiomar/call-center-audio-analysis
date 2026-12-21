@@ -12,7 +12,7 @@ if ! mc admin user info local "$access" >/dev/null 2>&1; then
   mc admin user add local "$access" "$(cat /run/secrets/s3_secret_key)" >/dev/null
 fi
 cat > "$cfg/policy.json" <<'POLICY'
-{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":["s3:GetObject","s3:PutObject"],"Resource":["arn:aws:s3:::project28-audio/tenants/*"]}]}
+{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":["s3:GetObject","s3:PutObject","s3:DeleteObject"],"Resource":["arn:aws:s3:::project28-audio/tenants/*"]}]}
 POLICY
 mc admin policy create local project28-audio-runtime "$cfg/policy.json" >/dev/null
 mc admin policy attach local project28-audio-runtime --user "$access" >/dev/null 2>&1 || true

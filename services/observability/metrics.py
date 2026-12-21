@@ -125,7 +125,13 @@ REGISTRY.describe(
 
 
 def feed(record: SpanRecord) -> None:
-    labels: Labels = (("stage", record.stage), ("status", record.status))
+    tenant = record.attributes.get("tenant_id")
+    tenant_label = str(tenant) if isinstance(tenant, str) and tenant else "unknown"
+    labels: Labels = (
+        ("stage", record.stage),
+        ("status", record.status),
+        ("tenant_id", tenant_label),
+    )
     REGISTRY.observe("project28_stage_duration_seconds", record.duration_ms / 1000, labels)
     REGISTRY.inc("project28_stage_total", labels)
 

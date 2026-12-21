@@ -56,7 +56,10 @@ class Audit:
 def traced_client(api, keys):
     runtime = api[7]
     settings = ApiSettings(
-        issuer="https://identity.example.test", audience="project28-api", public_key=keys[1]
+        issuer="https://identity.example.test",
+        audience="project28-api",
+        public_key=keys[1],
+        platform_operator_ids=frozenset({str(api[9]["admin"])}),
     )
     return TestClient(
         create_app(settings, runtime, lambda: AnalysisService(graph_workflow(), runtime, Audit()))
@@ -142,6 +145,7 @@ def test_views_are_role_and_workspace_scoped_and_contain_no_customer_text(api, k
         scrape = client.get("/api/v1/observability/metrics", headers=token("admin"))
         assert scrape.status_code == 200
         assert scrape.headers["content-type"].startswith("text/plain; version=0.0.4")
+        assert f'tenant_id="{api[5]}"' in scrape.text
     assert sum(s["count"] for s in body["stages"] if s["stage"] == "asr") == 1  # not the other
     assert body["traces"] and body["policy"]["exporter"] == "none"
     assert {a["name"] for a in body["alarms"]} >= {"job_p95_seconds", "request_error_rate"}

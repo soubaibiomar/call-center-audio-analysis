@@ -9,6 +9,7 @@ from __future__ import annotations
 import logging
 import re
 from typing import Any
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from src.security.pii_redactor import redact_pii
 
@@ -50,6 +51,36 @@ def _message(record: logging.LogRecord) -> str:
         return f"{record.msg!r} {record.args!r}"
 
 
+_SENSITIVE_QUERY_KEYS = frozenset(
+    {
+        "ticket",
+        "token",
+        "access_token",
+        "id_token",
+        "key",
+        "api_key",
+        "secret",
+        "password",
+        "passwd",
+    }
+)
+
+
+def _redact_path(full_path: str) -> str:
+    """Redact sensitive query params and PII from an HTTP request target."""
+    parsed = urlsplit(full_path)
+    query = parsed.query
+    if query:
+        items = parse_qsl(query, keep_blank_values=True)
+        cleaned = [
+            (k, "[REDACTED]" if k.lower() in _SENSITIVE_QUERY_KEYS else redact_text(v))
+            for k, v in items
+        ]
+        query = urlencode(cleaned, safe="[]")
+    safe_path = redact_text(parsed.path)
+    return urlunsplit(("", "", safe_path, query, ""))
+
+
 def install_log_redaction() -> None:
     """Idempotent. Exceptions are rendered and redacted too."""
     global _installed
@@ -59,11 +90,20 @@ def install_log_redaction() -> None:
 
     def factory(*args: Any, **kwargs: Any) -> logging.LogRecord:
         record = previous(*args, **kwargs)
-        record.msg = redact_text(_message(record))
-        record.args = None
+        if (
+            record.name == "uvicorn.access"
+            and isinstance(record.args, tuple)
+            and len(record.args) == 5
+        ):
+            client_addr, method, full_path, http_version, status_code = record.args
+            safe_path = _redact_path(full_path) if isinstance(full_path, str) else full_path
+            record.args = (client_addr, method, safe_path, http_version, status_code)
+        else:
+            record.msg = redact_text(_message(record))
+            record.args = None
         if record.exc_info and record.exc_info[1] is not None:
             error = record.exc_info[1]
-            record.msg += " | " + redact_text(f"{type(error).__name__}: {error}")
+            record.msg = f"{record.msg} | " + redact_text(f"{type(error).__name__}: {error}")
             record.exc_info = None  # the traceback can hold local values
             record.exc_text = None
         return record

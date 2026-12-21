@@ -21,6 +21,7 @@ class QueueSettings:
     republish_seconds: float = 15
     region: str = "us-east-1"
     namespace: str = "project28"
+    audio_encryption_key_file: str | None = field(default=None, repr=False)
 
     def __post_init__(self) -> None:
         value: int | float
@@ -54,4 +55,8 @@ class QueueSettings:
             return None
         data = json.loads(Path(filename).read_text(encoding="utf-8"))
         data["tenants"] = tuple(data.get("tenants", []))
+        if not data.get("audio_encryption_key_file"):
+            env_key = os.getenv("AUDIO_ENCRYPTION_KEY_FILE")
+            if env_key:
+                data["audio_encryption_key_file"] = env_key
         return cls(**data)

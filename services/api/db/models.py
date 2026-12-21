@@ -511,6 +511,7 @@ class CoachingEvalItem(OwnedRecord):
     content_digest: Mapped[str] = mapped_column(String(64))
     created_by: Mapped[str] = mapped_column(String(36))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    erased_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class CoachingEvalReview(OwnedRecord):

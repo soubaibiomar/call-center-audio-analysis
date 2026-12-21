@@ -95,7 +95,7 @@ def process_call(
 
     logger.info(
         f"process_call: invoking workflow with {audio_path.name} "
-        f"({len(audio_data)} bytes, caller={caller_id or '-'}, dept={department or '-'})"
+        f"({len(audio_data)} bytes, caller_present={bool(caller_id)}, dept={department or '-'})"
     )
 
     audio_input = AudioInput(

@@ -47,7 +47,7 @@ def test_label_values_are_escaped_and_gauges_skip_missing_readings():
 def test_spans_feed_stage_counters():
     import services.observability.metrics as metrics
 
-    line = 'project28_stage_total{stage="rag",status="ok"} '
+    line = 'project28_stage_total{stage="rag",status="ok",tenant_id="unknown"} '
 
     def count() -> float:
         text = metrics.REGISTRY.render()
@@ -58,3 +58,9 @@ def test_spans_feed_stage_counters():
     before = count()
     feed(SpanRecord("a" * 32, "rag", "search", 0.0, 12.0, "ok", {}))
     assert count() == before + 1
+
+    tenant_line = 'project28_stage_total{stage="rag",status="ok",tenant_id="tenant-a"} '
+    feed(SpanRecord("b" * 32, "rag", "search", 0.0, 8.0, "ok", {"tenant_id": "tenant-a"}))
+    rendered = metrics.REGISTRY.render()
+    valid(rendered)
+    assert any(row.startswith(tenant_line) for row in rendered.splitlines())
