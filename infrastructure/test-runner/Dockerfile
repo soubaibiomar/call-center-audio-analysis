@@ -8,7 +8,7 @@
 # Build context: a small directory holding pyproject.toml and a certs/ folder (may be empty)
 # with extra PEM roots, e.g. an antivirus TLS-inspection root. See
 # infrastructure/test-runner/README.md. Source code is bind-mounted at run time, not copied.
-FROM python:3.11-slim
+FROM python:3.11-slim@sha256:d53230baf257e695b3d3096b8bfe47bb24ebde171eb74b9d3c5164cf017849cf
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 

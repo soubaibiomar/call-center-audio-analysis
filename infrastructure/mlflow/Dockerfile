@@ -3,7 +3,7 @@
 # project's test runner, so this image needs no network and no extra certificate:
 #   docker run --rm -v <context>:/w --entrypoint pip project28-test-runner:py311 \
 #     download --no-deps -d /w Flask-WTF==1.2.2 WTForms==3.2.1
-FROM ghcr.io/mlflow/mlflow:v3.17.2
+FROM ghcr.io/mlflow/mlflow:v3.17.2@sha256:2cc40b3208991940d824d04f339833a0b69507569012aa5ec545690608602fc0
 COPY *.whl /tmp/wheels/
 RUN printf '%s\n' \
       'Flask-WTF==1.2.2 --hash=sha256:e93160c5c5b6b571cf99300b6e01b72f9a101027cab1579901f8b10c5daf0b70' \

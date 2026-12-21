@@ -7,10 +7,11 @@
 # and no stylesheet or font is fetched from a CDN. No model, dataset, key or password is
 # copied into the image: models are mounted read-only and secrets arrive as Compose secrets.
 
-ARG NODE_IMAGE=node:24-bookworm-slim
-ARG PYTHON_IMAGE=python:3.11-slim
+ARG NODE_IMAGE=node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+ARG PYTHON_IMAGE=python:3.11-slim@sha256:d53230baf257e695b3d3096b8bfe47bb24ebde171eb74b9d3c5164cf017849cf
+ARG WEB_BUILD_MODE=ci
 
-FROM ${NODE_IMAGE} AS web
+FROM ${NODE_IMAGE} AS web-ci
 WORKDIR /repo/apps/web
 COPY apps/web/package.json apps/web/package-lock.json ./
 # Optional extra roots (context "certs", see infrastructure/docker/certs/README.md), used only
@@ -23,6 +24,12 @@ COPY apps/web/ ./
 # Two test files import the published dataset cards; the type check needs them.
 COPY docs/data/cards/ /repo/docs/data/cards/
 RUN npm run build
+
+FROM scratch AS web-prebuilt
+COPY apps/web/dist/ /repo/apps/web/dist/
+COPY apps/web/dist-workspace/ /repo/apps/web/dist-workspace/
+
+FROM web-${WEB_BUILD_MODE} AS web
 
 FROM ${PYTHON_IMAGE} AS runtime
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_DISABLE_PIP_VERSION_CHECK=1 \

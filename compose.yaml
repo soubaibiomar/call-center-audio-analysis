@@ -9,7 +9,7 @@
 # Every port is bound to 127.0.0.1. Secrets are files in .local/compose/ (git-ignored),
 # mounted under /run/secrets; no image contains a credential. Nothing here starts, stops or
 # reconfigures an existing Ollama: no service is named ollama and port 11434 is not used.
-name: project28-stack
+name: call-center-analysis
 
 x-hardening: &hardening
   cap_drop: [ALL]
@@ -22,6 +22,8 @@ x-app: &app
     # "." normally; on a OneDrive folder use a staged copy (scripts/stage_build_context.py).
     context: ${PROJECT28_BUILD_CONTEXT:-.}
     dockerfile: infrastructure/docker/app.Dockerfile
+    args:
+      WEB_BUILD_MODE: ${PROJECT28_WEB_BUILD_MODE:-ci}
     additional_contexts:
       certs: ${PROJECT28_EXTRA_CA_DIR:-./infrastructure/docker/certs}
   environment: &app-env
@@ -53,7 +55,7 @@ x-app: &app
 services:
   postgres:
     <<: *hardening
-    image: postgres:17-alpine
+    image: pgvector/pgvector:pg17@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
     cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
     environment:
       POSTGRES_DB: project28
@@ -168,6 +170,33 @@ services:
     mem_limit: 1g
     cpus: 1.0
     pids_limit: 256
+
+  frontend:
+    <<: *hardening
+    image: call-center-analysis-frontend:${PROJECT28_VERSION:-0.41.0}
+    build:
+      context: ${PROJECT28_BUILD_CONTEXT:-.}
+      dockerfile: infrastructure/docker/frontend.Dockerfile
+      args:
+        WEB_BUILD_MODE: ${PROJECT28_WEB_BUILD_MODE:-ci}
+      additional_contexts:
+        certs: ${PROJECT28_EXTRA_CA_DIR:-./infrastructure/docker/certs}
+    user: "101:101"
+    ports: ["127.0.0.1:${PROJECT28_FRONTEND_PORT:-3000}:8080"]
+    tmpfs: ["/tmp:mode=1777,size=128m"]
+    read_only: true
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8080/healthz]
+      interval: 10s
+      timeout: 3s
+      start_period: 5s
+      retries: 6
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 128
+    restart: unless-stopped
 
   worker-cpu:
     <<: *app
@@ -312,7 +341,10 @@ secrets:
 
 volumes:
   postgres_data:
+    name: ${PROJECT28_POSTGRES_VOLUME:-project28-stack_postgres_data}
   redis_data:
+    name: ${PROJECT28_REDIS_VOLUME:-project28-stack_redis_data}
   audio_data:
+    name: ${PROJECT28_AUDIO_VOLUME:-project28-stack_audio_data}
   gpu_lease:
   mlflow_data:

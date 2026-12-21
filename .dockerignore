@@ -16,9 +16,8 @@ data/*.sqlite
 data/audio/
 data/transcripts/
 # STEP_41: keep the build context small and free of local data
+# apps/web/dist/ and apps/web/dist-workspace/ remain available for opt-in WEB_BUILD_MODE=prebuilt
 apps/web/node_modules/
-apps/web/dist/
-apps/web/dist-workspace/
 .serena/
 docs/**
 !docs/data/

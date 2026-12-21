@@ -26,7 +26,7 @@ def test_one_shot_and_long_running_services_are_the_expected_ones():
         "gpu-lease-init",
         "trainer",
     }
-    assert LONG_RUNNING == {"postgres", "redis", "object-store", "api", "worker-cpu",
+    assert LONG_RUNNING == {"postgres", "redis", "object-store", "api", "frontend", "worker-cpu",
                             "worker-gpu", "mlflow"}  # fmt: skip
 
 
@@ -89,3 +89,23 @@ def test_api_waits_for_migrations_and_checks_readiness_not_liveness():
 
 def test_default_llm_endpoint_is_unreachable_until_opted_in():
     assert SERVICES["api"]["environment"]["OLLAMA_BASE_URL"].endswith("http://127.0.0.1:11434/v1}")
+
+
+def test_compose_project_name_and_preserved_volumes():
+    assert SPEC["name"] == "call-center-analysis"
+    volumes = SPEC["volumes"]
+    assert "project28-stack_postgres_data" in volumes["postgres_data"]["name"]
+    assert "project28-stack_redis_data" in volumes["redis_data"]["name"]
+    assert "project28-stack_audio_data" in volumes["audio_data"]["name"]
+
+
+def test_frontend_container_is_hardened_and_waits_for_api():
+    frontend = SERVICES["frontend"]
+    assert frontend["user"] == "101:101"
+    assert frontend["read_only"] is True
+    assert frontend["cap_drop"] == ["ALL"]
+    assert "no-new-privileges:true" in frontend["security_opt"]
+    assert frontend["pids_limit"] <= 256
+    assert any(str(t).startswith("/tmp:") for t in frontend.get("tmpfs", []))
+    assert frontend["depends_on"]["api"]["condition"] == "service_healthy"
+    assert any(str(p).startswith("127.0.0.1:") and ":8080" in str(p) for p in frontend["ports"])
