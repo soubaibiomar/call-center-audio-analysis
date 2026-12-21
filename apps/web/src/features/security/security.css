@@ -23,15 +23,17 @@
     font-size: 14px;
 }
 .security-fact dt {
-    color: #56645d;
+    color: var(--muted);
     font-size: 13px;
 }
 .security-fact dd {
     margin: 0;
+    color: var(--ink);
 }
 .security-page .pill.uncertain {
-    background: #fff4e0;
-    color: #6f4513;
+    background: var(--caution-bg);
+    color: var(--caution-fg);
+    border-color: var(--caution-border);
 }
 .security-roles {
     width: 100%;
@@ -43,16 +45,16 @@
     white-space: normal;
     text-align: left;
     padding: 10px 12px;
-    border-bottom: 1px solid #e6e9e3;
+    border-bottom: 1px solid var(--border);
     vertical-align: top;
 }
 .security-roles thead th {
-    background: #f6f6f3;
+    background: var(--reading-surface-subtle);
     font-size: 13px;
-    color: #56645d;
+    color: var(--muted);
 }
 .security-roles .mine {
-    background: #eef6f0;
+    background: var(--soft);
     font-weight: 600;
 }
 @media (max-width: 760px) {
@@ -74,7 +76,7 @@
     .security-roles tr {
         display: block;
         padding: 8px 0;
-        border-bottom: 1px solid #e6e9e3;
+        border-bottom: 1px solid var(--border);
     }
     .security-roles th,
     .security-roles td {
@@ -88,7 +90,7 @@
     }
     .security-roles td::before {
         content: attr(data-label);
-        color: #56645d;
+        color: var(--muted);
     }
 }
 .security-page,

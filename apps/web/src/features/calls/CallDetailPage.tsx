@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import type { Report } from "../../lib/api/generated";
 import { useApiQuery } from "../../lib/api/queries";
+import { revealChildren } from "../../lib/motion";
 import { AudioPlayer } from "./AudioPlayer";
 import {
     Heading,
@@ -88,14 +89,16 @@ export function CallDetailPage() {
                 <code>{data.call_id}</code>
                 <Status value={data.status} />
             </div>
-            <div className="analysis-summary">
+            <div ref={revealChildren} className="analysis-summary">
                 <section className="panel summary-panel">
                     <p className="eyebrow">CALL SUMMARY</p>
-                    <h2>{data.summary.call_purpose}</h2>
+                    <h2 dir="auto">{data.summary.call_purpose}</h2>
                     <ul>
                         {data.summary.key_discussion_points.map(
                             (point, index) => (
-                                <li key={index}>{point}</li>
+                                <li key={index} dir="auto">
+                                    {point}
+                                </li>
                             ),
                         )}
                     </ul>
@@ -157,16 +160,18 @@ export function CallDetailPage() {
                             </button>
                             <div>
                                 <span className="speaker-label">
-                                    {segment.speaker_role ||
-                                        segment.speaker ||
-                                        "Unknown speaker"}
+                                    <bdi>
+                                        {segment.speaker_role ||
+                                            segment.speaker ||
+                                            "Unknown speaker"}
+                                    </bdi>
                                 </span>
                                 {segment.low_confidence && (
                                     <span className="pill caution">
                                         Low confidence
                                     </span>
                                 )}
-                                <p>{segment.text}</p>
+                                <p dir="auto">{segment.text}</p>
                             </div>
                         </li>
                     ))}
@@ -174,7 +179,7 @@ export function CallDetailPage() {
                 {!data.transcription.segments.length && (
                     <p className="muted">
                         No timed segments were stored.{" "}
-                        {data.transcription.full_text}
+                        <bdi dir="auto">{data.transcription.full_text}</bdi>
                     </p>
                 )}
             </section>
@@ -191,8 +196,8 @@ export function CallDetailPage() {
                                 <span className="pill caution">
                                     {flag.severity}
                                 </span>
-                                <h3>{flag.violation}</h3>
-                                <blockquote>
+                                <h3 dir="auto">{flag.violation}</h3>
+                                <blockquote dir="auto">
                                     {flag.transcript_reference}
                                 </blockquote>
                                 {time === null ? (

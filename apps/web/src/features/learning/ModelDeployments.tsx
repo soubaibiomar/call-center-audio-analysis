@@ -8,6 +8,7 @@ import type {
 } from "../../lib/api/generated";
 import { ApiError, sendResource } from "../../lib/api/client";
 import { useApiQuery } from "../../lib/api/queries";
+import { settle } from "../../lib/motion";
 import { Empty, Pending, QueryProblem } from "../workspace/shared";
 import "./learning.css";
 
@@ -118,7 +119,7 @@ function Decision({
             .finally(() => setBusy(false));
     };
     return (
-        <fieldset className="decision-confirm">
+        <fieldset ref={settle} className="decision-confirm">
             <legend>Confirm: {ACTION[action].label}</legend>
             <p>
                 <strong>{ACTION[action].label}</strong> {model.version} (weights{" "}

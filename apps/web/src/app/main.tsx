@@ -6,6 +6,7 @@ import { App } from "./App";
 import { AuthProvider } from "./auth";
 import "./workspace.css";
 import "../features/workspace/features.css";
+import "../styles/editorial-glass.css";
 
 const client = new QueryClient({
     defaultOptions: { queries: { retry: false, refetchOnWindowFocus: true } },

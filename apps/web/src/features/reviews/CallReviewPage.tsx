@@ -18,6 +18,7 @@ import type {
     ReviewEventView,
 } from "../../lib/api/generated";
 import { useApiQuery, validateResource } from "../../lib/api/queries";
+import { revealChildren } from "../../lib/motion";
 import { AudioPlayer } from "../calls/AudioPlayer";
 import {
     Heading,
@@ -404,7 +405,7 @@ function Editor({
                 </p>
             )}
             <output aria-live="polite">{notice}</output>
-            <div className="review-metrics">
+            <div ref={revealChildren} className="review-metrics">
                 <section className="panel summary-panel">
                     <p className="eyebrow">ORIGINAL QA</p>
                     <strong>
@@ -492,14 +493,17 @@ function Editor({
                                 </div>
                                 <p className="field-hint">
                                     Original ·{" "}
-                                    {raw.speaker_role ||
-                                        raw.speaker ||
-                                        "Unknown"}
-                                    : {raw.text}
+                                    <bdi>
+                                        {raw.speaker_role ||
+                                            raw.speaker ||
+                                            "Unknown"}
+                                    </bdi>
+                                    : <bdi dir="auto">{raw.text}</bdi>
                                 </p>
                                 <label>
                                     Corrected text {index + 1}
                                     <textarea
+                                        dir="auto"
                                         aria-label={`Corrected text ${index + 1}`}
                                         maxLength={4000}
                                         value={segment.text}
@@ -662,6 +666,7 @@ function Editor({
                         <label>
                             QA rationale
                             <textarea
+                                dir="auto"
                                 aria-label="QA rationale"
                                 minLength={10}
                                 maxLength={2000}
@@ -761,6 +766,7 @@ function Editor({
                 <label>
                     Decision rationale
                     <textarea
+                        dir="auto"
                         aria-label="Decision rationale"
                         minLength={10}
                         maxLength={2000}

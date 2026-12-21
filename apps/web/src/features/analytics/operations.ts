@@ -86,30 +86,30 @@ export const SOURCE_LABEL: Record<MetricValue["source"], string> = {
     human_verified: "Human-verified",
 };
 
-/** Emerald / sage / graphite / amber, contrast-checked on white (≥ 3:1 for lines). */
+/** Luminous studio teal / sky / slate / amber, contrast-checked on dark Tier 1 (≥ 3:1 for lines). */
 export const SERIES = [
     {
         key: "review_coverage",
         label: "Human review coverage",
-        color: "#1D5B49",
+        color: "#2dd4bf",
         dash: "",
     },
     {
         key: "ai_qa_coverage",
         label: "AI QA coverage",
-        color: "#5E8C4A",
+        color: "#38bdf8",
         dash: "6 4",
     },
     {
         key: "ai_resolution",
         label: "AI-estimated resolution",
-        color: "#3F4A44",
+        color: "#cbd5e1",
         dash: "2 3",
     },
     {
         key: "verified_resolution",
         label: "Verified resolution",
-        color: "#A8651B",
+        color: "#fbbf24",
         dash: "",
     },
 ] as const;

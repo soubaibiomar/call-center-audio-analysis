@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import type { CallPage, Report } from "../../lib/api/generated";
 import { useApiQuery } from "../../lib/api/queries";
+import { reveal } from "../../lib/motion";
 import { Empty, Heading, Pending, QueryProblem, timeLabel } from "./shared";
 import { uniqueReferenceTime } from "../calls/CallDetailPage";
 
@@ -28,7 +29,7 @@ export function ReportWorkspace({ kind }: { kind: Kind }) {
     return (
         <>
             {kind === "receipts" ? (
-                <div className="page-heading">
+                <div ref={reveal} className="page-heading">
                     <h2>{titles[kind]}</h2>
                     <p>Review the model receipts saved with a selected call.</p>
                 </div>
