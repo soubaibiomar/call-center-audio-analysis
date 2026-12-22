@@ -4,6 +4,8 @@ import re
 import unicodedata
 from dataclasses import dataclass, field
 
+from src.security.person_names import person_name_detector
+
 
 @dataclass
 class PIIDetection:
@@ -50,25 +52,91 @@ PII_PATTERNS: list[tuple[str, str, str]] = [
     ),
 ]
 
+# RFC 4122 identifiers are never personal data here, and an all-digit one looks like a card.
+UUID_RE = re.compile(
+    r"\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}\b"
+)
+_UUID_FILLER = "\ue000"  # private use: no pattern below matches it
+
+# A Moroccan identity card number on its own, unless the words before it name something else.
+MOROCCAN_CIN_RE = re.compile(r"(?<![\w-])[A-Z]{1,2}\d{5,6}(?![\w-])")
+_NOT_A_CIN = re.compile(
+    r"(?i)(?:\b(?:commandes?|r[ée]f(?:[ée]rences?)?|dossiers?|tickets?|factures?|produits?|articles?|"
+    r"colis|contrats?|mod[èe]les?|s[ée]rie|codes?|versions?|orders?|references?|invoices?|products?|"
+    r"items?|parcels?|models?|serial|sku|cases?|errors?|erreurs?)\b|طلب|فاتور|مرجع|ملف|منتوج|منتج)"
+    r"[^\n]{0,4}(?:[^\W\d_]+[^\w\n]{1,3}){0,2}$"
+)
+
+_NUMBER_WORDS = """
+    zéro zero un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze
+    seize vingt trente quarante cinquante soixante
+    sifr sfer wahed wahd wa7ed wa7d jouj juj zouj joj tnin tlata tlata reb3a rb3a arb3a arba3a rab3a
+    khamsa khemsa khmsa setta stta sta seb3a sb3a sab3a tmenya tmnya tmania tmanya tes3oud ts3oud
+    tes3ud tes3a ts3a 3echra 3achra 3chra 3echrin 3achrin 3chrin tlatin reb3in rb3in arb3in khamsin
+    khemsin settin sttin seb3in sb3in tmanin tes3in ts3in
+    صفر واحد جوج زوج اثنان إثنان اثنين تنين ثلاثة تلاتة ثلاث تلات أربعة اربعة ربعة أربع خمسة خمس ستة
+    ست سبعة سبع ثمانية تمانية تمنية ثمنية تسعة تسعود تسع عشرة عشرين ثلاثين تلاتين أربعين اربعين
+    ربعين خمسين ستين سبعين ثمانين تمانين تسعين
+""".split()
+_NUMBER_WORD = "(?:" + "|".join(sorted(set(_NUMBER_WORDS), key=len, reverse=True)) + ")"
+# "w", "o" and "و" are "and" in Darija; Arabic writes it attached to the next word.
+_NUMBER_GAP = r"(?:[\s,.،-]+(?:(?:w|o|et)\s+)?و?)"
+# Five words in a row: a price or a quantity is shorter, a phone or card number is longer.
+_SPELLED_NUMBER = re.compile(rf"(?i)\b{_NUMBER_WORD}(?:{_NUMBER_GAP}{_NUMBER_WORD}){{4,}}\b")
+_LIVE_SPELLED_RUN = re.compile(rf"(?i)\b{_NUMBER_WORD}(?:{_NUMBER_GAP}{_NUMBER_WORD}){{2,}}\b")
+
+_STREET = (
+    r"(?i:rue|avenue|av\.?|boulevard|blvd\.?|bd\.?|hay|derb|quartier|lotissement|r[ée]sidence|"
+    r"impasse|zan[k9]at)"
+)
+_LINK = r"(?:(?i:des|de|du|la|le|les|el|al|ibn|ben)\s+|(?i:l|d)['’])"
+_PLACE = r"(?:[A-ZÀ-ÖØ-Þ][^\W\d_]*(?:['’-][^\W\d_]+)*)"
+ADDRESS_PATTERNS: list[str] = [
+    # "12 rue des Orangers", "avenue Hassan II", "Hay Mohammadi". A capitalised name is required.
+    rf"(?<![\w-])(?:\d{{1,4}}\s*(?i:bis|ter)?\s*,?\s+)?\b{_STREET}\s+{_LINK}{{0,2}}{_PLACE}"
+    rf"(?:\s+{_LINK}{{0,2}}{_PLACE}){{0,3}}",
+    # With a house number the name may be in lower case, as speech recognition often writes it.
+    rf"(?<![\w-])\d{{1,4}}\s*(?i:bis|ter)?\s*,?\s+{_STREET}\s+{_LINK}{{0,2}}[^\W\d_]{{3,}}",
+    r"\b(?i:rue|derb|zan[k9]at)\s+(?i:n[°o]\s*)?\d{1,4}\b",
+    r"\b(?i:appt\.?|appartement)\s+(?i:n[°o]\s*)?\d{1,4}\b(?!\s*(?i:pi[èe]ces?|chambres?|m[²2]))",
+    r"\b(?:شارع|زنقة|حي|درب|تجزئة|إقامة)\s+(?!(?:كبير|كبيرة|صغير|صغيرة|مزدحم|هادئ|هادئة|جديد|جديدة|قريب|بعيد)\b)"
+    r"(?:(?:محمد|الحسن|مولاي|سيدي|ابن|بن|عبد|علال|يوسف)\s+)?[\u0621-\u064A]{3,}"
+    r"(?:\s+رقم\s+\d{1,4})?",
+]
+
+_COMPILED: list[tuple[re.Pattern[str], str]] = [
+    *((re.compile(pattern), kind) for pattern, kind, _ in PII_PATTERNS),
+    (_SPELLED_NUMBER, "SPELLED_NUMBER"),
+    *((re.compile(pattern), "ADDRESS") for pattern in ADDRESS_PATTERNS),
+]
+
 _LIVE_NUMBER_RUN = re.compile(r"(?<![\w+])(?:\+\s*)?\(?\d(?:[\d\s.,،()-]*\d)?\)?(?!\w)")
 _LIVE_EDGE_SPACE = " \t\r\n\u00a0\u2009\u202f"
 
 
-def _matches(text: str) -> list[tuple[int, int, str, str]]:
-    # One character per digit keeps offsets aligned with the original text.
-    searchable = (
-        text
-        if text.isascii()
-        else "".join(str(unicodedata.decimal(char)) if char.isdecimal() else char for char in text)
-    )
-    all_matches: list[tuple[int, int, str, str]] = []
+def _searchable(text: str) -> str:
+    """The text to search: one character per original character, so offsets stay valid."""
+    if not text.isascii():
+        text = "".join(
+            str(unicodedata.decimal(char)) if char.isdecimal() else char for char in text
+        )
+    # Identifiers are blanked in this copy only, so the original comes back verbatim.
+    return UUID_RE.sub(lambda match: _UUID_FILLER * len(match.group()), text)
 
-    for pattern, pii_type, replacement in PII_PATTERNS:
-        for match in re.finditer(pattern, searchable):
+
+def _matches(text: str) -> list[tuple[int, int, str, str]]:
+    searchable = _searchable(text)
+    found: list[tuple[int, int, str]] = []
+    for pattern, kind in _COMPILED:
+        for match in pattern.finditer(searchable):
             # A named group "pii" marks the part to hide; the rest is context.
-            start, end = match.span("pii") if "pii" in match.re.groupindex else match.span()
-            all_matches.append((start, end, pii_type, replacement))
-    return all_matches
+            start, end = match.span("pii") if "pii" in pattern.groupindex else match.span()
+            found.append((start, end, kind))
+    for match in MOROCCAN_CIN_RE.finditer(searchable):
+        if not _NOT_A_CIN.search(searchable, max(0, match.start() - 60), match.start()):
+            found.append((*match.span(), "NATIONAL_ID"))
+    found.extend((*span, "NAME") for span in person_name_detector().spans(searchable))
+    return [(start, end, kind, f"[REDACTED_{kind}]") for start, end, kind in found]
 
 
 def _redact_matches(text: str, all_matches: list[tuple[int, int, str, str]]) -> PIIRedactionResult:
@@ -112,9 +180,14 @@ def redact_live_transcript(text: str) -> str:
     spans = _matches(text)
     first = len(text) - len(text.lstrip(_LIVE_EDGE_SPACE + "'\"«“"))
     last = len(text.rstrip(_LIVE_EDGE_SPACE + ".!?,:;…،؛؟\"'”»)]-"))
-    for match in _LIVE_NUMBER_RUN.finditer(text):
-        if match.start() == first or match.end() >= last:
-            spans.append((match.start(), match.end(), "PHONE", "[REDACTED_PHONE]"))
+    searchable = _searchable(text)
+    for pattern, kind in (
+        (_LIVE_NUMBER_RUN, "PHONE"),
+        (_LIVE_SPELLED_RUN, "SPELLED_NUMBER"),
+    ):
+        for match in pattern.finditer(searchable):
+            if match.start() == first or match.end() >= last:
+                spans.append((match.start(), match.end(), kind, f"[REDACTED_{kind}]"))
     return _redact_matches(text, spans).redacted_text
 
 

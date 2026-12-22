@@ -57,7 +57,7 @@ def run_summarization(
     max_retries: int = 3,
     model: str | None = None,
     timeout: int = 30,
-    provider: str = "openai",
+    provider: str = "ollama",
 ) -> SummaryResult:
     formatted = _format_transcript(transcript)
     messages = [

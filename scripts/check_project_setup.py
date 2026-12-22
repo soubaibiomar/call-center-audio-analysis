@@ -38,7 +38,7 @@ def inspect_setup(root: Path, environment: dict[str, str] | None = None) -> dict
         **dotenv_values(root / ".env"),
         **(os.environ if environment is None else environment),
     }
-    provider = values.get("LLM_PROVIDER", "openai")
+    provider = values.get("LLM_PROVIDER", "ollama")
     credentials = {
         key: credential_status(values.get(key))
         for key in [*PROVIDERS.values(), "LANGCHAIN_API_KEY"]

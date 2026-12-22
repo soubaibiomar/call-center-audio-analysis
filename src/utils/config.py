@@ -8,6 +8,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from services.api.db.settings import database_url
+from src.utils.llm_factory import cloud_egress_allowed, cloud_redaction_required
 
 load_dotenv()
 
@@ -19,12 +20,12 @@ _DEFAULT_DB_KEY = secrets.token_hex(16)
 @dataclass(frozen=True)
 class Config:
     # LLM
-    openai_api_key: str
-    langchain_api_key: str
+    openai_api_key: str = field(repr=False)
+    langchain_api_key: str = field(repr=False)
     langchain_project: str
 
     # Database
-    db_encryption_key: str
+    db_encryption_key: str = field(repr=False)
     db_path: Path
 
     # Rate Limiting
@@ -33,13 +34,17 @@ class Config:
     llm_timeout_seconds: int
 
     # LLM Provider
-    llm_provider: str  # "openai", "gemini", "groq", "ollama"
+    llm_provider: str  # "ollama" (local, default), or hosted "openai", "gemini", "groq"
 
     # Audio
     whisper_model_size: str
     confidence_threshold: float
     low_confidence_halt_ratio: float
     database_url: str | None = field(default=None, repr=False)
+
+    # Residency: hosted providers need both. Enforced again by src.utils.llm_factory.
+    allow_cloud_llm_egress: bool = False
+    require_pii_redaction_for_cloud_llm: bool = True
 
 
 def load_config() -> Config:
@@ -49,10 +54,10 @@ def load_config() -> Config:
             raise OSError(f"Required environment variable {key} is not set")
         return value
 
-    llm_provider = os.environ.get("LLM_PROVIDER", "openai")
+    llm_provider = os.environ.get("LLM_PROVIDER", "ollama")
 
-    # Only require OPENAI_API_KEY if using OpenAI provider
-    if llm_provider == "openai":
+    # The key matters only when OpenAI is selected and allowed; a blocked provider is refused later.
+    if llm_provider == "openai" and cloud_egress_allowed():
         openai_key = _require("OPENAI_API_KEY")
     else:
         openai_key = os.environ.get("OPENAI_API_KEY", "")
@@ -71,4 +76,6 @@ def load_config() -> Config:
         confidence_threshold=float(os.environ.get("CONFIDENCE_THRESHOLD", "0.3")),
         low_confidence_halt_ratio=float(os.environ.get("LOW_CONFIDENCE_HALT_RATIO", "0.8")),
         database_url=database_url(),
+        allow_cloud_llm_egress=cloud_egress_allowed(),
+        require_pii_redaction_for_cloud_llm=cloud_redaction_required(),
     )

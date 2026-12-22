@@ -1,5 +1,5 @@
 {
- "note": "Synthetic sentences written for STEP_38. Every value is invented; numbers use reserved or dummy digits. 'held_out' was written after the STEP_38 patterns and is reported separately.",
+ "note": "Synthetic sentences written for STEP_38. Every value is invented; numbers use reserved or dummy digits. 'held_out' was written after the STEP_38 patterns and is reported separately. Patch 2 (2026-12-22) added the entries after index 23, the look-alike negatives and 'held_out_patch2', which was written before the Patch 2 rules and never used to adjust them.",
  "positives": [
   {
    "text": "Vous pouvez me rappeler au 06 12 34 56 78 demain.",
@@ -220,6 +220,163 @@
      "a.b@example.com"
     ]
    ]
+  },
+  {
+   "text": "Je m'appelle Karim et je vous appelle de Rabat.",
+   "spans": [
+    [
+     "NAME",
+     "Karim"
+    ]
+   ]
+  },
+  {
+   "text": "Bonjour, Mme Khadija Bennani à l'appareil.",
+   "spans": [
+    [
+     "NAME",
+     "Khadija Bennani"
+    ]
+   ]
+  },
+  {
+   "text": "My name is Omar Alaoui, I have a question.",
+   "spans": [
+    [
+     "NAME",
+     "Omar Alaoui"
+    ]
+   ]
+  },
+  {
+   "text": "Salam, smiti Hicham Berrada, 3ndi mochkil f la facture.",
+   "spans": [
+    [
+     "NAME",
+     "Hicham Berrada"
+    ]
+   ]
+  },
+  {
+   "text": "السلام عليكم، اسمي يوسف بنعلي وعندي مشكل.",
+   "spans": [
+    [
+     "NAME",
+     "يوسف بنعلي"
+    ]
+   ]
+  },
+  {
+   "text": "سميتي خديجة وبغيت نسول على الفاتورة.",
+   "spans": [
+    [
+     "NAME",
+     "خديجة"
+    ]
+   ]
+  },
+  {
+   "text": "هل السيد محمد العلوي موجود؟",
+   "spans": [
+    [
+     "NAME",
+     "محمد العلوي"
+    ]
+   ]
+  },
+  {
+   "text": "Mon adresse est 8 bd Mohammed V, Rabat.",
+   "spans": [
+    [
+     "ADDRESS",
+     "8 bd Mohammed V"
+    ]
+   ]
+  },
+  {
+   "text": "J'habite Hay Mohammadi, bloc 4.",
+   "spans": [
+    [
+     "ADDRESS",
+     "Hay Mohammadi"
+    ]
+   ]
+  },
+  {
+   "text": "Le colis va à Derb Sultan.",
+   "spans": [
+    [
+     "ADDRESS",
+     "Derb Sultan"
+    ]
+   ]
+  },
+  {
+   "text": "Lotissement Al Massira, appt 12.",
+   "spans": [
+    [
+     "ADDRESS",
+     "Lotissement Al Massira"
+    ],
+    [
+     "ADDRESS",
+     "appt 12"
+    ]
+   ]
+  },
+  {
+   "text": "كنسكن ف شارع محمد الخامس رقم 12.",
+   "spans": [
+    [
+     "ADDRESS",
+     "شارع محمد الخامس"
+    ]
+   ]
+  },
+  {
+   "text": "كنسكن ف حي المحمدي.",
+   "spans": [
+    [
+     "ADDRESS",
+     "حي المحمدي"
+    ]
+   ]
+  },
+  {
+   "text": "Ma carte, c'est BK234567, vous l'avez déjà.",
+   "spans": [
+    [
+     "NATIONAL_ID",
+     "BK234567"
+    ]
+   ]
+  },
+  {
+   "text": "nmra hiya sifr setta wahed jouj tlata reb3a khamsa setta seb3a tmenya",
+   "spans": [
+    [
+     "SPELLED_NUMBER",
+     "sifr setta wahed jouj tlata reb3a khamsa setta seb3a tmenya"
+    ]
+   ]
+  },
+  {
+   "text": "الرقم ديالي صفر ستة واحد جوج تلاتة ربعة خمسة ستة سبعة تمنية",
+   "spans": [
+    [
+     "SPELLED_NUMBER",
+     "صفر ستة واحد جوج تلاتة ربعة خمسة ستة سبعة تمنية"
+    ]
+   ]
+  },
+  {
+   "text": "C'est le zéro six, douze, trente-quatre, setta, tlata.",
+   "spans": [
+    [
+     "SPELLED_NUMBER",
+     "zéro six, douze, trente-quatre, setta, tlata"
+    ]
+   ]
   }
  ],
  "negatives": [
@@ -232,7 +389,19 @@
   "Le montant total est de 1 250,00 euros.",
   "Ticket 7731 ouvert depuis le 3 janvier.",
   "La version 2.14.1 de l'application plante.",
-  "Il fait 31 degrés aujourd'hui à Marrakech."
+  "Il fait 31 degrés aujourd'hui à Marrakech.",
+  "Votre commande AB123456 est expédiée.",
+  "La référence produit X12345 est en rupture.",
+  "La rue est bloquée ce matin.",
+  "Le quartier est calme et l'avenue aussi.",
+  "Bonjour Madame, votre dossier est prêt.",
+  "Merci Monsieur Nous allons vérifier.",
+  "Bghit khamsa w setta dial les cartes.",
+  "My name is on the invoice.",
+  "اسمي مكتوب في الفاتورة.",
+  "J'ai deux ou trois questions sur Maroc Telecom.",
+  "Identifiant 11111111-1111-4111-8111-111111111111 enregistré.",
+  "L'appartement 3 pièces est loué."
  ],
  "held_out": [
   {
@@ -307,5 +476,163 @@
     ]
    ]
   }
+ ],
+ "held_out_patch2": [
+  {
+   "text": "Oui bonjour, c'est Nadia Cherkaoui qui parle.",
+   "spans": [
+    [
+     "NAME",
+     "Nadia Cherkaoui"
+    ]
+   ]
+  },
+  {
+   "text": "Vous pouvez demander Rachid au service technique.",
+   "spans": [
+    [
+     "NAME",
+     "Rachid"
+    ]
+   ]
+  },
+  {
+   "text": "Le contrat est au nom de Zineb Lahlou.",
+   "spans": [
+    [
+     "NAME",
+     "Zineb Lahlou"
+    ]
+   ]
+  },
+  {
+   "text": "Mon mari, Monsieur Tariq Ouazzani, a déjà payé.",
+   "spans": [
+    [
+     "NAME",
+     "Tariq Ouazzani"
+    ]
+   ]
+  },
+  {
+   "text": "Ana smiyti Soukaina, bghit n3ref solde.",
+   "spans": [
+    [
+     "NAME",
+     "Soukaina"
+    ]
+   ]
+  },
+  {
+   "text": "معاك عبد الرحيم من الدار البيضاء.",
+   "spans": [
+    [
+     "NAME",
+     "عبد الرحيم"
+    ]
+   ]
+  },
+  {
+   "text": "السيدة نعيمة الفاسي اتصلت البارح.",
+   "spans": [
+    [
+     "NAME",
+     "نعيمة الفاسي"
+    ]
+   ]
+  },
+  {
+   "text": "This is Jennifer Collins calling about my order.",
+   "spans": [
+    [
+     "NAME",
+     "Jennifer Collins"
+    ]
+   ]
+  },
+  {
+   "text": "On est au 27 boulevard Zerktouni, troisième étage.",
+   "spans": [
+    [
+     "ADDRESS",
+     "27 boulevard Zerktouni"
+    ]
+   ]
+  },
+  {
+   "text": "Envoyez ça quartier Gauthier, rue Jean Jaurès.",
+   "spans": [
+    [
+     "ADDRESS",
+     "rue Jean Jaurès"
+    ]
+   ]
+  },
+  {
+   "text": "Je suis à Hay Riad, secteur 10.",
+   "spans": [
+    [
+     "ADDRESS",
+     "Hay Riad"
+    ]
+   ]
+  },
+  {
+   "text": "العنوان هو زنقة الورود رقم 7.",
+   "spans": [
+    [
+     "ADDRESS",
+     "زنقة الورود"
+    ]
+   ]
+  },
+  {
+   "text": "Résidence Les Jardins, immeuble B, Marrakech.",
+   "spans": [
+    [
+     "ADDRESS",
+     "Résidence Les Jardins"
+    ]
+   ]
+  },
+  {
+   "text": "La pièce d'identité porte D765432.",
+   "spans": [
+    [
+     "NATIONAL_ID",
+     "D765432"
+    ]
+   ]
+  },
+  {
+   "text": "tilifoun dyali zero sta wa7d tnin tlata rb3a khmsa sta sb3a tmnya",
+   "spans": [
+    [
+     "SPELLED_NUMBER",
+     "zero sta wa7d tnin tlata rb3a khmsa sta sb3a tmnya"
+    ]
+   ]
+  },
+  {
+   "text": "نمرتي هي صفر ستة ستين واحد عشرين ثلاثين أربعين",
+   "spans": [
+    [
+     "SPELLED_NUMBER",
+     "صفر ستة ستين واحد عشرين ثلاثين أربعين"
+    ]
+   ]
+  }
+ ],
+ "held_out_patch2_negatives": [
+  "Le colis CD998877 est arrivé à l'entrepôt.",
+  "Monsieur, je ne trouve pas la facture.",
+  "L'avenue était fermée hier soir.",
+  "Il me reste quatre-vingt-dix-neuf dirhams.",
+  "عندي خمسة ديال الأسئلة.",
+  "كنت في شارع كبير وما عرفتش الطريق.",
+  "Hamid Transport livre demain.",
+  "Thank you Sir, Please hold the line.",
+  "Le modèle XR12345 n'est plus vendu.",
+  "L'agence de Casablanca ouvre à neuf heures."
  ]
 }

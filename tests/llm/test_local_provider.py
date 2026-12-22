@@ -9,7 +9,7 @@ from langchain_openai import ChatOpenAI
 
 from src.agents.summarization import SummarizationError, run_summarization
 from src.services.model_runs import capture_model_runs
-from src.utils.llm_factory import get_llm
+from src.utils.llm_factory import get_llm, redacted_egress
 from tests.conftest import make_summary, make_transcription
 
 
@@ -21,8 +21,9 @@ from tests.conftest import make_summary, make_transcription
         ("groq", "langchain_groq", "ChatGroq"),
     ],
 )
-def test_hosted_provider_contract_preserved(provider, module, symbol):
-    with patch(f"{module}.{symbol}") as ctor:
+def test_hosted_provider_contract_preserved(monkeypatch, provider, module, symbol):
+    monkeypatch.setenv("ALLOW_CLOUD_LLM_EGRESS", "true")
+    with patch(f"{module}.{symbol}") as ctor, redacted_egress():
         assert get_llm(provider, model="explicit", timeout=11) is ctor.return_value
     ctor.assert_called_once_with(model="explicit", timeout=11)
 

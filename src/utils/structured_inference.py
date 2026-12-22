@@ -13,8 +13,15 @@ from langchain_core.messages import BaseMessage
 from openai import APIConnectionError, APIStatusError, APITimeoutError
 from pydantic import BaseModel, ValidationError
 
+from src.security.pii_redactor import redact_pii
 from src.services.model_runs import ModelRun, record_model_run
-from src.utils.llm_factory import LocalModelPolicyError, resolve_model_name
+from src.utils.llm_factory import (
+    CLOUD_PROVIDERS,
+    CloudEgressPolicyError,
+    LocalModelPolicyError,
+    redacted_egress,
+    resolve_model_name,
+)
 
 Result = TypeVar("Result", bound=BaseModel)
 
@@ -28,6 +35,17 @@ def _observed_model_id(value: object) -> str:
     if isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.:/-]{0,199}", value):
         return value
     return "unresolved"
+
+
+def _redacted(messages: list[BaseMessage]) -> list[BaseMessage]:
+    """Copies safe to send to a hosted model, whatever the caller already redacted."""
+    safe = []
+    for message in messages:
+        if not isinstance(message.content, str):
+            raise CloudEgressPolicyError("Only plain text can be redacted for a hosted model")
+        content = redact_pii(message.content).redacted_text
+        safe.append(message.model_copy(update={"content": content}))
+    return safe
 
 
 def invoke_validated(
@@ -50,11 +68,15 @@ def invoke_validated(
     model_id = _observed_model_id(resolve_model_name(provider, model))
     code = "provider_error"
     with ExitStack() as resources:
+        if provider in CLOUD_PROVIDERS:
+            resources.enter_context(redacted_egress())
         for attempt in range(1, max_attempts + 1):
             start = time.perf_counter()
             try:
                 if client is None:
                     llm = factory()
+                    if provider in CLOUD_PROVIDERS:
+                        messages = _redacted(messages)
                     if provider == "ollama":
                         transport = getattr(llm, "http_client", None)
                         if isinstance(transport, httpx.Client):
@@ -73,6 +95,8 @@ def invoke_validated(
                     code = "schema_invalid"
                 elif isinstance(error, LocalModelPolicyError):
                     code = "local_model_required"
+                elif isinstance(error, CloudEgressPolicyError):
+                    code = "cloud_egress_blocked"
                 elif isinstance(error, APITimeoutError | TimeoutError | httpx.TimeoutException):
                     code = "timeout"
                 elif isinstance(error, APIConnectionError | httpx.NetworkError):
@@ -102,6 +126,10 @@ def invoke_validated(
             )
             if valid:
                 return result
+            if code == "cloud_egress_blocked":
+                raise StructuredInferenceError(
+                    "Hosted language model blocked by the residency policy (cloud_egress_blocked)"
+                )
             if attempt < max_attempts:
                 time.sleep(min(2 ** (attempt - 1), 10))
         raise StructuredInferenceError(f"Failed after {max_attempts} attempts. Last error: {code}")

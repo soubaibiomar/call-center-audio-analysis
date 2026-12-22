@@ -1,6 +1,8 @@
 # Local Qwen inference — STEP11
 
-The existing OpenAI/Gemini/Groq selection is preserved. Local inference is opt-in:
+Local inference is the default since 2026-12-22. OpenAI, Gemini and Groq remain available but fail
+closed: they need `ALLOW_CLOUD_LLM_EGRESS=true` and `REQUIRE_PII_REDACTION_FOR_CLOUD_LLM=true`, and
+only `invoke_validated`, which redacts every message, can open them. Local settings:
 
 ```powershell
 $env:LLM_PROVIDER = 'ollama'

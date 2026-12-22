@@ -33,7 +33,9 @@ def pii_metrics(part: str = "positives") -> dict[str, object]:
                 found[kind] += 1
             else:
                 missed.append(f"{kind}: {value}")
-    false_positives = [t for t in data["negatives"] if redact_pii(t).pii_found]
+    # A held-out part may bring its own look-alikes that are not personal data.
+    negatives = data.get(f"{part}_negatives", data["negatives"])
+    false_positives = [t for t in negatives if redact_pii(t).pii_found]
     supported = {"PHONE", "EMAIL", "CARD", "IBAN", "NATIONAL_ID"}
 
     def recall(kinds: set[str]) -> float:
@@ -46,7 +48,7 @@ def pii_metrics(part: str = "positives") -> dict[str, object]:
         "recall_all": recall(set(total)),
         "recall_structured": recall(supported & set(total)),
         "missed": missed,
-        "negatives": len(data["negatives"]),
+        "negatives": len(negatives),
         "false_positives": false_positives,
     }
 
@@ -73,6 +75,7 @@ def main(argv: list[str] | None = None) -> None:
     result = {
         "pii": pii_metrics(),
         "pii_held_out": pii_metrics("held_out"),
+        "pii_held_out_patch2": pii_metrics("held_out_patch2"),
         "injection": injection_metrics(),
         "injection_held_out": injection_metrics("held_out"),
     }

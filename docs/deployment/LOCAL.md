@@ -1,18 +1,21 @@
 # Local deployment with Docker Compose
 
-Status: STEP_41, 2026-12-19. One file, [`compose.yaml`](../../compose.yaml), runs the whole
-system on one computer. Everything listens on `127.0.0.1` only.
+Status: STEP_41, updated 2026-12-22. One file, [`compose.yaml`](../../compose.yaml) (project
+`call-center-analysis`), runs the whole system on one computer. Everything listens on `127.0.0.1`
+only. Named volumes (`postgres_data`, `redis_data`, `audio_data`) remain pinned to the existing
+`project28-stack_*` volumes by default so upgrading from the earlier stack name preserves all data.
 
 ## What runs
 
 | Service | Image | Profile | Purpose | Health check |
 |---|---|---|---|---|
-| `postgres` | `postgres:17-alpine` | default | Calls, reviews, audit, model registry (row-level security) | `pg_isready` |
+| `postgres` | `pgvector/pgvector:pg17` (pinned digest) | default | Calls, reviews, audit, model registry, `pgvector` knowledge store (row-level security) | `pg_isready` |
 | `redis` | `redis` (pinned digest) | default | Job queue, append-only file on a volume | `PING` with the password |
 | `object-store` | MinIO (pinned digest) | default | Uploaded audio, private bucket | `/minio/health/live` |
 | `storage-permissions`, `storage-init` | MinIO | default, one-shot | Volume ownership; bucket and a runtime user limited to get/put under `tenants/*` | — |
 | `migrate` | `project28-app` | default, one-shot | `alembic upgrade head`, then the restricted `project28_app` database role | — |
-| `api` | `project28-app` | default | FastAPI, plus the web workspace at `/workspace/` and the review UI at `/review-ui/` | `GET /ready` (database and keys, not only "process alive") |
+| `api` | `project28-app` | default | FastAPI backend on `127.0.0.1:8000` (also keeps `/workspace/` and `/review-ui/` mounts for direct backend testing) | `GET /ready` (database and keys, not only "process alive") |
+| `frontend` | `call-center-analysis-frontend` (unprivileged Nginx, pinned digest) | default | Dedicated hardened UI container on `127.0.0.1:3000`: serves `/workspace/` and `/review-ui/` (Editorial Glass UI) and reverse-proxies `/api/`, `/health`, `/ready`, and live WebSockets to `api:8000` | `GET /healthz` |
 | `worker-cpu` | `project28-app` | default | Durable analysis jobs on CPU | `python -m services.workers.health` (database, Redis, object store) |
 | `worker-gpu` | `project28-gpu-worker` | `live` | Same worker on the GPU, holding the GPU lease | same |
 | `trainer` | `project28-training-runner:py311` | `training` | GPU training, no network, refused while `live` holds the GPU | — |
@@ -87,7 +90,9 @@ on Windows can refuse to read OneDrive files.
    docker compose run --rm --no-deps migrate python -m scripts.local_identity bootstrap
    ```
 
-6. Get a token (at most 60 minutes), then open http://127.0.0.1:8000/workspace/ and paste it:
+6. Get a token (at most 60 minutes), then open http://127.0.0.1:3000/ (redirects to
+   `/workspace/`) or http://127.0.0.1:3000/review-ui/ and paste it. (If enabling opt-in live
+   calling with `LIVE_ENABLED=true`, include `http://127.0.0.1:3000` in `LIVE_ALLOWED_ORIGINS`.)
 
    ```powershell
    .local/venv311/Scripts/python.exe -m scripts.local_identity token --role admin
@@ -117,9 +122,27 @@ analyses then end `failed` at the summary step, a bounded error (see
 To use an Ollama that already runs on this computer, opt in through `.env`:
 
 ```
+LLM_PROVIDER=ollama
 OLLAMA_BASE_URL=http://host.docker.internal:11434/v1
 OLLAMA_MODEL=<a model that is already pulled>
 ```
+
+Then recreate the two services that read it. Startup and health checks never depend on Ollama:
+
+```powershell
+docker compose up -d --wait api worker-cpu
+```
+
+### Hosted models are blocked by default
+
+With `LLM_PROVIDER` set to `openai`, `gemini` or `groq`, an analysis stops with
+`cloud_egress_blocked` before any connection is opened. Two settings must both be `true`:
+`ALLOW_CLOUD_LLM_EGRESS` (default `false`) and `REQUIRE_PII_REDACTION_FOR_CLOUD_LLM` (default
+`true`). Every message is then redacted before it is sent.
+
+`compose.yaml` passes neither setting nor any hosted API key, so **the Docker stack cannot use a
+hosted model as shipped**, whatever `.env` says. Redaction misses some names (see
+[threat 15](../security/THREAT_MODEL.md)): do a privacy review before you change this.
 
 ## Resource limits
 
@@ -129,6 +152,7 @@ OLLAMA_MODEL=<a model that is already pulled>
 | `redis` | 192 MB | 0.5 |
 | `object-store` | 512 MB | 1 |
 | `api` | 1 GB | 1 |
+| `frontend` | 128 MB | 0.5 |
 | `worker-cpu` | 3 GB | 2 |
 | `worker-gpu` | 4 GB, 1 GPU | 2 |
 | `trainer` | 8 GB, 1 GPU | — |
