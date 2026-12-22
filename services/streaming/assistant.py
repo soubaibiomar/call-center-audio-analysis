@@ -435,9 +435,13 @@ def assist_factory_from_env() -> AssistFactory | None:
         tenant = UUID(identity.tenant_id)
 
         def retrieve(query: str) -> list[tuple[Chunk, float]]:
-            with psycopg.connect(url, autocommit=True) as connection:
+            vector = encoder.encode([query])[0]
+            with psycopg.connect(url, autocommit=True) as connection, connection.transaction():
+                # Row-level security hides every passage until a tenant is set. `true` makes the
+                # setting local to this transaction: it cannot reach another search or room.
+                connection.execute("SELECT set_config('app.tenant_id', %s, true)", (str(tenant),))
                 return KnowledgeStore(connection).search_scored(
-                    encoder.encode([query])[0],
+                    vector,
                     tenant_id=tenant,
                     department=department,
                     role=identity.role,

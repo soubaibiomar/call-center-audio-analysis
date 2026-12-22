@@ -54,7 +54,13 @@ def provision_runtime(engine: Engine, password: str) -> None:
         connection.execute(
             sql.SQL("GRANT USAGE ON SCHEMA public TO {}").format(sql.Identifier(APP_ROLE))
         )
-        for table in Base.metadata.tables:
+        # Not SQLAlchemy models: migration 0012 creates them only where pgvector is available, and
+        # grants them only to a role that already exists.
+        knowledge_tables = connection.execute(
+            "SELECT tablename FROM pg_tables WHERE schemaname='public' "
+            "AND tablename IN ('knowledge_documents', 'knowledge_chunks')"
+        ).fetchall()
+        for table in [*Base.metadata.tables, *(row[0] for row in knowledge_tables)]:
             if table in {
                 "tenants",
                 "users",
@@ -97,6 +103,14 @@ def provision_runtime(engine: Engine, password: str) -> None:
         )
         connection.execute(
             sql.SQL("GRANT SELECT ON alembic_version TO {}").format(sql.Identifier(APP_ROLE))
+        )
+        # Migration 0012 grants this only to a role that already exists. On a new database the
+        # role is created here, after the migrations, and could not erase or expire calls.
+        connection.execute(
+            sql.SQL(
+                "GRANT EXECUTE ON FUNCTION "
+                "public.scrub_call_from_coaching_eval(VARCHAR, VARCHAR) TO {}"
+            ).format(sql.Identifier(APP_ROLE))
         )
     with Session(engine) as session, session.begin():
         if session.get(Tenant, LEGACY_TENANT_ID) is None:

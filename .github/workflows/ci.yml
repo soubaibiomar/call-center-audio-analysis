@@ -21,8 +21,8 @@ jobs:
       run:
         working-directory: apps/web
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "24.18.0"
           cache: npm
@@ -38,17 +38,18 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:17-alpine
+        # Same image as Compose: without pgvector, the knowledge tests would be skipped.
+        image: pgvector/pgvector:pg17@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
         env:
-          POSTGRES_DB: project28_ci
+          POSTGRES_DB: project28_step08_check_ci
           POSTGRES_HOST_AUTH_METHOD: trust
         ports:
           - 127.0.0.1:5432:5432
         options: >-
-          --health-cmd "pg_isready -U postgres -d project28_ci"
+          --health-cmd "pg_isready -U postgres -d project28_step08_check_ci"
           --health-interval 5s --health-timeout 5s --health-retries 10
       knowledge-postgres:
-        image: pgvector/pgvector:pg17
+        image: pgvector/pgvector:pg17@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
         env:
           POSTGRES_DB: knowledge_test
           POSTGRES_HOST_AUTH_METHOD: trust
@@ -68,10 +69,10 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
@@ -99,11 +100,20 @@ jobs:
       - name: Compile-check
         run: python -m compileall -q app.py src/ services/
 
+      - name: Prepare test databases
+        run: python scripts/prepare_ci_database.py
+
       - name: Run backend tests
-        run: |
-          python scripts/prepare_ci_database.py
-          printf '%s\n' 'postgresql://postgres@127.0.0.1:5547/knowledge_test' > "$PROJECT28_KNOWLEDGE_TEST_URL_FILE"
-          pytest tests/unit/ tests/security/ tests/api/ tests/reviews/ tests/streaming/ tests/rag/ tests/integration/test_postgresql_persistence.py -v --tb=short
+        run: >-
+          pytest tests/unit/ tests/security/ tests/api/ tests/reviews/ tests/streaming/ tests/rag/
+          tests/integration/test_postgresql_persistence.py -v --tb=short
+          --deselect tests/rag/test_store.py::test_pgvector_rls_enforces_tenant_isolation
+
+      # The knowledge tests above need a superuser, which bypasses row-level security.
+      - name: Run knowledge isolation test as a restricted role
+        env:
+          PROJECT28_KNOWLEDGE_TEST_URL_FILE: .local/ci-knowledge-restricted-url
+        run: pytest tests/rag/test_store.py::test_pgvector_rls_enforces_tenant_isolation -v --tb=short
 
   security-audit:
     name: Dependency security audit
@@ -111,10 +121,10 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
           cache: pip
@@ -123,5 +133,5 @@ jobs:
       - name: Install pip-audit
         run: pip install pip-audit
 
-      - name: Run pip-audit (advisory, does not fail CI)
-        run: pip-audit -r requirements.txt --strict || true
+      - name: Run pip-audit (strict gate)
+        run: pip-audit -r requirements.txt --strict
