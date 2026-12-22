@@ -89,7 +89,16 @@ class ServingPlan(Strict):
     family: str
     champion_id: UUID | None = None
     champion_sha256: str | None = None
+    champion_version: str | None = None
+    # Hash of the converted file a worker loads. None means it was never recorded: not servable.
+    champion_runtime_sha256: str | None = None
     challenger_id: UUID | None = None
     challenger_sha256: str | None = None
+    challenger_version: str | None = None
+    challenger_runtime_sha256: str | None = None
+    # The version the champion replaced: the last approved model to fall back to.
+    baseline_id: UUID | None = None
+    baseline_version: str | None = None
+    baseline_runtime_sha256: str | None = None
     mode: Literal["off", "shadow", "canary"] = "off"
     percent: int = 0

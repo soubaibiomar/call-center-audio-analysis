@@ -49,7 +49,7 @@ flowchart LR
 
 ## Known gaps in the design
 
-* The production worker does not read the serving plan yet: approving a model does not switch the
-  model that the worker loads.
+* Workers and live calls load the approved speech model, but only once the hash of its converted
+  `model.bin` is recorded ([how](../mlops/MODEL_DEPLOYMENT.md)). `shadow` is recorded, not executed.
 * The live session store is in one process, so live calls run on a single API instance.
 * Direct browser connection only, with no relay server: calls may fail across restrictive networks.

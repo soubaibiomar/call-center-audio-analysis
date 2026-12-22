@@ -11,7 +11,13 @@ from fastapi import HTTPException
 
 from ml.asr.incremental import Reconciler, SpeechWindows, Window, Word
 from services.api.auth import Principal
-from services.streaming.asr import ASRPort, LocalWhisper, WordASRPort, recognize_words
+from services.streaming.asr import (
+    ASRPort,
+    GovernedWhisper,
+    LocalWhisper,
+    WordASRPort,
+    recognize_words,
+)
 from services.streaming.assistant import AssistFactory, LiveAssistant
 from services.streaming.contracts import (
     AudioReceipt,
@@ -90,7 +96,10 @@ class LiveBroker:
     """All room methods run synchronously on one application event loop, never a DB thread."""
 
     def __init__(
-        self, settings: LiveSettings, asr: ASRPort | None, assist: AssistFactory | None = None
+        self,
+        settings: LiveSettings,
+        asr: ASRPort | GovernedWhisper | None,
+        assist: AssistFactory | None = None,
     ) -> None:
         self.settings, self.asr = settings, asr
         self.rooms: dict[str, Room] = {}
@@ -186,7 +195,7 @@ class LiveBroker:
         room.capture_started = time.monotonic() if self.allowed(room) else None
         classify = (
             self.asr.speech_frames
-            if self.settings.silero_vad and isinstance(self.asr, LocalWhisper)
+            if self.settings.silero_vad and isinstance(self.asr, LocalWhisper | GovernedWhisper)
             else None
         )
         for p in room.participants.values():
@@ -456,7 +465,7 @@ class LiveBroker:
         while not self.work.empty():
             job = self.work.get_nowait()
             timing: Literal["word", "interpolated"] = (
-                "word" if isinstance(self.asr, WordASRPort) else "interpolated"
+                "word" if isinstance(self.asr, WordASRPort | GovernedWhisper) else "interpolated"
             )
             try:
                 self.reap()
@@ -464,7 +473,19 @@ class LiveBroker:
                     continue
                 started = time.perf_counter()
                 self.telemetry.record("queue_wait", (started - job.ready_at) * 1000)
-                words, timing = await asyncio.to_thread(recognize_words, self.asr, job.window.pcm)
+                if isinstance(self.asr, GovernedWhisper):
+                    words = await asyncio.to_thread(
+                        self.asr.recognize,
+                        job.room.tenant,
+                        job.room.id,
+                        job.window.utterance_id,
+                        job.window.pcm,
+                        final=job.window.final,
+                    )
+                else:
+                    words, timing = await asyncio.to_thread(
+                        recognize_words, self.asr, job.window.pcm
+                    )
                 elapsed = (time.perf_counter() - started) * 1000
                 self.telemetry.record(
                     "stable_asr" if job.window.final else "partial_asr",
@@ -500,7 +521,7 @@ class LiveBroker:
         asr = self.asr
         if (
             self.settings.asr_cpu_fallback
-            and isinstance(asr, LocalWhisper)
+            and isinstance(asr, LocalWhisper | GovernedWhisper)
             and asr.fallback_to_cpu()
         ):
             self.degradation.degrade_to("asr_cpu", "GPU out of memory during live ASR")
@@ -518,7 +539,7 @@ class LiveBroker:
 
     def restore_full(self) -> None:
         """Operator action: return to the configured devices for the next windows."""
-        if isinstance(self.asr, LocalWhisper):
+        if isinstance(self.asr, LocalWhisper | GovernedWhisper):
             self.asr.restore_device()
         self.degradation.restore()
 

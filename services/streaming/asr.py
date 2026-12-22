@@ -1,9 +1,14 @@
 """Bounded offline inference adapter for cached local Whisper models."""
 
 import importlib
+import logging
 import os
 import re
 import sys
+import time
+from collections import OrderedDict
+from collections.abc import Callable
+from contextlib import suppress
 from pathlib import Path
 from typing import Literal, Protocol, runtime_checkable
 
@@ -12,8 +17,15 @@ from faster_whisper import WhisperModel
 from numpy.typing import NDArray
 
 from ml.asr.incremental import FRAME_SAMPLES, SAMPLE_RATE, Word
+from services.api.model_deploy.contracts import ServingPlan
+from services.observability.tracing import correlation, record
+from services.serving.asr import AsrServing, resolve_asr_slot
 from services.streaming.contracts import LiveTranscriptSpan
+from services.streaming.degradation import is_gpu_oom
 from src.security.pii_redactor import redact_pii
+from src.services.asr_selection import AsrSlot
+
+logger = logging.getLogger(__name__)
 
 
 class ASRPort(Protocol):
@@ -171,3 +183,120 @@ class LocalWhisper:
                 if end > start and len(result) < 500:
                     result.append(Word(start, end, word.word))
         return result
+
+
+class GovernedWhisper:
+    """Live decoding with the model the ledger approves, re-read while calls are running.
+
+    The plan is read at most every ``refresh_seconds`` per workspace. A change applies at the next
+    utterance: one utterance never mixes two models, unless its canary fails.
+    """
+
+    def __init__(
+        self,
+        default: LocalWhisper,
+        plan: Callable[[str], ServingPlan],
+        *,
+        refresh_seconds: float = 15.0,
+        clock: Callable[[], float] = time.monotonic,
+        engine: Callable[..., LocalWhisper] = LocalWhisper,
+    ) -> None:
+        if not 1 <= refresh_seconds <= 300:
+            raise ValueError("ASR_PLAN_REFRESH_SECONDS must stay between 1 and 300")
+        self.default, self._read_plan = default, plan
+        self.refresh_seconds, self.clock = refresh_seconds, clock
+        self.serving = AsrServing(
+            default.path.parent,
+            lambda directory: engine(
+                str(directory), device=self.default.device, language=self.default.language
+            ),
+            _decodes_silence,
+        )
+        self._plans: dict[str, tuple[float, ServingPlan | None]] = {}
+        # Bounded: at most eight rooms of two people speak at once.
+        self._pinned: OrderedDict[str, AsrSlot] = OrderedDict()
+
+    @property
+    def device(self) -> str:
+        return self.default.device
+
+    def speech_frames(self, pcm: bytes) -> NDArray[np.bool_]:
+        return self.default.speech_frames(pcm)
+
+    def fallback_to_cpu(self) -> bool:
+        if not self.default.fallback_to_cpu():
+            return False
+        self._forget_engines()
+        return True
+
+    def restore_device(self) -> None:
+        self.default.restore_device()
+        self._forget_engines()
+
+    def _forget_engines(self) -> None:
+        """Free every loaded model; the next window verifies and loads on the current device."""
+        self.serving.clear()
+        self._pinned.clear()
+
+    def plan(self, tenant: str) -> ServingPlan | None:
+        known = self._plans.get(tenant)
+        if known is not None and self.clock() - known[0] < self.refresh_seconds:
+            return known[1]
+        try:
+            plan: ServingPlan | None = self._read_plan(tenant)
+        except Exception as error:
+            # Keep serving the last decision we know; never the text of a database error.
+            logger.warning("ASR plan unavailable (%s); last known plan kept", type(error).__name__)
+            plan = known[1] if known is not None else None
+        self._plans[tenant] = (self.clock(), plan)
+        return plan
+
+    def _pin(self, tenant: str, room: str, utterance: str, *, skip_canary: bool) -> AsrSlot:
+        started = time.perf_counter()
+        slot = resolve_asr_slot(
+            self.serving,
+            self.plan(tenant),
+            tenant=tenant,
+            routing_key=room,
+            fallback_model=self.default,
+            skip_canary=skip_canary,
+        )
+        self._pinned[utterance] = slot
+        while len(self._pinned) > 64:
+            self._pinned.popitem(last=False)
+        with correlation(room, tenant=tenant):
+            record(
+                "live",
+                "asr_model",
+                (time.perf_counter() - started) * 1000,
+                model=slot.model_version_id or "configured",
+                outcome=slot.stage,
+                code=slot.reason,
+            )
+        return slot
+
+    def recognize(
+        self, tenant: str, room: str, utterance: str, pcm: bytes, *, final: bool
+    ) -> list[Word]:
+        slot = self._pinned.get(utterance) or self._pin(tenant, room, utterance, skip_canary=False)
+        try:
+            words: list[Word] = slot.engine.transcribe_words(pcm)
+        except Exception as error:
+            plan = self.plan(tenant)
+            # Out of memory is not the model's fault: the broker moves everything to the CPU.
+            if slot.stage != "canary" or is_gpu_oom(error):
+                raise
+            logger.warning("ASR canary %s failed on a live call", slot.model_version_id)
+            if plan is not None:
+                self.serving.slot(tenant, plan).challenger_failed()
+            slot = self._pin(tenant, room, utterance, skip_canary=True)
+            words = slot.engine.transcribe_words(pcm)
+        if final:
+            with suppress(KeyError):
+                del self._pinned[utterance]
+        return words
+
+
+def _decodes_silence(engine: LocalWhisper) -> bool:
+    engine.transcribe_words(bytes(SAMPLE_RATE * 2))
+    return True

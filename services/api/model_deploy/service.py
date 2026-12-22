@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections import defaultdict
 from dataclasses import dataclass
 from uuid import UUID
@@ -27,6 +28,7 @@ from services.api.model_deploy.contracts import (
     ServingPlan,
     State,
 )
+from src.security.pii_redactor import redact_pii
 
 
 @dataclass
@@ -221,7 +223,7 @@ def decide(
     if _blocked(record, request.action, records, identity.user_id):
         raise HTTPException(409)
 
-    actor, reason = identity.user_id, request.reason.strip()
+    actor, reason = identity.user_id, redact_pii(request.reason.strip()).redacted_text[:500]
 
     def add(target: Record, action: RecordedAction, to: State, **extra: object) -> None:
         _append(session, target, action=action, to=to, actor=actor, reason=reason, **extra)  # type: ignore[arg-type]
@@ -263,16 +265,32 @@ def _report(record: Record) -> GateReport:
     )
 
 
+def _runtime(record: Record) -> str | None:
+    value = record.model.metrics.get("runtime")
+    sha = value.get("model_bin_sha256") if isinstance(value, dict) else None
+    return sha if isinstance(sha, str) else None
+
+
 def serving_plan(session: Session, tenant: str, family: str) -> ServingPlan:
     """Read by workers. A rejected, retired or merely approved model is never returned."""
     plan = ServingPlan(family=family)
-    for record in _records(session, tenant, family):
+    records = _records(session, tenant, family)
+    for record in records:
         if record.state == "deployed":
             plan.champion_id = UUID(record.model.id)
             plan.champion_sha256 = record.model.checksum_sha256
+            plan.champion_version = record.model.version
+            plan.champion_runtime_sha256 = _runtime(record)
+            baseline = _previous(record, records)
+            if baseline:
+                plan.baseline_id = UUID(baseline.model.id)
+                plan.baseline_version = baseline.model.version
+                plan.baseline_runtime_sha256 = _runtime(baseline)
         elif record.state in {"shadow", "canary"}:
             plan.challenger_id = UUID(record.model.id)
             plan.challenger_sha256 = record.model.checksum_sha256
+            plan.challenger_version = record.model.version
+            plan.challenger_runtime_sha256 = _runtime(record)
             plan.mode = "shadow" if record.state == "shadow" else "canary"
             plan.percent = record.percent or 0
     return plan
@@ -291,6 +309,28 @@ def record_serving(session: Session, tenant: str, check: ServingCheck) -> str:
     if model is None:
         raise ValueError("no registered model has these weights")
     model.metrics = {**model.metrics, "serving": check.model_dump(mode="json")}
+    session.flush()
+    return str(model.id)
+
+
+def record_runtime(session: Session, tenant: str, model_sha256: str, runtime_sha256: str) -> str:
+    """Owner connection only. Tie the converted ``model.bin`` to the version it was made from.
+
+    Written once: replacing it later would swap the served weights behind an existing approval.
+    """
+    if not re.fullmatch(r"[a-f0-9]{64}", runtime_sha256):
+        raise ValueError("the runtime hash must be a SHA-256 in lower-case hex")
+    model = session.scalar(
+        select(ModelVersion)
+        .where(ModelVersion.tenant_id == tenant, ModelVersion.checksum_sha256 == model_sha256)
+        .with_for_update()
+    )
+    if model is None:
+        raise ValueError("no registered model has these weights")
+    known = model.metrics.get("runtime")
+    if known and known.get("model_bin_sha256") != runtime_sha256:
+        raise ValueError("this version already has another converted file; register a new version")
+    model.metrics = {**model.metrics, "runtime": {"model_bin_sha256": runtime_sha256}}
     session.flush()
     return str(model.id)
 

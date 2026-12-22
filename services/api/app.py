@@ -31,6 +31,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy import Select, func, select, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session
 from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
@@ -39,8 +40,11 @@ from services.api.analysis import analyze_call
 from services.api.analytics.router import analytics_router
 from services.api.auth import Authenticator, Principal
 from services.api.datasets.router import datasets_router
-from services.api.db.models import Call, Job
+from services.api.db.models import Base, Call, Job
+from services.api.db.repository import erase_call
+from services.api.model_deploy.contracts import ServingPlan
 from services.api.model_deploy.router import model_deploy_router
+from services.api.model_deploy.service import serving_plan
 from services.api.model_families.router import model_families_router
 from services.api.review_queue.router import review_queue_router
 from services.api.routes.call_reviews import call_reviews_router
@@ -65,7 +69,8 @@ from services.api.training.router import training_router
 from services.coaching.router import coaching_router
 from services.observability.router import observability_router
 from services.observability.tracing import bind_tenant, correlation, record
-from services.streaming.asr import ASRPort, LocalWhisper
+from services.serving.asr import AsrServing, CallSelection, batch_serving
+from services.streaming.asr import ASRPort, GovernedWhisper, LocalWhisper
 from services.streaming.assistant import AssistFactory, assist_factory_from_env
 from services.streaming.broker import LiveBroker
 from services.streaming.contracts import LiveEvent, SocketAuth, SocketMessage
@@ -73,17 +78,20 @@ from services.streaming.routes import live_routers
 from services.streaming.settings import LiveSettings
 from services.workers.jobs import owned_job
 from services.workers.settings import QueueSettings
+from services.workers.storage import AudioStore
 from src.agents.coaching import Coach, LLMCoach, TemplateCoach
 from src.database.connection import get_engine, init_db, session_scope
 from src.database.models import CallRecord
 from src.database.scope import database_identity
 from src.graph.state import CallReport, QAScoreResult, TranscriptionResult
+from src.services.asr_selection import asr_selection
 from src.services.contracts import AnalysisPort, AnalysisRequest
+from src.services.job_execution import JobExecution, job_execution
 from src.utils.audio import detect_audio_format, validate_audio_file
 from src.utils.audio_workspace import audio_workspace
 
 ERROR_MESSAGES = {
-    409: ("idempotency_conflict", "This request key was used for different input"),
+    409: ("conflict", "This request conflicts with the current resource state"),
     400: ("invalid_request", "The request could not be read"),
     401: ("unauthenticated", "A valid bearer token is required"),
     403: ("forbidden", "User access has not been enabled"),
@@ -97,6 +105,36 @@ ERROR_MESSAGES = {
     502: ("analysis_failed", "Analysis could not be completed"),
     503: ("unavailable", "The required service is not ready"),
 }
+
+
+CSP_POLICY = (
+    "default-src 'self'; script-src 'self'; "
+    "style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; "
+    "media-src 'self' blob:; connect-src 'self' ws: wss:; "
+    "frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+)
+PERMISSIONS_POLICY = "microphone=(self), camera=(), geolocation=()"
+
+
+def security_headers(*, hsts_enabled: bool) -> dict[str, str]:
+    """The one definition of the hardening headers on every HTTP response of this API."""
+    headers = {
+        "Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "no-referrer",
+        "X-Frame-Options": "DENY",
+        "Content-Security-Policy": CSP_POLICY,
+        "Permissions-Policy": PERMISSIONS_POLICY,
+    }
+    if hsts_enabled:
+        headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
+    return headers
+
+
+# Set only by the boundary, so a route can neither duplicate nor weaken them.
+_OWNED_HEADERS = frozenset(
+    name.lower().encode() for name in (*security_headers(hsts_enabled=True), "X-Request-ID")
+)
 
 
 def error_response(status: int, request_id: str, retry_after: int = 1) -> JSONResponse:
@@ -129,11 +167,25 @@ class RateLimitError(Exception):
 class Boundary:
     """Authenticate before multipart parsing; cap even chunked request bodies."""
 
-    def __init__(self, app: ASGIApp, auth: Authenticator, max_body: int, limiter: Limiter) -> None:
+    def __init__(
+        self,
+        app: ASGIApp,
+        auth: Authenticator,
+        max_body: int,
+        limiter: Limiter,
+        *,
+        hsts_enabled: bool = False,
+    ) -> None:
         self.app, self.auth, self.max_body, self.limiter = app, auth, max_body, limiter
+        self.hsts_enabled = hsts_enabled
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] != "http":
+            if scope["type"] == "websocket":
+                address = str((scope.get("client") or ("unknown",))[0])
+                if self.limiter.blocked_address(address):
+                    await send({"type": "websocket.close", "code": 1008})
+                    return
             await self.app(scope, receive, send)
             return
         state = scope.setdefault("state", {})
@@ -177,16 +229,17 @@ class Boundary:
             nonlocal started
             if message["type"] == "http.response.start":
                 started = True
-                message["headers"] = [
+                headers = [
                     (name, value)
                     for name, value in message.get("headers", [])
-                    if name.lower() not in {b"cache-control", b"x-request-id"}
-                ] + [
-                    (b"cache-control", b"no-store"),
-                    (b"x-request-id", state["request_id"].encode()),
-                    (b"x-content-type-options", b"nosniff"),
-                    (b"referrer-policy", b"no-referrer"),
+                    if name.lower() not in _OWNED_HEADERS
                 ]
+                headers += [
+                    (name.lower().encode(), value.encode())
+                    for name, value in security_headers(hsts_enabled=self.hsts_enabled).items()
+                ]
+                headers.append((b"x-request-id", state["request_id"].encode()))
+                message["headers"] = headers
             await send(message)
 
         consumed = 0
@@ -231,20 +284,21 @@ class Boundary:
                     if size > self.max_body:
                         raise HTTPException(413)
             await self.app(scope, checked_receive, checked_send)
+        # Early errors use checked_send too: a refused request is as hardened as an answered one.
         except RateLimitError as exc:
-            await error_response(429, state["request_id"], exc.wait)(scope, receive, send)
+            await error_response(429, state["request_id"], exc.wait)(scope, receive, checked_send)
         except StarletteHTTPException as exc:
             if started:
                 raise
-            await error_response(exc.status_code, state["request_id"])(scope, receive, send)
+            await error_response(exc.status_code, state["request_id"])(scope, receive, checked_send)
         except SQLAlchemyError:
             if started:
                 raise
-            await error_response(503, state["request_id"])(scope, receive, send)
+            await error_response(503, state["request_id"])(scope, receive, checked_send)
         except Exception:
             if started:
                 raise
-            await error_response(500, state["request_id"])(scope, receive, send)
+            await error_response(500, state["request_id"])(scope, receive, checked_send)
 
 
 _bearer = HTTPBearer(auto_error=False)
@@ -290,15 +344,30 @@ def create_app(
     analysis: AnalysisPort | None = None
     gate = BoundedSemaphore(1)
     live_settings = live_settings or LiveSettings.from_env()
+    batch_asr: AsrServing | None = None
+    governed: GovernedWhisper | None = None
+
+    def asr_plan(tenant: str) -> ServingPlan:
+        if engine is None:
+            return ServingPlan(family="asr")
+        with session_scope(engine, tenant_id=tenant) as session:
+            return serving_plan(session, tenant, "asr")
+
     if live_asr is None and live_settings.enabled and live_settings.model_path:
-        live_asr = LocalWhisper(
+        local = LocalWhisper(
             live_settings.model_path,
             device=live_settings.asr_device,
             language=live_settings.asr_language,
         )
+        # Without a database there is no ledger to follow, so the configured model serves.
+        governed = GovernedWhisper(
+            local,
+            asr_plan,
+            refresh_seconds=float(os.getenv("ASR_PLAN_REFRESH_SECONDS", "15")),
+        )
     if live_assist is None and live_settings.enabled and live_settings.assist_enabled:
         live_assist = assist_factory_from_env()
-    live = LiveBroker(live_settings, live_asr, live_assist)
+    live = LiveBroker(live_settings, live_asr or governed, live_assist)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
@@ -309,19 +378,25 @@ def create_app(
             if engine is not None and owned_engine:
                 engine.dispose()
 
+    openapi_url = (
+        None if (settings.auth_configured and not settings.expose_openapi) else "/openapi.json"
+    )
     app = FastAPI(
         title="Adaptive Call Center Intelligence",
         version="0.9.0",
         docs_url=None,
         redoc_url=None,
+        openapi_url=openapi_url,
         lifespan=lifespan,
     )
     install_log_redaction()
+    limiter = Limiter(settings.rate_limits)
     app.add_middleware(
         Boundary,
         auth=auth,
         max_body=settings.max_upload_bytes + 65536,
-        limiter=Limiter(settings.rate_limits),
+        limiter=limiter,
+        hsts_enabled=settings.hsts_enabled,
     )
     app.state.live_broker = live
 
@@ -366,7 +441,7 @@ def create_app(
             raise HTTPException(503)
         return engine
 
-    live_http, live_sockets = live_routers(live, db)
+    live_http, live_sockets = live_routers(live, db, settings.platform_operator_ids, limiter)
     router.include_router(live_http, dependencies=[Depends(principal)])
     app.include_router(live_sockets)
 
@@ -432,6 +507,49 @@ def create_app(
             if call is None:
                 raise HTTPException(404)
             return CallItem.model_validate(call)
+
+    effective_queue_settings = queue_settings or QueueSettings.from_env()
+
+    @router.delete("/calls/{call_id}", status_code=204)
+    def delete_call(call_id: UUID, identity: PrincipalDependency) -> Response:
+        if identity.role != "admin":
+            raise HTTPException(403)
+        storage = AudioStore(effective_queue_settings) if effective_queue_settings else None
+        with session_scope(db(), tenant_id=identity.tenant_id) as session:
+            call = session.scalar(
+                select(Call)
+                .where(Call.id == str(call_id), Call.tenant_id == identity.tenant_id)
+                .with_for_update()
+            )
+            if call is None:
+                raise HTTPException(404)
+            if call.legal_hold:
+                raise HTTPException(409)
+            result = erase_call(session, identity.tenant_id, call, storage=storage)
+            # Metadata-only audit event: never include transcript or caller PII.
+            import json as _json
+            from datetime import datetime as _datetime
+
+            audit_table = Base.metadata.tables["audit_log"]
+            session.execute(
+                audit_table.insert().values(
+                    tenant_id=identity.tenant_id,
+                    call_id=str(call_id),
+                    action="call_erased",
+                    user=identity.user_id,
+                    timestamp=_datetime.now(),
+                    details=_json.dumps(
+                        {
+                            "deleted_objects": len(result.deleted_object_keys),
+                            "failed_objects": len(result.failed_objects),
+                            "scrubbed_eval_items": result.scrubbed_eval_items,
+                        }
+                    ),
+                )
+            )
+        if result.failed_objects:
+            raise HTTPException(502)
+        return Response(status_code=204)
 
     @router.get("/calls/{call_id}/transcript", response_model=TranscriptionResult)
     def transcript(call_id: UUID, identity: PrincipalDependency) -> TranscriptionResult:
@@ -509,13 +627,30 @@ def create_app(
     def invoke(
         path: Path, caller: str | None, department: str | None, identity: Principal
     ) -> Report:
-        nonlocal analysis
+        nonlocal analysis, batch_asr
         if not gate.acquire(blocking=False):
             raise HTTPException(429)
         try:
+            # One governed model at a time: this process has a smaller memory limit than a worker.
+            batch_asr = batch_asr or batch_serving(max_loaded=1)
+            call_id = uuid4()
+            selection = CallSelection(
+                batch_asr,
+                asr_plan(identity.tenant_id),
+                tenant=identity.tenant_id,
+                routing_key=str(call_id),
+            )
+
+            def keep_model(session: Session, report: CallReport) -> None:
+                call = session.get(Call, str(call_id))
+                if call is not None and selection.current is not None:
+                    call.model_version_id = selection.current.model_version_id
+
             with (
                 database_identity(identity.tenant_id, identity.user_id),
                 audio_workspace(path.parent),
+                job_execution(JobExecution(call_id, keep_model)),
+                asr_selection(selection),
             ):
                 if analysis is None:
                     if analysis_factory is not None:
@@ -563,7 +698,7 @@ def create_app(
             await audio.close()
 
     router.include_router(
-        jobs_router(db, queue_settings or QueueSettings.from_env(), settings.max_upload_bytes),
+        jobs_router(db, effective_queue_settings, settings.max_upload_bytes),
         dependencies=[Depends(principal)],
     )
     router.include_router(reviews_router(db), dependencies=[Depends(principal)])
@@ -582,7 +717,10 @@ def create_app(
     router.include_router(model_deploy_router(db), dependencies=[Depends(principal)])
     router.include_router(model_families_router(db), dependencies=[Depends(principal)])
     router.include_router(security_router(db, settings), dependencies=[Depends(principal)])
-    router.include_router(observability_router(db), dependencies=[Depends(principal)])
+    router.include_router(
+        observability_router(db, settings.platform_operator_ids),
+        dependencies=[Depends(principal)],
+    )
     app.include_router(router)
     review_assets = Path(__file__).resolve().parents[2] / "apps/web/dist"
     if review_assets.is_dir():

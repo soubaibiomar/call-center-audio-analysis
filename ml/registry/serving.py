@@ -25,6 +25,7 @@ class ModelRef:
     version: str
     sha256: str
     directory: Path
+    filename: str = "model.safetensors"  # "model.bin" once converted for CTranslate2
 
 
 @dataclass
@@ -34,7 +35,7 @@ class Loaded:
 
 
 def verify(ref: ModelRef) -> None:
-    path = ref.directory / "model.safetensors"
+    path = ref.directory / ref.filename
     try:
         with path.open("rb") as stream:
             actual = hashlib.file_digest(stream, "sha256").hexdigest()
@@ -73,7 +74,7 @@ class ModelSlot:
     max_challenger_errors: int = 3
     timings: dict[str, float] = field(default_factory=dict)
 
-    def _open(self, ref: ModelRef) -> Loaded:
+    def open(self, ref: ModelRef) -> Loaded:
         verify(ref)
         try:
             engine = self.load(ref.directory)
@@ -87,7 +88,7 @@ class ModelSlot:
     def activate(self, ref: ModelRef) -> None:
         """Swap only after the new model was verified, loaded and checked."""
         start = time.perf_counter()
-        loaded = self._open(ref)
+        loaded = self.open(ref)
         self.previous = self.champion.ref if self.champion else None
         self.champion = loaded
         self.stop_challenger()
@@ -97,7 +98,7 @@ class ModelSlot:
         if self.previous is None:
             raise ModelLoadError("there is no previous model to restore")
         start = time.perf_counter()
-        restored = self._open(self.previous)
+        restored = self.open(self.previous)
         self.champion, self.previous = restored, None
         self.stop_challenger()
         self.timings["rollback"] = time.perf_counter() - start
@@ -108,13 +109,16 @@ class ModelSlot:
             raise ModelLoadError("a challenger needs a champion to fall back to")
         if mode == "canary" and not 1 <= percent <= 50:
             raise ValueError("a canary takes between 1 and 50 percent of calls")
-        self.challenger = self._open(ref)
+        self.challenger = self.open(ref)
         self.mode, self.percent, self.challenger_errors = mode, percent, 0
 
     def stop_challenger(self) -> None:
         self.challenger, self.mode, self.percent = None, "off", 0
 
-    def _challenger_failed(self) -> None:
+    def selects_challenger(self, call_id: str) -> bool:
+        return self.mode == "canary" and in_canary(call_id, self.percent)
+
+    def challenger_failed(self) -> None:
         self.challenger_errors += 1
         if self.challenger_errors >= self.max_challenger_errors:
             self.stop_challenger()
@@ -123,12 +127,12 @@ class ModelSlot:
         if self.champion is None:
             raise ModelLoadError("no model is active")
         champion, challenger = self.champion, self.challenger
-        if challenger and self.mode == "canary" and in_canary(call_id, self.percent):
+        if challenger and self.selects_challenger(call_id):
             try:
                 text = challenger.engine.transcribe(audio, language)
                 return Result(text, challenger.ref.version)
             except Exception:  # a canary must never lose the call
-                self._challenger_failed()
+                self.challenger_failed()
                 text = champion.engine.transcribe(audio, language)
                 return Result(text, champion.ref.version, fell_back=True)
         result = Result(champion.engine.transcribe(audio, language), champion.ref.version)
@@ -136,5 +140,5 @@ class ModelSlot:
             try:
                 result.shadow_text = challenger.engine.transcribe(audio, language)
             except Exception:  # the caller already has the champion's answer
-                self._challenger_failed()
+                self.challenger_failed()
         return result
