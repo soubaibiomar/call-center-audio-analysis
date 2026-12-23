@@ -52,3 +52,6 @@ docs/superpowers/
 # Secrets
 .secrets.baseline
 .local/
+
+# Local agent tooling
+.serena/
