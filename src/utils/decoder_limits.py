@@ -1,7 +1,7 @@
 """OS resource limits for the disposable decoder process, not the application."""
 
 import importlib
-import os
+import sys
 
 _job_handle: int | None = None
 
@@ -9,7 +9,7 @@ _job_handle: int | None = None
 def apply_decoder_limits(memory_bytes: int = 1024 * 1024 * 1024) -> None:
     """Fail closed when process resource limits cannot be installed."""
     global _job_handle
-    if os.name != "nt":
+    if sys.platform != "win32":  # mypy narrows on sys.platform, not on os.name
         resource = importlib.import_module("resource")
 
         resource.setrlimit(resource.RLIMIT_AS, (memory_bytes, memory_bytes))
