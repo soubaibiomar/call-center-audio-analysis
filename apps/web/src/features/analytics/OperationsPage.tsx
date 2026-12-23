@@ -15,6 +15,7 @@ import type {
     MetricValue,
 } from "../../lib/api/generated";
 import { useApiQuery } from "../../lib/api/queries";
+import { reveal, revealChildren, settle } from "../../lib/motion";
 import {
     Empty,
     Heading,
@@ -189,7 +190,11 @@ function DrillDown({
         "AnalyticsCallPage",
     );
     return (
-        <section className="panel drill-panel" aria-labelledby="drill-title">
+        <section
+            ref={settle}
+            className="panel drill-panel"
+            aria-labelledby="drill-title"
+        >
             <div className="section-title">
                 <h2 id="drill-title">{drill.title}</h2>
                 <button className="secondary-button compact" onClick={close}>
@@ -439,7 +444,7 @@ export function OperationsPage() {
                             instead of showing 0%.
                         </Empty>
                     ) : null}
-                    <div className="kpi-grid">
+                    <div ref={revealChildren} className="kpi-grid">
                         {KPIS.flatMap(({ id, segment }) => {
                             const kpi = m[id];
                             return kpi
@@ -459,7 +464,10 @@ export function OperationsPage() {
                                 : [];
                         })}
                     </div>
-                    <section className="panel chart-panel trend-panel">
+                    <section
+                        ref={reveal}
+                        className="panel chart-panel trend-panel"
+                    >
                         <p className="eyebrow">
                             {data.bucket === "day" ? "DAILY" : "WEEKLY"} · UTC ·
                             PERCENT OF EACH DENOMINATOR
@@ -503,23 +511,23 @@ export function OperationsPage() {
                                 <LineChart data={points} accessibilityLayer>
                                     <CartesianGrid
                                         vertical={false}
-                                        stroke="#E4E8E1"
+                                        stroke="var(--chart-grid)"
                                     />
                                     <XAxis
                                         dataKey="bucket"
                                         tickFormatter={(d) =>
                                             String(d).slice(5)
                                         }
-                                        stroke="#56645D"
-                                        tick={{ fontSize: 11 }}
+                                        stroke="var(--chart-axis)"
+                                        tick={{ fontSize: 12, fill: "var(--chart-tick)" }}
                                         minTickGap={24}
                                     />
                                     <YAxis
                                         domain={[0, 100]}
                                         unit="%"
                                         width={42}
-                                        stroke="#56645D"
-                                        tick={{ fontSize: 11 }}
+                                        stroke="var(--chart-axis)"
+                                        tick={{ fontSize: 12, fill: "var(--chart-tick)" }}
                                     />
                                     {SERIES.map((s) => (
                                         <Line

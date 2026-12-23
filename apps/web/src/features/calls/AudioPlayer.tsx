@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import WaveSurfer from "wavesurfer.js";
 import type { Report } from "../../lib/api/generated";
+import { reveal } from "../../lib/motion";
 import { safeSeek, timeLabel } from "../workspace/shared";
 
 export function buildWebVtt(
@@ -77,9 +78,9 @@ export function AudioPlayer({
         const wave = WaveSurfer.create({
             container: container.current,
             media,
-            waveColor: "#BBCBBD",
-            progressColor: "#1D5B49",
-            cursorColor: "#1D5B49",
+            waveColor: "#64748b",
+            progressColor: "#14b8a6",
+            cursorColor: "#5eead4",
             height: 72,
             interact: true,
         });
@@ -131,7 +132,7 @@ export function AudioPlayer({
         onFileSelected?.(candidate);
     }
     return (
-        <section className="panel audio-panel">
+        <section ref={reveal} className="panel audio-panel glass-chrome">
             <div className="section-title">
                 <div>
                     <p className="eyebrow">PRIVATE LOCAL PLAYBACK</p>
@@ -158,7 +159,9 @@ export function AudioPlayer({
                     onChange={(event) => choose(event.target.files?.[0])}
                 />
             </label>
-            <div ref={container} aria-hidden="true" />
+            <div className="audio-wave-surface">
+                <div ref={container} aria-hidden="true" />
+            </div>
             <audio
                 ref={audioRef}
                 controls

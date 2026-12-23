@@ -1,0 +1,154 @@
+/* Shared 90/10 Crisp-Glass design tokens for workspace and review-ui.
+ * 90%: solid matte surfaces, canvas -> panel -> elevated, plus recessed fields. Never blurred.
+ * 10%: .glass-chrome, for floating or sticky chrome only (header, dialogs, sticky player).
+ */
+
+:root {
+    color-scheme: dark;
+
+    /* Solid matte surfaces */
+    --bg-canvas: #0c1017;
+    --surface-panel: #131923;
+    --surface-elevated: #1a2230;
+    --surface-hover: #222c3b;
+    --surface-recessed: #0e131b;
+
+    /* Structure is decorative; controls need 3:1 against every surface (WCAG 1.4.11). */
+    --border-subtle: #253041;
+    --border-strong: #36465e;
+    --border-control: #64748b;
+
+    --text-primary: #f1f5f9;
+    --text-secondary: #9fb0c7;
+    --accent-primary: #14b8a6;
+    --accent-hover: #2dd4bf;
+
+    /* Floating glass chrome */
+    --glass-chrome-bg: rgba(19, 25, 35, 0.82);
+    --glass-chrome-bg-fallback: #131923;
+    --glass-chrome-blur: blur(12px) saturate(1.2);
+    --glass-chrome-border: rgba(241, 245, 249, 0.12);
+    --glass-shadow:
+        0 8px 24px rgb(0 0 0 / 0.32), inset 0 1px 0 rgb(241 245 249 / 0.12);
+
+    /* Names used by the feature stylesheets */
+    --reading-surface-bg: var(--surface-panel);
+    --reading-surface-elevated: var(--surface-elevated);
+    --reading-surface-subtle: var(--surface-recessed);
+    --reading-surface-border: var(--border-subtle);
+    --reading-surface-edge: none;
+    /* Transparent shadows, not "none": they are combined with others in one list. */
+    --control-highlight: 0 0 #0000;
+    --control-highlight-accent: 0 0 #0000;
+    --control-lift: 0 4px 12px rgb(0 0 0 / 0.3);
+    --border: var(--border-subtle);
+
+    /* Typography */
+    --ink: var(--text-primary);
+    --ink-secondary: #cbd5e1;
+    --muted: var(--text-secondary);
+    --ink-on-accent: #051614;
+
+    /* Accents (legacy names keep tests/e2e/ui_release.mjs compatible) */
+    --green: var(--accent-primary);
+    --green-hover: var(--accent-hover);
+    --color-forest: var(--accent-primary);
+    --lime: #5eead4;
+    --soft: #133238;
+    --soft-strong: #133f42;
+    --soft-border: #1c6b66;
+    --focus-ring: #5eead4;
+
+    /* Semantic statuses: opaque tints, text >= 4.5:1 */
+    --positive-bg: #133238;
+    --positive-fg: #5eead4;
+    --positive-border: #1c6b66;
+
+    --neutral-bg: #222c3a;
+    --neutral-fg: #cbd5e1;
+    --neutral-border: #3b4a60;
+
+    --caution-bg: #312f23;
+    --caution-fg: #fcd34d;
+    --caution-border: #6b5a25;
+
+    --danger-bg: #31242d;
+    --danger-bg-hover: #462d36;
+    --danger-fg: #fca5a5;
+    --danger-border: #7a3f47;
+
+    --info-bg: #10202c;
+    --info-fg: #bae6fd;
+    --info-border: #245069;
+
+    /* Charts */
+    --chart-grid: var(--border-strong);
+    --chart-axis: var(--text-secondary);
+    --chart-tick: #cbd5e1;
+
+    /* Subtle motion timings */
+    --motion-fast: 150ms;
+    --motion-base: 220ms;
+    --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    /* Radii */
+    --radius-chrome: 22px;
+    --radius-panel: 20px;
+    --radius-control: 12px;
+    --radius-pill: 999px;
+}
+
+html,
+body {
+    background-color: var(--bg-canvas);
+    color: var(--ink);
+}
+
+/* Floating or sticky chrome only. Data surfaces must stay solid. */
+.glass-chrome {
+    background-color: var(--glass-chrome-bg-fallback);
+    border: 1px solid var(--glass-chrome-border);
+    box-shadow: var(--glass-shadow);
+}
+
+@supports (backdrop-filter: blur(0)) {
+    .glass-chrome {
+        background-color: var(--glass-chrome-bg);
+        -webkit-backdrop-filter: var(--glass-chrome-blur);
+        backdrop-filter: var(--glass-chrome-blur);
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .glass-chrome {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background-color: var(--glass-chrome-bg-fallback);
+    }
+}
+
+@media (prefers-contrast: more) {
+    :root {
+        --border-subtle: #7b8ba3;
+        --border-strong: #9fb0c7;
+        --border-control: #cbd5e1;
+        --text-secondary: #cbd5e1;
+    }
+
+    .glass-chrome {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background-color: var(--glass-chrome-bg-fallback);
+        border-color: var(--border-strong);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

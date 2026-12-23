@@ -16,13 +16,14 @@
     display: grid;
     gap: 8px;
     font-weight: 600;
+    color: var(--ink-secondary);
 }
 .live-form select {
     padding: 12px;
-    border: 1px solid #c8d1ca;
-    border-radius: 12px;
-    background: #fff;
-    color: #182820;
+    border: 1px solid var(--border-control);
+    border-radius: var(--radius-control);
+    background: var(--reading-surface-subtle);
+    color: var(--ink);
     font: inherit;
     width: 100%;
 }
@@ -34,7 +35,7 @@
 .live-form input[type="checkbox"] {
     width: 18px;
     height: 18px;
-    accent-color: #1d5b49;
+    accent-color: var(--green);
     flex-shrink: 0;
 }
 .live-id {
@@ -46,13 +47,17 @@
     gap: 10px 24px;
     padding: 16px 0;
 }
+.live-stats dt {
+    color: var(--muted);
+}
 .live-stats dd {
     margin: 0;
     font-weight: 600;
+    color: var(--ink);
 }
 .live-participants .pill.positive {
-    background: #eaf3e8;
-    color: #1d5b49;
+    background: var(--positive-bg);
+    color: var(--positive-fg);
 }
 @media (max-width: 760px) {
     .live-intro,
@@ -66,7 +71,7 @@
 
 .incremental-row {
     padding: 18px 0;
-    border-bottom: 1px solid #e1e6df;
+    border-bottom: 1px solid var(--border);
 }
 .incremental-row .section-title {
     margin-bottom: 8px;
@@ -74,14 +79,15 @@
 .incremental-row .revision-text {
     min-height: 1.5em;
     overflow-wrap: anywhere;
+    color: var(--ink);
 }
 .incremental-row.final .pill.positive {
-    background: #eaf3e8;
-    color: #1d5b49;
+    background: var(--positive-bg);
+    color: var(--positive-fg);
 }
 .incremental-row.failed {
-    border-left: 3px solid #a46b17;
-    padding-left: 12px;
+    border-inline-start: 3px solid var(--caution-fg);
+    padding-inline-start: 12px;
 }
 
 /* STEP_27 private agent-assist side panel: suggestions must never look like sent messages. */
@@ -96,7 +102,7 @@
     display: grid;
     gap: 14px;
     position: sticky;
-    top: 16px;
+    top: 102px;
 }
 .assist-panel .section-title {
     margin-bottom: 0;
@@ -111,11 +117,12 @@
     gap: 10px;
     font-weight: 600;
     font-size: 0.85rem;
+    color: var(--ink-secondary);
 }
 .assist-panel input[type="checkbox"] {
     width: 18px;
     height: 18px;
-    accent-color: #1d5b49;
+    accent-color: var(--green);
     flex-shrink: 0;
 }
 .assist-status {
@@ -125,28 +132,29 @@
     gap: 12px;
     min-height: 1.5em;
     font-size: 0.8rem;
-    color: #56645d;
+    color: var(--muted);
 }
 .assist-cards {
     display: grid;
     gap: 12px;
 }
 .assist-card {
-    border: 1px dashed #b9c8bc;
-    border-radius: 18px;
+    border: 1px dashed var(--border-control);
+    border-radius: 16px;
     padding: 16px;
-    background: #fafbf8;
+    background: var(--reading-surface-subtle);
+    box-shadow: var(--reading-surface-edge);
     display: grid;
     gap: 10px;
 }
 .assist-card.approval {
-    border-color: #d9a85a;
-    background: #fffaf0;
+    border-color: var(--caution-border);
+    background: var(--caution-bg);
 }
 .assist-card.abstained {
     border-style: solid;
-    border-color: #ecd7ae;
-    background: #fffdf7;
+    border-color: var(--caution-border);
+    background: var(--caution-bg);
 }
 .assist-card p {
     margin: 0;
@@ -157,27 +165,27 @@
     gap: 8px;
 }
 .assist-text {
-    font-size: 0.95rem;
+    font-size: 0.94rem;
     line-height: 1.55;
-    color: #182820;
+    color: var(--ink);
     overflow-wrap: anywhere;
 }
 .assist-citation {
-    border-left: 3px solid #1d5b49;
-    padding-left: 12px;
+    border-inline-start: 3px solid var(--green);
+    padding-inline-start: 12px;
     font-size: 0.78rem;
-    color: #34463c;
+    color: var(--ink-secondary);
     display: grid;
     gap: 6px;
 }
 .assist-citation summary {
     cursor: pointer;
-    color: #1d5b49;
+    color: var(--green);
     font-weight: 600;
 }
 .assist-citation blockquote {
     margin: 8px 0;
-    color: #34463c;
+    color: var(--ink-secondary);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
@@ -196,31 +204,32 @@
     padding: 6px 14px;
 }
 .assist-rating [aria-pressed="true"] {
-    background: #e7f4dc;
-    border-color: #1d5b49;
-    color: #1d5b49;
+    background: var(--soft);
+    border-color: var(--green);
+    color: var(--lime);
 }
 .assist-meta {
-    font-size: 0.7rem;
+    font-size: 0.72rem;
 }
 .assist-draft {
     display: grid;
     gap: 8px;
     font-weight: 600;
     font-size: 0.82rem;
+    color: var(--ink-secondary);
 }
 .assist-draft textarea {
     font: inherit;
     font-weight: 400;
     padding: 12px;
-    border: 1px solid #c8d1ca;
+    border: 1px solid var(--border-control);
     border-radius: 14px;
-    background: #fff;
-    color: #182820;
+    background: var(--reading-surface-subtle);
+    color: var(--ink);
     resize: vertical;
 }
 .assist-draft textarea:focus-visible {
-    outline: 3px solid #1d5b49;
+    outline: 3px solid var(--focus-ring);
     outline-offset: 2px;
 }
 @media (max-width: 1100px) {
@@ -275,14 +284,14 @@ fieldset.assist-rating legend {
     gap: 12px;
 }
 .latency-cards section {
-    border: 1px solid #eceee8;
-    border-radius: 18px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
     padding: 16px;
-    background: #fafbf8;
+    background: var(--reading-surface-subtle);
 }
 .latency-cards h3 {
     font-size: 0.8rem;
-    color: #56645d;
+    color: var(--muted);
     font-weight: 600;
     margin: 0 0 8px;
 }
@@ -291,11 +300,12 @@ fieldset.assist-rating legend {
     font-weight: 600;
     letter-spacing: -0.02em;
     margin: 0 0 6px;
+    color: var(--ink);
 }
 .latency-figure small {
     font-size: 0.72rem;
     font-weight: 500;
-    color: #56645d;
+    color: var(--muted);
 }
 .latency-cards .field-hint {
     margin-top: 6px;

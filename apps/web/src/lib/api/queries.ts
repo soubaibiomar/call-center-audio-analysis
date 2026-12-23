@@ -13,7 +13,7 @@ export function useApiQuery<T>(
     path: string,
     schema: string,
     enabled = true,
-    interval?: number,
+    interval?: number | ((data: T | undefined) => number | false),
     stable = false,
 ) {
     const { accessToken, generation } = useSession();
@@ -28,6 +28,9 @@ export function useApiQuery<T>(
         staleTime: stable ? Infinity : 10000,
         refetchOnWindowFocus: !stable,
         retry: false,
-        refetchInterval: interval ?? false,
+        refetchInterval:
+            typeof interval === "function"
+                ? (query) => interval(query.state.data)
+                : (interval ?? false),
     });
 }

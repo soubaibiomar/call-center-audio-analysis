@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { ApiError, getHealth, getIdentity } from "./client";
+import { ApiError, getHealth, getIdentity, uploadRecording } from "./client";
 
 const identity = {
     tenant_id: "00000000-0000-4000-8000-000000000001",
@@ -96,5 +96,22 @@ describe("same-origin API boundary", () => {
         await expect(
             getHealth("/health", controller.signal),
         ).rejects.toMatchObject({ name: "AbortError" });
+    });
+    it("never uploads without a token or after cancellation", async () => {
+        const request = vi.fn();
+        vi.stubGlobal("XMLHttpRequest", request);
+        const upload = {
+            file: new File(["RIFF"], "call.wav"),
+            idempotencyKey: "key",
+        };
+        await expect(uploadRecording("", upload)).rejects.toMatchObject({
+            status: 401,
+        });
+        await expect(
+            uploadRecording("synthetic-token", upload, {
+                signal: AbortSignal.abort(),
+            }),
+        ).rejects.toMatchObject({ name: "AbortError" });
+        expect(request).not.toHaveBeenCalled();
     });
 });

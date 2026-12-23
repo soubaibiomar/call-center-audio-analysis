@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { UploadSimple } from "@phosphor-icons/react";
 import { useApiQuery } from "../../lib/api/queries";
 import type { CallPage } from "../../lib/api/generated";
 import {
@@ -9,6 +10,7 @@ import {
     QueryProblem,
     Status,
 } from "../workspace/shared";
+import { UploadDialog, UploadedJob } from "./UploadRecording";
 
 export function CallsPage() {
     const [status, setStatus] = useState("");
@@ -29,6 +31,17 @@ export function CallsPage() {
         `/api/v1/calls?${parameters}`,
         "CallPage",
     );
+    const [uploading, setUploading] = useState(false);
+    const [jobs, setJobs] = useState<string[]>([]);
+    const uploadButton = useRef<HTMLButtonElement>(null);
+    const { refetch } = calls;
+    const refresh = useCallback(() => {
+        void refetch();
+    }, [refetch]);
+    const closeUpload = useCallback(() => {
+        setUploading(false);
+        uploadButton.current?.focus();
+    }, []);
     function order(column: string) {
         setSort(column);
         setDirection(sort === column && direction === "desc" ? "asc" : "desc");
@@ -45,17 +58,48 @@ export function CallsPage() {
                         <p className="eyebrow">RECORDING LIBRARY</p>
                         <h2>Your calls</h2>
                     </div>
-                    <button
-                        className="secondary-button"
-                        onClick={() => {
-                            void calls.refetch();
-                        }}
-                    >
-                        {calls.isFetching
-                            ? "Refreshing calls…"
-                            : "Refresh calls"}
-                    </button>
+                    <div className="section-actions">
+                        <button className="secondary-button" onClick={refresh}>
+                            {calls.isFetching
+                                ? "Refreshing calls…"
+                                : "Refresh calls"}
+                        </button>
+                        <button
+                            ref={uploadButton}
+                            className="button"
+                            aria-haspopup="dialog"
+                            onClick={() => setUploading(true)}
+                        >
+                            <UploadSimple
+                                size={18}
+                                weight="bold"
+                                aria-hidden="true"
+                            />
+                            Upload recording
+                        </button>
+                    </div>
                 </div>
+                {uploading && (
+                    <UploadDialog
+                        onClose={closeUpload}
+                        onAccepted={(id) =>
+                            setJobs((ids) =>
+                                ids.includes(id) ? ids : [...ids, id],
+                            )
+                        }
+                    />
+                )}
+                {jobs.map((id) => (
+                    <UploadedJob
+                        key={id}
+                        id={id}
+                        onFinished={refresh}
+                        onDismiss={() => {
+                            setJobs((ids) => ids.filter((x) => x !== id));
+                            uploadButton.current?.focus();
+                        }}
+                    />
+                ))}
                 <form
                     className="filter-row"
                     onSubmit={(event) => {

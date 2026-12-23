@@ -1,4 +1,4 @@
-/* STEP_30 coaching: neutral status badges, evidence-first cards, no celebratory effects. */
+/* STEP_30 coaching: dark acoustic-studio Editorial Glass tokens, evidence-first cards. */
 .coaching-form {
     padding: 22px 24px;
     margin-bottom: 20px;
@@ -28,7 +28,7 @@
     gap: 6px;
     font-size: 0.74rem;
     font-weight: 600;
-    color: #56645d;
+    color: var(--muted);
 }
 .coaching-fields label {
     flex: 1 1 160px;
@@ -45,10 +45,10 @@
     font-size: 0.82rem;
     font-weight: 400;
     padding: 9px 12px;
-    border: 1px solid #c8d1ca;
-    border-radius: 12px;
-    background: #fff;
-    color: #182820;
+    border: 1px solid var(--border-control);
+    border-radius: var(--radius-control);
+    background: var(--reading-surface-subtle);
+    color: var(--ink);
 }
 .coaching-layout {
     display: grid;
@@ -76,17 +76,17 @@
     display: grid;
     gap: 4px;
     padding: 12px;
-    border: 1px solid #eceee8;
-    border-radius: 16px;
-    background: #fff;
-    color: #182820;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--reading-surface-subtle);
+    color: var(--ink);
     font: inherit;
     font-size: 0.8rem;
     cursor: pointer;
 }
 .plan-link[aria-current="true"] {
-    border-color: #1d5b49;
-    background: #f3f8ef;
+    border-color: var(--green);
+    background: var(--soft);
 }
 .plan-link .pill {
     justify-self: start;
@@ -111,9 +111,9 @@
     margin: 4px 0;
 }
 .caution-note {
-    border: 0;
-    background: #fff4e0;
-    color: #6f4513;
+    border: 1px solid var(--caution-border);
+    background: var(--caution-bg);
+    color: var(--caution-fg);
     padding: 10px 14px;
     border-radius: 12px;
 }
@@ -121,10 +121,10 @@
     padding: 18px 22px;
     display: grid;
     gap: 10px;
-    border-left: 4px solid #cbd8c5;
+    border-inline-start: 4px solid var(--border-strong);
 }
 .theme-card.improvement {
-    border-left-color: #1d5b49;
+    border-inline-start-color: var(--green);
 }
 .theme-card h3 {
     margin: 0;
@@ -150,7 +150,7 @@
     cursor: pointer;
     font-size: 0.78rem;
     font-weight: 600;
-    color: #1d5b49;
+    color: var(--green);
 }
 .theme-evidence ul {
     margin: 8px 0 0;
@@ -194,16 +194,17 @@
     flex-wrap: wrap;
     gap: 4px;
     padding: 4px;
-    border: 1px solid #e4e8e1;
-    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--reading-surface-subtle);
+    border-radius: var(--radius-pill);
     margin: 0;
     min-width: 0;
 }
 .coaching-form .segmented button {
     border: 0;
     background: transparent;
-    color: #34463c;
-    border-radius: 999px;
+    color: var(--ink-secondary);
+    border-radius: var(--radius-pill);
     padding: 6px 14px;
     font-size: 0.78rem;
     font-weight: 600;
@@ -211,8 +212,8 @@
     cursor: pointer;
 }
 .coaching-form .segmented button[aria-pressed="true"] {
-    background: #1d5b49;
-    color: #fff;
+    background: var(--green);
+    color: var(--ink-on-accent);
 }
 .plan-detail .compact,
 .theme-card .compact {
@@ -220,9 +221,9 @@
     padding: 6px 14px;
 }
 .pill.hypothesis {
-    background: #ffffff;
-    border: 1px dashed #56645d;
-    color: #3d4a43;
+    background: var(--reading-surface-subtle);
+    border: 1px dashed var(--muted);
+    color: var(--ink-secondary);
 }
 /* STEP_31 coaching quality review */
 .queue-title,
@@ -254,16 +255,16 @@
 .eval-evidence h3 {
     font-size: 0.85rem;
     margin: 6px 0;
-    color: #56645d;
+    color: var(--muted);
 }
 .eval-evidence details {
-    border-top: 1px solid #ecede8;
+    border-top: 1px solid var(--border);
     padding: 8px 0;
 }
 .eval-evidence summary {
     cursor: pointer;
     font-weight: 600;
-    color: #1d5b49;
+    color: var(--green);
 }
 .eval-evidence table {
     font-size: 0.78rem;
@@ -273,10 +274,11 @@
     margin: 0;
     padding-left: 18px;
     font-size: 0.78rem;
-    color: #3d4a43;
+    color: var(--ink-secondary);
 }
 .rubric-row {
-    border: 1px solid #ecede8;
+    border: 1px solid var(--border);
+    background: var(--reading-surface-subtle);
     border-radius: 12px;
     padding: 8px 12px;
     margin: 0;
@@ -285,6 +287,7 @@
     font-weight: 600;
     font-size: 0.85rem;
     padding: 0 4px;
+    color: var(--ink);
 }
 .rubric-row legend .field-hint {
     display: block;
@@ -301,10 +304,12 @@
     align-items: center;
     gap: 6px;
     font-size: 0.85rem;
+    color: var(--ink-secondary);
 }
 .anchors {
     margin: 4px 0 0;
     font-size: 0.72rem;
+    color: var(--muted);
 }
 .claim-counts {
     display: grid;
@@ -323,6 +328,7 @@
     font-weight: 600;
     font-size: 0.85rem;
     margin-bottom: 4px;
+    color: var(--ink);
 }
 .eval-caveats {
     margin: 0 0 14px;
@@ -352,13 +358,14 @@
 }
 .arm-stats dt {
     font-size: 0.72rem;
-    color: #56645d;
+    color: var(--muted);
 }
 .arm-stats dd {
     margin: 2px 0 0;
     font-size: 1.35rem;
     font-weight: 600;
     letter-spacing: -0.02em;
+    color: var(--ink);
 }
 .agreement-panel h3,
 .agreement-panel h4 {
@@ -422,10 +429,10 @@
     width: 100%;
 }
 .eval-form .segmented button {
-    border: 1px solid #c8d1ca;
-    background: #fff;
-    color: #34463c;
-    border-radius: 999px;
+    border: 1px solid var(--border-control);
+    background: var(--reading-surface-subtle);
+    color: var(--ink-secondary);
+    border-radius: var(--radius-pill);
     padding: 6px 18px;
     min-height: 34px;
     font-size: 0.8rem;
@@ -433,9 +440,9 @@
     cursor: pointer;
 }
 .eval-form .segmented button[aria-pressed="true"] {
-    background: #1d5b49;
-    border-color: #1d5b49;
-    color: #fff;
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--ink-on-accent);
 }
 .eval-arm {
     padding: 20px 22px;

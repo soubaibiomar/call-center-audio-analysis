@@ -1,4 +1,4 @@
-/* STEP_32 annotation priorities: table plus neutral chips; amber only for "Uncertain" and caveats. */
+/* STEP_32 annotation priorities: dark acoustic-studio Editorial Glass tokens. */
 .learning-form {
     display: flex;
     flex-wrap: wrap;
@@ -12,7 +12,7 @@
     gap: 6px;
     font-size: 0.74rem;
     font-weight: 600;
-    color: #56645d;
+    color: var(--muted);
     flex: 0 1 220px;
 }
 .learning-form input {
@@ -20,10 +20,10 @@
     font-size: 0.82rem;
     font-weight: 400;
     padding: 9px 12px;
-    border: 1px solid #c8d1ca;
-    border-radius: 12px;
-    background: #fff;
-    color: #182820;
+    border: 1px solid var(--border-control);
+    border-radius: var(--radius-control);
+    background: var(--reading-surface-subtle);
+    color: var(--ink);
 }
 .learning-form .field-hint {
     flex: 1 1 100%;
@@ -41,14 +41,14 @@
 }
 .learning-kpi dt {
     font-size: 0.74rem;
-    color: #56645d;
+    color: var(--muted);
 }
 .learning-kpi dd {
     margin: 4px 0 0;
     font-size: 1.6rem;
     font-weight: 600;
     letter-spacing: -0.02em;
-    color: #182820;
+    color: var(--ink);
 }
 .learning-kpi dd.kpi-note {
     margin: 6px 0 0;
@@ -59,8 +59,9 @@
     line-height: 1.6;
 }
 .learning-caveats {
-    background: #fff4e0;
-    color: #6f4513;
+    background: var(--caution-bg);
+    border: 1px solid var(--caution-border);
+    color: var(--caution-fg);
     border-radius: 12px;
     padding: 10px 14px;
     margin: 0 0 16px;
@@ -112,7 +113,7 @@
 }
 .queue-order strong {
     font-weight: 600;
-    color: #6f4513;
+    color: var(--caution-fg);
 }
 .row-date {
     display: block;
@@ -127,7 +128,7 @@
 .signal-values {
     display: block;
     font-size: 0.7rem;
-    color: #56645d;
+    color: var(--muted);
     line-height: 1.5;
 }
 .signal-chips {
@@ -139,12 +140,14 @@
     gap: 6px;
 }
 .signal-chips .pill {
-    background: #f1f3ee;
-    color: #34463c;
+    background: var(--neutral-bg);
+    color: var(--neutral-fg);
+    border-color: var(--neutral-border);
 }
 .signal-chips .pill.uncertain {
-    background: #fff4e0;
-    color: #6f4513;
+    background: var(--caution-bg);
+    color: var(--caution-fg);
+    border-color: var(--caution-border);
 }
 .learning-table .reasons {
     margin: 0;
@@ -160,7 +163,7 @@
 .learning-settings summary {
     cursor: pointer;
     font-weight: 600;
-    color: #1d5b49;
+    color: var(--green);
 }
 .learning-settings ul {
     margin: 10px 0 0;
@@ -186,16 +189,19 @@
     line-height: 1.6;
 }
 .dataset-table .pill {
-    background: #f1f3ee;
-    color: #34463c;
+    background: var(--neutral-bg);
+    color: var(--neutral-fg);
+    border-color: var(--neutral-border);
 }
 .dataset-table .pill.dataset-current {
-    background: #dff0d0;
-    color: #1d4a3b;
+    background: var(--positive-bg);
+    color: var(--positive-fg);
+    border-color: var(--positive-border);
 }
 .dataset-table .pill.dataset-expired {
-    background: #fff4e0;
-    color: #6f4513;
+    background: var(--caution-bg);
+    color: var(--caution-fg);
+    border-color: var(--caution-border);
 }
 /* STEP_34 training runs in Model lab. */
 .training-run {
@@ -220,12 +226,14 @@
     gap: 8px;
 }
 .training-status .pill {
-    background: #f1f3ee;
-    color: #34463c;
+    background: var(--neutral-bg);
+    color: var(--neutral-fg);
+    border-color: var(--neutral-border);
 }
 .training-status .pill.uncertain {
-    background: #fff4e0;
-    color: #6f4513;
+    background: var(--caution-bg);
+    color: var(--caution-fg);
+    border-color: var(--caution-border);
 }
 .training-facts {
     display: grid;
@@ -235,12 +243,13 @@
 }
 .training-facts dt {
     font-size: 0.72rem;
-    color: #56645d;
+    color: var(--muted);
 }
 .training-facts dd {
     margin: 2px 0 0;
     font-size: 0.82rem;
     overflow-wrap: anywhere;
+    color: var(--ink);
 }
 .training-run table caption:not(.sr-only) {
     text-align: left;
@@ -269,7 +278,6 @@
     .learning-summary dl {
         grid-template-columns: 1fr;
     }
-    /* Stack each ranked call as a card: one column of labelled cells. */
     .learning-table table,
     .learning-table tbody,
     .learning-table tr,
@@ -297,7 +305,7 @@
         display: block;
         font-size: 0.68rem;
         font-weight: 600;
-        color: #56645d;
+        color: var(--muted);
     }
 }
 
@@ -322,10 +330,10 @@
     font-size: 12px;
 }
 .decision-confirm {
-    border: 1px solid #d9dfd6;
-    border-radius: 12px;
-    background: #f6f6f3;
-    padding: 12px 14px;
+    border: 1px solid var(--border-control);
+    border-radius: 14px;
+    background: var(--reading-surface-subtle);
+    padding: 14px 16px;
     margin: 12px 0;
     display: grid;
     gap: 10px;
@@ -333,11 +341,21 @@
 .decision-confirm legend {
     font-weight: 600;
     padding: 0 4px;
+    color: var(--ink);
 }
 .decision-confirm label {
     display: grid;
     gap: 4px;
     font-size: 13px;
+    color: var(--ink-secondary);
+}
+.decision-confirm textarea,
+.decision-confirm input {
+    border: 1px solid var(--border-control);
+    border-radius: 10px;
+    background: var(--reading-surface-bg);
+    color: var(--ink);
+    padding: 8px 10px;
 }
 .decision-confirm textarea {
     min-height: 64px;
@@ -349,7 +367,7 @@
     margin: 10px 0 0;
     padding-left: 18px;
     font-size: 13px;
-    color: #56645d;
+    color: var(--muted);
 }
 .audit-trail {
     font-size: 13px;
@@ -358,12 +376,14 @@
     gap: 6px;
 }
 .deployment .pill.uncertain {
-    background: #fff4e0;
-    color: #6f4513;
+    background: var(--caution-bg);
+    color: var(--caution-fg);
+    border-color: var(--caution-border);
 }
 .deployment .pill.failed {
-    background: #fbe9e4;
-    color: #8a2f1c;
+    background: var(--danger-bg);
+    color: var(--danger-fg);
+    border-color: var(--danger-border);
 }
 
 /* STEP_37 learning status per family. */
@@ -372,6 +392,7 @@
     font-weight: 400;
     font-size: 12px;
     margin-top: 2px;
+    color: var(--muted);
 }
 .families-table th,
 .families-table td {
@@ -379,7 +400,6 @@
     word-break: normal;
     vertical-align: top;
 }
-/* Seven columns: fixed shares, so labels wrap inside their column instead of overlapping. */
 .families-table thead th:nth-child(1) {
     width: 15%;
 }
@@ -406,6 +426,7 @@
     max-width: 100%;
 }
 .families-table .pill.uncertain {
-    background: #fff4e0;
-    color: #6f4513;
+    background: var(--caution-bg);
+    color: var(--caution-fg);
+    border-color: var(--caution-border);
 }

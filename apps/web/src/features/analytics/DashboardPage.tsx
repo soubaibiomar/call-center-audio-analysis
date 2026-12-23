@@ -12,6 +12,7 @@ import {
 } from "recharts";
 import type { Activity, CallPage, Dashboard } from "../../lib/api/generated";
 import { useApiQuery } from "../../lib/api/queries";
+import { revealChildren } from "../../lib/motion";
 import {
     Heading,
     Pending,
@@ -20,7 +21,7 @@ import {
     Empty,
 } from "../workspace/shared";
 
-const palette = ["#1D5B49", "#53865B", "#9BC77B", "#CBD8C5", "#737E71"];
+const palette = ["#2dd4bf", "#38bdf8", "#818cf8", "#cbd5e1", "#fcd34d"];
 export function DashboardPage() {
     const metrics = useApiQuery<Dashboard>("/api/v1/dashboard", "Dashboard");
     const activity = useApiQuery<Activity>(
@@ -46,7 +47,7 @@ export function DashboardPage() {
                 {data.scope === "tenant" ? "your tenant" : "your owned calls"} ·
                 Totals cover stored records; charts cover the last 30 UTC dates.
             </p>
-            <div className="metric-grid">
+            <div ref={revealChildren} className="metric-grid">
                 {[
                     ["Total calls", data.total_calls],
                     ["Completed", data.completed],
@@ -71,7 +72,7 @@ export function DashboardPage() {
             ) : !activity.data ? (
                 <Pending />
             ) : (
-                <div className="analytics-grid">
+                <div ref={revealChildren} className="analytics-grid">
                     <section className="panel chart-panel">
                         <p className="eyebrow">LAST 30 DAYS · UTC</p>
                         <h2>Call volume</h2>
@@ -86,26 +87,26 @@ export function DashboardPage() {
                                 >
                                     <CartesianGrid
                                         vertical={false}
-                                        stroke="#E4E8E1"
+                                        stroke="var(--chart-grid)"
                                     />
                                     <XAxis
                                         dataKey="date"
                                         tickFormatter={(date) =>
                                             String(date).slice(5)
                                         }
-                                        stroke="#56645D"
-                                        tick={{ fontSize: 11 }}
+                                        stroke="var(--chart-axis)"
+                                        tick={{ fontSize: 12, fill: "var(--chart-tick)" }}
                                         minTickGap={30}
                                     />
                                     <YAxis
                                         allowDecimals={false}
                                         width={30}
-                                        stroke="#56645D"
-                                        tick={{ fontSize: 11 }}
+                                        stroke="var(--chart-axis)"
+                                        tick={{ fontSize: 12, fill: "var(--chart-tick)" }}
                                     />
                                     <Line
                                         dataKey="calls"
-                                        stroke="#1D5B49"
+                                        stroke="#2dd4bf"
                                         strokeWidth={3}
                                         dot={false}
                                         isAnimationActive={false}

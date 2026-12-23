@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { reveal } from "../../lib/motion";
 
 type Vote = {
     reviewer_id: string;
@@ -35,7 +36,7 @@ const labels = [
     ["angry", "Angry"],
     ["sad", "Sad"],
     ["Unknown", "Uncertain / abstain"],
-];
+] as const;
 
 export function EmotionReview() {
     const [token, setToken] = useState(""),
@@ -213,7 +214,7 @@ export function EmotionReview() {
             <a className="skip" href="#review">
                 Skip to review
             </a>
-            <header>
+            <header className="glass-chrome">
                 <div className="brand">
                     Adaptive <span>Call Center Intelligence</span>
                 </div>
@@ -245,7 +246,7 @@ export function EmotionReview() {
                     </div>
                 </aside>
                 <main id="review">
-                    <div className="page-heading">
+                    <div ref={reveal} className="page-heading">
                         <div>
                             <p className="eyebrow">QUALITY & LEARNING</p>
                             <h1>
@@ -259,7 +260,7 @@ export function EmotionReview() {
                         </div>
                         <span className="pill">Emotion annotations</span>
                     </div>
-                    <section className="safeguard" id="safeguards">
+                    <section ref={reveal} className="safeguard" id="safeguards">
                         <strong>Research use · no automatic scoring</strong>
                         <p>
                             Corrections never overwrite model predictions or
@@ -279,7 +280,7 @@ export function EmotionReview() {
                         </div>
                     )}
                     {!identity ? (
-                        <section className="card access">
+                        <section ref={reveal} className="card access">
                             <p className="eyebrow">REVIEWER ACCESS</p>
                             <h2>Connect your reviewer account</h2>
                             <p>
@@ -517,7 +518,7 @@ export function EmotionReview() {
                                                         )}{" "}
                                                         · {v.label}
                                                         <br />
-                                                        <small>
+                                                        <small dir="auto">
                                                             {v.notes ||
                                                                 "No notes"}
                                                         </small>
@@ -526,7 +527,11 @@ export function EmotionReview() {
                                                 {item.adjudication_note && (
                                                     <p>
                                                         Adjudication:{" "}
-                                                        {item.adjudication_note}
+                                                        <bdi dir="auto">
+                                                            {
+                                                                item.adjudication_note
+                                                            }
+                                                        </bdi>
                                                     </p>
                                                 )}
                                             </section>
@@ -588,6 +593,7 @@ export function EmotionReview() {
                                                 </label>
                                                 <textarea
                                                     id="notes"
+                                                    dir="auto"
                                                     maxLength={2000}
                                                     value={notes}
                                                     onChange={(e) =>

@@ -1,4 +1,11 @@
-import { Suspense, useEffect, useRef, useState, type FormEvent } from "react";
+import {
+    Suspense,
+    useEffect,
+    useLayoutEffect,
+    useRef,
+    useState,
+    type FormEvent,
+} from "react";
 import {
     Link,
     NavLink,
@@ -28,6 +35,7 @@ import {
     Waveform,
 } from "@phosphor-icons/react";
 import { getHealth } from "../lib/api/client";
+import { reveal, revealChildren, settleMobileDrawer } from "../lib/motion";
 import { useSession } from "./auth";
 import { DataBoundary, Pending } from "../features/workspace/shared";
 import { lazyPage } from "./lazyPage";
@@ -250,6 +258,7 @@ function AppShell() {
     const { identity, clear } = useSession();
     const menu = useRef<HTMLButtonElement>(null);
     const heading = useRef<HTMLElement>(null);
+    const navigation = useRef<HTMLElement>(null);
     const title =
         routes.find((route) => route.path === location.pathname)?.name ??
         (location.pathname.startsWith("/reviews/")
@@ -269,6 +278,10 @@ function AppShell() {
         document.title = `${title} · Adaptive Call Center Intelligence`;
         heading.current?.focus();
     }, [location.pathname, title]);
+    useLayoutEffect(
+        () => (open ? settleMobileDrawer(navigation.current) : undefined),
+        [open],
+    );
     useEffect(() => {
         function escape(event: KeyboardEvent) {
             if (event.key === "Escape" && open) {
@@ -292,7 +305,7 @@ function AppShell() {
             >
                 Skip to content
             </a>
-            <header className="topbar">
+            <header className="topbar glass-chrome">
                 <Link className="brand" to="/health">
                     <span className="brand-mark" aria-hidden="true">
                         <Waveform size={25} weight="bold" />
@@ -352,6 +365,7 @@ function AppShell() {
                 </button>
             </header>
             <aside
+                ref={navigation}
                 id="workspace-navigation"
                 className={`sidebar ${open ? "is-open" : ""}`}
             >
@@ -503,7 +517,7 @@ function ConnectPage() {
                 title="A secure start to your day."
                 description="Connect with an enabled workspace identity to continue."
             />
-            <section className="panel connect-panel">
+            <section ref={reveal} className="panel connect-panel">
                 <div className="feature-icon">
                     <LockKey size={28} aria-hidden="true" />
                 </div>
@@ -572,7 +586,7 @@ function PageHeading({
     description: string;
 }) {
     return (
-        <div className="page-heading">
+        <div ref={reveal} className="page-heading">
             <p className="eyebrow">{eyebrow}</p>
             <h1>{title}</h1>
             <p>{description}</p>
@@ -601,7 +615,7 @@ function HealthPage() {
                 title="A clear view of your workspace."
                 description="Check the services behind your call center before getting to work."
             />
-            <div className="status-grid">
+            <div ref={revealChildren} className="status-grid">
                 <StatusCard
                     title="API connection"
                     value={
@@ -659,7 +673,7 @@ function HealthPage() {
                     <OperationsMonitor />
                 </Suspense>
             ) : null}
-            <div className="health-grid">
+            <div ref={revealChildren} className="health-grid">
                 <section className="panel service-panel">
                     <div className="section-title">
                         <div>

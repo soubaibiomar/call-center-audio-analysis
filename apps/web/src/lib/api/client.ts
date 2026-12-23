@@ -106,6 +106,70 @@ export async function sendResource(
     }
 }
 
+export type RecordingUpload = {
+    file: File;
+    idempotencyKey: string;
+    callerId?: string;
+    department?: string;
+};
+
+/**
+ * POST /api/v1/jobs: stores the recording and queues its analysis (202 + JobStatus).
+ * XMLHttpRequest, because fetch cannot report how much of the body was sent.
+ */
+export function uploadRecording(
+    token: string,
+    { file, idempotencyKey, callerId, department }: RecordingUpload,
+    options: {
+        signal?: AbortSignal;
+        onProgress?: (fraction: number) => void;
+    } = {},
+): Promise<unknown> {
+    if (!token) return Promise.reject(new ApiError(401));
+    const body = new FormData();
+    // The API ignores the name; the original one can identify a customer.
+    const extension = /\.[a-z0-9]+$/i.exec(file.name)?.[0].toLowerCase() ?? "";
+    body.append("audio", file, `recording${extension}`);
+    body.append("queue", "cpu");
+    if (callerId) body.append("caller_id", callerId);
+    if (department) body.append("department", department);
+    const { signal, onProgress } = options;
+    return new Promise((resolve, reject) => {
+        const cancelled = () => new DOMException("Aborted", "AbortError");
+        if (signal?.aborted) {
+            reject(cancelled());
+            return;
+        }
+        const request = new XMLHttpRequest();
+        const abort = () => request.abort();
+        request.open("POST", "/api/v1/jobs");
+        request.setRequestHeader("Authorization", `Bearer ${token}`);
+        request.setRequestHeader("Idempotency-Key", idempotencyKey);
+        request.timeout = 300000;
+        request.upload.onprogress = (event) => {
+            if (event.lengthComputable && event.total > 0)
+                onProgress?.(event.loaded / event.total);
+        };
+        request.onload = () => {
+            if (request.status < 200 || request.status > 299) {
+                reject(new ApiError(request.status));
+                return;
+            }
+            try {
+                resolve(JSON.parse(request.responseText));
+            } catch {
+                reject(new ApiError(502));
+            }
+        };
+        request.onerror = () => reject(new ApiError(0));
+        request.ontimeout = () => reject(new ApiError(0));
+        request.onabort = () => reject(cancelled());
+        request.onloadend = () => signal?.removeEventListener("abort", abort);
+        signal?.addEventListener("abort", abort);
+        request.send(body);
+    });
+}
+
 function object(value: unknown): value is Record<string, unknown> {
     return typeof value === "object" && value !== null && !Array.isArray(value);
 }

@@ -262,29 +262,37 @@ function Run({ run }: { run: TrainingRunView }) {
             >
                 <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={points} accessibilityLayer>
-                        <CartesianGrid vertical={false} stroke="#E4E8E1" />
+                        <CartesianGrid
+                            vertical={false}
+                            stroke="var(--chart-grid)"
+                        />
                         <XAxis
                             dataKey="epoch"
                             type="number"
                             domain={[0, "dataMax"]}
                             allowDecimals={false}
-                            stroke="#56645D"
-                            tick={{ fontSize: 11 }}
+                            stroke="var(--chart-axis)"
+                            tick={{ fontSize: 12, fill: "var(--chart-tick)" }}
                         />
                         <YAxis
                             domain={[0, "auto"]}
                             width={42}
-                            stroke="#56645D"
-                            tick={{ fontSize: 11 }}
+                            stroke="var(--chart-axis)"
+                            tick={{ fontSize: 12, fill: "var(--chart-tick)" }}
                         />
                         <Tooltip
+                            contentStyle={{
+                                backgroundColor: "var(--surface-elevated)",
+                                borderColor: "var(--border-control)",
+                                color: "var(--text-primary)",
+                            }}
                             formatter={(value) => Number(value).toFixed(3)}
                             labelFormatter={(epoch) => `Epoch ${epoch}`}
                         />
                         <Line
                             dataKey="validation"
                             name="Validation loss"
-                            stroke="#1D5B49"
+                            stroke="#2dd4bf"
                             strokeWidth={2}
                             dot={{ r: 4 }}
                             isAnimationActive={false}

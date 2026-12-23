@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useApiQuery } from "../../lib/api/queries";
 import type { WorkspaceContext } from "../../lib/api/generated";
 import { ApiError } from "../../lib/api/client";
+import { reveal } from "../../lib/motion";
 
 export function Heading({
     title,
@@ -12,7 +13,7 @@ export function Heading({
     children: ReactNode;
 }) {
     return (
-        <div className="page-heading">
+        <div ref={reveal} className="page-heading">
             <p className="eyebrow">CALL CENTER WORKSPACE</p>
             <h1>{title}</h1>
             <p>{children}</p>
@@ -114,7 +115,7 @@ export function safeSeek(seconds: number, duration: number): number | null {
 export function Status({ value }: { value: string }) {
     return (
         <span
-            className={`pill ${value === "completed" ? "positive" : value === "failed" ? "caution" : "neutral"}`}
+            className={`pill ${value === "completed" || value === "finished" ? "positive" : value === "failed" ? "negative" : value === "flagged_for_review" ? "caution" : "neutral"}`}
         >
             {value.replaceAll("_", " ")}
         </span>

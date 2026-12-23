@@ -19,6 +19,7 @@
 }
 .obs-tile {
     border: 1px solid var(--border);
+    background: var(--reading-surface-subtle);
     border-radius: 14px;
     padding: 14px 16px;
     min-width: 0;
@@ -34,6 +35,7 @@
     font-size: 24px;
     font-weight: 600;
     margin: 6px 0 4px !important;
+    color: var(--ink);
 }
 .obs-tile-detail {
     color: var(--muted);
@@ -94,12 +96,14 @@
     overflow-wrap: anywhere;
 }
 .obs-panel .pill.failed {
-    background: #fbe9e4;
-    color: #8a2f1c;
+    background: var(--danger-bg);
+    color: var(--danger-fg);
+    border-color: var(--danger-border);
 }
 .obs-panel .pill.neutral {
-    background: #f0f1ee;
-    color: #3f4a44;
+    background: var(--neutral-bg);
+    color: var(--neutral-fg);
+    border-color: var(--neutral-border);
 }
 .obs-traces {
     list-style: none;
@@ -110,6 +114,7 @@
 }
 .obs-trace {
     border: 1px solid var(--border);
+    background: var(--reading-surface-subtle);
     border-radius: 14px;
     padding: 12px 14px;
 }
@@ -138,7 +143,7 @@
 .obs-span-track {
     position: relative;
     height: 10px;
-    background: #f0f1ee;
+    background: var(--border-subtle);
     border-radius: 4px;
 }
 .obs-span-bar {
@@ -149,7 +154,7 @@
     background: var(--green);
 }
 .obs-span-bar.error {
-    background: #8a2f1c;
+    background: var(--danger-fg);
 }
 .obs-span-time {
     text-align: right;

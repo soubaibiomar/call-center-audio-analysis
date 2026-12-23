@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { settle } from "../../lib/motion";
 import type { AssistCard, AssistView } from "./assist";
 
 export type AssistAction = "copied" | "used" | "dismissed" | "rated";
@@ -43,6 +44,7 @@ function Suggestion({
     if (card.state === "abstained")
         return (
             <article
+                ref={settle}
                 className="assist-card abstained"
                 aria-label="No grounded suggestion"
                 data-testid="assist-card"
@@ -67,6 +69,7 @@ function Suggestion({
     const citation = card.citation;
     return (
         <article
+            ref={settle}
             className={`assist-card ${card.risk === "approval_required" ? "approval" : ""}`}
             aria-label="Suggested reply, not sent"
             data-testid="assist-card"
@@ -180,7 +183,10 @@ export function AssistPanel(props: Props) {
         props.analysisAllowed &&
         !props.busy;
     return (
-        <aside className="panel assist-panel" aria-labelledby="assist-title">
+        <aside
+            className="panel assist-panel"
+            aria-labelledby="assist-title"
+        >
             <p className="eyebrow">AGENT ASSIST · PRIVATE TO YOU</p>
             <div className="section-title">
                 <h2 id="assist-title">Grounded suggestions</h2>
