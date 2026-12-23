@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import re
 
 from langchain_core.messages import HumanMessage, SystemMessage
 
@@ -135,13 +136,26 @@ def _recompute_overall_score(result: QAScoreResult) -> float:
     return round(total, 2)
 
 
+# Small models fill the list with "NONE" instead of leaving it empty.
+_NO_VIOLATION = re.compile(
+    r"(?:none|null|nil|n/?a|not applicable|no (?:compliance )?(?:violations?|issues?|flags?)"
+    r"(?: (?:found|identified|detected|observed))?)?",
+    re.IGNORECASE,
+)
+
+
+def _is_placeholder(violation: str) -> bool:
+    """Only an explicit "nothing found"; a real violation is kept even without a quote."""
+    return _NO_VIOLATION.fullmatch(violation.strip(" \t\n.-_*\"'[]()")) is not None
+
+
 def run_qa_scoring(
     transcript: TranscriptionResult,
     summary: SummaryResult | None = None,
     max_retries: int = 3,
     model: str | None = None,
     timeout: int = 120,
-    provider: str = "openai",
+    provider: str = "ollama",
 ) -> QAScoreResult:
     formatted = _format_input(transcript, summary)
     messages = [
@@ -163,6 +177,9 @@ def run_qa_scoring(
         )
         result.call_id = transcript.call_id
         result.overall_score = _recompute_overall_score(result)
+        result.compliance_flags = [
+            flag for flag in result.compliance_flags if not _is_placeholder(flag.violation)
+        ]
         return result
     except StructuredInferenceError as error:
         raise QAScoringError(str(error)) from None

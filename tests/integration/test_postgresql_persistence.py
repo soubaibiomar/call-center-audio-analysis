@@ -5,8 +5,10 @@ import os
 import secrets
 import sqlite3
 import uuid
+from contextlib import nullcontext
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from types import SimpleNamespace
 
 import psycopg
 import pytest
@@ -18,6 +20,7 @@ from sqlalchemy.engine import make_url
 from sqlalchemy.exc import DBAPIError, IntegrityError
 from sqlalchemy.orm import Session
 
+from services.api.auth import Principal
 from services.api.db import admin as database_admin
 from services.api.db import legacy_import as legacy_module
 from services.api.db.contracts import CallListItem
@@ -34,18 +37,26 @@ from services.api.db.models import (
     User,
 )
 from services.api.db.repository import (
+    erase_call,
     expire_cache,
     expire_calls,
     scoped_calls,
     store_report,
     tenant_metrics,
 )
+from services.knowledge import embeddings as knowledge_embeddings
+from services.knowledge import store as knowledge_store
+from services.knowledge.ingestion import Document, extract_chunks
+from services.knowledge.store import KnowledgeStore
+from services.streaming.assistant import assist_factory_from_env
+from src.agents.live_assist import ContextTurn
 from src.agents.report import compile_report, persist_report
 from src.database.connection import get_engine, init_db, session_scope
 from src.database.models import AuditLogEntry, CallRecord, TranscriptionCache
 from src.graph.state import CallReport
 from src.services.history import list_calls
 from tests.conftest import make_intake_result, make_qa_scores, make_summary, make_transcription
+from tests.live_assist.fixtures import chunks_for, documents, embed
 
 pytestmark = pytest.mark.integration
 
@@ -296,6 +307,207 @@ def test_retention_dry_run_legal_hold_and_cascade(pg_scope):
         )
 
 
+@pytest.fixture
+def fresh_installation(pg_urls, monkeypatch, tmp_path):
+    """A new database set up in Compose order: `alembic upgrade head`, then the admin module."""
+    admin_url = make_url(pg_urls[0])
+    token = uuid.uuid4().hex[:12]
+    role, database = f"p28_fresh_app_{token}", f"project28_step08_check_fresh_{token}"
+    fresh_url = admin_url.set(database=database)
+    app_password = secrets.token_urlsafe(36)
+    (tmp_path / "url").write_text(fresh_url.render_as_string(hide_password=False))
+    (tmp_path / "password").write_text(app_password)
+    # Roles belong to the whole server, and this one may already have the usual role. A name
+    # the migrations do not know reproduces a first start: they find no role to grant to.
+    monkeypatch.setattr(database_admin, "APP_ROLE", role)
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    monkeypatch.setenv("DATABASE_URL_FILE", str(tmp_path / "url"))
+    monkeypatch.setenv("APP_DATABASE_PASSWORD_FILE", str(tmp_path / "password"))
+    server = admin_url.set(drivername="postgresql").render_as_string(hide_password=False)
+    with psycopg.connect(server, autocommit=True) as connection:
+        connection.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(database)))
+    engines = []
+    try:
+        command.upgrade(Config("alembic.ini"), "head")
+        database_admin.main()
+        database_admin.main()  # Compose runs it again at every start.
+        tenant, owner = str(uuid.uuid4()), str(uuid.uuid4())
+        admin = create_engine(fresh_url, hide_parameters=True)
+        engines.append(admin)
+        with Session(admin) as session, session.begin():
+            session.add(Tenant(id=tenant, name="Fresh installation", retention_days=30))
+            session.flush()
+            session.add(User(id=owner, tenant_id=tenant, display_name="Owner", role="agent"))
+        runtime = get_engine(
+            fresh_url.set(username=role, password=app_password).render_as_string(
+                hide_password=False
+            ),
+            tenant_id=tenant,
+        )
+        engines.append(runtime)
+        init_db(runtime)
+        yield admin, runtime, tenant, owner, role
+    finally:
+        for engine in engines:
+            engine.dispose()
+        with psycopg.connect(server, autocommit=True) as connection:
+            connection.execute(
+                sql.SQL("DROP DATABASE {} WITH (FORCE)").format(sql.Identifier(database))
+            )
+            connection.execute(sql.SQL("DROP ROLE IF EXISTS {}").format(sql.Identifier(role)))
+
+
+def test_call_erasure_works_on_a_fresh_installation(fresh_installation):
+    admin, runtime, tenant, owner, role = fresh_installation
+    erased, kept = report_fixture(), report_fixture()
+    with Session(admin) as session, session.begin():
+        for report in (erased, kept):
+            add_report(session, report, tenant, owner)
+    with session_scope(runtime) as session:
+        call = next(c for c in scoped_calls(session, tenant) if c.id == str(erased.call_id))
+        assert erase_call(session, tenant, call).deleted_call_ids == [str(erased.call_id)]
+    with session_scope(runtime) as session:
+        assert [call.id for call in scoped_calls(session, tenant)] == [str(kept.call_id)]
+    with admin.connect() as connection:
+        allowed = {
+            name: connection.scalar(
+                text(
+                    "SELECT has_function_privilege(:name, "
+                    "'scrub_call_from_coaching_eval(varchar, varchar)', 'EXECUTE')"
+                ),
+                {"name": name},
+            )
+            for name in (role, "public")
+        }
+    assert allowed == {role: True, "public": False}
+
+
+def test_retention_works_on_a_fresh_installation(fresh_installation):
+    admin, runtime, tenant, owner, _ = fresh_installation
+    expired, kept = report_fixture(), report_fixture()
+    with Session(admin) as session, session.begin():
+        add_report(session, expired, tenant, owner).expires_at = datetime.now(UTC) - timedelta(1)
+        add_report(session, kept, tenant, owner)
+    with session_scope(runtime) as session:
+        removed = expire_calls(session, tenant, before=datetime.now(UTC), apply=True)
+        assert removed == [str(expired.call_id)]
+    with session_scope(runtime) as session:
+        assert [call.id for call in scoped_calls(session, tenant)] == [str(kept.call_id)]
+
+
+def test_knowledge_store_works_on_a_fresh_installation(fresh_installation):
+    admin, runtime, tenant, _, role = fresh_installation
+    with admin.connect() as connection:
+        if connection.scalar(text("SELECT to_regclass('public.knowledge_documents')")) is None:
+            pytest.skip("Migration 0012 creates the knowledge tables only where pgvector exists")
+        allowed = {
+            (name, table, right)
+            for name in (role, "public")
+            for table in ("knowledge_documents", "knowledge_chunks")
+            for right in ("SELECT", "INSERT", "UPDATE", "DELETE", "TRUNCATE")
+            if connection.scalar(
+                text("SELECT has_table_privilege(:name, :table, :right)"),
+                {"name": name, "table": table, "right": right},
+            )
+        }
+    assert allowed == {
+        (role, table, right)
+        for table in ("knowledge_documents", "knowledge_chunks")
+        for right in ("SELECT", "INSERT", "UPDATE", "DELETE")
+    }
+    document = Document(
+        id=uuid.uuid4(),
+        tenant_id=uuid.UUID(tenant),
+        department="support",
+        roles={"agent"},
+        version=1,
+        source="synthetic policy",
+        approved=True,
+        expires_at=datetime.now(UTC) + timedelta(days=1),
+    )
+    chunks = extract_chunks(document, b"Refund approval policy.", "policy.txt")
+    vector = [1.0] + [0.0] * 1023
+    query = {
+        "tenant_id": document.tenant_id,
+        "department": "support",
+        "role": "agent",
+        "revision": "synthetic-v1",
+    }
+    url = runtime.url.set(drivername="postgresql").render_as_string(hide_password=False)
+    with psycopg.connect(url, autocommit=True) as connection:
+        store = KnowledgeStore(connection)
+        with connection.transaction():
+            connection.execute("SELECT set_config('app.tenant_id', %s, true)", (tenant,))
+            store.replace(document, chunks, [vector], "synthetic-v1")
+            assert store.search(vector, **query) == chunks
+        # The rights do not replace row-level security: without a tenant, nothing is visible.
+        assert store.search(vector, **query) == []
+
+
+def test_live_assistant_search_is_scoped_to_its_tenant(pg_urls, monkeypatch, tmp_path):
+    url = make_url(pg_urls[1]).set(drivername="postgresql").render_as_string(hide_password=False)
+    (tmp_path / "url").write_text(url)
+    monkeypatch.setenv("LIVE_ASSIST_KNOWLEDGE_URL_FILE", str(tmp_path / "url"))
+    monkeypatch.setenv("LIVE_ASSIST_EMBEDDING_PATH", str(tmp_path))
+    monkeypatch.setenv("LIVE_ASSIST_EMBEDDING_REVISION", "hashing-test-double-v1")
+    monkeypatch.setenv("LIVE_ASSIST_DEPARTMENT", "support")
+    monkeypatch.delenv("LIVE_ASSIST_DRAFTER", raising=False)
+    monkeypatch.setattr(
+        knowledge_embeddings, "BgeM3", lambda path, revision: SimpleNamespace(encode=embed)
+    )
+    first, second, without_policies = uuid.uuid4(), uuid.uuid4(), uuid.uuid4()
+    seen_during_search = []
+
+    def visible_tenants(connection):
+        # No tenant filter in the query: only row-level security can hide the other rows.
+        rows = connection.execute("SELECT DISTINCT tenant_id FROM knowledge_documents")
+        return {row[0] for row in rows}
+
+    class RecordingStore(KnowledgeStore):
+        def search_scored(self, vector, **scope):
+            seen_during_search.append(visible_tenants(self.connection))
+            return super().search_scored(vector, **scope)
+
+    monkeypatch.setattr(knowledge_store, "KnowledgeStore", RecordingStore)
+    with psycopg.connect(url, autocommit=True) as shared:
+        if shared.execute("SELECT to_regclass('public.knowledge_documents')").fetchone()[0] is None:
+            pytest.skip("Migration 0012 creates the knowledge tables only where pgvector exists")
+        assert shared.execute(
+            "SELECT rolname, rolsuper, rolbypassrls FROM pg_roles WHERE rolname=current_user"
+        ).fetchone() == ("project28_app", False, False)
+        citations = {}
+        for tenant in (first, second):
+            document = documents(tenant)["delivery"]
+            chunk = chunks_for({"delivery": document})["delivery"]
+            citations[tenant] = chunk.citation_id
+            with shared.transaction():
+                shared.execute("SELECT set_config('app.tenant_id', %s, true)", (str(tenant),))
+                KnowledgeStore(shared).replace(
+                    document, [chunk], embed([chunk.text]), "hashing-test-double-v1"
+                )
+        # One connection for every room, as a pool would give: a leaked tenant would show.
+        monkeypatch.setattr(psycopg, "connect", lambda *args, **kwargs: nullcontext(shared))
+        factory = assist_factory_from_env()
+        rooms = {
+            tenant: factory(Principal(str(tenant), "synthetic-agent", "agent"))
+            for tenant in (first, second, without_policies)
+        }
+        question = ContextTurn(
+            speaker="customer",
+            text="My parcel delivery is late, the tracking has not moved.",
+            utterance_id="u1",
+        )
+        for tenant in (first, second, first):
+            result = rooms[tenant].run([question])
+            assert result.status == "ready", result.reason
+            assert result.evidence.source_id == citations[tenant]
+            assert seen_during_search.pop() == {tenant}
+            assert visible_tenants(shared) == set()
+        assert rooms[without_policies].run([question]).status == "abstained"
+        assert seen_during_search.pop() == set()
+        assert visible_tenants(shared) == set()
+
+
 def test_populated_downgrade_is_refused(pg_scope):
     admin, runtime, tenant, owner = pg_scope
     cfg = Config(str(Path(__file__).resolve().parents[2] / "alembic.ini"))
@@ -371,8 +583,10 @@ def test_platform_metadata_links_without_claiming_execution(pg_scope):
         session.flush()
         assert training.status == "planned" and training.metrics == {}
     with session_scope(runtime) as session:
+        report.language = "fr"
         call = add_report(session, report, tenant, owner)
         call.model_version_id = model_id
+        assert call.language == "fr"
         job = Job(tenant_id=tenant, call_id=call.id)
         review = Review(tenant_id=tenant, call_id=call.id, reviewer_user_id=owner, version=1)
         session.add_all([job, review])

@@ -5,10 +5,11 @@ import pytest
 
 from src.agents.qa_scoring import QAScoringError, run_qa_scoring
 from src.graph.state import (
+    ComplianceFlag,
     QADimensionScore,
     QAScoreResult,
 )
-from tests.conftest import make_summary, make_transcription
+from tests.conftest import make_qa_scores, make_summary, make_transcription
 
 
 class TestRunQAScoring:
@@ -76,3 +77,25 @@ class TestScoreValidation:
 
         # Should be recomputed: 5*0.15 + 5*0.20 + 5*0.30 + 5*0.20 + 5*0.15 = 5.0
         assert result.overall_score == 5.0
+
+
+class TestComplianceFlags:
+    @patch("src.agents.qa_scoring.get_llm")
+    def test_placeholders_are_dropped_and_real_violations_kept(
+        self, mock_get_llm: MagicMock
+    ) -> None:
+        """Seen live: a small model answered {"violation": "NONE"} instead of an empty list."""
+        placeholders = ["NONE", "none.", "N/A", "", "No violations found", "No compliance issues"]
+        real = ["No identity verification", "None of the required disclosures were read"]
+        answer = make_qa_scores()
+        answer.compliance_flags = [
+            ComplianceFlag(violation=text, severity="low", transcript_reference="")
+            for text in [*placeholders, *real]
+        ]
+        llm = mock_get_llm.return_value
+        llm.with_structured_output.return_value = llm
+        llm.invoke.return_value = answer
+
+        result = run_qa_scoring(make_transcription(), make_summary())
+
+        assert [flag.violation for flag in result.compliance_flags] == real

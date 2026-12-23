@@ -62,6 +62,8 @@ class TranscriptionResult(BaseModel):
     segments: list[TranscriptionSegment]
     overall_confidence: float = Field(ge=0.0, le=1.0)
     flagged_for_review: bool
+    # Detected spoken language (ISO 639-1); internal, so the public transcript is unchanged.
+    language: str | None = Field(default=None, exclude=True)
 
 
 class ResolutionStatus(StrEnum):
@@ -126,4 +128,5 @@ class CallReport(BaseModel):
     qa_scores: QAScoreResult
     processed_at: datetime
     trace_id: str
+    language: str | None = None
     status: Literal["completed", "failed", "flagged_for_review"]

@@ -1,10 +1,10 @@
 """HTTP contracts omit internal file paths and reuse the validated analysis schemas."""
 
-from datetime import datetime
-from typing import Literal
+from datetime import UTC, datetime
+from typing import Any, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from ml.emotion.contracts import EmotionResult
 from src.graph.state import CallReport, QAScoreResult, SummaryResult, TranscriptionResult
@@ -115,6 +115,9 @@ class Report(BaseModel):
             **report.model_dump(),
             "duration_seconds": report.intake.audio_properties.duration_seconds,
         }
+        # Stored naive times are UTC (as in store_report); clients require RFC 3339 with an offset.
+        if report.processed_at.tzinfo is None:
+            data["processed_at"] = report.processed_at.replace(tzinfo=UTC)
         if not include_synthetic_emotion:
             data["acoustic_emotion"] = None
         return cls.model_validate(data)
@@ -133,3 +136,11 @@ class JobStatus(BaseModel):
     metrics: dict[str, float] = Field(default_factory=dict)
     # Phase transitions are real; percentage is unmeasured.
     progress: float | None = Field(default=None, ge=0, le=1)
+
+    @field_validator("metrics", mode="before")
+    @classmethod
+    def only_measurements(cls, value: Any) -> Any:
+        """The stored JSON also holds model provenance for audits; clients get the numbers."""
+        if not isinstance(value, dict):
+            return value
+        return {key: item for key, item in value.items() if not isinstance(item, dict)}

@@ -41,6 +41,7 @@ def compile_report(
         qa_scores=qa_scores,
         processed_at=datetime.now(),
         trace_id=trace_id,
+        language=transcription.language,
         model_runs=model_runs or [],
         status="completed",
     )

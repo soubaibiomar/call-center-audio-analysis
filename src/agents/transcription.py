@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import importlib
+import json
 import logging
 import os
 import re
@@ -9,6 +10,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import TYPE_CHECKING, TypedDict
 
+import numpy as np
 from faster_whisper import WhisperModel
 from sqlalchemy.engine import Engine
 
@@ -18,6 +20,7 @@ from src.graph.state import (
     TranscriptionResult,
     TranscriptionSegment,
 )
+from src.services.asr_selection import AsrSlot, current_asr_selection
 from src.utils.audio_preprocessing import (
     MAX_PREPROCESS_SECONDS,
     contextual_windows,
@@ -68,6 +71,29 @@ def _get_whisper_model(model_size: str = "base") -> WhisperModel:
         )
         _model_size = model_size
     return _model
+
+
+def configured_models_root() -> Path | None:
+    """The folder that holds the configured local model, where approved versions also live."""
+    configured = Path(os.getenv("WHISPER_MODEL_SIZE", "tiny"))
+    return configured.resolve().parent if (configured / "model.bin").is_file() else None
+
+
+def load_local_model(directory: Path) -> WhisperModel:
+    """Load an approved, already verified model from disk. Never downloads."""
+    device, compute_type = _detect_device()
+    return WhisperModel(
+        str(directory), device=device, compute_type=compute_type, local_files_only=True
+    )
+
+
+def model_responds(model: WhisperModel) -> bool:
+    """Decode one second of silence: it only has to run without an error."""
+    segments, _info = model.transcribe(
+        np.zeros(16000, dtype=np.float32), beam_size=1, language="en", vad_filter=False
+    )
+    list(segments)
+    return True
 
 
 # Patterns that strongly indicate agent speech (first speaker)
@@ -182,7 +208,9 @@ def _save_cache(audio_hash: str, result: TranscriptionResult, engine: Engine | N
         try:
             entry = TranscriptionCache(
                 audio_hash=audio_hash,
-                transcription_json=result.model_dump_json(),
+                transcription_json=json.dumps(
+                    {**result.model_dump(mode="json"), "language": result.language}
+                ),
                 created_at=datetime.now(),
             )
             session.add(entry)
@@ -226,6 +254,118 @@ def _clean_transcript_text(text: str) -> str:
     return text.strip()
 
 
+def _cache_key(audio_hash: str, slot: AsrSlot | None) -> str:
+    """Governed models get their own cache rows, so a rollback never returns rejected text."""
+    if slot is None or slot.runtime_sha256 is None:
+        return audio_hash
+    return hashlib.sha256(f"{audio_hash}:{slot.runtime_sha256}".encode()).hexdigest()
+
+
+# Whisper votes over up to this many 30-second windows when the first is not convincing.
+LANGUAGE_WINDOWS = 3
+MIN_LANGUAGE_PROBABILITY = 0.5
+
+
+def _confident_language(info: object) -> str | None:
+    """A detection worth recording; anything weaker stays unknown instead of guessed."""
+    language = getattr(info, "language", None)
+    probability = getattr(info, "language_probability", None)
+    if (
+        isinstance(language, str)
+        and isinstance(probability, float)
+        and probability >= MIN_LANGUAGE_PROBABILITY
+    ):
+        return language
+    return None
+
+
+def _decode(
+    model: WhisperModel, intake: IntakeResult, segment_mode: bool
+) -> tuple[list[SpeakerSegment], str | None]:
+    # faster-whisper handles resampling and mono conversion internally
+    # beam_size=1 (greedy) is ~2x faster than beam_size=5 with minimal quality loss
+    # word_timestamps=True improves segment boundaries at negligible speed cost
+    language: str | None = None
+    if segment_mode:
+        data = Path(intake.audio_path).read_bytes()
+        if intake.audio_properties.duration_seconds >= MAX_PREPROCESS_SECONDS - 0.01:
+            windows = contextual_windows(iter_resampled_windows(data, intake.audio_path))
+        else:
+            windows = iter([(0, decode_resample(data, intake.audio_path))])
+
+        def segments_with_offsets() -> Iterator[tuple[Segment, float, float]]:
+            nonlocal language
+            for offset, prepared in windows:
+                for chunk in speech_chunks(prepared):
+                    mono = prepared.samples[
+                        chunk.channel or 0, chunk.start_sample : chunk.end_sample
+                    ]
+                    raw, info = model.transcribe(
+                        mono,
+                        beam_size=1,
+                        # Short chunks detect badly: the first confident one decides.
+                        language=language,
+                        vad_filter=False,
+                        word_timestamps=True,
+                        condition_on_previous_text=False,
+                    )
+                    language = language or _confident_language(info)
+                    for segment in raw:
+                        reconciled = owned_segment(segment, chunk)
+                        if reconciled is None:
+                            continue
+                        segment = reconciled
+                        if segment.end < segment.start:
+                            raise ValueError("Transcription segment ends before it starts")
+                        yield (
+                            segment,
+                            offset / prepared.sample_rate + chunk.absolute_seconds(segment.start),
+                            offset / prepared.sample_rate + chunk.absolute_seconds(segment.end),
+                        )
+
+        timed_segments = segments_with_offsets()
+    else:
+        raw_segments, info = model.transcribe(
+            intake.audio_path,
+            beam_size=1,
+            language=None,
+            language_detection_segments=LANGUAGE_WINDOWS,
+            vad_filter=True,
+            vad_parameters={"min_silence_duration_ms": 300},
+            word_timestamps=True,
+            condition_on_previous_text=False,
+        )
+        language = _confident_language(info)
+        timed_segments = ((segment, segment.start, segment.end) for segment in raw_segments)
+
+    # Collect segments with improved confidence and text cleanup
+    seg_list: list[SpeakerSegment] = []
+    # Channel-specific streams can overlap; chronological order is required by
+    # the legacy gap-based speaker heuristic and downstream transcript display.
+    if segment_mode:
+        timed_segments = iter(sorted(timed_segments, key=lambda item: (item[1], item[2])))
+    for seg, start_time, end_time in timed_segments:
+        text = _clean_transcript_text(seg.text.strip())
+        if not text:
+            continue  # skip empty/artifact segments
+
+        # Better confidence: combine avg_logprob and no_speech_prob
+        # avg_logprob ranges ~[-1, 0], no_speech_prob ranges [0, 1]
+        logprob_conf = max(0.0, min(1.0, 1.0 + seg.avg_logprob))
+        speech_conf = 1.0 - seg.no_speech_prob
+        conf = round(logprob_conf * 0.7 + speech_conf * 0.3, 4)
+
+        seg_list.append(
+            {
+                "text": text,
+                "start": start_time,
+                "end": end_time,
+                "confidence": conf,
+            }
+        )
+    return seg_list, language if seg_list else None
+
+
 def run_transcription(
     intake: IntakeResult,
     confidence_threshold: float = 0.3,
@@ -253,10 +393,13 @@ def run_transcription(
     neural_diarizer = (
         load_community(os.getenv("DIARIZATION_MODEL_PATH", "")) if backend == "pyannote" else None
     )
+    selection = current_asr_selection()
+    slot = selection.choose() if selection else None
     # Check cache first
-    audio_hash = None
+    content_hash = audio_hash = None
     try:
-        audio_hash = _compute_audio_hash(intake.audio_path)
+        content_hash = _compute_audio_hash(intake.audio_path)
+        audio_hash = _cache_key(content_hash, slot)
         # Existing cache keys do not include a diarization backend/model revision.
         cached = (
             _check_cache(audio_hash, db_engine)
@@ -269,85 +412,18 @@ def run_transcription(
     except (FileNotFoundError, OSError):
         pass  # File doesn't exist yet or can't be read — skip cache
 
-    model = _get_whisper_model(model_size)
-
-    # faster-whisper handles resampling and mono conversion internally
-    # beam_size=1 (greedy) is ~2x faster than beam_size=5 with minimal quality loss
-    # word_timestamps=True improves segment boundaries at negligible speed cost
-    if segment_mode:
-        data = Path(intake.audio_path).read_bytes()
-        if intake.audio_properties.duration_seconds >= MAX_PREPROCESS_SECONDS - 0.01:
-            windows = contextual_windows(iter_resampled_windows(data, intake.audio_path))
-        else:
-            windows = iter([(0, decode_resample(data, intake.audio_path))])
-
-        def segments_with_offsets() -> Iterator[tuple[Segment, float, float]]:
-            for offset, prepared in windows:
-                for chunk in speech_chunks(prepared):
-                    mono = prepared.samples[
-                        chunk.channel or 0, chunk.start_sample : chunk.end_sample
-                    ]
-                    raw, _info = model.transcribe(
-                        mono,
-                        beam_size=1,
-                        language="en",
-                        vad_filter=False,
-                        word_timestamps=True,
-                        condition_on_previous_text=False,
-                    )
-                    for segment in raw:
-                        reconciled = owned_segment(segment, chunk)
-                        if reconciled is None:
-                            continue
-                        segment = reconciled
-                        if segment.end < segment.start:
-                            raise ValueError("Transcription segment ends before it starts")
-                        yield (
-                            segment,
-                            offset / prepared.sample_rate + chunk.absolute_seconds(segment.start),
-                            offset / prepared.sample_rate + chunk.absolute_seconds(segment.end),
-                        )
-
-        timed_segments = segments_with_offsets()
-    else:
-        raw_segments, _info = model.transcribe(
-            intake.audio_path,
-            beam_size=1,
-            language="en",
-            vad_filter=True,
-            vad_parameters={"min_silence_duration_ms": 300},
-            word_timestamps=True,
-            condition_on_previous_text=False,
-        )
-        timed_segments = ((segment, segment.start, segment.end) for segment in raw_segments)
-
-    # Collect segments with improved confidence and text cleanup
-    seg_list: list[SpeakerSegment] = []
-    full_text_parts = []
-    # Channel-specific streams can overlap; chronological order is required by
-    # the legacy gap-based speaker heuristic and downstream transcript display.
-    if segment_mode:
-        timed_segments = iter(sorted(timed_segments, key=lambda item: (item[1], item[2])))
-    for seg, start_time, end_time in timed_segments:
-        text = _clean_transcript_text(seg.text.strip())
-        if not text:
-            continue  # skip empty/artifact segments
-
-        # Better confidence: combine avg_logprob and no_speech_prob
-        # avg_logprob ranges ~[-1, 0], no_speech_prob ranges [0, 1]
-        logprob_conf = max(0.0, min(1.0, 1.0 + seg.avg_logprob))
-        speech_conf = 1.0 - seg.no_speech_prob
-        conf = round(logprob_conf * 0.7 + speech_conf * 0.3, 4)
-
-        seg_list.append(
-            {
-                "text": text,
-                "start": start_time,
-                "end": end_time,
-                "confidence": conf,
-            }
-        )
-        full_text_parts.append(text)
+    while True:
+        engine = slot.engine if slot and slot.engine is not None else _get_whisper_model(model_size)
+        try:
+            seg_list, language = _decode(engine, intake, segment_mode)
+            break
+        except Exception:
+            # A canary must never lose the call: decode all of it again with the approved model.
+            replacement = selection.failed(slot) if selection and slot else None
+            if replacement is None:
+                raise
+            slot = replacement
+            audio_hash = _cache_key(content_hash, slot) if content_hash else None
 
     # Assign speakers
     if backend == "heuristic":
@@ -388,10 +464,11 @@ def run_transcription(
 
     result = TranscriptionResult(
         call_id=intake.call_id,
-        full_text=" ".join(full_text_parts),
+        full_text=" ".join(s["text"] for s in seg_list),
         segments=segments,
         overall_confidence=round(overall_conf, 4),
         flagged_for_review=flagged,
+        language=language,
     )
 
     # Save to cache for future identical audio
