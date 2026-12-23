@@ -22,10 +22,7 @@ def build_app(
     config: Config, workflow: WorkflowPort, engine: Engine, audit: AuditPort
 ) -> gr.Blocks:
     """Build the complete Gradio application."""
-    with gr.Blocks(
-        title="Call Center Intelligence System",
-        theme=gr.themes.Soft(),
-    ) as ui:
+    with gr.Blocks(title="Call Center Intelligence System") as ui:
         gr.Markdown(
             "# Call Center Intelligence System\n\n"
             "AI-powered call center analysis platform. Upload audio recordings to "

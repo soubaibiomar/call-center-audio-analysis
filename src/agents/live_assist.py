@@ -396,7 +396,7 @@ class LiveAssistGraph:
     def _after_guard(state: AssistState) -> str:
         return END if "result" in state else "abstain"
 
-    def _build(self) -> CompiledStateGraph:
+    def _build(self) -> CompiledStateGraph[AssistState]:
         graph = StateGraph(AssistState)
         graph.add_node("screen", self._screen)
         graph.add_node("retrieve", self._retrieve)

@@ -52,8 +52,8 @@ def build_history_tab(engine: Engine) -> tuple[gr.Dataframe, gr.State]:
         label="Past Calls",
         interactive=False,
         wrap=True,
-        row_count=(0, "dynamic"),
-        col_count=(len(_TABLE_HEADERS), "fixed"),
+        row_count=0,
+        column_count=len(_TABLE_HEADERS),
     )
 
     # Hidden state: list of call_ids in the same order as the table rows.
@@ -67,7 +67,7 @@ def build_history_tab(engine: Engine) -> tuple[gr.Dataframe, gr.State]:
         transcript_out = gr.Textbox(
             label="Transcript",
             lines=15,
-            show_copy_button=True,
+            buttons=["copy"],
             interactive=False,
         )
 

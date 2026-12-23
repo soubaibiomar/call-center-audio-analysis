@@ -49,7 +49,7 @@ def build_analyze_tab(workflow: WorkflowPort, engine: Engine, audit: AuditPort) 
         transcript_out = gr.Textbox(
             label="Transcript",
             lines=15,
-            show_copy_button=True,
+            buttons=["copy"],
         )
 
     with gr.Row():

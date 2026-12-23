@@ -299,7 +299,7 @@ def build_workflow(
     db_engine: Engine | None = None,
     knowledge: GroundedPolicyService | None = None,
     emotion: EmotionService | None = None,
-) -> StateGraph:
+) -> StateGraph[PipelineState]:
     if not 1 <= config.max_retries_per_node <= 5 or not 0 < config.llm_timeout_seconds <= 600:
         raise ValueError("Analysis requires 1–5 attempts and a timeout within 1–600 seconds")
     workflow = StateGraph(PipelineState)
@@ -374,7 +374,7 @@ def build_workflow(
 class PrivateWorkflow:
     """Application boundary prevents raw graph input from reaching remote tracers."""
 
-    def __init__(self, graph: CompiledStateGraph) -> None:
+    def __init__(self, graph: CompiledStateGraph[PipelineState]) -> None:
         self.graph = graph
 
     def invoke(self, input: Any) -> Any:

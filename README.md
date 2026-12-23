@@ -4,7 +4,7 @@ emoji: "📞"
 colorFrom: blue
 colorTo: green
 sdk: gradio
-sdk_version: "5.29.0"
+sdk_version: "6.33.1"
 app_file: app.py
 pinned: false
 ---
@@ -120,10 +120,10 @@ User-facing:
 Technical:
 
 - **Multi-agent LangGraph** with 7 nodes and three terminal states (success, supervisor review, error).
-- **3 LLM providers** swappable via a single `LLM_PROVIDER` env var: OpenAI GPT-4o (paid), Gemini 2.0 Flash (free), Groq Llama 3.3 70B (free).
+- **Local-first LLM**: Ollama by default. OpenAI, Gemini and Groq stay available through `LLM_PROVIDER`, but only after an explicit opt-in (`ALLOW_CLOUD_LLM_EGRESS=true`) and with PII redaction active.
 - **faster-whisper** with int8 quantization, VAD filter, and greedy decoding for speed.
 - **SHA-256 transcription cache** keyed on file content. Identical audio returns instantly.
-- **PII redaction** of SSN, credit card, email, and phone in both full text and per-segment text before any LLM call.
+- **PII redaction** of phone, email, card, IBAN, SSN, Moroccan ID card, street address, spelled-out number and person name, in both full text and per-segment text before any LLM call. Names without an introduction or title can be missed ([measured limits](docs/security/THREAT_MODEL.md)).
 - **22 prompt-injection regex patterns** checked at ingestion.
 - **Deterministic weighted scoring**: the LLM's `overall_score` is overwritten in Python from the per-dimension scores and fixed weights.
 - **Structured LLM output** via `with_structured_output(...)` so the pipeline never tries to parse free-form text.
@@ -241,7 +241,7 @@ sequenceDiagram
 | Audio metadata | mutagen plus stdlib `wave` | Property extraction for MP3 / FLAC / M4A / WAV. |
 | Data models | Pydantic v2 | 14 typed contracts between pipeline stages. |
 | Database | SQLite + SQLAlchemy 2.0 | `CallRecord`, `AuditLogEntry`, `TranscriptionCache`. |
-| Web UI | Gradio 5.29 | 3 tabs, soft theme. |
+| Web UI | Gradio 6.33 | 3 tabs, soft theme. |
 | Observability | LangSmith | Per-node tracing via `@traceable`. |
 | PDF | ReportLab | PDF report generation. |
 | Tests | pytest | 109 unit and security tests; integration suite gated on an LLM key. |
@@ -283,7 +283,9 @@ Every knob is an environment variable.
 
 | Variable | Default | Effect |
 |---|---|---|
-| `LLM_PROVIDER` | `openai` | `openai` / `gemini` / `groq` |
+| `LLM_PROVIDER` | `ollama` | `ollama` / `openai` / `gemini` / `groq` |
+| `ALLOW_CLOUD_LLM_EGRESS` | `false` | Must be `true` before any hosted provider can start |
+| `REQUIRE_PII_REDACTION_FOR_CLOUD_LLM` | `true` | Hosted providers are refused when it is not `true` |
 | `OPENAI_API_KEY` / `GOOGLE_API_KEY` / `GROQ_API_KEY` | unset | Per-provider authentication |
 | `WHISPER_MODEL_SIZE` | `tiny` | `tiny`, `base`, `small`, `large-v3` |
 | `LANGCHAIN_TRACING_V2` | `false` | Enable LangSmith tracing |
@@ -406,7 +408,7 @@ Ten sample MP3s under `data/samples/` exercise different call types:
 | Problem | Fix |
 |---|---|
 | Processing takes more than 10 minutes per call | `WHISPER_MODEL_SIZE=tiny` on CPU, or attach a GPU. |
-| `Required environment variable OPENAI_API_KEY is not set` at startup | Set the key in `.env`, or switch `LLM_PROVIDER` to `gemini` / `groq`. |
+| `Required environment variable OPENAI_API_KEY is not set` at startup | Set the key in `.env`, or use the local default `LLM_PROVIDER=ollama`. |
 | `Pipeline failed: Validation failed (no detail captured)` | Verify your file is one of WAV / MP3 / FLAC / M4A. Modern code surfaces specific intake errors at `src/graph/workflow.py:160-176`. |
 | `Error in expression` or `ValidationError` from Pydantic | The LLM returned malformed JSON. The retry loop will try again up to `MAX_RETRIES_PER_NODE` times. If it persists, drop to a smaller model or check the provider's status page. |
 | `ffmpeg: command not found` | Install ffmpeg: `brew install ffmpeg` (macOS), `apt install ffmpeg` (Debian / Ubuntu). |
